@@ -11,7 +11,8 @@ test("a child reads Book One, decides, resumes and plays the quiz", async ({ pag
   await page.getByRole("button", { name: "Open the academy for Remy" }).click();
   await expect(page).toHaveURL(/\/student$/);
 
-  await page.getByRole("link", { name: /Storybook Library/ }).click();
+  await page.getByRole("link", { name: /^(My Learning|Learn)$/ }).first().click();
+  await page.getByRole("link", { name: /Storybook Library/ }).first().click();
   await page.getByRole("link", { name: "Read this book" }).first().click();
   await expect(page).toHaveURL(/\/student\/book\/the-first-class$/);
   await expect(page.getByText("Page 1 of 33")).toBeVisible();
