@@ -1,0 +1,182 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { stableShuffle, type Quiz } from "@/lib/storybook";
+
+type RecordFn = (activityId: string, solved: boolean) => Promise<unknown> | void;
+
+/**
+ * Visual etiquette quizzes. Every answer gets a kind explanation, and a child
+ * can always try again. When `record` is given (child mode), each check is saved.
+ */
+export function QuizList({ quizzes, record, solvedIds = [] }: { quizzes: Quiz[]; record?: RecordFn; solvedIds?: string[] }) {
+  const [solved, setSolved] = useState<Set<string>>(new Set(solvedIds));
+  const onResult = (id: string, ok: boolean) => {
+    void record?.(id, ok);
+    if (ok) setSolved((s) => new Set(s).add(id));
+  };
+  return (
+    <div className="space-y-6">
+      <p className="text-lg font-bold text-royal" role="status">
+        {solved.size} of {quizzes.length} games finished {solved.size === quizzes.length && quizzes.length > 0 ? "🎉 Amazing work!" : ""}
+      </p>
+      {quizzes.map((q, i) => (
+        <section key={q.id} aria-labelledby={`quiz-${q.id}`} className="space-y-4 rounded-3xl bg-white p-5 shadow-card sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 id={`quiz-${q.id}`} className="font-display text-2xl text-ink">
+              {i + 1}. {q.title} {solved.has(q.id) && <span aria-label="finished">⭐</span>}
+            </h2>
+            {q.isSample && <span className="rounded-full bg-sun/30 px-3 py-1 text-xs font-bold">Sample activity</span>}
+          </div>
+          <p className="text-lg">{q.prompt}</p>
+          <QuizBody quiz={q} onResult={(ok) => onResult(q.id, ok)} />
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function Feedback({ ok, text }: { ok: boolean; text: string }) {
+  return (
+    <p role="status" className={`rounded-2xl p-4 text-lg font-bold ${ok ? "bg-leaf/20 text-green-900" : "bg-sun/20 text-ink"}`}>
+      {ok ? "Yes! " : "Not quite. Have another try! "}
+      {ok && text}
+    </p>
+  );
+}
+
+function QuizBody({ quiz, onResult }: { quiz: Quiz; onResult: (ok: boolean) => void }) {
+  switch (quiz.type) {
+    case "choose_illustration":
+    case "spot_the_mistake":
+      return <PickOne options={quiz.config.options} explanation={quiz.config.explanation} onResult={onResult} />;
+    case "true_false":
+      return <TrueFalse statements={quiz.config.statements} onResult={onResult} />;
+    case "order_steps":
+      return <OrderSteps id={quiz.id} steps={quiz.config.steps} explanation={quiz.config.explanation} onResult={onResult} />;
+    case "match":
+      return <Match id={quiz.id} pairs={quiz.config.pairs} explanation={quiz.config.explanation} onResult={onResult} />;
+  }
+}
+
+function PickOne({ options, explanation, onResult }: { options: { icon: string; label: string; correct: boolean }[]; explanation: string; onResult: (ok: boolean) => void }) {
+  const [picked, setPicked] = useState<number | null>(null);
+  return (
+    <div className="space-y-3">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {options.map((o, i) => (
+          <button
+            key={i}
+            type="button"
+            aria-pressed={picked === i}
+            onClick={() => { setPicked(i); onResult(o.correct); }}
+            className={`flex min-h-32 flex-col items-center justify-center gap-2 rounded-3xl p-4 text-center font-bold ring-4 ${picked === i ? (o.correct ? "bg-leaf/20 ring-leaf" : "bg-sun/20 ring-sun") : "bg-ivory ring-transparent hover:ring-royal/30"}`}
+          >
+            <span aria-hidden="true" className="text-5xl">{o.icon}</span>
+            {o.label}
+          </button>
+        ))}
+      </div>
+      {picked !== null && <Feedback ok={options[picked].correct} text={explanation} />}
+    </div>
+  );
+}
+
+function TrueFalse({ statements, onResult }: { statements: { text: string; answer: boolean; explanation: string }[]; onResult: (ok: boolean) => void }) {
+  const [answers, setAnswers] = useState<(boolean | null)[]>(statements.map(() => null));
+  const choose = (i: number, value: boolean) => {
+    const next = answers.map((a, j) => (j === i ? value : a));
+    setAnswers(next);
+    if (next.every((a) => a !== null)) onResult(next.every((a, j) => a === statements[j].answer));
+  };
+  return (
+    <ul className="space-y-3">
+      {statements.map((s, i) => {
+        const a = answers[i];
+        return (
+          <li key={i} className="space-y-2 rounded-2xl bg-ivory p-4">
+            <p className="text-lg">{s.text}</p>
+            <div className="flex gap-3">
+              {[true, false].map((v) => (
+                <button key={String(v)} type="button" aria-pressed={a === v} onClick={() => choose(i, v)} className={`min-h-12 min-w-28 rounded-full px-5 font-bold ring-2 ${a === v ? (v === s.answer ? "bg-leaf/25 ring-leaf" : "bg-sun/25 ring-sun") : "bg-white ring-navy/15"}`}>
+                  {v ? "✔ True" : "✖ False"}
+                </button>
+              ))}
+            </div>
+            {a !== null && (
+              <p role="status" className="font-bold">{a === s.answer ? "Yes! " : "Not quite. "}{s.explanation}</p>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function OrderSteps({ id, steps, explanation, onResult }: { id: string; steps: string[]; explanation: string; onResult: (ok: boolean) => void }) {
+  const start = useMemo(() => stableShuffle(steps, id), [steps, id]);
+  const [order, setOrder] = useState(start);
+  const [checked, setChecked] = useState<boolean | null>(null);
+  const move = (i: number, by: number) => {
+    const j = i + by;
+    if (j < 0 || j >= order.length) return;
+    const next = [...order];
+    [next[i], next[j]] = [next[j], next[i]];
+    setOrder(next);
+    setChecked(null);
+  };
+  return (
+    <div className="space-y-3">
+      <ol className="space-y-2">
+        {order.map((step, i) => (
+          <li key={step} className="flex items-center gap-3 rounded-2xl bg-ivory p-3">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-royal font-bold text-white">{i + 1}</span>
+            <span className="flex-1 text-lg font-bold">{step}</span>
+            <button type="button" aria-label={`Move "${step}" up`} disabled={i === 0} onClick={() => move(i, -1)} className="min-h-11 min-w-11 rounded-full bg-white text-xl shadow-card disabled:opacity-30">↑</button>
+            <button type="button" aria-label={`Move "${step}" down`} disabled={i === order.length - 1} onClick={() => move(i, 1)} className="min-h-11 min-w-11 rounded-full bg-white text-xl shadow-card disabled:opacity-30">↓</button>
+          </li>
+        ))}
+      </ol>
+      <button type="button" onClick={() => { const ok = order.every((s, i) => s === steps[i]); setChecked(ok); onResult(ok); }} className="min-h-12 rounded-full bg-gold px-6 font-bold text-ink shadow-card">
+        Check my order
+      </button>
+      {checked !== null && <Feedback ok={checked} text={explanation} />}
+    </div>
+  );
+}
+
+function Match({ id, pairs, explanation, onResult }: { id: string; pairs: { left: string; right: string }[]; explanation: string; onResult: (ok: boolean) => void }) {
+  const answers = useMemo(() => stableShuffle(pairs.map((p) => p.right), `${id}-answers`), [pairs, id]);
+  const [chosen, setChosen] = useState<Record<number, string>>({});
+  const [checked, setChecked] = useState<boolean | null>(null);
+  return (
+    <div className="space-y-3">
+      <ul className="space-y-3">
+        {pairs.map((p, i) => (
+          <li key={p.left} className="flex flex-wrap items-center gap-3 rounded-2xl bg-ivory p-3">
+            <span className="flex-1 text-lg font-bold">{p.left}</span>
+            <label className="sr-only" htmlFor={`${id}-${i}`}>Magic words for: {p.left}</label>
+            <select
+              id={`${id}-${i}`}
+              value={chosen[i] ?? ""}
+              onChange={(e) => { setChosen({ ...chosen, [i]: e.target.value }); setChecked(null); }}
+              className="min-h-12 rounded-full border-2 border-royal/30 bg-white px-4 text-lg font-bold"
+            >
+              <option value="">Choose…</option>
+              {answers.map((a) => <option key={a} value={a}>{a}</option>)}
+            </select>
+          </li>
+        ))}
+      </ul>
+      <button
+        type="button"
+        disabled={Object.keys(chosen).length < pairs.length}
+        onClick={() => { const ok = pairs.every((p, i) => chosen[i] === p.right); setChecked(ok); onResult(ok); }}
+        className="min-h-12 rounded-full bg-gold px-6 font-bold text-ink shadow-card disabled:opacity-40"
+      >
+        Check my matches
+      </button>
+      {checked !== null && <Feedback ok={checked} text={explanation} />}
+    </div>
+  );
+}

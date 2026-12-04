@@ -5,6 +5,7 @@ Run: python3 scripts/build_seed.py
 Everything seeded here is either brief-approved text (program names, badge and
 achievement titles, pledge) or clearly labeled sample content.
 """
+import json
 from pathlib import Path
 
 
@@ -138,7 +139,7 @@ for i, (slug, name, desc, feats, maxc, free, prices, ents) in enumerate(plans):
 flags = [
     ("institutions", "School and organization accounts (needs legal and privacy review)", False),
     ("live_billing", "Real payments. Keep off until Jay authorizes live billing.", False),
-    ("storybook_engine", "Interactive storybooks (Phase Two)", False),
+    ("storybook_engine", "Interactive storybooks (Phase Two). On for local development with the sample Book One.", True),
     ("achievement_workflow", "Child submissions and parent approvals (Phase Two)", False),
     ("background_music", "Optional background music", False),
 ]
@@ -190,7 +191,6 @@ lessons = [
       {"type": "tip", "text": "Hi, I'm (your name). What's your name? Then ask one friendly question."},
       {"type": "question", "text": "What is one friendly question you could ask a new friend?"}]),
 ]
-import json
 for i, (slug, title, summary, kind, body) in enumerate(lessons):
     out.append(
         "insert into public.lessons (course_id, slug, title, summary, kind, body, sort_order, is_sample, status) "
@@ -252,6 +252,63 @@ for slug, title, cat, text in resources:
         "insert into public.parent_resources (slug, title, summary, category, body, is_sample, status) "
         f"values ({q(slug)}, {q(title)}, {q(text[:120])}, {q(cat)}, {q(json.dumps([{'type': 'paragraph', 'text': text}]))}::jsonb, true, 'published');"
     )
+
+# Phase Two sample: The First Class (Book One) story pages and visual quizzes.
+# The text is SAMPLE content written for development, pending the owner's approval.
+book = json.loads(Path(__file__).resolve().parent.parent.joinpath("supabase", "content", "the-first-class.json").read_text())
+for n, page in enumerate(book["pages"], start=1):
+    layout = page.get("layout", "story")
+    content = {k: v for k, v in page.items() if k != "layout"}
+    out.append(
+        "insert into public.storybook_pages (storybook_id, page_number, layout, content) "
+        f"select id, {n}, {q(layout)}, {q(json.dumps(content))}::jsonb from public.storybooks where slug = {q(book['slug'])};"
+    )
+for i, quiz in enumerate(book["quizzes"], start=1):
+    out.append(
+        "insert into public.activities (storybook_id, type, title, prompt, config, sort_order, status, is_sample) "
+        f"select id, {q(quiz['type'])}, {q(quiz['title'])}, {q(quiz['prompt'])}, {q(json.dumps(quiz['config']))}::jsonb, {i}, 'published', true "
+        f"from public.storybooks where slug = {q(book['slug'])};"
+    )
+
+# Phase Two sample: the first 20 challenges (Manners and Respect badges).
+# Titles are the handbook's approved copy; the instructions and questions are SAMPLE text.
+first_twenty = {
+    "manners": [
+        ("Use please and thank you every time you ask for or receive something, for seven days.", "Which time was hardest to remember?"),
+        ("Look at the person, smile, say hello, say your name and ask theirs.", "How did the other person react?"),
+        ("When you need to get past someone, say \"Excuse me\" and wait for space.", "Where did you use it?"),
+        ("Hold a door for someone coming behind you.", "Who did you hold the door for?"),
+        ("When someone is speaking, wait until they finish before you talk.", "What did you want to say, and how did waiting feel?"),
+        ("Say sorry for a mistake, say what you will do differently, and mean it.", "What did you learn from the mistake?"),
+        ("With your grown-up's permission, answer the phone with a polite greeting.", "What did you say when you answered?"),
+        ("Greet a guest at the door and help them feel welcome.", "What did you do to make them feel welcome?"),
+        ("Use a calm indoor voice for a whole afternoon.", "When was it hardest to keep your voice down?"),
+        ("Use all your manners from morning to bedtime.", "Which manners did you use most?"),
+    ],
+    "respect": [
+        ("Let someone finish their whole idea before you speak.", "What did you learn by listening?"),
+        ("Keep a comfortable space between you and others, and ask before hugging.", "How did you check what someone was comfortable with?"),
+        ("Always ask before you use something that belongs to someone else.", "What did you ask to borrow?"),
+        ("Give back something you borrowed, in the same condition, and say thank you.", "How did the owner feel?"),
+        ("Share a different opinion kindly, without calling anyone names.", "What did you disagree about?"),
+        ("With your grown-up, learn about a tradition from another culture.", "What surprised you?"),
+        ("When someone says no, accept it calmly.", "How did you handle hearing no?"),
+        ("Choose kind jokes that everyone can laugh at, never ones that hurt.", "How did you keep your jokes kind?"),
+        ("Talk to a grown-up with polite words and a respectful voice.", "Who did you talk with?"),
+        ("Show respect to everyone around you for seven days.", "What respectful thing are you proudest of?"),
+    ],
+}
+for slug, items in first_twenty.items():
+    out.append(f"update public.badges set status = 'published' where slug = {q(slug)};")
+    for n, (instructions, prompt) in enumerate(items, start=1):
+        out.append(
+            f"update public.achievements set status = 'published', is_sample = true, instructions = {q(instructions)}, "
+            f"reflection_prompt = {q(prompt)} where number = {n} and badge_id = (select id from public.badges where slug = {q(slug)});"
+        )
+out.append(
+    "update public.achievements set related_storybook_id = (select id from public.storybooks where slug = 'the-first-class') "
+    "where number = 2 and badge_id = (select id from public.badges where slug = 'manners');"
+)
 
 out.append("commit;")
 Path(__file__).resolve().parent.parent.joinpath("supabase", "seed.sql").write_text("\n".join(out) + "\n")

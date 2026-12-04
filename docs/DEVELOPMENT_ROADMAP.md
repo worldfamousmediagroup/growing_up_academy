@@ -6,7 +6,7 @@ Build the whole architecture, release in financially responsible phases. Status 
 
 Repository, brand implementation, design system, public website, campus foundation, parent registration, child profiles, authentication, consent architecture, student, parent and admin dashboards, database, program architecture, curriculum management, subscription infrastructure (test mode), media management. Details in DEVELOPMENT_PROGRESS.
 
-## Phase Two: initial Charm School experience (planned)
+## Phase Two: initial Charm School experience (built with sample content)
 
 - *The First Class* digital storybook: about 30 illustrated pages with dialogue, storybook engine, character narration, limited animation.
 - First 20 achievement challenges, Manners and Respect badges, visual etiquette quizzes.

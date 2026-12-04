@@ -60,6 +60,12 @@ Postgres on Supabase. Every table in `public` has row-level security enabled. Mi
 - The token's only powers are these functions: `child_me`, `child_progress`, `child_mark_lesson` (live lessons only; premium only with the entitlement), `child_submissions`, `child_start_achievement`, `child_send_for_review`, `child_trophies`, `child_session_close`. Each resolves the token through `child_session_child`, which is not callable from outside and refuses ended or expired sessions, or households whose consent was revoked.
 - `rate_limit_hits` and `rate_limit_take(bucket, max, window)`: fixed-window counters, service role only. Keys are hashes made on the server.
 
+## Reading and quizzes (`…000900`)
+
+- `activities.storybook_id` (book quizzes) and `is_sample` on activities and achievements.
+- `storybook_progress` (page, total, finished) and `activity_results` (attempts, solved, first try): parents read them; written only through `child_save_reading` and `child_record_activity`, read by the child through `child_reading` and `child_activity_results`.
+- Story pages live in `storybook_pages.content` (scene, cast, narration, dialogue lines, tip, decision, challenge link), validated by `src/lib/storybook.ts`. The source for Book One is `supabase/content/the-first-class.json`, loaded by `scripts/build_seed.py`.
+
 ## Policy summary
 
 | Data | Who can read | Who can write |

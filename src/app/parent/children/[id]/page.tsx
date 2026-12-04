@@ -19,9 +19,32 @@ export default async function EditChildPage({ params }: { params: Promise<{ id: 
     .eq("household_id", adult.householdId)
     .maybeSingle();
   if (!child) notFound();
+  const [{ data: reading }, { data: games }] = await Promise.all([
+    supabase.from("storybook_progress").select("page_number, pages_total, finished_at, storybook:storybooks(title)").eq("child_id", child.id),
+    supabase.from("activity_results").select("solved, attempts").eq("child_id", child.id),
+  ]);
+  const solvedGames = (games ?? []).filter((g) => g.solved).length;
   return (
     <Container className="max-w-4xl space-y-6 py-10">
       <h1 className="text-4xl">{child.nickname}&apos;s profile</h1>
+      <Card className="space-y-3">
+        <h2 className="text-2xl">Reading and quiz games</h2>
+        {(reading ?? []).length === 0 ? (
+          <p className="text-ink-soft">{child.nickname} has not opened a storybook yet.</p>
+        ) : (
+          <ul className="space-y-1">
+            {(reading ?? []).map((r) => {
+              const title = (r.storybook as unknown as { title: string } | null)?.title ?? "A book";
+              return (
+                <li key={title}>
+                  <b>{title}</b>: {r.finished_at ? "finished" : `page ${r.page_number} of ${r.pages_total}`}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        <p className="text-ink-soft">Quiz games finished: {solvedGames}. Retries are encouraged and never count against your child.</p>
+      </Card>
       <Card><ChildForm years={birthYears()} child={{ ...child, avatar: readAvatar(child.avatar) }} /></Card>
       <Card className="space-y-3 ring-red-200">
         <h2 className="text-2xl">Delete this profile</h2>

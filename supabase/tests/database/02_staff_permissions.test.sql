@@ -19,7 +19,7 @@ set local role authenticated;
 set local request.jwt.claims = '{"sub":"44444444-4444-4444-4444-444444444444","role":"authenticated","aal":"aal1"}';
 select throws_ok($$ insert into public.programs (slug, name) values ('new-one', 'New') $$, '42501', null,
   'an editor without multi-factor sign-in cannot create a program');
-select is((select count(*)::int from public.badges), 0, 'an editor without MFA cannot see draft badges');
+select is((select count(*)::int from public.badges where status <> 'published'), 0, 'an editor without MFA cannot see draft badges');
 select is(public.my_staff_roles(), '{content_editor}'::public.staff_role[], 'the app can still tell the editor needs MFA');
 
 -- Editor with MFA

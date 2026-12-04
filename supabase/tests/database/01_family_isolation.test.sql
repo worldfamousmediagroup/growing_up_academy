@@ -110,7 +110,7 @@ reset role;
 set local role anon;
 set local request.jwt.claims = '{"role":"anon"}';
 select is((select count(*)::int from public.child_profiles), 0, 'anonymous visitors see no children');
-select is((select count(*)::int from public.badges), 0, 'draft badges are hidden from the public');
+select is((select count(*)::int from public.badges where status <> 'published'), 0, 'draft badges are hidden from the public');
 select ok((select count(*) from public.programs) > 0, 'published programs are public');
 select is((select count(*)::int from public.programs where slug = 'preparing-for-life'), 0, 'hidden programs are not public');
 

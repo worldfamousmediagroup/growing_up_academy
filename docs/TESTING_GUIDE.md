@@ -7,10 +7,10 @@ A feature counts as done only when it is implemented and covered by a passing te
 | Suite | Command | What it covers | Count |
 | --- | --- | --- | --- |
 | Lint and types | `npm run lint && npm run typecheck` | ESLint (Next.js rules), TypeScript strict | |
-| Unit | `npm test` | nickname rules, divisions and birth years, child-mode cookie signing and expiry, adult-only routes, rate-limit keys, lesson editor format, content workflow, avatars, Stripe key modes, live-billing guard | 52 tests (incl. billing) |
-| Billing integration | `npm test` (needs local Supabase) | Stripe webhook events applied once, duplicates ignored, cancel returns to free plan, failed events can retry | in the 52 |
-| Database | `npm run test:db` | family isolation, consent before children, plan child limit, cross-household reviews refused, staff need two-step sign-in, audit log hidden, badge awards, child sessions (own child only, no table access, live lessons only, ended or consent-revoked sessions refused), rate limiter | 57 assertions |
-| End-to-end | `npm run test:e2e` | sign-up, consent, add child (validation), child mode, lesson completion, blocked parent and billing routes, parent signed out in child mode, password exit, ended session cannot be reused, sign-in rate limit, free-plan child limit, signed-out redirects, staff two-step sign-in, editor cannot publish or change live lessons, lesson versioning, owner-only pages, parents kept out of admin | 6 tests |
+| Unit | `npm test` | nickname rules, divisions and birth years, child-mode cookie signing and expiry, adult-only routes, rate-limit keys, storybook and quiz content schema (Book One sample checked page by page), lesson editor format, content workflow, avatars, Stripe key modes, live-billing guard | 62 tests (incl. billing) |
+| Billing integration | `npm test` (needs local Supabase) | Stripe webhook events applied once, duplicates ignored, cancel returns to free plan, failed events can retry | in the 62 |
+| Database | `npm run test:db` | family isolation, consent before children, plan child limit, cross-household reviews refused, staff need two-step sign-in, audit log hidden, badge awards, child sessions (own child only, no table access, live lessons only, ended or consent-revoked sessions refused), rate limiter, reading progress and quiz results | 69 assertions |
+| End-to-end | `npm run test:e2e` | sign-up, consent, add child (validation), child mode, lesson completion, blocked parent and billing routes, parent signed out in child mode, password exit, ended session cannot be reused, sign-in rate limit, free-plan child limit, signed-out redirects, staff two-step sign-in, editor cannot publish or change live lessons, lesson versioning, owner-only pages, parents kept out of admin, reading Book One with a decision retry and resume, quiz games, parent progress view, QR companion page | 8 tests |
 
 End-to-end tests run at **iPad (gen 7) landscape** size, the primary device for children.
 

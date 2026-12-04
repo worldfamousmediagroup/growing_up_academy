@@ -72,3 +72,21 @@ export async function exitChildMode(_prev: ExitState, form: FormData): Promise<E
   store.delete(CHILD_COOKIE);
   redirect("/parent");
 }
+
+const uuid = /^[0-9a-f-]{36}$/i;
+
+/** Saves the reading position in a book. Called by the reader after each page turn. */
+export async function saveReading(bookId: string, page: number, total: number, finished: boolean) {
+  const { token } = await requireChild();
+  if (!uuid.test(bookId) || !Number.isInteger(page) || !Number.isInteger(total)) return false;
+  const { data } = await createPublicClient().rpc("child_save_reading", { token, book: bookId, page, total, finished: finished === true });
+  return data === true;
+}
+
+/** Records one try at a quiz game. */
+export async function recordActivity(activityId: string, solved: boolean) {
+  const { token } = await requireChild();
+  if (!uuid.test(activityId)) return false;
+  const { data } = await createPublicClient().rpc("child_record_activity", { token, activity: activityId, solved: solved === true });
+  return data === true;
+}
