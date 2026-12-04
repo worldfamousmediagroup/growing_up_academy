@@ -1,6 +1,6 @@
 "use server";
 
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
@@ -69,7 +69,14 @@ export async function signIn(_prev: FormState, form: FormData): Promise<FormStat
   if (error) return { message: "That email and password do not match. Please try again.", values };
   // A new sign-in always starts in the parent area, never in a child's profile.
   (await cookies()).delete(CHILD_COOKIE);
-  redirect(safeNext(form.get("next"), "/parent"));
+  // The hidden field fills in after hydration; the page address is the fallback.
+  let next = form.get("next");
+  if (!next) {
+    try {
+      next = new URL((await headers()).get("referer") ?? "").searchParams.get("next");
+    } catch {}
+  }
+  redirect(safeNext(next, "/parent"));
 }
 
 export async function signOut() {
