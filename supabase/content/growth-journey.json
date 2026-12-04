@@ -1,0 +1,2972 @@
+{
+ "status_note": "SAMPLE question wording and objective mapping, written for development from the My Growth Journey brief. Awaiting Jay's approval and educator review. Not a validated assessment.",
+ "version": 1,
+ "chapters": [
+  {
+   "key": "welcome",
+   "title": "Welcome"
+  },
+  {
+   "key": "about",
+   "title": "About your child"
+  },
+  {
+   "key": "loves",
+   "title": "What they love"
+  },
+  {
+   "key": "strengths",
+   "title": "What they do well"
+  },
+  {
+   "key": "goals",
+   "title": "Goals for right now"
+  },
+  {
+   "key": "skills",
+   "title": "Everyday skills"
+  },
+  {
+   "key": "learning",
+   "title": "How they learn best and when"
+  }
+ ],
+ "skill_scale": [
+  {
+   "value": "confident",
+   "label": "Does this confidently",
+   "practice": 0.1
+  },
+  {
+   "value": "occasional_reminders",
+   "label": "Does this with occasional reminders",
+   "practice": 0.5
+  },
+  {
+   "value": "regular_support",
+   "label": "Does this with regular support",
+   "practice": 0.9
+  },
+  {
+   "value": "learning",
+   "label": "Is currently learning this skill",
+   "practice": 1.0
+  },
+  {
+   "value": "no_opportunity",
+   "label": "Has not had a chance to practice yet",
+   "practice": 0.8
+  },
+  {
+   "value": "not_applicable",
+   "label": "Not applicable",
+   "practice": null
+  },
+  {
+   "value": "not_sure",
+   "label": "Not sure",
+   "practice": 0.4
+  },
+  {
+   "value": "prefer_not",
+   "label": "Prefer not to answer",
+   "practice": 0.0
+  }
+ ],
+ "skill_switches": [
+  {
+   "key": "accommodated",
+   "label": "Does this with tools or accommodations that work for them"
+  },
+  {
+   "key": "more_practice",
+   "label": "I'd like more practice on this anyway"
+  }
+ ],
+ "categories": [
+  {
+   "key": "manners",
+   "letter": "A",
+   "name": "Manners and etiquette",
+   "sensitive": false,
+   "skills": [
+    {
+     "key": "please-thank-you",
+     "text": "Says please and thank you",
+     "objectives": [
+      "everyday-manners"
+     ],
+     "standard": true,
+     "text_older": "Uses polite language with adults outside the family"
+    },
+    {
+     "key": "greets-people",
+     "text": "Greets people appropriately",
+     "objectives": [
+      "greetings"
+     ],
+     "standard": true
+    },
+    {
+     "key": "waits-turn-to-talk",
+     "text": "Waits for a turn to talk",
+     "objectives": [
+      "listening"
+     ],
+     "standard": false
+    },
+    {
+     "key": "considers-others",
+     "text": "Shows consideration for others",
+     "objectives": [
+      "everyday-manners",
+      "empathy"
+     ],
+     "standard": false
+    },
+    {
+     "key": "apologizes",
+     "text": "Apologizes when appropriate",
+     "objectives": [
+      "apologizing"
+     ],
+     "standard": false
+    },
+    {
+     "key": "respect-in-public",
+     "text": "Understands respectful behavior in public",
+     "objectives": [
+      "respect-in-public"
+     ],
+     "standard": false
+    },
+    {
+     "key": "table-manners",
+     "text": "Shows table manners at meals",
+     "objectives": [
+      "table-manners"
+     ],
+     "standard": true
+    }
+   ]
+  },
+  {
+   "key": "generosity",
+   "letter": "B",
+   "name": "Sharing and generosity",
+   "sensitive": false,
+   "skills": [
+    {
+     "key": "shares",
+     "text": "Shares when appropriate",
+     "objectives": [
+      "sharing-turns"
+     ],
+     "standard": true
+    },
+    {
+     "key": "takes-turns",
+     "text": "Takes turns",
+     "objectives": [
+      "sharing-turns"
+     ],
+     "standard": true
+    },
+    {
+     "key": "considers-needs",
+     "text": "Thinks about other people's needs",
+     "objectives": [
+      "empathy",
+      "generosity"
+     ],
+     "standard": false
+    },
+    {
+     "key": "helps-others",
+     "text": "Helps others",
+     "objectives": [
+      "generosity"
+     ],
+     "standard": false
+    },
+    {
+     "key": "handles-not-getting",
+     "text": "Copes when someone else gets something they wanted",
+     "objectives": [
+      "managing-frustration",
+      "celebrating-others"
+     ],
+     "standard": false
+    },
+    {
+     "key": "celebrates-others",
+     "text": "Celebrates other people's success",
+     "objectives": [
+      "celebrating-others"
+     ],
+     "standard": false
+    },
+    {
+     "key": "shows-gratitude",
+     "text": "Shows gratitude",
+     "objectives": [
+      "gratitude"
+     ],
+     "standard": true
+    },
+    {
+     "key": "generosity-boundaries",
+     "text": "Understands generosity and healthy boundaries",
+     "objectives": [
+      "healthy-boundaries",
+      "generosity"
+     ],
+     "standard": false
+    }
+   ]
+  },
+  {
+   "key": "responsibility",
+   "letter": "C",
+   "name": "Responsibility and accountability",
+   "sensitive": false,
+   "skills": [
+    {
+     "key": "household-tasks",
+     "text": "Completes agreed household tasks",
+     "objectives": [
+      "household-tasks"
+     ],
+     "standard": true
+    },
+    {
+     "key": "cares-belongings",
+     "text": "Takes care of belongings",
+     "objectives": [
+      "caring-for-belongings"
+     ],
+     "standard": false
+    },
+    {
+     "key": "follows-routines",
+     "text": "Follows routines",
+     "objectives": [
+      "routines"
+     ],
+     "standard": true
+    },
+    {
+     "key": "completes-tasks",
+     "text": "Completes tasks with the right amount of support",
+     "objectives": [
+      "following-instructions"
+     ],
+     "standard": false
+    },
+    {
+     "key": "owns-mistakes",
+     "text": "Takes responsibility for mistakes",
+     "objectives": [
+      "honesty"
+     ],
+     "standard": true
+    },
+    {
+     "key": "keeps-promises",
+     "text": "Keeps promises",
+     "objectives": [
+      "keeping-promises"
+     ],
+     "standard": false
+    },
+    {
+     "key": "understands-consequences",
+     "text": "Understands consequences",
+     "objectives": [
+      "thoughtful-decisions"
+     ],
+     "standard": false
+    },
+    {
+     "key": "honest",
+     "text": "Is honest",
+     "objectives": [
+      "honesty"
+     ],
+     "standard": false
+    }
+   ]
+  },
+  {
+   "key": "confidence",
+   "letter": "D",
+   "name": "Confidence and self-advocacy",
+   "sensitive": false,
+   "skills": [
+    {
+     "key": "shares-opinions",
+     "text": "Shares their own opinions",
+     "objectives": [
+      "self-expression"
+     ],
+     "standard": true
+    },
+    {
+     "key": "asks-for-help",
+     "text": "Asks for help",
+     "objectives": [
+      "asking-for-help"
+     ],
+     "standard": true
+    },
+    {
+     "key": "states-preferences",
+     "text": "Communicates preferences",
+     "objectives": [
+      "self-expression"
+     ],
+     "standard": false
+    },
+    {
+     "key": "tries-new",
+     "text": "Tries unfamiliar activities",
+     "objectives": [
+      "trying-new-things"
+     ],
+     "standard": true
+    },
+    {
+     "key": "knows-strengths",
+     "text": "Recognizes their own strengths",
+     "objectives": [
+      "self-belief"
+     ],
+     "standard": false
+    },
+    {
+     "key": "handles-feedback",
+     "text": "Handles helpful feedback",
+     "objectives": [
+      "handling-feedback"
+     ],
+     "standard": false
+    },
+    {
+     "key": "states-boundaries",
+     "text": "Communicates personal boundaries",
+     "objectives": [
+      "body-boundaries",
+      "healthy-boundaries"
+     ],
+     "standard": false
+    },
+    {
+     "key": "stands-up-safely",
+     "text": "Stands up for themselves safely",
+     "objectives": [
+      "standing-up-safely"
+     ],
+     "standard": false
+    }
+   ]
+  },
+  {
+   "key": "emotions",
+   "letter": "E",
+   "name": "Emotional intelligence",
+   "sensitive": false,
+   "skills": [
+    {
+     "key": "recognizes-emotions",
+     "text": "Recognizes emotions",
+     "objectives": [
+      "naming-feelings"
+     ],
+     "standard": true
+    },
+    {
+     "key": "shares-feelings",
+     "text": "Communicates feelings",
+     "objectives": [
+      "naming-feelings",
+      "self-expression"
+     ],
+     "standard": false
+    },
+    {
+     "key": "handles-frustration",
+     "text": "Handles frustration",
+     "objectives": [
+      "managing-frustration"
+     ],
+     "standard": true
+    },
+    {
+     "key": "handles-disappointment",
+     "text": "Handles disappointment",
+     "objectives": [
+      "managing-frustration",
+      "growth-mindset"
+     ],
+     "standard": false
+    },
+    {
+     "key": "knows-break-needed",
+     "text": "Recognizes when a break is needed",
+     "objectives": [
+      "calming-strategies"
+     ],
+     "standard": false
+    },
+    {
+     "key": "calming-strategies",
+     "text": "Uses calming strategies that work for them",
+     "objectives": [
+      "calming-strategies"
+     ],
+     "standard": true
+    },
+    {
+     "key": "manages-disagreements",
+     "text": "Manages disagreements",
+     "objectives": [
+      "resolving-disagreements"
+     ],
+     "standard": false
+    },
+    {
+     "key": "seeks-support",
+     "text": "Seeks emotional support when needed",
+     "objectives": [
+      "asking-for-help",
+      "trusted-adults"
+     ],
+     "standard": false
+    }
+   ]
+  },
+  {
+   "key": "friendships",
+   "letter": "F",
+   "name": "Friendships and communication",
+   "sensitive": false,
+   "skills": [
+    {
+     "key": "makes-friends",
+     "text": "Makes or keeps the friendships they want",
+     "objectives": [
+      "making-friends"
+     ],
+     "standard": true
+    },
+    {
+     "key": "communicates-needs",
+     "text": "Communicates personal needs",
+     "objectives": [
+      "self-expression"
+     ],
+     "standard": false
+    },
+    {
+     "key": "joins-activities",
+     "text": "Takes part in social activities they enjoy",
+     "objectives": [
+      "making-friends",
+      "including-others"
+     ],
+     "standard": false
+    },
+    {
+     "key": "respects-boundaries",
+     "text": "Respects other people's boundaries",
+     "objectives": [
+      "healthy-boundaries",
+      "body-boundaries"
+     ],
+     "standard": true
+    },
+    {
+     "key": "recognizes-bullying",
+     "text": "Recognizes bullying",
+     "objectives": [
+      "bullying-awareness"
+     ],
+     "standard": false
+    },
+    {
+     "key": "handles-peer-pressure",
+     "text": "Handles peer pressure",
+     "objectives": [
+      "peer-pressure"
+     ],
+     "standard": false,
+     "min_age": 10
+    },
+    {
+     "key": "resolves-disagreements",
+     "text": "Resolves disagreements with friends",
+     "objectives": [
+      "resolving-disagreements"
+     ],
+     "standard": true
+    },
+    {
+     "key": "healthy-relationships",
+     "text": "Understands healthy relationships",
+     "objectives": [
+      "healthy-relationships"
+     ],
+     "standard": false
+    }
+   ]
+  },
+  {
+   "key": "money",
+   "letter": "G",
+   "name": "Financial literacy",
+   "sensitive": false,
+   "skills": [
+    {
+     "key": "purpose-of-money",
+     "text": "Understands what money is for",
+     "objectives": [
+      "money-basics"
+     ],
+     "standard": true
+    },
+    {
+     "key": "money-values",
+     "text": "Recognizes basic money values",
+     "objectives": [
+      "money-basics"
+     ],
+     "standard": false
+    },
+    {
+     "key": "understands-saving",
+     "text": "Understands saving",
+     "objectives": [
+      "saving"
+     ],
+     "standard": true
+    },
+    {
+     "key": "understands-spending",
+     "text": "Understands spending",
+     "objectives": [
+      "spending-wisely"
+     ],
+     "standard": false
+    },
+    {
+     "key": "needs-wants",
+     "text": "Understands needs versus wants",
+     "objectives": [
+      "needs-wants"
+     ],
+     "standard": true
+    },
+    {
+     "key": "purchasing-decisions",
+     "text": "Makes age-appropriate purchasing decisions",
+     "objectives": [
+      "spending-wisely",
+      "thoughtful-decisions"
+     ],
+     "standard": false,
+     "show_when": {
+      "any": [
+       {
+        "min_age": 10
+       },
+       {
+        "goal": "financial-literacy"
+       }
+      ]
+     }
+    },
+    {
+     "key": "budgeting",
+     "text": "Understands basic budgeting",
+     "objectives": [
+      "budgeting"
+     ],
+     "standard": false,
+     "show_when": {
+      "any": [
+       {
+        "min_age": 10
+       },
+       {
+        "goal": "financial-literacy"
+       }
+      ]
+     }
+    },
+    {
+     "key": "money-safety",
+     "text": "Recognizes age-appropriate money safety concerns",
+     "objectives": [
+      "financial-safety"
+     ],
+     "standard": false,
+     "show_when": {
+      "any": [
+       {
+        "min_age": 10
+       },
+       {
+        "goal": "financial-literacy"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "independence",
+   "letter": "H",
+   "name": "Everyday independence",
+   "sensitive": false,
+   "skills": [
+    {
+     "key": "hygiene-routines",
+     "text": "Takes part in personal hygiene routines",
+     "objectives": [
+      "hygiene"
+     ],
+     "standard": true
+    },
+    {
+     "key": "organizes-belongings",
+     "text": "Organizes personal belongings",
+     "objectives": [
+      "organization"
+     ],
+     "standard": true
+    },
+    {
+     "key": "gets-dressed",
+     "text": "Gets dressed with the right amount of support",
+     "objectives": [
+      "getting-ready"
+     ],
+     "standard": false
+    },
+    {
+     "key": "household-help",
+     "text": "Helps with household tasks",
+     "objectives": [
+      "household-tasks",
+      "kitchen-skills"
+     ],
+     "standard": false
+    },
+    {
+     "key": "daily-schedule",
+     "text": "Follows daily schedules",
+     "objectives": [
+      "routines",
+      "time-and-transitions"
+     ],
+     "standard": true
+    },
+    {
+     "key": "age-responsibilities",
+     "text": "Manages age-appropriate responsibilities",
+     "objectives": [
+      "household-tasks"
+     ],
+     "standard": false
+    },
+    {
+     "key": "prepares-for-school",
+     "text": "Gets ready for school or activities",
+     "objectives": [
+      "getting-ready"
+     ],
+     "standard": false
+    },
+    {
+     "key": "everyday-decisions",
+     "text": "Makes everyday decisions",
+     "objectives": [
+      "everyday-decisions"
+     ],
+     "standard": false
+    }
+   ]
+  },
+  {
+   "key": "leadership",
+   "letter": "I",
+   "name": "Leadership and integrity",
+   "sensitive": false,
+   "skills": [
+    {
+     "key": "fairness",
+     "text": "Shows fairness",
+     "objectives": [
+      "fairness"
+     ],
+     "standard": true
+    },
+    {
+     "key": "helps-others-succeed",
+     "text": "Helps others succeed",
+     "objectives": [
+      "leading-others",
+      "generosity"
+     ],
+     "standard": false
+    },
+    {
+     "key": "teamwork",
+     "text": "Takes part in teamwork",
+     "objectives": [
+      "teamwork"
+     ],
+     "standard": true
+    },
+    {
+     "key": "accepts-responsibility",
+     "text": "Accepts responsibility",
+     "objectives": [
+      "honesty"
+     ],
+     "standard": false
+    },
+    {
+     "key": "sportsmanship",
+     "text": "Shows good sportsmanship",
+     "objectives": [
+      "sportsmanship"
+     ],
+     "standard": true
+    },
+    {
+     "key": "thoughtful-decisions",
+     "text": "Makes thoughtful decisions",
+     "objectives": [
+      "thoughtful-decisions"
+     ],
+     "standard": false
+    },
+    {
+     "key": "understands-honesty",
+     "text": "Understands honesty",
+     "objectives": [
+      "honesty"
+     ],
+     "standard": false
+    },
+    {
+     "key": "leads-when-asked",
+     "text": "Leads well when given the chance",
+     "objectives": [
+      "leading-others"
+     ],
+     "standard": false
+    }
+   ]
+  },
+  {
+   "key": "digital",
+   "letter": "J",
+   "name": "Digital citizenship",
+   "sensitive": false,
+   "skills": [
+    {
+     "key": "online-privacy",
+     "text": "Understands online privacy",
+     "objectives": [
+      "online-privacy"
+     ],
+     "standard": true
+    },
+    {
+     "key": "unsafe-online",
+     "text": "Recognizes unsafe online contact",
+     "objectives": [
+      "online-safety"
+     ],
+     "standard": true
+    },
+    {
+     "key": "online-behavior",
+     "text": "Understands kind online behavior",
+     "objectives": [
+      "online-kindness"
+     ],
+     "standard": false
+    },
+    {
+     "key": "seeks-adult-online",
+     "text": "Knows when to get a grown-up's help online",
+     "objectives": [
+      "online-safety",
+      "trusted-adults"
+     ],
+     "standard": false
+    },
+    {
+     "key": "password-safety",
+     "text": "Understands password safety",
+     "objectives": [
+      "password-safety"
+     ],
+     "standard": false,
+     "show_when": {
+      "any": [
+       {
+        "min_age": 10
+       },
+       {
+        "interest": "video-games"
+       },
+       {
+        "interest": "technology"
+       }
+      ]
+     }
+    },
+    {
+     "key": "responsible-tech",
+     "text": "Uses technology responsibly",
+     "objectives": [
+      "screen-balance"
+     ],
+     "standard": true
+    },
+    {
+     "key": "cyberbullying",
+     "text": "Recognizes cyberbullying",
+     "objectives": [
+      "bullying-awareness",
+      "online-kindness"
+     ],
+     "standard": false,
+     "show_when": {
+      "any": [
+       {
+        "min_age": 10
+       },
+       {
+        "interest": "video-games"
+       },
+       {
+        "interest": "technology"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "focus",
+   "letter": "K",
+   "name": "Focus and organization",
+   "sensitive": false,
+   "skills": [
+    {
+     "key": "begins-tasks",
+     "text": "Begins tasks with the right amount of support",
+     "objectives": [
+      "following-instructions"
+     ],
+     "standard": false
+    },
+    {
+     "key": "follows-instructions",
+     "text": "Follows instructions",
+     "objectives": [
+      "following-instructions"
+     ],
+     "standard": true
+    },
+    {
+     "key": "completes-tasks",
+     "text": "Completes tasks",
+     "objectives": [
+      "following-instructions",
+      "perseverance"
+     ],
+     "standard": true
+    },
+    {
+     "key": "organizes",
+     "text": "Organizes belongings",
+     "objectives": [
+      "organization"
+     ],
+     "standard": false
+    },
+    {
+     "key": "manages-transitions",
+     "text": "Manages transitions between activities",
+     "objectives": [
+      "time-and-transitions"
+     ],
+     "standard": true
+    },
+    {
+     "key": "benefits-reminders",
+     "text": "Benefits from reminders",
+     "objectives": [
+      "routines"
+     ],
+     "standard": false
+    },
+    {
+     "key": "benefits-visual-schedules",
+     "text": "Benefits from visual schedules",
+     "objectives": [
+      "routines"
+     ],
+     "standard": false
+    },
+    {
+     "key": "benefits-small-steps",
+     "text": "Benefits from breaking activities into smaller steps",
+     "objectives": [
+      "following-instructions"
+     ],
+     "standard": false
+    }
+   ]
+  },
+  {
+   "key": "health",
+   "letter": "L",
+   "name": "Health and personal care",
+   "sensitive": true,
+   "skills": [
+    {
+     "key": "understands-hygiene",
+     "text": "Understands personal hygiene",
+     "objectives": [
+      "hygiene"
+     ],
+     "standard": true
+    },
+    {
+     "key": "healthy-routines",
+     "text": "Takes part in healthy daily routines",
+     "objectives": [
+      "routines",
+      "healthy-eating"
+     ],
+     "standard": false
+    },
+    {
+     "key": "hydration",
+     "text": "Understands drinking enough water",
+     "objectives": [
+      "healthy-eating"
+     ],
+     "standard": false
+    },
+    {
+     "key": "sleep",
+     "text": "Understands why sleep matters",
+     "objectives": [
+      "sleep"
+     ],
+     "standard": true
+    },
+    {
+     "key": "enjoys-activity",
+     "text": "Takes part in physical activity they enjoy",
+     "objectives": [
+      "physical-activity"
+     ],
+     "standard": true
+    },
+    {
+     "key": "care-needs",
+     "text": "Communicates personal care needs",
+     "objectives": [
+      "self-care-needs"
+     ],
+     "standard": false
+    }
+   ]
+  },
+  {
+   "key": "safety",
+   "letter": "M",
+   "name": "Personal safety",
+   "sensitive": true,
+   "skills": [
+    {
+     "key": "trusted-adults",
+     "text": "Recognizes trusted adults",
+     "objectives": [
+      "trusted-adults"
+     ],
+     "standard": true
+    },
+    {
+     "key": "personal-boundaries",
+     "text": "Understands personal boundaries",
+     "objectives": [
+      "body-boundaries"
+     ],
+     "standard": true
+    },
+    {
+     "key": "communicates-discomfort",
+     "text": "Communicates discomfort",
+     "objectives": [
+      "body-boundaries",
+      "self-expression"
+     ],
+     "standard": false
+    },
+    {
+     "key": "asks-for-help-safety",
+     "text": "Knows how to ask for help",
+     "objectives": [
+      "asking-for-help",
+      "trusted-adults"
+     ],
+     "standard": false
+    },
+    {
+     "key": "unsafe-situations",
+     "text": "Recognizes age-appropriate unsafe situations",
+     "objectives": [
+      "out-and-about-safety"
+     ],
+     "standard": false
+    },
+    {
+     "key": "emergency-basics",
+     "text": "Understands basic emergency steps",
+     "objectives": [
+      "emergency-skills"
+     ],
+     "standard": true
+    }
+   ]
+  },
+  {
+   "key": "adulthood",
+   "letter": "N",
+   "name": "Preparation for adulthood",
+   "sensitive": false,
+   "skills": [
+    {
+     "key": "career-interests",
+     "text": "Talks about career interests",
+     "objectives": [
+      "career-readiness"
+     ],
+     "standard": true,
+     "min_age": 14
+    },
+    {
+     "key": "professional-communication",
+     "text": "Communicates professionally",
+     "objectives": [
+      "career-readiness"
+     ],
+     "standard": false,
+     "min_age": 14
+    },
+    {
+     "key": "interview-prep",
+     "text": "Is preparing for interviews",
+     "objectives": [
+      "career-readiness"
+     ],
+     "standard": false,
+     "min_age": 14
+    },
+    {
+     "key": "personal-budgeting",
+     "text": "Manages a personal budget",
+     "objectives": [
+      "budgeting"
+     ],
+     "standard": true,
+     "min_age": 14
+    },
+    {
+     "key": "household-responsibilities",
+     "text": "Handles household responsibilities",
+     "objectives": [
+      "adult-living",
+      "household-tasks"
+     ],
+     "standard": false,
+     "min_age": 14
+    },
+    {
+     "key": "transportation",
+     "text": "Understands getting around (transport)",
+     "objectives": [
+      "adult-living",
+      "out-and-about-safety"
+     ],
+     "standard": false,
+     "min_age": 14
+    },
+    {
+     "key": "long-term-goals",
+     "text": "Sets long-term goals",
+     "objectives": [
+      "goal-setting"
+     ],
+     "standard": true,
+     "min_age": 14
+    },
+    {
+     "key": "living-skills",
+     "text": "Is building independent or supported living skills",
+     "objectives": [
+      "adult-living"
+     ],
+     "standard": false,
+     "min_age": 14
+    },
+    {
+     "key": "decision-making",
+     "text": "Makes decisions",
+     "objectives": [
+      "thoughtful-decisions",
+      "everyday-decisions"
+     ],
+     "standard": false,
+     "min_age": 14
+    }
+   ],
+   "min_age": 14
+  }
+ ],
+ "interests": [
+  {
+   "value": "music",
+   "label": "Music",
+   "themes": []
+  },
+  {
+   "value": "art",
+   "label": "Art",
+   "themes": [
+    "creative"
+   ]
+  },
+  {
+   "value": "drawing",
+   "label": "Drawing",
+   "themes": [
+    "creative"
+   ]
+  },
+  {
+   "value": "sports",
+   "label": "Sports",
+   "themes": [
+    "sports"
+   ]
+  },
+  {
+   "value": "video-games",
+   "label": "Video games",
+   "themes": [
+    "gaming",
+    "technology"
+   ]
+  },
+  {
+   "value": "animals",
+   "label": "Animals",
+   "themes": [
+    "animals",
+    "nature"
+   ]
+  },
+  {
+   "value": "reading",
+   "label": "Reading",
+   "themes": [
+    "stories"
+   ]
+  },
+  {
+   "value": "science",
+   "label": "Science",
+   "themes": [
+    "science"
+   ]
+  },
+  {
+   "value": "technology",
+   "label": "Technology",
+   "themes": [
+    "technology"
+   ]
+  },
+  {
+   "value": "building",
+   "label": "Building things",
+   "themes": [
+    "building",
+    "creative"
+   ]
+  },
+  {
+   "value": "cooking",
+   "label": "Cooking",
+   "themes": [
+    "cooking"
+   ]
+  },
+  {
+   "value": "dancing",
+   "label": "Dancing",
+   "themes": [
+    "movement"
+   ]
+  },
+  {
+   "value": "outdoors",
+   "label": "Outdoor activities",
+   "themes": [
+    "nature",
+    "movement"
+   ]
+  },
+  {
+   "value": "storytelling",
+   "label": "Storytelling",
+   "themes": [
+    "stories",
+    "creative"
+   ]
+  },
+  {
+   "value": "helping-others",
+   "label": "Helping others",
+   "themes": [
+    "helping"
+   ]
+  },
+  {
+   "value": "friends",
+   "label": "Spending time with friends",
+   "themes": [
+    "social"
+   ]
+  },
+  {
+   "value": "entrepreneurship",
+   "label": "Entrepreneurship",
+   "themes": [
+    "business"
+   ]
+  },
+  {
+   "value": "other",
+   "label": "Other interests",
+   "themes": []
+  }
+ ],
+ "traits": [
+  {
+   "value": "creative",
+   "label": "Creative"
+  },
+  {
+   "value": "curious",
+   "label": "Curious"
+  },
+  {
+   "value": "energetic",
+   "label": "Energetic"
+  },
+  {
+   "value": "thoughtful",
+   "label": "Thoughtful"
+  },
+  {
+   "value": "adventurous",
+   "label": "Adventurous"
+  },
+  {
+   "value": "independent",
+   "label": "Independent"
+  },
+  {
+   "value": "reserved",
+   "label": "Reserved"
+  },
+  {
+   "value": "social",
+   "label": "Social"
+  },
+  {
+   "value": "imaginative",
+   "label": "Imaginative"
+  },
+  {
+   "value": "determined",
+   "label": "Determined"
+  },
+  {
+   "value": "observant",
+   "label": "Observant"
+  },
+  {
+   "value": "caring",
+   "label": "Caring"
+  },
+  {
+   "value": "analytical",
+   "label": "Analytical"
+  },
+  {
+   "value": "enjoys-predictable-routines",
+   "label": "Enjoys predictable routines"
+  },
+  {
+   "value": "enjoys-trying-new-things",
+   "label": "Enjoys trying new things"
+  }
+ ],
+ "strengths": [
+  {
+   "value": "shows-kindness",
+   "label": "Shows kindness",
+   "objectives": [
+    "kindness"
+   ]
+  },
+  {
+   "value": "helps-others",
+   "label": "Helps others",
+   "objectives": [
+    "generosity"
+   ]
+  },
+  {
+   "value": "shares-willingly",
+   "label": "Shares willingly",
+   "objectives": [
+    "sharing-turns"
+   ]
+  },
+  {
+   "value": "communicates-effectively",
+   "label": "Communicates effectively",
+   "objectives": [
+    "self-expression"
+   ]
+  },
+  {
+   "value": "shows-creativity",
+   "label": "Shows creativity",
+   "objectives": []
+  },
+  {
+   "value": "shows-leadership",
+   "label": "Shows leadership",
+   "objectives": [
+    "leading-others"
+   ]
+  },
+  {
+   "value": "completes-responsibilities",
+   "label": "Completes responsibilities",
+   "objectives": [
+    "household-tasks"
+   ]
+  },
+  {
+   "value": "manages-routines",
+   "label": "Manages routines",
+   "objectives": [
+    "routines"
+   ]
+  },
+  {
+   "value": "makes-friends",
+   "label": "Makes friends",
+   "objectives": [
+    "making-friends"
+   ]
+  },
+  {
+   "value": "shows-patience",
+   "label": "Shows patience",
+   "objectives": [
+    "patience"
+   ]
+  },
+  {
+   "value": "shows-empathy",
+   "label": "Shows empathy",
+   "objectives": [
+    "empathy"
+   ]
+  },
+  {
+   "value": "learns-new-things-quickly",
+   "label": "Learns new things quickly",
+   "objectives": []
+  },
+  {
+   "value": "expresses-personal-preferences",
+   "label": "Expresses personal preferences",
+   "objectives": [
+    "self-expression"
+   ]
+  },
+  {
+   "value": "asks-for-help",
+   "label": "Asks for help",
+   "objectives": [
+    "asking-for-help"
+   ]
+  },
+  {
+   "value": "shows-independence",
+   "label": "Shows independence",
+   "objectives": [
+    "everyday-decisions"
+   ]
+  },
+  {
+   "value": "handles-money-responsibly",
+   "label": "Handles money responsibly",
+   "objectives": [
+    "spending-wisely"
+   ]
+  },
+  {
+   "value": "solves-problems",
+   "label": "Solves problems",
+   "objectives": [
+    "thoughtful-decisions"
+   ]
+  },
+  {
+   "value": "shows-perseverance",
+   "label": "Shows perseverance",
+   "objectives": [
+    "perseverance"
+   ]
+  }
+ ],
+ "goals": [
+  {
+   "value": "improve-manners",
+   "label": "Improve manners",
+   "short": "manners",
+   "objectives": [
+    "everyday-manners",
+    "greetings",
+    "listening",
+    "respect-in-public"
+   ],
+   "child_name": "Table Star"
+  },
+  {
+   "value": "dining-etiquette",
+   "label": "Learn proper dining etiquette",
+   "short": "dining etiquette",
+   "objectives": [
+    "table-manners"
+   ],
+   "child_name": "Table Star"
+  },
+  {
+   "value": "sharing",
+   "label": "Encourage sharing",
+   "short": "sharing",
+   "objectives": [
+    "sharing-turns"
+   ],
+   "child_name": "Super Sharer"
+  },
+  {
+   "value": "generosity",
+   "label": "Encourage generosity",
+   "short": "generosity",
+   "objectives": [
+    "generosity",
+    "celebrating-others"
+   ],
+   "child_name": "Big Heart"
+  },
+  {
+   "value": "gratitude",
+   "label": "Develop gratitude",
+   "short": "gratitude",
+   "objectives": [
+    "gratitude"
+   ],
+   "child_name": "Thank-You Champ"
+  },
+  {
+   "value": "communication",
+   "label": "Improve communication",
+   "short": "communication",
+   "objectives": [
+    "self-expression",
+    "listening",
+    "greetings"
+   ],
+   "child_name": "Great Talker"
+  },
+  {
+   "value": "confidence",
+   "label": "Develop confidence",
+   "short": "confidence",
+   "objectives": [
+    "self-belief",
+    "trying-new-things",
+    "public-speaking",
+    "standing-up-safely"
+   ],
+   "child_name": "Brave Explorer"
+  },
+  {
+   "value": "friendships",
+   "label": "Build healthy friendships",
+   "short": "healthy friendships",
+   "objectives": [
+    "making-friends",
+    "healthy-relationships",
+    "including-others",
+    "peer-pressure"
+   ],
+   "child_name": "Friendship Builder"
+  },
+  {
+   "value": "responsibility",
+   "label": "Develop responsibility",
+   "short": "responsibility",
+   "objectives": [
+    "household-tasks",
+    "caring-for-belongings",
+    "keeping-promises",
+    "honesty"
+   ],
+   "child_name": "Team Helper"
+  },
+  {
+   "value": "organization",
+   "label": "Improve organization",
+   "short": "organization",
+   "objectives": [
+    "organization",
+    "routines",
+    "time-and-transitions"
+   ],
+   "child_name": "Tidy Captain"
+  },
+  {
+   "value": "emotional-awareness",
+   "label": "Develop emotional awareness",
+   "short": "emotional awareness",
+   "objectives": [
+    "naming-feelings",
+    "empathy"
+   ],
+   "child_name": "Feelings Detective"
+  },
+  {
+   "value": "frustration",
+   "label": "Practice managing frustration",
+   "short": "managing frustration",
+   "objectives": [
+    "managing-frustration",
+    "calming-strategies",
+    "patience"
+   ],
+   "child_name": "Calm Keeper"
+  },
+  {
+   "value": "financial-literacy",
+   "label": "Learn financial literacy",
+   "short": "financial literacy",
+   "objectives": [
+    "money-basics",
+    "saving",
+    "needs-wants",
+    "spending-wisely",
+    "budgeting"
+   ],
+   "child_name": "Money Master"
+  },
+  {
+   "value": "entrepreneurship",
+   "label": "Develop entrepreneurship skills",
+   "short": "entrepreneurship",
+   "objectives": [
+    "entrepreneurship"
+   ],
+   "child_name": "Idea Maker"
+  },
+  {
+   "value": "leadership",
+   "label": "Build leadership skills",
+   "short": "leadership",
+   "objectives": [
+    "leading-others",
+    "teamwork",
+    "fairness"
+   ],
+   "child_name": "Team Leader"
+  },
+  {
+   "value": "personal-safety",
+   "label": "Learn personal safety",
+   "short": "personal safety",
+   "objectives": [
+    "trusted-adults",
+    "body-boundaries",
+    "emergency-skills",
+    "out-and-about-safety"
+   ],
+   "child_name": "Safety Star"
+  },
+  {
+   "value": "independence",
+   "label": "Develop everyday independence",
+   "short": "everyday independence",
+   "objectives": [
+    "getting-ready",
+    "household-tasks",
+    "kitchen-skills",
+    "everyday-decisions"
+   ],
+   "child_name": "Can-Do Kid"
+  },
+  {
+   "value": "digital-safety",
+   "label": "Learn digital safety",
+   "short": "digital safety",
+   "objectives": [
+    "online-privacy",
+    "online-safety",
+    "password-safety",
+    "online-kindness"
+   ],
+   "child_name": "Online Hero"
+  },
+  {
+   "value": "healthy-routines",
+   "label": "Develop healthy routines",
+   "short": "healthy routines",
+   "objectives": [
+    "routines",
+    "hygiene",
+    "sleep",
+    "healthy-eating"
+   ],
+   "child_name": "Healthy Hero"
+  },
+  {
+   "value": "adulthood",
+   "label": "Prepare for adulthood",
+   "short": "preparing for adulthood",
+   "objectives": [
+    "career-readiness",
+    "adult-living",
+    "budgeting",
+    "goal-setting"
+   ],
+   "child_name": "Future Builder"
+  }
+ ],
+ "max_goals": 5,
+ "progress_examples": [
+  {
+   "value": "my-child-communicates-their-needs-more-c",
+   "label": "My child communicates their needs more comfortably.",
+   "goal": "communication"
+  },
+  {
+   "value": "my-child-practices-sharing-more-often",
+   "label": "My child practices sharing more often.",
+   "goal": "sharing"
+  },
+  {
+   "value": "my-child-participates-in-household-respo",
+   "label": "My child participates in household responsibilities.",
+   "goal": "responsibility"
+  },
+  {
+   "value": "my-child-understands-proper-table-manner",
+   "label": "My child understands proper table manners.",
+   "goal": "dining-etiquette"
+  },
+  {
+   "value": "my-child-develops-more-confidence",
+   "label": "My child develops more confidence.",
+   "goal": "confidence"
+  },
+  {
+   "value": "my-child-learns-to-manage-money",
+   "label": "My child learns to manage money.",
+   "goal": "financial-literacy"
+  },
+  {
+   "value": "my-child-develops-a-consistent-daily-rou",
+   "label": "My child develops a consistent daily routine.",
+   "goal": "healthy-routines"
+  },
+  {
+   "value": "my-child-becomes-more-comfortable-asking",
+   "label": "My child becomes more comfortable asking for help.",
+   "goal": "communication"
+  },
+  {
+   "value": "my-child-develops-greater-independence-w",
+   "label": "My child develops greater independence with appropriate support.",
+   "goal": "independence"
+  },
+  {
+   "value": "my-child-learns-practical-skills-for-adu",
+   "label": "My child learns practical skills for adulthood.",
+   "goal": "adulthood"
+  }
+ ],
+ "comfort": [
+  {
+   "value": "visual-instructions",
+   "label": "Visual instructions"
+  },
+  {
+   "value": "read-aloud",
+   "label": "Read-aloud narration"
+  },
+  {
+   "value": "shorter-lessons",
+   "label": "Shorter lessons"
+  },
+  {
+   "value": "simplified-instructions",
+   "label": "Simplified instructions"
+  },
+  {
+   "value": "step-by-step",
+   "label": "Step-by-step demonstrations"
+  },
+  {
+   "value": "extra-practice",
+   "label": "Additional practice"
+  },
+  {
+   "value": "predictable-routines",
+   "label": "Predictable routines"
+  },
+  {
+   "value": "reduced-animation",
+   "label": "Reduced animations"
+  },
+  {
+   "value": "reduced-sounds",
+   "label": "Reduced background sounds"
+  },
+  {
+   "value": "no-timers",
+   "label": "No timers"
+  },
+  {
+   "value": "larger-text",
+   "label": "Larger text"
+  },
+  {
+   "value": "larger-buttons",
+   "label": "Larger buttons"
+  },
+  {
+   "value": "high-contrast",
+   "label": "High-contrast mode"
+  },
+  {
+   "value": "alternative-communication",
+   "label": "Alternative communication methods"
+  },
+  {
+   "value": "caregiver-assisted",
+   "label": "Caregiver-assisted activities"
+  },
+  {
+   "value": "frequent-breaks",
+   "label": "Frequent breaks"
+  },
+  {
+   "value": "extra-response-time",
+   "label": "Additional response time"
+  },
+  {
+   "value": "keyboard-navigation",
+   "label": "Keyboard navigation"
+  },
+  {
+   "value": "assistive-technology",
+   "label": "Assistive technology support"
+  }
+ ],
+ "communication": [
+  {
+   "value": "spoken-language",
+   "label": "Spoken language"
+  },
+  {
+   "value": "written-language",
+   "label": "Written language"
+  },
+  {
+   "value": "pictures",
+   "label": "Pictures"
+  },
+  {
+   "value": "visual-symbols",
+   "label": "Visual symbols"
+  },
+  {
+   "value": "gestures",
+   "label": "Gestures"
+  },
+  {
+   "value": "sign-language",
+   "label": "Sign language"
+  },
+  {
+   "value": "aac-communication-device",
+   "label": "AAC communication device"
+  },
+  {
+   "value": "multiple-communication-methods",
+   "label": "Multiple communication methods"
+  },
+  {
+   "value": "other",
+   "label": "Other"
+  },
+  {
+   "value": "prefer-not-to-answer",
+   "label": "Prefer not to answer"
+  }
+ ],
+ "environment": [
+  {
+   "value": "quiet-environments",
+   "label": "Quiet environments"
+  },
+  {
+   "value": "background-music",
+   "label": "Background music"
+  },
+  {
+   "value": "colorful-illustrations",
+   "label": "Colorful illustrations"
+  },
+  {
+   "value": "simplified-visual-layouts",
+   "label": "Simplified visual layouts"
+  },
+  {
+   "value": "animated-demonstrations",
+   "label": "Animated demonstrations"
+  },
+  {
+   "value": "minimal-animation",
+   "label": "Minimal animation"
+  },
+  {
+   "value": "predictable-transitions",
+   "label": "Predictable transitions"
+  },
+  {
+   "value": "frequent-breaks",
+   "label": "Frequent breaks"
+  },
+  {
+   "value": "short-instructions",
+   "label": "Short instructions"
+  },
+  {
+   "value": "detailed-explanations",
+   "label": "Detailed explanations"
+  },
+  {
+   "value": "repeated-examples",
+   "label": "Repeated examples"
+  }
+ ],
+ "schedule": {
+  "days": [
+   {
+    "value": "2",
+    "label": "Two days a week"
+   },
+   {
+    "value": "3",
+    "label": "Three days a week"
+   },
+   {
+    "value": "4",
+    "label": "Four days a week"
+   },
+   {
+    "value": "5",
+    "label": "Five days a week"
+   },
+   {
+    "value": "flexible",
+    "label": "Flexible schedule"
+   }
+  ],
+  "minutes": [
+   {
+    "value": "5",
+    "label": "5 minutes"
+   },
+   {
+    "value": "10",
+    "label": "10 minutes"
+   },
+   {
+    "value": "15",
+    "label": "15 minutes"
+   },
+   {
+    "value": "20",
+    "label": "20 minutes"
+   },
+   {
+    "value": "custom",
+    "label": "Custom"
+   }
+  ],
+  "times": [
+   {
+    "value": "before-school",
+    "label": "Before school"
+   },
+   {
+    "value": "after-school",
+    "label": "After school"
+   },
+   {
+    "value": "evening",
+    "label": "Evening"
+   },
+   {
+    "value": "weekends",
+    "label": "Weekends"
+   },
+   {
+    "value": "flexible",
+    "label": "Flexible"
+   }
+  ],
+  "involvement": [
+   {
+    "value": "together",
+    "label": "Learn together"
+   },
+   {
+    "value": "supervise",
+    "label": "Supervise selected activities"
+   },
+   {
+    "value": "review",
+    "label": "Review completed activities"
+   },
+   {
+    "value": "approve",
+    "label": "Approve real-world achievements"
+   },
+   {
+    "value": "flexible",
+    "label": "Flexible involvement"
+   }
+  ]
+ },
+ "objectives": [
+  {
+   "key": "everyday-manners",
+   "name": "Everyday manners",
+   "area": "manners"
+  },
+  {
+   "key": "greetings",
+   "name": "Greetings and introductions",
+   "area": "manners"
+  },
+  {
+   "key": "listening",
+   "name": "Listening and taking turns to talk",
+   "area": "manners"
+  },
+  {
+   "key": "respect-in-public",
+   "name": "Respectful behavior in public",
+   "area": "manners"
+  },
+  {
+   "key": "apologizing",
+   "name": "Apologizing and making it right",
+   "area": "manners"
+  },
+  {
+   "key": "table-manners",
+   "name": "Table manners and dining etiquette",
+   "area": "manners"
+  },
+  {
+   "key": "sharing-turns",
+   "name": "Sharing and taking turns",
+   "area": "generosity"
+  },
+  {
+   "key": "generosity",
+   "name": "Generosity and helping others",
+   "area": "generosity"
+  },
+  {
+   "key": "gratitude",
+   "name": "Gratitude",
+   "area": "generosity"
+  },
+  {
+   "key": "celebrating-others",
+   "name": "Celebrating other people's success",
+   "area": "generosity"
+  },
+  {
+   "key": "healthy-boundaries",
+   "name": "Healthy boundaries",
+   "area": "generosity"
+  },
+  {
+   "key": "household-tasks",
+   "name": "Household responsibilities",
+   "area": "responsibility"
+  },
+  {
+   "key": "caring-for-belongings",
+   "name": "Caring for belongings",
+   "area": "responsibility"
+  },
+  {
+   "key": "routines",
+   "name": "Following routines",
+   "area": "responsibility"
+  },
+  {
+   "key": "honesty",
+   "name": "Honesty and owning mistakes",
+   "area": "responsibility"
+  },
+  {
+   "key": "keeping-promises",
+   "name": "Keeping promises",
+   "area": "responsibility"
+  },
+  {
+   "key": "self-expression",
+   "name": "Sharing opinions and preferences",
+   "area": "confidence"
+  },
+  {
+   "key": "asking-for-help",
+   "name": "Asking for help",
+   "area": "confidence"
+  },
+  {
+   "key": "trying-new-things",
+   "name": "Trying new things",
+   "area": "confidence"
+  },
+  {
+   "key": "handling-feedback",
+   "name": "Handling feedback",
+   "area": "confidence"
+  },
+  {
+   "key": "standing-up-safely",
+   "name": "Standing up for yourself safely",
+   "area": "confidence"
+  },
+  {
+   "key": "self-belief",
+   "name": "Recognizing personal strengths",
+   "area": "confidence"
+  },
+  {
+   "key": "public-speaking",
+   "name": "Speaking in front of others",
+   "area": "confidence"
+  },
+  {
+   "key": "naming-feelings",
+   "name": "Recognizing and naming feelings",
+   "area": "emotions"
+  },
+  {
+   "key": "managing-frustration",
+   "name": "Managing frustration and disappointment",
+   "area": "emotions"
+  },
+  {
+   "key": "calming-strategies",
+   "name": "Calming strategies and taking breaks",
+   "area": "emotions"
+  },
+  {
+   "key": "empathy",
+   "name": "Empathy",
+   "area": "emotions"
+  },
+  {
+   "key": "resolving-disagreements",
+   "name": "Resolving disagreements",
+   "area": "emotions"
+  },
+  {
+   "key": "making-friends",
+   "name": "Making and keeping friends",
+   "area": "friendships"
+  },
+  {
+   "key": "peer-pressure",
+   "name": "Handling peer pressure",
+   "area": "friendships"
+  },
+  {
+   "key": "bullying-awareness",
+   "name": "Recognizing bullying",
+   "area": "friendships"
+  },
+  {
+   "key": "healthy-relationships",
+   "name": "Healthy relationships",
+   "area": "friendships"
+  },
+  {
+   "key": "including-others",
+   "name": "Including others",
+   "area": "friendships"
+  },
+  {
+   "key": "money-basics",
+   "name": "What money is and how it is earned",
+   "area": "money"
+  },
+  {
+   "key": "saving",
+   "name": "Saving",
+   "area": "money"
+  },
+  {
+   "key": "spending-wisely",
+   "name": "Spending wisely",
+   "area": "money"
+  },
+  {
+   "key": "needs-wants",
+   "name": "Needs versus wants",
+   "area": "money"
+  },
+  {
+   "key": "budgeting",
+   "name": "Budgeting",
+   "area": "money"
+  },
+  {
+   "key": "financial-safety",
+   "name": "Money safety and scams",
+   "area": "money"
+  },
+  {
+   "key": "entrepreneurship",
+   "name": "Entrepreneurship",
+   "area": "money"
+  },
+  {
+   "key": "hygiene",
+   "name": "Personal hygiene",
+   "area": "health"
+  },
+  {
+   "key": "healthy-eating",
+   "name": "Healthy eating and hydration",
+   "area": "health"
+  },
+  {
+   "key": "sleep",
+   "name": "Healthy sleep",
+   "area": "health"
+  },
+  {
+   "key": "physical-activity",
+   "name": "Physical activity",
+   "area": "health"
+  },
+  {
+   "key": "self-care-needs",
+   "name": "Communicating personal care needs",
+   "area": "health"
+  },
+  {
+   "key": "organization",
+   "name": "Organizing belongings",
+   "area": "independence"
+  },
+  {
+   "key": "following-instructions",
+   "name": "Following instructions",
+   "area": "independence"
+  },
+  {
+   "key": "time-and-transitions",
+   "name": "Time and transitions",
+   "area": "independence"
+  },
+  {
+   "key": "kitchen-skills",
+   "name": "Kitchen helper skills",
+   "area": "independence"
+  },
+  {
+   "key": "getting-ready",
+   "name": "Getting ready for school and activities",
+   "area": "independence"
+  },
+  {
+   "key": "everyday-decisions",
+   "name": "Making everyday decisions",
+   "area": "independence"
+  },
+  {
+   "key": "fairness",
+   "name": "Fairness",
+   "area": "leadership"
+  },
+  {
+   "key": "teamwork",
+   "name": "Teamwork",
+   "area": "leadership"
+  },
+  {
+   "key": "sportsmanship",
+   "name": "Good sportsmanship",
+   "area": "leadership"
+  },
+  {
+   "key": "leading-others",
+   "name": "Leading by example",
+   "area": "leadership"
+  },
+  {
+   "key": "thoughtful-decisions",
+   "name": "Thoughtful decisions",
+   "area": "leadership"
+  },
+  {
+   "key": "online-privacy",
+   "name": "Online privacy",
+   "area": "digital"
+  },
+  {
+   "key": "online-safety",
+   "name": "Recognizing unsafe online contact",
+   "area": "digital"
+  },
+  {
+   "key": "password-safety",
+   "name": "Password safety",
+   "area": "digital"
+  },
+  {
+   "key": "online-kindness",
+   "name": "Kind and respectful online behavior",
+   "area": "digital"
+  },
+  {
+   "key": "screen-balance",
+   "name": "Balanced technology use",
+   "area": "digital"
+  },
+  {
+   "key": "trusted-adults",
+   "name": "Recognizing trusted adults",
+   "area": "safety"
+  },
+  {
+   "key": "body-boundaries",
+   "name": "Personal boundaries and saying no",
+   "area": "safety"
+  },
+  {
+   "key": "emergency-skills",
+   "name": "Emergency basics",
+   "area": "safety"
+  },
+  {
+   "key": "out-and-about-safety",
+   "name": "Staying safe when out and about",
+   "area": "safety"
+  },
+  {
+   "key": "perseverance",
+   "name": "Perseverance",
+   "area": "resilience"
+  },
+  {
+   "key": "growth-mindset",
+   "name": "Learning from mistakes",
+   "area": "resilience"
+  },
+  {
+   "key": "goal-setting",
+   "name": "Setting goals",
+   "area": "resilience"
+  },
+  {
+   "key": "patience",
+   "name": "Patience",
+   "area": "resilience"
+  },
+  {
+   "key": "community-helping",
+   "name": "Helping the community",
+   "area": "community"
+  },
+  {
+   "key": "kindness",
+   "name": "Kindness",
+   "area": "community"
+  },
+  {
+   "key": "caring-for-nature",
+   "name": "Caring for animals and nature",
+   "area": "community"
+  },
+  {
+   "key": "career-readiness",
+   "name": "Careers and professional communication",
+   "area": "adulthood"
+  },
+  {
+   "key": "adult-living",
+   "name": "Independent or supported living skills",
+   "area": "adulthood"
+  }
+ ],
+ "catalog": {
+  "programs": {
+   "charm-school": {
+    "themes": [
+     "cooking",
+     "social",
+     "stories"
+    ],
+    "objectives": [
+     "everyday-manners",
+     "greetings",
+     "listening",
+     "table-manners",
+     "respect-in-public",
+     "sharing-turns",
+     "generosity",
+     "gratitude",
+     "sportsmanship",
+     "healthy-boundaries",
+     "apologizing"
+    ],
+    "courses": {}
+   },
+   "money-masters": {
+    "themes": [
+     "business",
+     "building"
+    ],
+    "objectives": [
+     "budgeting",
+     "financial-safety",
+     "goal-setting",
+     "money-basics",
+     "needs-wants",
+     "saving",
+     "spending-wisely"
+    ],
+    "courses": {
+     "money-basics": [
+      "money-basics",
+      "needs-wants"
+     ],
+     "smart-money-habits": [
+      "saving",
+      "budgeting",
+      "spending-wisely",
+      "goal-setting"
+     ],
+     "money-in-the-world": [
+      "financial-safety",
+      "money-basics"
+     ]
+    }
+   },
+   "confidence-academy": {
+    "themes": [
+     "stories",
+     "social",
+     "movement"
+    ],
+    "objectives": [
+     "asking-for-help",
+     "greetings",
+     "handling-feedback",
+     "perseverance",
+     "public-speaking",
+     "self-belief",
+     "self-expression",
+     "standing-up-safely",
+     "trying-new-things"
+    ],
+    "courses": {
+     "believe-in-yourself": [
+      "self-belief",
+      "self-expression"
+     ],
+     "speak-up": [
+      "greetings",
+      "public-speaking",
+      "asking-for-help",
+      "standing-up-safely"
+     ],
+     "brave-hearts": [
+      "trying-new-things",
+      "handling-feedback",
+      "perseverance"
+     ]
+    }
+   },
+   "emotional-intelligence": {
+    "themes": [
+     "stories",
+     "creative"
+    ],
+    "objectives": [
+     "apologizing",
+     "calming-strategies",
+     "empathy",
+     "managing-frustration",
+     "naming-feelings",
+     "resolving-disagreements"
+    ],
+    "courses": {
+     "name-your-feelings": [
+      "naming-feelings"
+     ],
+     "calm-and-in-control": [
+      "managing-frustration",
+      "calming-strategies"
+     ],
+     "understanding-others": [
+      "empathy",
+      "resolving-disagreements",
+      "apologizing"
+     ]
+    }
+   },
+   "digital-citizenship": {
+    "themes": [
+     "technology",
+     "gaming"
+    ],
+    "objectives": [
+     "bullying-awareness",
+     "online-kindness",
+     "online-privacy",
+     "online-safety",
+     "password-safety",
+     "screen-balance",
+     "thoughtful-decisions"
+    ],
+    "courses": {
+     "safe-online": [
+      "online-privacy",
+      "online-safety",
+      "password-safety"
+     ],
+     "kind-online": [
+      "online-kindness",
+      "bullying-awareness"
+     ],
+     "balanced-and-smart": [
+      "screen-balance",
+      "thoughtful-decisions"
+     ]
+    }
+   },
+   "everyday-independence": {
+    "themes": [
+     "cooking",
+     "building"
+    ],
+    "objectives": [
+     "caring-for-belongings",
+     "getting-ready",
+     "household-tasks",
+     "kitchen-skills",
+     "organization",
+     "routines",
+     "time-and-transitions"
+    ],
+    "courses": {
+     "my-space": [
+      "organization",
+      "household-tasks",
+      "caring-for-belongings"
+     ],
+     "my-time": [
+      "routines",
+      "time-and-transitions",
+      "getting-ready"
+     ],
+     "kitchen-helper": [
+      "kitchen-skills",
+      "household-tasks"
+     ]
+    }
+   },
+   "leadership-academy": {
+    "themes": [
+     "sports",
+     "social"
+    ],
+    "objectives": [
+     "fairness",
+     "generosity",
+     "honesty",
+     "keeping-promises",
+     "leading-others",
+     "resolving-disagreements",
+     "sportsmanship",
+     "teamwork"
+    ],
+    "courses": {
+     "lead-yourself": [
+      "honesty",
+      "keeping-promises"
+     ],
+     "lead-by-example": [
+      "leading-others",
+      "fairness",
+      "generosity"
+     ],
+     "lead-together": [
+      "teamwork",
+      "resolving-disagreements",
+      "sportsmanship"
+     ]
+    }
+   },
+   "young-entrepreneurs": {
+    "themes": [
+     "business",
+     "creative",
+     "building"
+    ],
+    "objectives": [
+     "budgeting",
+     "entrepreneurship",
+     "financial-safety",
+     "money-basics",
+     "self-expression",
+     "thoughtful-decisions"
+    ],
+    "courses": {
+     "big-ideas": [
+      "entrepreneurship",
+      "thoughtful-decisions"
+     ],
+     "business-math": [
+      "entrepreneurship",
+      "money-basics",
+      "budgeting"
+     ],
+     "running-your-business": [
+      "entrepreneurship",
+      "financial-safety",
+      "self-expression"
+     ]
+    }
+   },
+   "healthy-habits": {
+    "themes": [
+     "sports",
+     "movement",
+     "cooking"
+    ],
+    "objectives": [
+     "healthy-eating",
+     "hygiene",
+     "physical-activity",
+     "self-care-needs",
+     "sleep"
+    ],
+    "courses": {
+     "clean-and-healthy": [
+      "hygiene"
+     ],
+     "fuel-your-body": [
+      "healthy-eating"
+     ],
+     "move-and-rest": [
+      "physical-activity",
+      "sleep",
+      "self-care-needs"
+     ]
+    }
+   },
+   "friendships-and-relationships": {
+    "themes": [
+     "social",
+     "stories"
+    ],
+    "objectives": [
+     "bullying-awareness",
+     "greetings",
+     "healthy-boundaries",
+     "healthy-relationships",
+     "including-others",
+     "making-friends",
+     "peer-pressure",
+     "resolving-disagreements",
+     "trusted-adults"
+    ],
+    "courses": {
+     "making-friends": [
+      "making-friends",
+      "including-others",
+      "greetings"
+     ],
+     "healthy-friendships": [
+      "healthy-relationships",
+      "peer-pressure",
+      "healthy-boundaries"
+     ],
+     "friendship-troubles": [
+      "resolving-disagreements",
+      "bullying-awareness",
+      "trusted-adults"
+     ]
+    }
+   },
+   "safety-and-awareness": {
+    "themes": [
+     "nature",
+     "movement"
+    ],
+    "objectives": [
+     "body-boundaries",
+     "emergency-skills",
+     "out-and-about-safety",
+     "trusted-adults"
+    ],
+    "courses": {
+     "safe-grown-ups": [
+      "trusted-adults",
+      "body-boundaries"
+     ],
+     "out-and-about": [
+      "out-and-about-safety"
+     ],
+     "emergencies": [
+      "emergency-skills"
+     ]
+    }
+   },
+   "resilience-and-mindset": {
+    "themes": [
+     "sports",
+     "building"
+    ],
+    "objectives": [
+     "asking-for-help",
+     "goal-setting",
+     "growth-mindset",
+     "patience",
+     "perseverance",
+     "routines",
+     "self-belief"
+    ],
+    "courses": {
+     "growing-my-brain": [
+      "growth-mindset"
+     ],
+     "keep-going": [
+      "perseverance",
+      "patience",
+      "asking-for-help"
+     ],
+     "goals-and-habits": [
+      "goal-setting",
+      "routines",
+      "self-belief"
+     ]
+    }
+   },
+   "community-and-compassion": {
+    "themes": [
+     "helping",
+     "animals",
+     "nature"
+    ],
+    "objectives": [
+     "caring-for-nature",
+     "community-helping",
+     "empathy",
+     "generosity",
+     "gratitude",
+     "household-tasks",
+     "including-others",
+     "kindness",
+     "sharing-turns"
+    ],
+    "courses": {
+     "caring-for-others": [
+      "empathy",
+      "generosity",
+      "sharing-turns",
+      "household-tasks"
+     ],
+     "my-community": [
+      "community-helping",
+      "including-others"
+     ],
+     "caring-for-our-world": [
+      "caring-for-nature",
+      "gratitude",
+      "kindness"
+     ]
+    }
+   },
+   "preparing-for-life": {
+    "themes": [
+     "business"
+    ],
+    "objectives": [
+     "career-readiness",
+     "adult-living",
+     "budgeting",
+     "goal-setting"
+    ],
+    "courses": {}
+   }
+  },
+  "storybooks": {
+   "the-first-class": [
+    "greetings",
+    "everyday-manners",
+    "listening"
+   ],
+   "a-seat-at-the-table": [
+    "table-manners",
+    "gratitude"
+   ],
+   "a-heart-of-gold": [
+    "sharing-turns",
+    "generosity",
+    "gratitude",
+    "including-others"
+   ],
+   "confidence-with-class": [
+    "self-belief",
+    "hygiene",
+    "healthy-boundaries"
+   ],
+   "leaders-of-tomorrow": [
+    "leading-others",
+    "honesty",
+    "teamwork",
+    "keeping-promises"
+   ]
+  },
+  "badges": {
+   "manners": [
+    "everyday-manners",
+    "greetings",
+    "listening"
+   ],
+   "dining": [
+    "table-manners"
+   ],
+   "golden-heart": [
+    "sharing-turns",
+    "generosity"
+   ],
+   "respect": [
+    "respect-in-public",
+    "healthy-boundaries"
+   ],
+   "responsibility": [
+    "household-tasks",
+    "caring-for-belongings",
+    "keeping-promises"
+   ],
+   "confidence": [
+    "self-belief",
+    "self-expression",
+    "trying-new-things"
+   ],
+   "integrity": [
+    "honesty",
+    "fairness"
+   ],
+   "gratitude": [
+    "gratitude"
+   ],
+   "self-control": [
+    "managing-frustration",
+    "calming-strategies",
+    "patience"
+   ],
+   "leadership": [
+    "leading-others",
+    "teamwork",
+    "sportsmanship"
+   ],
+   "money-masters": [
+    "budgeting",
+    "financial-safety",
+    "goal-setting",
+    "money-basics",
+    "needs-wants",
+    "saving",
+    "spending-wisely"
+   ],
+   "confidence-academy": [
+    "asking-for-help",
+    "greetings",
+    "handling-feedback",
+    "perseverance",
+    "public-speaking",
+    "self-belief",
+    "self-expression",
+    "standing-up-safely",
+    "trying-new-things"
+   ],
+   "emotional-intelligence": [
+    "apologizing",
+    "calming-strategies",
+    "empathy",
+    "managing-frustration",
+    "naming-feelings",
+    "resolving-disagreements"
+   ],
+   "digital-citizenship": [
+    "bullying-awareness",
+    "online-kindness",
+    "online-privacy",
+    "online-safety",
+    "password-safety",
+    "screen-balance",
+    "thoughtful-decisions"
+   ],
+   "everyday-independence": [
+    "caring-for-belongings",
+    "getting-ready",
+    "household-tasks",
+    "kitchen-skills",
+    "organization",
+    "routines",
+    "time-and-transitions"
+   ],
+   "leadership-academy": [
+    "fairness",
+    "generosity",
+    "honesty",
+    "keeping-promises",
+    "leading-others",
+    "resolving-disagreements",
+    "sportsmanship",
+    "teamwork"
+   ],
+   "young-entrepreneurs": [
+    "budgeting",
+    "entrepreneurship",
+    "financial-safety",
+    "money-basics",
+    "self-expression",
+    "thoughtful-decisions"
+   ],
+   "healthy-habits": [
+    "healthy-eating",
+    "hygiene",
+    "physical-activity",
+    "self-care-needs",
+    "sleep"
+   ],
+   "friendships-and-relationships": [
+    "bullying-awareness",
+    "greetings",
+    "healthy-boundaries",
+    "healthy-relationships",
+    "including-others",
+    "making-friends",
+    "peer-pressure",
+    "resolving-disagreements",
+    "trusted-adults"
+   ],
+   "safety-and-awareness": [
+    "body-boundaries",
+    "emergency-skills",
+    "out-and-about-safety",
+    "trusted-adults"
+   ],
+   "resilience-and-mindset": [
+    "asking-for-help",
+    "goal-setting",
+    "growth-mindset",
+    "patience",
+    "perseverance",
+    "routines",
+    "self-belief"
+   ],
+   "community-and-compassion": [
+    "caring-for-nature",
+    "community-helping",
+    "empathy",
+    "generosity",
+    "gratitude",
+    "household-tasks",
+    "including-others",
+    "kindness",
+    "sharing-turns"
+   ]
+  }
+ },
+ "rules": {
+  "weights": {
+   "priorities": 40,
+   "practice": 25,
+   "readiness": 20,
+   "interests": 10,
+   "engagement": 5
+  },
+  "goal_rank_factor": [
+   1.0,
+   0.85,
+   0.7,
+   0.55,
+   0.4
+  ],
+  "max_programs": 3,
+  "max_lessons_7_days": 5,
+  "max_challenges_30_days": 6,
+  "note": "Starting weights from the brief. Configurable; not scientifically validated."
+ }
+}
