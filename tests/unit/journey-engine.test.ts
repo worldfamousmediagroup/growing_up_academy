@@ -196,3 +196,15 @@ describe("fictional test families", () => {
     if ((c.goals as string[]).length) expect(plan.programs.length).toBeGreaterThan(0);
   });
 });
+
+describe("Every Ability suggestions", () => {
+  it("suggests a matching Every Ability course apart from the plan, never inside it", () => {
+    const plan = run({ goals: ["emotional-awareness", "frustration"] });
+    expect(plan.every_ability_suggestions.map((p) => p.program)).toContain("understanding-my-feelings");
+    expect(plan.programs.some((p) => ["my-everyday-life", "social-stars", "understanding-my-feelings"].includes(p.program))).toBe(false);
+  });
+
+  it("does not suggest one that matches no goal", () => {
+    expect(run({ goals: ["financial-literacy"] }).every_ability_suggestions).toEqual([]);
+  });
+});

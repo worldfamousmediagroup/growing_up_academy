@@ -81,3 +81,10 @@ export async function getEveryAbility(premium: boolean): Promise<EveryAbilityPro
     })),
   }));
 }
+
+/** The child's approved Growth Journey plan, read with the child session token. Null when there is no approved plan. */
+export async function getAdventure(token: string) {
+  const { readAdventure } = await import("@/lib/journey/adventure");
+  const { data } = await createPublicClient().rpc("child_adventure", { token });
+  return readAdventure(data);
+}

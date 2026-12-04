@@ -86,7 +86,7 @@ Postgres on Supabase. Every table in `public` has row-level security enabled. Mi
 - `programs.collection` (`core` or `every_ability`) and the `every_ability` feature flag.
 - `child_learning_profile(token)`: the child device's own settings, support levels and active goals.
 
-## Every Ability, Phase Two (`…002100`)
+## Every Ability, Phase Two (`…002400`)
 
 - `lessons.free_preview`: open on every plan. `lesson_blocked_for(lesson, household)` is the premium check used by `child_mark_lesson` and `child_record_activity`.
 - `achievement_submissions.how_done text[]`: how a challenge was done; never changes the badge.

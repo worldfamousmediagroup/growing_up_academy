@@ -119,3 +119,14 @@ export async function checkRoutineStep(routineId: string, day: string, step: num
   const { data } = await createPublicClient().rpc("child_check_routine_step", { token, routine: routineId, day, step, done });
   return data === true;
 }
+
+/** Ends the first-visit welcome, saves any favorite interests, and opens the chosen first activity. */
+export async function finishWelcome(form: FormData) {
+  const { token } = await requireChild();
+  const picks = form.getAll("favorite").map(String).filter((v) => /^[a-z0-9-]{1,40}$/.test(v)).slice(0, 10);
+  await createPublicClient().rpc("child_finish_welcome", { token, picks });
+  revalidatePath("/student", "layout");
+  const next = String(form.get("next") ?? "/student");
+  // Only places inside the student area.
+  redirect(/^\/student(\/[a-z0-9-]+)*(\/[0-9a-f-]{36})?$/.test(next) ? next : "/student");
+}

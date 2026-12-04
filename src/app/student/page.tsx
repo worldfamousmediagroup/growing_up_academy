@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { CrewCharacter, SpeechBubble } from "@/components/crew";
 import { requireChild } from "@/lib/auth";
-import { getCampus, getChildLearning, type PlaceState } from "@/lib/student";
+import { AdventurePanel } from "@/components/journey/adventure-panel";
+import { visibleItems } from "@/lib/journey/adventure";
+import { getAdventure, getCampus, getChildLearning, type PlaceState } from "@/lib/student";
 
 export const metadata = { title: "Campus" };
 
@@ -101,8 +103,17 @@ function Scenery() {
 /** The interactive campus. Draft illustration until the approved campus art is ready. */
 export default async function CampusPage() {
   const { token, child } = await requireChild();
-  const [places, { profile, goals }] = await Promise.all([getCampus(child.premium), getChildLearning(token)]);
+  const [places, { profile, goals }, adventure] = await Promise.all([getCampus(child.premium), getChildLearning(token), getAdventure(token)]);
   const show = (section: string) => !profile.hidden_sections.includes(section as never);
+  const items = adventure ? visibleItems(adventure, child.premium) : [];
+  // After the grown-up approves the plan, the child is invited to a short welcome (never forced).
+  const welcomeCard = adventure && !adventure.welcome_done && (
+    <Link href="/student/welcome" className="kid-font flex min-h-24 items-center gap-4 rounded-[2rem] border-4 border-white bg-sun/40 p-5 text-2xl font-semibold text-navy shadow-card transition hover:-translate-y-1">
+      <span aria-hidden="true" className="text-5xl">🎉</span>
+      <span>Your adventure is ready! <span className="block text-lg font-normal">Tap to start your welcome.</span></span>
+    </Link>
+  );
+  const adventurePanel = adventure && <AdventurePanel data={adventure} items={items} goals={goals} show={show} />;
   const goalsCard = show("goals") && goals.length > 0 && (
     <section aria-labelledby="goals-heading" className="rounded-[2rem] border-4 border-white bg-white p-5 shadow-card">
       <h2 id="goals-heading" className="text-2xl text-navy">My goals</h2>
@@ -120,6 +131,7 @@ export default async function CampusPage() {
     return (
       <div className="space-y-6">
         <h1 className="font-display text-4xl text-navy">Hello, {child.nickname}!</h1>
+        {welcomeCard}
         <ul className="grid gap-5 sm:grid-cols-3" aria-label="What would you like to do?">
           <li><Link href="#places-heading" className={`${big} bg-sky/20 text-navy`}><span aria-hidden="true" className="text-6xl">📚</span>Keep learning</Link></li>
           {show("routines") && <li><Link href="/student/routines" className={`${big} bg-sun/25 text-navy`}><span aria-hidden="true" className="text-6xl">🗓️</span>My routines</Link></li>}
@@ -127,7 +139,7 @@ export default async function CampusPage() {
           {show("challenges") && <li><Link href="/student/achievements" className={`${big} bg-coral/20 text-navy`}><span aria-hidden="true" className="text-6xl">🎯</span>My challenges</Link></li>}
           {show("calm") && <li><Link href="/student/calm?from=%2Fstudent" className={`${big} bg-leaf/25 text-navy`}><span aria-hidden="true" className="text-6xl">🌿</span>Calm Corner</Link></li>}
         </ul>
-        {goalsCard}
+        {adventurePanel || goalsCard}
         <section aria-labelledby="places-heading">
           <h2 id="places-heading" className="text-3xl text-navy">My places</h2>
           <ul className="mt-3 grid gap-4 sm:grid-cols-2">
@@ -153,7 +165,8 @@ export default async function CampusPage() {
         <h1 className="sr-only">Campus</h1>
       </div>
 
-      {goalsCard}
+      {welcomeCard}
+      {adventurePanel || goalsCard}
 
       {(show("routines") || show("stories")) && (
         <ul className="flex flex-wrap gap-3" aria-label="My tools">

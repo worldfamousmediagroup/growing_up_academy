@@ -21,16 +21,18 @@ const DIVISIONS: Record<string, string[]> = {
   "preparing-for-life": ["senior"],
 };
 const NAMES: Record<string, string> = { "charm-school": "Charm School" };
+/** Every Ability courses: all divisions, suggested apart from the plan. */
+const EVERY_ABILITY = new Set(["my-everyday-life", "social-stars", "understanding-my-feelings"]);
 
 export function catalog(): { programs: Program[]; items: Item[] } {
   const programs: Program[] = Object.entries(bank.catalog.programs).map(([slug, p]) => ({
     slug,
     name: NAMES[slug] ?? slug.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" "),
-    divisions: DIVISIONS[slug],
+    divisions: DIVISIONS[slug] ?? ["junior", "intermediate", "senior"],
     release_state: slug === "preparing-for-life" ? "hidden" : "available",
     published: true,
     premium: slug !== "charm-school",
-    collection: "core",
+    collection: EVERY_ABILITY.has(slug) ? "every_ability" : "core",
     themes: p.themes,
     objectives: p.objectives,
   }));
@@ -42,7 +44,7 @@ export function catalog(): { programs: Program[]; items: Item[] } {
     const content = JSON.parse(fs.readFileSync(file, "utf8")) as { courses: { slug: string; lessons: { slug: string; title: string; minutes: number }[] }[] };
     for (const c of content.courses)
       for (const l of c.lessons)
-        items.push({ kind: "lesson", key: `${slug}/${l.slug}`, title: l.title, program: slug, objectives: p.courses[c.slug] ?? [], divisions: DIVISIONS[slug], published: true, premium: slug !== "charm-school", minutes: l.minutes, sort: sort++ });
+        items.push({ kind: "lesson", key: `${slug}/${l.slug}`, title: l.title, program: slug, objectives: p.courses[c.slug] ?? [], divisions: DIVISIONS[slug] ?? ["junior", "intermediate", "senior"], published: true, premium: slug !== "charm-school", minutes: l.minutes, sort: sort++ });
   }
   for (const [slug, objectives] of Object.entries(bank.catalog.storybooks))
     items.push({ kind: "storybook", key: `book/${slug}`, title: slug, program: "charm-school", objectives, divisions: DIVISIONS["charm-school"], published: true, premium: false, sort: sort++ });

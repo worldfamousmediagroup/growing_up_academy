@@ -5,6 +5,7 @@ import { Logo } from "@/components/logo";
 const NAV = [
   ["/admin", "Overview"],
   ["/admin/programs", "Curriculum"],
+  ["/admin/onboarding", "Onboarding builder"],
   ["/admin/campus", "Campus"],
   ["/admin/characters", "Characters"],
   ["/admin/media", "Media queue"],
