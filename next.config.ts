@@ -8,11 +8,15 @@ const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "http://127.0.0.1:54
  */
 const contentSecurityPolicy = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'" + (process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""),
+  // 'wasm-unsafe-eval' lets Academy World compile its WebAssembly (physics and
+  // mesh decompression, both bundled with the site). It does not allow eval().
+  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'" + (process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""),
+  "worker-src 'self' blob:",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  `connect-src 'self' ${supabaseUrl}`,
+  // blob: lets the 3D loader unpack textures packed inside the site's own GLB files.
+  `connect-src 'self' blob: ${supabaseUrl}`,
   "frame-ancestors 'none'",
   "form-action 'self' https://checkout.stripe.com https://billing.stripe.com",
   "base-uri 'self'",

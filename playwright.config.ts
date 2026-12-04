@@ -23,5 +23,7 @@ export default defineConfig({
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
+    // Turns on the database-free Academy World test page (/design-fixtures/world).
+    env: { WORLD_FIXTURES: "on" },
   },
 });
