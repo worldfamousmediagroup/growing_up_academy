@@ -67,6 +67,7 @@ function readChildForm(form: FormData) {
     parsed: childSchema.safeParse({
       birthYear: form.get("birthYear"),
       avatar: {
+        look: form.get("look"),
         skin: form.get("skin"),
         hair: form.get("hair"),
         hairColor: form.get("hairColor"),

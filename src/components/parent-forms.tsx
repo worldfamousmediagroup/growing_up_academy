@@ -14,7 +14,7 @@ import {
 } from "@/app/parent/actions";
 import { Avatar } from "@/components/avatar";
 import { Button, Field, Notice, inputClass } from "@/components/ui";
-import { AVATAR_OPTIONS, INTERESTS, type AvatarChoice } from "@/lib/avatars";
+import { ACCESSORY_BY_LOOK, AVATAR_OPTIONS, DEFAULT_AVATAR, HAIR_BY_LOOK, INTERESTS, OPTION_LABELS, switchLook, type AvatarChoice, type Look } from "@/lib/avatars";
 
 const initial: ActionState = { message: "" };
 
@@ -67,7 +67,7 @@ function Swatches({ name, values, value, onChange, label }: { name: string; valu
               </span>
             ) : (
               <span className="block min-h-11 rounded-full bg-white px-4 py-2.5 capitalize ring-1 ring-navy/15 peer-checked:bg-royal peer-checked:text-white peer-focus-visible:ring-sky">
-                {v}
+                {OPTION_LABELS[v] ?? v}
               </span>
             )}
           </label>
@@ -81,7 +81,7 @@ type ChildInitial = { id: string; nickname: string; birth_year: number; avatar: 
 
 export function ChildForm({ child, years }: { child?: ChildInitial; years: number[] }) {
   const [state, action, pending] = useActionState(child ? updateChild : createChild, initial);
-  const [avatar, setAvatar] = useState<AvatarChoice>(child?.avatar ?? { skin: "#D08B5B", hair: "curly", hairColor: "#2B1B12", outfit: "#4B2A7B", accessory: "none" });
+  const [avatar, setAvatar] = useState<AvatarChoice>(child?.avatar ?? DEFAULT_AVATAR);
   const set = (key: keyof AvatarChoice) => (v: string) => setAvatar((a) => ({ ...a, [key]: v }));
   return (
     <form action={action} className="space-y-6" noValidate>
@@ -103,11 +103,12 @@ export function ChildForm({ child, years }: { child?: ChildInitial; years: numbe
       <div className="grid gap-6 rounded-2xl bg-ivory p-5 md:grid-cols-[auto_1fr]">
         <div className="justify-self-center"><Avatar avatar={avatar} size={140} label="Avatar preview" /></div>
         <div className="space-y-4">
+          <Swatches name="look" label="Boy or girl" values={AVATAR_OPTIONS.look} value={avatar.look} onChange={(v) => setAvatar((a) => switchLook(a, v as Look))} />
           <Swatches name="skin" label="Skin" values={AVATAR_OPTIONS.skin} value={avatar.skin} onChange={set("skin")} />
-          <Swatches name="hair" label="Hair" values={AVATAR_OPTIONS.hair} value={avatar.hair} onChange={set("hair")} />
+          <Swatches name="hair" label="Hair" values={HAIR_BY_LOOK[avatar.look]} value={avatar.hair} onChange={set("hair")} />
           <Swatches name="hairColor" label="Hair color" values={AVATAR_OPTIONS.hairColor} value={avatar.hairColor} onChange={set("hairColor")} />
           <Swatches name="outfit" label="Outfit" values={AVATAR_OPTIONS.outfit} value={avatar.outfit} onChange={set("outfit")} />
-          <Swatches name="accessory" label="Accessory" values={AVATAR_OPTIONS.accessory} value={avatar.accessory} onChange={set("accessory")} />
+          <Swatches name="accessory" label="Accessory" values={ACCESSORY_BY_LOOK[avatar.look]} value={avatar.accessory} onChange={set("accessory")} />
         </div>
       </div>
       <fieldset>
