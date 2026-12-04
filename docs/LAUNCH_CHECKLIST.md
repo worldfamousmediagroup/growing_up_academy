@@ -26,6 +26,7 @@ Nothing launches until every item is checked and the owner approves. Items marke
 - [ ] Leadership Academy sample lessons, picture games and challenge wording approved or removed (marked available in the local seed for review)
 - [ ] Young Entrepreneurs sample lessons, picture games and challenge wording approved or removed (marked available in the local seed for review)
 - [ ] Healthy Habits sample lessons, picture games and challenge wording approved or removed (marked available in the local seed for review)
+- [ ] Friendships and Relationships sample lessons, picture games and challenge wording approved or removed (marked available in the local seed for review), with the body-safety lesson reviewed by a qualified child-safety professional
 - [ ] Money Masters sample lessons, quizzes, simulator and challenge wording approved or removed
 - [ ] No testimonials, reviews, counts or outcome claims anywhere
 
