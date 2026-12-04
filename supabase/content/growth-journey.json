@@ -885,7 +885,7 @@
      "standard": true
     },
     {
-     "key": "completes-tasks",
+     "key": "finishes-tasks",
      "text": "Completes tasks",
      "objectives": [
       "following-instructions",
@@ -2384,7 +2384,12 @@
      "healthy-boundaries",
      "apologizing"
     ],
-    "courses": {}
+    "courses": {
+     "first-impressions": [
+      "greetings",
+      "everyday-manners"
+     ]
+    }
    },
    "money-masters": {
     "themes": [
@@ -2838,6 +2843,10 @@
     "leading-others",
     "teamwork",
     "sportsmanship"
+   ],
+   "charm-school": [
+    "everyday-manners",
+    "greetings"
    ],
    "money-masters": [
     "budgeting",

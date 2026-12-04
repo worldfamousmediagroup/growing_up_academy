@@ -459,6 +459,82 @@ for program_file in ["money-masters", "confidence-academy", "emotional-intellige
             f"select id, {n}, {q(title)}, {q(instructions)}, {q(prompt)}, true, 'published' from public.badges where slug = {q(pb['slug'])};"
         )
 
+# My Growth Journey: question bank v1 (SAMPLE wording) and the objective map.
+gj = json.loads(Path(__file__).resolve().parent.parent.joinpath("supabase", "content", "growth-journey.json").read_text())
+out.append(
+    "insert into public.onboarding_versions (version, name, status, is_sample, notes, published_at) "
+    f"values ({gj['version']}, 'My Growth Journey v1', 'published', true, {q(gj['status_note'])}, now());"
+)
+V = f"(select id from public.onboarding_versions where version = {gj['version']})"
+for o in gj["objectives"]:
+    out.append(f"insert into public.learning_objectives (key, name, area) values ({q(o['key'])}, {q(o['name'])}, {q(o['area'])});")
+for i, c in enumerate(gj["categories"]):
+    min_age = c.get("min_age")
+    out.append(
+        "insert into public.assessment_categories (version_id, key, letter, name, sensitive, min_age, sort_order) "
+        f"select {V}, {q(c['key'])}, {q(c['letter'])}, {q(c['name'])}, {str(c['sensitive']).lower()}, {min_age if min_age else 'null'}, {i};"
+    )
+    for j, s_ in enumerate(c["skills"]):
+        out.append(
+            "insert into public.assessment_questions (version_id, category_id, chapter, key, kind, prompt, prompt_older, objectives, "
+            "is_standard, is_sensitive, min_age, show_when, sort_order) "
+            f"select {V}, (select id from public.assessment_categories where key = {q(c['key'])} and version_id = {V}), 'skills', "
+            f"{q(s_['key'])}, 'skill', {q(s_['text'])}, {q(s_['text_older']) if s_.get('text_older') else 'null'}, {arr(s_['objectives'])}, "
+            f"{str(s_['standard']).lower()}, {str(c['sensitive']).lower()}, {s_.get('min_age') or 'null'}, "
+            f"{q(json.dumps(s_['show_when'])) + '::jsonb' if s_.get('show_when') else 'null'}, {i * 100 + j};"
+        )
+# Non-skill questions: their options come straight from the bank.
+others = [
+    ("about", "language", "single", "Which language does your child prefer?", [{"value": "en", "label": "English"}, {"value": "es", "label": "Spanish"}], False),
+    ("loves", "interests", "multi", "What does your child enjoy most?", gj["interests"], False),
+    ("loves", "traits", "multi", "What best describes your child?", gj["traits"], False),
+    ("strengths", "strengths", "multi", "What does your child already do well?", gj["strengths"], False),
+    ("goals", "goals", "rank", "What are the most important things you would like your child to learn right now?", gj["goals"], False),
+    ("goals", "progress-hopes", "multi", "What would meaningful progress look like for your family?", gj["progress_examples"], False),
+    ("learning", "comfort", "multi", "How can we make learning more comfortable and effective for your child?", gj["comfort"], False),
+    ("learning", "communication", "multi", "How does your child prefer to communicate?", gj["communication"], True),
+    ("learning", "environment", "multi", "Which learning environments or presentation styles does your child prefer?", gj["environment"], False),
+    ("learning", "schedule", "schedule", "How often would you like your child to take part?", [gj["schedule"]], False),
+]
+for k, (chapter, key, kind, prompt, options, sensitive) in enumerate(others):
+    opts = [{kk: vv for kk, vv in o.items() if kk in ("value", "label", "days", "minutes", "times", "involvement")} for o in options]
+    out.append(
+        "insert into public.assessment_questions (version_id, chapter, key, kind, prompt, options, is_standard, is_sensitive, sort_order) "
+        f"select {V}, {q(chapter)}, {q(key)}, {q(kind)}, {q(prompt)}, {q(json.dumps(opts))}::jsonb, true, {str(sensitive).lower()}, {k};"
+    )
+def mapping(obj, kind, key):
+    out.append(f"insert into public.objective_mappings (objective_key, target_kind, target_key) values ({q(obj)}, {q(kind)}, {q(key)}) on conflict do nothing;")
+for c in gj["categories"]:
+    for s_ in c["skills"]:
+        for o in s_["objectives"]:
+            mapping(o, "skill", s_["key"])
+for g in gj["goals"]:
+    for o in g["objectives"]:
+        mapping(o, "goal", g["value"])
+for st in gj["strengths"]:
+    for o in st["objectives"]:
+        mapping(o, "strength", st["value"])
+for slug, prog in gj["catalog"]["programs"].items():
+    for o in prog["objectives"]:
+        mapping(o, "program", slug)
+    for course, objs in prog["courses"].items():
+        for o in objs:
+            mapping(o, "course", course)
+for book, objs in gj["catalog"]["storybooks"].items():
+    for o in objs:
+        mapping(o, "storybook", book)
+for badge, objs in gj["catalog"]["badges"].items():
+    for o in objs:
+        mapping(o, "badge", badge)
+r = gj["rules"]
+w = r["weights"]
+out.append(
+    "insert into public.recommendation_rules (version_id, weight_priorities, weight_practice, weight_readiness, weight_interests, weight_engagement, "
+    "goal_rank_factor, max_programs, max_lessons_7_days, max_challenges_30_days) "
+    f"select {V}, {w['priorities']}, {w['practice']}, {w['readiness']}, {w['interests']}, {w['engagement']}, "
+    f"'{{{','.join(str(x) for x in r['goal_rank_factor'])}}}'::numeric[], {r['max_programs']}, {r['max_lessons_7_days']}, {r['max_challenges_30_days']};"
+)
+
 out.append("commit;")
 Path(__file__).resolve().parent.parent.joinpath("supabase", "seed.sql").write_text("\n".join(out) + "\n")
 print(f"wrote {len(out)} statements")

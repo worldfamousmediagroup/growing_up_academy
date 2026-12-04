@@ -69,3 +69,10 @@ describe("conditional questions", () => {
     ]);
   });
 });
+
+describe("keys", () => {
+  it("skill keys are unique across the whole bank (the database requires it)", () => {
+    const keys = bank.categories.flatMap((c) => c.skills.map((s) => s.key));
+    expect(new Set(keys).size).toBe(keys.length);
+  });
+});
