@@ -46,3 +46,6 @@ next-env.d.ts
 /playwright-report
 /coverage
 .scratch/
+
+# Netlify local build output
+.netlify
