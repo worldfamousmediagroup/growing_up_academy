@@ -32,7 +32,7 @@ for slug, name, tag, lo, hi, theme, order, launched in divisions:
 
 # (slug, name, summary, location, accent, release, premium, divisions, topics)
 programs = [
-    ("charm-school", "Charm School", "Manners, etiquette, respect, generosity, confidence and character.", "Charm School", "#5B2A86", "available", False, ["junior", "intermediate"],
+    ("charm-school", "Charm School", "Manners, etiquette, respect, generosity, confidence and character.", "Charm School", "#1F8FE5", "available", False, ["junior", "intermediate"],
      ["Everyday manners", "Proper greetings", "Introductions", "Please and thank you", "Listening without interrupting", "Dinner table etiquette", "Restaurant etiquette", "Being a respectful guest", "Sharing and taking turns", "Gratitude", "Sportsmanship", "Respecting boundaries"]),
     ("money-masters", "Money Masters", "How money works and how to build responsible money habits.", "The Money Lab", "#2E9C93", "available", True, ["junior", "intermediate"],
      ["Understanding money", "Saving", "Budgeting", "Needs versus wants", "Earning", "Responsible spending", "Banks", "Savings goals", "Interest", "Recognizing scams"]),
@@ -44,7 +44,7 @@ programs = [
      ["Internet safety", "Protecting personal information", "Cyberbullying", "Digital footprints", "Screen-time balance", "Responsible use of AI"]),
     ("everyday-independence", "Everyday Independence", "Practical life skills for home and school.", "The Independence Workshop", "#D9A441", "available", True, ["junior", "intermediate"],
      ["Cleaning and organization", "Laundry", "Making a bed", "Time management", "Routines", "Simple meals with supervision"]),
-    ("leadership-academy", "Leadership Academy", "Responsibility, integrity, teamwork and positive leadership.", "The Leadership Hall", "#1F2A4D", "available", True, ["intermediate"],
+    ("leadership-academy", "Leadership Academy", "Responsibility, integrity, teamwork and positive leadership.", "The Leadership Hall", "#0B3A7E", "available", True, ["intermediate"],
      ["Accountability", "Honesty", "Keeping promises", "Leading by example", "Teamwork", "Fair decisions", "Conflict resolution"]),
     ("young-entrepreneurs", "Young Entrepreneurs", "Business basics, creativity and ownership.", "The Entrepreneur Center", "#E8735A", "available", True, ["intermediate"],
      ["Business ideas", "Problems and solutions", "Revenue, expenses and profit", "Customer service", "A simple business plan"]),
@@ -52,13 +52,13 @@ programs = [
      ["Handwashing and brushing teeth", "Healthy sleep", "Physical activity", "Balanced nutrition", "Hydration", "Routines"]),
     ("friendships-and-relationships", "Friendships and Relationships", "Making friends and keeping relationships healthy.", "The Friendship Lounge", "#6FB7E8", "available", True, ["junior", "intermediate"],
      ["Making friends", "Supportive friendship", "Peer pressure", "Boundaries", "Including others", "Seeking help"]),
-    ("safety-and-awareness", "Safety and Awareness", "Recognizing unsafe situations and finding trusted help.", "The Safety Station", "#1F2A4D", "available", True, ["junior", "intermediate"],
+    ("safety-and-awareness", "Safety and Awareness", "Recognizing unsafe situations and finding trusted help.", "The Safety Station", "#0B3A7E", "available", True, ["junior", "intermediate"],
      ["Trusted adults", "Personal boundaries", "Emergency preparedness", "Road safety", "Inappropriate requests", "When to call for help"]),
     ("resilience-and-mindset", "Resilience and Mindset", "Perseverance, patience and learning from mistakes.", "The Growth Tower", "#D9A441", "available", True, ["junior", "intermediate"],
      ["Overcoming failure", "Learning from mistakes", "Realistic goals", "Perseverance", "Patience", "Positive habits"]),
     ("community-and-compassion", "Community and Compassion", "Becoming a thoughtful member of your community.", "The Kindness Garden", "#7DB462", "available", True, ["junior", "intermediate"],
      ["Volunteering", "Generosity", "Cultural awareness", "Caring for the environment", "Gratitude"]),
-    ("preparing-for-life", "Preparing for Life", "Careers, money and independent living for teenagers.", "The Graduation Auditorium", "#1F2A4D", "hidden", True, ["senior"],
+    ("preparing-for-life", "Preparing for Life", "Careers, money and independent living for teenagers.", "The Graduation Auditorium", "#0B3A7E", "hidden", True, ["senior"],
      ["Career exploration", "Interviews", "Resumes", "Personal budgeting", "Credit and debt", "Independent living"]),
 ]
 for i, (slug, name, summary, loc, color, release, premium, divs, topics) in enumerate(programs):
