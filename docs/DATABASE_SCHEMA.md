@@ -77,6 +77,15 @@ Postgres on Supabase. Every table in `public` has row-level security enabled. Mi
 - `child_start_achievement` and `child_record_activity` refuse premium-program content the family does not have (`program_blocked_for`).
 - `money_sim`: one row per child with the Money Lab simulator's pretend jars (`day`, `unsorted`, `spend`, `save`, `share`, `earned`, `given`, `goal`, `owned`, `done_today`), all with bounds checks. Parents can read their own children's rows; nobody writes it directly. `child_money_state(token)` and `child_money_save(token, state)`; a save that is out of shape or bounds changes nothing.
 
+## Every Ability foundation (`…001300`)
+
+- `learning_profiles`: one row per child with display, sound, comfort, interaction, home-screen and communication preferences. No diagnosis or medical field by design. Household adults only (support staff cannot read it).
+- `support_levels(child, program, level)`: guided, supported or independent per program. `learning_goals`: parent or onboarding goals with `rank`, `source`, `status`, at most 20 active per child.
+- `lesson_variants(lesson, level)`: simplified and detailed versions, published like lessons.
+- `content_reviews`: educational, accessibility and representation sign-offs, insert-only, reviewers only.
+- `programs.collection` (`core` or `every_ability`) and the `every_ability` feature flag.
+- `child_learning_profile(token)`: the child device's own settings, support levels and active goals.
+
 ## Policy summary
 
 | Data | Who can read | Who can write |

@@ -274,3 +274,69 @@ export async function updateTicket(form: FormData) {
   await audit(supabase, "ticket.updated", "support_ticket", id, { status });
   revalidatePath("/admin/support");
 }
+
+// ---------------------------------------------------------------- Every Ability: lesson variants and reviews
+
+/** Saves the simplified or detailed version of a lesson. Only a reviewer can publish it. */
+export async function saveLessonVariant(form: FormData) {
+  const { supabase, roles } = await requireStaff(["content_editor", "content_reviewer"]);
+  const lessonId = String(form.get("lessonId"));
+  const level = String(form.get("level"));
+  if (!/^[0-9a-f-]{36}$/i.test(lessonId) || !["simplified", "detailed"].includes(level)) return;
+  const back = `/admin/lessons/${lessonId}`;
+  const text = String(form.get("body") ?? "");
+  if (form.get("remove") === "yes") {
+    await supabase.from("lesson_variants").delete().eq("lesson_id", lessonId).eq("level", level);
+    await audit(supabase, "lesson_variant.removed", "lesson", lessonId, { level });
+    refreshCatalog();
+    redirect(`${back}?variant=removed#variants`);
+  }
+  const body = contentBody.safeParse(parseEditorText(text));
+  if (!body.success || body.data.length === 0) redirect(`${back}?variant=invalid#variants`);
+  const wanted = String(form.get("status")) as ContentStatus;
+  const status: ContentStatus = (["draft", "in_review"] as ContentStatus[]).includes(wanted) || (wanted === "published" && hasRole(roles, "content_reviewer")) ? wanted : "draft";
+  const reading = Number(form.get("reading_level"));
+  const { error } = await supabase.from("lesson_variants").upsert({
+    lesson_id: lessonId,
+    level,
+    body: body.data,
+    reading_level: reading >= 1 && reading <= 5 ? reading : null,
+    is_sample: form.get("is_sample") === "on",
+    status,
+  });
+  if (error) redirect(`${back}?variant=error#variants`);
+  await audit(supabase, "lesson_variant.saved", "lesson", lessonId, { level, status });
+  refreshCatalog();
+  revalidatePath(back);
+  redirect(`${back}?variant=saved#variants`);
+}
+
+/** Records an educational, accessibility or representation sign-off. Reviewers only; records are never edited. */
+export async function recordContentReview(form: FormData) {
+  const { supabase, adult } = await requireStaff(["content_reviewer"]);
+  const entityType = String(form.get("entityType"));
+  const entityId = String(form.get("entityId"));
+  const kind = String(form.get("kind"));
+  const outcome = String(form.get("outcome"));
+  const reviewer = String(form.get("reviewer") ?? "").trim();
+  const back = String(form.get("back") ?? "/admin");
+  if (!["lesson", "program", "storybook", "activity", "achievement"].includes(entityType) || !/^[0-9a-f-]{36}$/i.test(entityId)) return;
+  if (!["educational", "accessibility", "representation"].includes(kind) || !["approved", "changes_requested"].includes(outcome) || reviewer.length < 2) {
+    redirect(`${back}?review=invalid#reviews`);
+  }
+  const { error } = await supabase.from("content_reviews").insert({
+    entity_type: entityType,
+    entity_id: entityId,
+    review_kind: kind,
+    outcome,
+    reviewer_name: reviewer.slice(0, 120),
+    reviewer_role: String(form.get("role") ?? "").trim().slice(0, 120) || null,
+    notes: String(form.get("notes") ?? "").trim().slice(0, 2000) || null,
+    content_version: Number(form.get("version")) || null,
+    recorded_by: adult.id,
+  });
+  if (error) redirect(`${back}?review=error#reviews`);
+  await audit(supabase, "content_review.recorded", entityType, entityId, { kind, outcome });
+  revalidatePath(back);
+  redirect(`${back}?review=saved#reviews`);
+}
