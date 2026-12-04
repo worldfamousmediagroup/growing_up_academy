@@ -1,0 +1,550 @@
+{
+  "status_note": "SAMPLE lesson, quiz and challenge text written for development. Not approved by the owner.",
+  "program": "confidence-academy",
+  "courses": [
+    {
+      "slug": "believe-in-yourself",
+      "title": "Believe in Yourself",
+      "summary": "Knowing your strengths, being kind to yourself, and confidence without bragging.",
+      "lessons": [
+        {
+          "slug": "what-makes-you-you",
+          "title": "What Makes You, You",
+          "summary": "Everyone has strengths. Finding yours is the first step.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Maya thinks she isn't good at anything. Ms. Grace asks her, \"Who helped Elijah find his lost pencil today?\" Maya smiles. \"Me.\" \"Then you are helpful,\" says Ms. Grace."
+            },
+            {
+              "type": "paragraph",
+              "text": "Strengths are not only about winning. Being kind, curious, funny, patient or a good listener are strengths too."
+            },
+            {
+              "type": "tip",
+              "text": "Name one thing you are good at, and one thing you are learning."
+            },
+            {
+              "type": "question",
+              "text": "What are three good things about you?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Spot a strength",
+            "prompt": "Which one is a strength Maya showed?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🤝",
+                  "label": "Helping a friend find something",
+                  "correct": true
+                },
+                {
+                  "icon": "🙈",
+                  "label": "Hiding so nobody sees her",
+                  "correct": false
+                },
+                {
+                  "icon": "😤",
+                  "label": "Saying she is better than everyone",
+                  "correct": false
+                }
+              ],
+              "explanation": "Helping others is a real strength, even when nobody claps for it."
+            }
+          }
+        },
+        {
+          "slug": "confident-not-bossy",
+          "title": "Confident, Not Bossy",
+          "summary": "Confidence believes in yourself. Bragging puts others down.",
+          "minutes": 7,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Cameron scored a goal and shouted, \"I'm the best! You're all slow!\" Jordan scored too and said, \"Great pass, Sofia!\""
+            },
+            {
+              "type": "paragraph",
+              "text": "Both boys felt proud. Jordan's pride made the team feel good. Cameron's made them feel small. Confidence lifts you up without pushing others down."
+            },
+            {
+              "type": "tip",
+              "text": "Proud is fine. Make room for others to feel proud too."
+            },
+            {
+              "type": "question",
+              "text": "How could Cameron share his happiness without putting others down?"
+            }
+          ],
+          "quiz": {
+            "type": "spot_the_mistake",
+            "title": "Confident or bragging?",
+            "prompt": "Which one is bragging?",
+            "config": {
+              "options": [
+                {
+                  "icon": "⚽",
+                  "label": "\"I worked hard and scored!\"",
+                  "correct": false
+                },
+                {
+                  "icon": "👏",
+                  "label": "\"Great pass, Sofia!\"",
+                  "correct": false
+                },
+                {
+                  "icon": "😏",
+                  "label": "\"I'm the best, you're all slow!\"",
+                  "correct": true
+                }
+              ],
+              "explanation": "Bragging puts others down. Confidence can celebrate without doing that."
+            }
+          }
+        },
+        {
+          "slug": "kind-self-talk",
+          "title": "Kind Words for You",
+          "summary": "Talk to yourself the way you'd talk to a good friend.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. When Elijah gets a math problem wrong, a little voice in his head says, \"You're so dumb.\" Ms. Grace teaches him to answer it: \"I'm still learning, and I can try again.\""
+            },
+            {
+              "type": "paragraph",
+              "text": "The words we say to ourselves matter. Kind self-talk helps us keep going."
+            },
+            {
+              "type": "tip",
+              "text": "Swap \"I can't\" for \"I can't yet.\""
+            },
+            {
+              "type": "question",
+              "text": "What kind words could you say to yourself when something is hard?"
+            }
+          ],
+          "quiz": {
+            "type": "true_false",
+            "title": "Kind self-talk",
+            "prompt": "Tap True or False for each one.",
+            "config": {
+              "statements": [
+                {
+                  "text": "\"I can't do it yet\" is kinder than \"I can't do it.\"",
+                  "answer": true,
+                  "explanation": "\"Yet\" means you are still learning."
+                },
+                {
+                  "text": "Making a mistake means you are bad at everything.",
+                  "answer": false,
+                  "explanation": "Everyone makes mistakes. That's how we learn."
+                },
+                {
+                  "text": "You can talk to yourself like a good friend would.",
+                  "answer": true,
+                  "explanation": "Be on your own team!"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "speak-up",
+      "title": "Speak Up",
+      "summary": "Introducing yourself, speaking to a group, asking for help and standing up for yourself.",
+      "lessons": [
+        {
+          "slug": "introducing-yourself-with-confidence",
+          "title": "Introducing Yourself",
+          "summary": "Stand tall, look up, smile, and say your name.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Sofia is at a new art class. She takes a breath, stands tall, looks at the girl next to her, smiles and says, \"Hi, I'm Sofia. What's your name?\""
+            },
+            {
+              "type": "paragraph",
+              "text": "A confident hello has four parts: stand tall, look at the person, smile, and say your name clearly."
+            },
+            {
+              "type": "tip",
+              "text": "Practice in a mirror first. It gets easier every time."
+            },
+            {
+              "type": "question",
+              "text": "Who could you practice your hello with this week?"
+            }
+          ],
+          "quiz": {
+            "type": "order_steps",
+            "title": "A confident hello",
+            "prompt": "Put the steps in order.",
+            "config": {
+              "steps": [
+                "Stand tall",
+                "Look at the person",
+                "Smile",
+                "Say \"Hi, I'm...\" and your name",
+                "Ask their name"
+              ],
+              "explanation": "Stand, look, smile, say your name, then ask theirs!"
+            }
+          }
+        },
+        {
+          "slug": "speaking-to-a-group",
+          "title": "Speaking to a Group",
+          "summary": "Butterflies are normal. Breathe, slow down, and look up.",
+          "minutes": 7,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Jordan has to read his story to the class. His tummy has butterflies. He takes three slow breaths, holds his paper steady, and reads slowly."
+            },
+            {
+              "type": "paragraph",
+              "text": "Almost everyone feels nervous before speaking to a group. Nervous doesn't mean you can't do it. It means it matters to you."
+            },
+            {
+              "type": "tip",
+              "text": "Breathe in for 3, out for 3. Then speak slowly."
+            },
+            {
+              "type": "question",
+              "text": "What helps you feel calm before you speak?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Ready to speak",
+            "prompt": "What should Jordan do first when he feels butterflies?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🌬️",
+                  "label": "Take three slow breaths",
+                  "correct": true
+                },
+                {
+                  "icon": "🏃",
+                  "label": "Run out of the room",
+                  "correct": false
+                },
+                {
+                  "icon": "🗣️",
+                  "label": "Talk as fast as he can",
+                  "correct": false
+                }
+              ],
+              "explanation": "Slow breaths calm your body so your voice can come out clearly."
+            }
+          }
+        },
+        {
+          "slug": "asking-for-help",
+          "title": "Asking for Help",
+          "summary": "Strong people ask for help. It's a smart thing to do.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Elijah has been stuck on the same puzzle for ages. He feels upset but doesn't want anyone to think he can't do it. Finally he says, \"Could you help me, please?\""
+            },
+            {
+              "type": "paragraph",
+              "text": "Asking for help isn't giving up. It's how we learn faster, and it lets other people be kind."
+            },
+            {
+              "type": "tip",
+              "text": "\"Could you help me with...?\" is a brave sentence."
+            },
+            {
+              "type": "question",
+              "text": "Who are three grown-ups you can ask for help?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Brave asking",
+            "prompt": "Elijah is stuck. What is the brave thing to do?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🙋",
+                  "label": "Ask, \"Could you help me, please?\"",
+                  "correct": true
+                },
+                {
+                  "icon": "😠",
+                  "label": "Throw the puzzle",
+                  "correct": false
+                },
+                {
+                  "icon": "🤐",
+                  "label": "Pretend it's done",
+                  "correct": false
+                }
+              ],
+              "explanation": "Asking for help is brave and smart."
+            }
+          }
+        },
+        {
+          "slug": "standing-up-for-yourself",
+          "title": "Standing Up for Yourself",
+          "summary": "Use a strong, calm voice and get a trusted grown-up when you need one.",
+          "minutes": 7,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. A kid at the playground keeps taking Maya's ball. Maya stands tall and says in a strong, calm voice, \"Stop. That's my turn.\" When it happens again, she tells the playground teacher."
+            },
+            {
+              "type": "paragraph",
+              "text": "Standing up for yourself means using your words, not your hands. A strong voice is calm and clear. If it keeps happening, or you ever feel unsafe, tell a trusted grown-up right away."
+            },
+            {
+              "type": "tip",
+              "text": "Stand tall. Look at them. Say \"Stop\" clearly. Walk away and tell a grown-up if you need to."
+            },
+            {
+              "type": "question",
+              "text": "Which grown-ups can you tell if someone is unkind to you?"
+            }
+          ],
+          "quiz": {
+            "type": "match",
+            "title": "Strong and calm",
+            "prompt": "What could you say or do?",
+            "config": {
+              "pairs": [
+                {
+                  "left": "🏀 Someone grabs your ball",
+                  "right": "\"Stop. That's my turn.\""
+                },
+                {
+                  "left": "😟 It keeps happening",
+                  "right": "Tell a trusted grown-up"
+                },
+                {
+                  "left": "🙅 Someone asks you to do something wrong",
+                  "right": "\"No, thank you.\""
+                }
+              ],
+              "explanation": "Calm, clear words, and a trusted grown-up when you need one."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "brave-hearts",
+      "title": "Brave Hearts",
+      "summary": "Facing fears, hearing feedback, and trying again.",
+      "lessons": [
+        {
+          "slug": "facing-fears",
+          "title": "Facing a Fear",
+          "summary": "Brave doesn't mean not scared. It means trying anyway, in small steps.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Cameron is scared of the deep end of the pool. He doesn't jump right in. First he sits on the edge. Then he holds the wall. Then he swims with his coach beside him."
+            },
+            {
+              "type": "paragraph",
+              "text": "Big fears get smaller when we take small steps, with someone we trust nearby."
+            },
+            {
+              "type": "tip",
+              "text": "Brave is being scared and taking one small step anyway."
+            },
+            {
+              "type": "question",
+              "text": "What is one small brave step you could take?"
+            }
+          ],
+          "quiz": {
+            "type": "order_steps",
+            "title": "Small brave steps",
+            "prompt": "Put Cameron's brave steps in order.",
+            "config": {
+              "steps": [
+                "Sit on the edge",
+                "Hold the wall",
+                "Swim with the coach nearby",
+                "Swim on his own"
+              ],
+              "explanation": "Small steps make big fears smaller."
+            }
+          }
+        },
+        {
+          "slug": "handling-criticism",
+          "title": "When Someone Gives You Feedback",
+          "summary": "Listen, breathe, and look for one thing to learn.",
+          "minutes": 7,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Sofia shows Ms. Grace her painting. Ms. Grace says, \"I love your colors. Next time, try leaving more space around the tree.\" Sofia's face gets hot. Then she breathes and says, \"Thank you. I'll try that.\""
+            },
+            {
+              "type": "paragraph",
+              "text": "Feedback can feel uncomfortable, but it is often a gift that helps us grow. We can listen, think about it, and choose what to try."
+            },
+            {
+              "type": "tip",
+              "text": "Listen, breathe, say thank you, pick one thing to try."
+            },
+            {
+              "type": "question",
+              "text": "How do you feel when someone gives you advice?"
+            }
+          ],
+          "quiz": {
+            "type": "spot_the_mistake",
+            "title": "Hearing feedback",
+            "prompt": "Which reaction is NOT a good one?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🙏",
+                  "label": "\"Thank you, I'll try that.\"",
+                  "correct": false
+                },
+                {
+                  "icon": "🤔",
+                  "label": "\"Can you show me how?\"",
+                  "correct": false
+                },
+                {
+                  "icon": "💢",
+                  "label": "\"You're mean, I'm never painting again!\"",
+                  "correct": true
+                }
+              ],
+              "explanation": "Feedback helps us grow. A calm thank-you keeps us learning."
+            }
+          }
+        },
+        {
+          "slug": "trying-again",
+          "title": "Try, Try Again",
+          "summary": "Mistakes help us learn. Confident people keep trying.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Jordan's paper airplane crashes three times. He looks at the wings, folds them a little differently, and tries again. On the fourth try, it flies across the room!"
+            },
+            {
+              "type": "paragraph",
+              "text": "Every mistake teaches us something. Confident people aren't people who never fail. They're people who try again."
+            },
+            {
+              "type": "tip",
+              "text": "Ask: What can I change for next time?"
+            },
+            {
+              "type": "question",
+              "text": "Tell about a time you kept trying until it worked."
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Keep trying",
+            "prompt": "Jordan's plane crashed. What's the confident thing to do?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🔧",
+                  "label": "Change the wings and try again",
+                  "correct": true
+                },
+                {
+                  "icon": "🗑️",
+                  "label": "Throw it away and quit",
+                  "correct": false
+                },
+                {
+                  "icon": "😢",
+                  "label": "Decide he is bad at planes",
+                  "correct": false
+                }
+              ],
+              "explanation": "Mistakes are clues. Change one thing and try again!"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "badge": {
+    "slug": "confidence-academy",
+    "name": "The Confidence Academy Badge",
+    "color": "#E8735A",
+    "program_name": "Confidence Academy Challenges",
+    "challenges": [
+      [
+        "Name five good things about yourself.",
+        "Write or say five things you like about yourself, then share one with your grown-up.",
+        "Which one are you proudest of?"
+      ],
+      [
+        "Practice a confident hello in the mirror.",
+        "Stand tall, look up, smile and say your name. Do it three times.",
+        "How did it feel by the third time?"
+      ],
+      [
+        "Introduce yourself to someone new.",
+        "With your grown-up nearby, give someone new a confident hello.",
+        "Who did you meet?"
+      ],
+      [
+        "Ask a question in class or at home.",
+        "When you are curious or unsure, raise your hand or ask a grown-up.",
+        "What did you ask?"
+      ],
+      [
+        "Ask for help when you are stuck.",
+        "Next time something is hard, say \"Could you help me, please?\"",
+        "What did you need help with?"
+      ],
+      [
+        "Read or tell a short story to your family.",
+        "Take three slow breaths first, then speak slowly and look up.",
+        "What story did you share?"
+      ],
+      [
+        "Say \"No, thank you\" calmly.",
+        "Practice saying no in a strong, calm voice when something doesn't feel right.",
+        "When did you practice?"
+      ],
+      [
+        "Take one small brave step.",
+        "Pick something that feels a little scary and take one small step toward it with your grown-up.",
+        "What step did you take?"
+      ],
+      [
+        "Thank someone for their feedback.",
+        "When someone gives you advice, say thank you and try one idea.",
+        "What did you try?"
+      ],
+      [
+        "Try again after a mistake.",
+        "Keep going after something doesn't work the first time. Change one thing and try again.",
+        "What did you change?"
+      ]
+    ]
+  }
+}

@@ -112,9 +112,11 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
 
   // A program building: its courses and lessons, with this child's progress.
   const { data: program } = await supabase.from("programs").select("id").eq("slug", place.program?.slug ?? "").maybeSingle();
-  const [{ data: courses }, { data: progress }] = await Promise.all([
+  const [{ data: courses }, { data: progress }, { data: badge }] = await Promise.all([
     supabase.from("courses").select("id, title, summary, lessons(id, title, summary, estimated_minutes, sort_order, is_sample)").eq("program_id", program?.id ?? "").order("sort_order"),
     supabase.rpc("child_progress", { token }),
+    // A program's own challenge badge, if it has one (Charm School's handbook has its own hall).
+    supabase.from("badges").select("slug, name, achievement_programs!inner(slug, program_id)").eq("achievement_programs.program_id", program?.id ?? "").neq("achievement_programs.slug", "charm-school-handbook").limit(1).maybeSingle(),
   ]);
   const done = new Set(((progress ?? []) as { lesson_id: string; status: string }[]).filter((p) => p.status === "completed").map((p) => p.lesson_id));
   return (
@@ -152,6 +154,16 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
           </ol>
         </section>
       ))}
+      {badge && (
+        <div className="flex flex-wrap items-center gap-4 rounded-3xl bg-midnight p-6 text-white shadow-card">
+          <span aria-hidden="true" className="text-5xl">🏅</span>
+          <div className="flex-1">
+            <p className="text-sm font-bold uppercase tracking-widest text-gold-light">Real-world challenges</p>
+            <p className="font-display text-2xl">{badge.name}</p>
+          </div>
+          <ButtonLink href={`/student/achievements#badge-${badge.slug}`} variant="gold">See the challenges</ButtonLink>
+        </div>
+      )}
     </div>
   );
 }
