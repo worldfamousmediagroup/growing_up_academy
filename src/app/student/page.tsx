@@ -37,6 +37,20 @@ export default async function StudentHomePage() {
               <Icon name="learning" size={88} />Keep learning
             </Link>
           </li>
+          {show("routines") && (
+            <li>
+              <Link href="/student/routines" className={`${big} gua-tile-yellow`}>
+                <Icon name="check" size={88} />My routines
+              </Link>
+            </li>
+          )}
+          {show("stories") && (
+            <li>
+              <Link href="/student/stories" className={`${big} gua-tile-blue`}>
+                <Icon name="storybook" size={88} />My stories
+              </Link>
+            </li>
+          )}
           {show("challenges") && (
             <li>
               <Link href="/student/achievements" className={`${big} gua-tile-blue`}>
@@ -72,6 +86,10 @@ export default async function StudentHomePage() {
         bar: dash.bar,
         welcomeWaiting,
         storybooksHref: "/student/place/storybook-library",
+        tools: [
+          ...(show("routines") ? [{ href: "/student/routines", label: "My routines", icon: "check" as const }] : []),
+          ...(show("stories") ? [{ href: "/student/stories", label: "My social stories", icon: "storybook" as const }] : []),
+        ],
       }}
     />
   );

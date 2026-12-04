@@ -11,7 +11,7 @@ export const TEXT_SIZES = ["standard", "large", "larger", "largest"] as const;
 export const SPACINGS = ["standard", "wide", "wider"] as const;
 export const LESSON_LENGTHS = ["short", "standard", "long"] as const;
 export const SUPPORT_LEVELS = ["guided", "supported", "independent"] as const;
-export const DASHBOARD_SECTIONS = ["goals", "challenges", "trophies", "calm", "settings"] as const;
+export const DASHBOARD_SECTIONS = ["goals", "routines", "stories", "challenges", "trophies", "calm", "settings"] as const;
 export const CHILD_CHANGEABLE = ["text_size", "read_aloud", "reduced_motion", "high_contrast"] as const;
 export const COMMUNICATION = ["picture", "symbol", "text", "spoken", "touch", "sign", "device"] as const;
 export const PRESETS = ["calm_quiet", "big_clear", "read_to_me", "one_step", "tap_no_timers"] as const;
@@ -228,3 +228,18 @@ export const SUPPORT_INFO: Record<SupportLevel, { name: string; description: str
   supported: { name: "Supported", description: "Some reminders and demonstrations when needed." },
   independent: { name: "Independent", description: "Fewer prompts; your child leads." },
 };
+
+/** How a challenge was done, chosen by the grown-up on approval. Every way earns the same badge. */
+export const HOW_DONE = ["independently", "visual_support", "verbal_support", "assistive_technology", "caregiver_help", "other_support"] as const;
+export type HowDone = (typeof HOW_DONE)[number];
+export const HOW_DONE_LABEL: Record<HowDone, string> = {
+  independently: "On their own",
+  visual_support: "With pictures or visual support",
+  verbal_support: "With spoken reminders",
+  assistive_technology: "With assistive technology",
+  caregiver_help: "With help from a grown-up",
+  other_support: "With other support",
+};
+export function readHowDone(values: FormDataEntryValue[]): HowDone[] {
+  return HOW_DONE.filter((h) => values.includes(h));
+}

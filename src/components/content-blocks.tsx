@@ -11,6 +11,11 @@ export function ContentBlocks({ blocks, large = false }: { blocks: ContentBlock[
             <strong>Tip: </strong>
             {b.text}
           </p>
+        ) : b.type === "picture" ? (
+          <div key={i} className="flex items-center gap-4 rounded-3xl bg-white p-4 ring-2 ring-baby">
+            <span aria-hidden="true" className="picture-card grid size-20 shrink-0 place-items-center rounded-2xl bg-baby/40 text-5xl">{b.icon}</span>
+            <p className="font-semibold">{b.text}</p>
+          </div>
         ) : (
           <p key={i} className="rounded-2xl bg-sky/10 p-4 ring-1 ring-sky/30">
             <strong>Think about it: </strong>

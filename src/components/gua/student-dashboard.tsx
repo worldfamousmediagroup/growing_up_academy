@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CrewCharacter, type CrewSlug } from "@/components/crew";
-import { Icon } from "@/components/gua/icons";
+import { Icon, type IconName } from "@/components/gua/icons";
 import { AcademySky, DiningScene } from "@/components/gua/scenery";
 import { AcademyButton, CheckRow, GlassCard, ProgressBar, ShortcutTile, TabHeader } from "@/components/gua/ui";
 import type { JourneyBar } from "@/lib/dashboard";
@@ -14,6 +14,8 @@ export type DashboardViewData = {
   /** Shown once a grown-up approves the plan, until the child has done the welcome. */
   welcomeWaiting: boolean;
   storybooksHref: string;
+  /** Every Ability tools a grown-up turned on, such as routines and social stories. */
+  tools?: { href: string; label: string; icon: IconName }[];
 };
 
 /** Which Charm Crew member hosts each program's lesson picture. */
@@ -116,6 +118,18 @@ export function StudentDashboardView({ data }: { data: DashboardViewData }) {
         </GlassCard>
       </div>
 
+      {data.tools && data.tools.length > 0 && (
+        <ul className="flex flex-wrap gap-3" aria-label="My tools">
+          {data.tools.map((t) => (
+            <li key={t.href}>
+              <Link href={t.href} className="gua-btn gua-btn-white gua-btn-sm gap-2">
+                <Icon name={t.icon} size={32} />
+                {t.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
       <nav aria-label="My places" className="grid grid-cols-2 gap-4 tab:grid-cols-4 tab:gap-5">
         <ShortcutTile href="/student/learning" icon="books" label="My Courses" tone="blue" />
         <ShortcutTile href={data.storybooksHref} icon="storybook" label="My Storybooks" tone="yellow" />

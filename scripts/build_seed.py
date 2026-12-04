@@ -58,6 +58,13 @@ programs = [
      ["Overcoming failure", "Learning from mistakes", "Realistic goals", "Perseverance", "Patience", "Positive habits"]),
     ("community-and-compassion", "Community and Compassion", "Becoming a thoughtful member of your community.", "The Kindness Garden", "#7DB462", "available", True, ["junior", "intermediate"],
      ["Volunteering", "Generosity", "Cultural awareness", "Caring for the environment", "Gratitude"]),
+    # Every Ability courses (Phase Two). Draft content; see supabase/content/<slug>.json.
+    ("my-everyday-life", "My Everyday Life", "Daily living skills, one picture step at a time.", "The Every Ability Center", "#2BA3E8", "available", True, ["junior", "intermediate"],
+     ["Washing hands", "Brushing teeth", "Getting dressed", "Morning routines", "Bedtime routines", "Visiting new places"]),
+    ("social-stars", "Social Stars", "Practical social skills, in every way of communicating.", "The Every Ability Center", "#E0A800", "available", True, ["junior", "intermediate"],
+     ["Greeting others", "Taking turns", "Personal space", "Asking permission", "Meeting someone new", "Social stories"]),
+    ("understanding-my-feelings", "Understanding My Feelings", "Naming feelings, asking for a break and handling change.", "The Every Ability Center", "#5BB872", "available", True, ["junior", "intermediate"],
+     ["Identifying emotions", "Feelings scale", "Other people's feelings", "Asking for a break", "Handling change", "Feeling overwhelmed"]),
     ("preparing-for-life", "Preparing for Life", "Careers, money and independent living for teenagers.", "The Graduation Auditorium", "#0B3A7E", "hidden", True, ["senior"],
      ["Career exploration", "Interviews", "Resumes", "Personal budgeting", "Credit and debt", "Independent living"]),
 ]
@@ -92,6 +99,7 @@ campus = [
     ("friendship-lounge", "Friendship Lounge", "Friendships and Relationships.", "friendships-and-relationships", None, 11, 58, "friends"),
     ("safety-station", "Safety Station", "Safety and Awareness.", "safety-and-awareness", None, 91, 58, "traffic"),
     ("growth-tower", "Growth Tower", "Resilience and Mindset.", "resilience-and-mindset", None, 92, 18, "mountain"),
+    ("every-ability-center", "Every Ability Center", "Different Abilities. Endless Possibilities.", None, "every_ability", 62, 52, "rainbow"),
     ("graduation-auditorium", "Graduation Auditorium", "Where graduates celebrate.", None, "graduation", 50, 40, "cap"),
 ]
 for i, (slug, name, desc, prog, feature, x, y, icon) in enumerate(campus):
@@ -457,6 +465,50 @@ for program_file in ["money-masters", "confidence-academy", "emotional-intellige
         out.append(
             "insert into public.achievements (badge_id, number, title, instructions, reflection_prompt, is_sample, status) "
             f"select id, {n}, {q(title)}, {q(instructions)}, {q(prompt)}, true, 'published' from public.badges where slug = {q(pb['slug'])};"
+        )
+
+# Every Ability (Phase Two): three courses in the second collection, with a
+# simplified version of every lesson, and the Every Ability Handbook. All DRAFT
+# text until a named reviewer signs off. The first lesson of each course is free.
+for slug in ["my-everyday-life", "social-stars", "understanding-my-feelings"]:
+    out.append(f"update public.programs set collection = 'every_ability' where slug = {q(slug)};")
+    prog = json.loads((content_dir / f"{slug}.json").read_text())
+    for ci, course in enumerate(prog["courses"]):
+        out.append(
+            "insert into public.courses (program_id, slug, title, summary, sort_order, status) "
+            f"select id, {q(course['slug'])}, {q(course['title'])}, {q(course['summary'])}, {ci}, 'published' "
+            f"from public.programs where slug = {q(prog['program'])};"
+        )
+        for li, lesson in enumerate(course["lessons"]):
+            sel = f"from public.lessons l join public.courses c on c.id = l.course_id where c.slug = {q(course['slug'])} and l.slug = {q(lesson['slug'])}"
+            out.append(
+                "insert into public.lessons (course_id, slug, title, summary, kind, body, estimated_minutes, sort_order, is_sample, status, free_preview) "
+                f"select c.id, {q(lesson['slug'])}, {q(lesson['title'])}, {q(lesson['summary'])}, {q(lesson['kind'])}, {q(json.dumps(lesson['body']))}::jsonb, "
+                f"{lesson['minutes']}, {li}, true, 'published', {str(li == 0).lower()} from public.courses c where c.slug = {q(course['slug'])};"
+            )
+            out.append(
+                "insert into public.lesson_variants (lesson_id, level, body, is_sample, status, updated_by) "
+                f"select l.id, 'simplified', {q(json.dumps(lesson['simple']))}::jsonb, true, 'published', null {sel};"
+            )
+            quiz = lesson["quiz"]
+            out.append(
+                "insert into public.activities (lesson_id, type, title, prompt, config, sort_order, status, is_sample) "
+                f"select l.id, {q(quiz['type'])}, {q(quiz['title'])}, {q(quiz['prompt'])}, {q(json.dumps(quiz['config']))}::jsonb, 1, 'published', true {sel};"
+            )
+hb = json.loads((content_dir / "every-ability-handbook.json").read_text())
+out.append(
+    "insert into public.achievement_programs (slug, name, description) "
+    f"values ({q(hb['slug'])}, {q(hb['name'])}, {q(hb['description'])});"
+)
+for bi, b in enumerate(hb["badges"]):
+    out.append(
+        "insert into public.badges (achievement_program_id, slug, name, signature_color, required_count, sort_order, status) "
+        f"select id, {q(b['slug'])}, {q(b['name'])}, {q(b['color'])}, 10, {bi + 1}, 'published' from public.achievement_programs where slug = {q(hb['slug'])};"
+    )
+    for n, (title, instructions, prompt) in enumerate(b["challenges"], start=1):
+        out.append(
+            "insert into public.achievements (badge_id, number, title, instructions, reflection_prompt, is_sample, status) "
+            f"select id, {n}, {q(title)}, {q(instructions)}, {q(prompt)}, true, 'published' from public.badges where slug = {q(b['slug'])};"
         )
 
 # My Growth Journey: question bank v1 (SAMPLE wording) and the objective map.

@@ -1,0 +1,612 @@
+{
+ "status_note": "DRAFT Every Ability content written for development. Not yet reviewed by an educator, accessibility reviewer or people with lived experience. Not approved by the owner.",
+ "program": "social-stars",
+ "courses": [
+  {
+   "slug": "hello-and-friends",
+   "title": "Hello and Friends",
+   "summary": "Greeting people, taking turns and asking first, in your own way.",
+   "lessons": [
+    {
+     "slug": "saying-hello-my-way",
+     "title": "Saying Hello My Way",
+     "summary": "There are many good ways to say hello.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Saying hello lets someone know you see them and you are friendly."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: different ways to greet someone. Every way on this page is a good way."
+      },
+      {
+       "type": "picture",
+       "icon": "👋",
+       "text": "Wave your hand."
+      },
+      {
+       "type": "picture",
+       "icon": "🗣️",
+       "text": "Say \"Hi!\" or \"Hello!\""
+      },
+      {
+       "type": "picture",
+       "icon": "🤟",
+       "text": "Sign hello."
+      },
+      {
+       "type": "picture",
+       "icon": "📱",
+       "text": "Use your talker or a picture card."
+      },
+      {
+       "type": "picture",
+       "icon": "🙂",
+       "text": "Smile, nod or give a thumbs up."
+      },
+      {
+       "type": "tip",
+       "text": "You do not have to look into someone's eyes to be friendly. You can look at their face, their shoulder or nearby. Whatever feels comfortable is okay."
+      },
+      {
+       "type": "question",
+       "text": "Which way of saying hello do you like best?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Ways to say hello."
+      },
+      {
+       "type": "picture",
+       "icon": "👋",
+       "text": "Wave."
+      },
+      {
+       "type": "picture",
+       "icon": "🗣️",
+       "text": "Say hi."
+      },
+      {
+       "type": "picture",
+       "icon": "🤟",
+       "text": "Sign."
+      },
+      {
+       "type": "picture",
+       "icon": "📱",
+       "text": "Use a card or talker."
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "Hello!",
+      "prompt": "Which are good ways to say hello? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "👋",
+         "label": "Waving",
+         "good": true
+        },
+        {
+         "icon": "🤟",
+         "label": "Signing hello",
+         "good": true
+        },
+        {
+         "icon": "📱",
+         "label": "Pressing hello on a talker",
+         "good": true
+        },
+        {
+         "icon": "🙈",
+         "label": "Pushing someone",
+         "good": false
+        }
+       ],
+       "explanation": "Waving, signing, speaking and using a device are all real ways to say hello."
+      }
+     }
+    },
+    {
+     "slug": "taking-turns",
+     "title": "Taking Turns",
+     "summary": "Your turn, my turn: sharing games and toys.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Taking turns means everyone gets a go."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: how to wait for your turn and how to give someone a turn."
+      },
+      {
+       "type": "picture",
+       "icon": "🎲",
+       "text": "Maya rolls the dice. It is her turn."
+      },
+      {
+       "type": "picture",
+       "icon": "⏳",
+       "text": "Cameron waits. Waiting can feel hard. He squeezes his hands or counts while he waits."
+      },
+      {
+       "type": "picture",
+       "icon": "🙌",
+       "text": "Now it is Cameron's turn!"
+      },
+      {
+       "type": "picture",
+       "icon": "🗣️",
+       "text": "You can say or show \"My turn?\" or \"Your turn!\""
+      },
+      {
+       "type": "tip",
+       "text": "A turn card or a picture of whose turn it is can make waiting easier."
+      },
+      {
+       "type": "question",
+       "text": "What helps you while you wait for your turn?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Taking turns."
+      },
+      {
+       "type": "picture",
+       "icon": "🎲",
+       "text": "Maya's turn."
+      },
+      {
+       "type": "picture",
+       "icon": "⏳",
+       "text": "Cameron waits."
+      },
+      {
+       "type": "picture",
+       "icon": "🙌",
+       "text": "Cameron's turn!"
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "Waiting for my turn",
+      "prompt": "What could you do while you wait for your turn? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "🔢",
+         "label": "Count quietly",
+         "good": true
+        },
+        {
+         "icon": "🤲",
+         "label": "Squeeze your hands or a fidget",
+         "good": true
+        },
+        {
+         "icon": "👀",
+         "label": "Watch the game",
+         "good": true
+        },
+        {
+         "icon": "😤",
+         "label": "Grab the dice",
+         "good": false
+        }
+       ],
+       "explanation": "There are lots of ways to wait. Pick the one that helps you."
+      }
+     }
+    },
+    {
+     "slug": "asking-first",
+     "title": "Asking First",
+     "summary": "Personal space, and asking before we touch or borrow.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Everyone has a space around their body called personal space."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: to ask first, and to accept the answer."
+      },
+      {
+       "type": "picture",
+       "icon": "🫧",
+       "text": "Imagine a bubble around you. That is your personal space."
+      },
+      {
+       "type": "picture",
+       "icon": "🙋",
+       "text": "Ask before you hug, touch or borrow: \"Can I?\""
+      },
+      {
+       "type": "picture",
+       "icon": "👍",
+       "text": "If they say yes, great!"
+      },
+      {
+       "type": "picture",
+       "icon": "✋",
+       "text": "If they say no, that is okay too. We say \"Okay\" and do something else."
+      },
+      {
+       "type": "picture",
+       "icon": "🧑‍🦽",
+       "text": "Wheelchairs, hearing aids and talkers belong to the person. We ask before touching them too."
+      },
+      {
+       "type": "tip",
+       "text": "You can say no to touch you do not want, even from people you know. Tell a trusted grown-up if someone does not listen."
+      },
+      {
+       "type": "question",
+       "text": "How can you ask before you borrow something?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Ask first."
+      },
+      {
+       "type": "picture",
+       "icon": "🫧",
+       "text": "Everyone has a space bubble."
+      },
+      {
+       "type": "picture",
+       "icon": "🙋",
+       "text": "Ask: can I?"
+      },
+      {
+       "type": "picture",
+       "icon": "✋",
+       "text": "No is okay."
+      }
+     ],
+     "quiz": {
+      "type": "choose_illustration",
+      "title": "Asking first",
+      "prompt": "You want to try Elijah's crayons. What do you do first?",
+      "config": {
+       "options": [
+        {
+         "icon": "🙋",
+         "label": "Ask: \"Can I use one?\"",
+         "correct": true
+        },
+        {
+         "icon": "✊",
+         "label": "Just take them",
+         "correct": false
+        },
+        {
+         "icon": "🙈",
+         "label": "Hide them",
+         "correct": false
+        }
+       ],
+       "explanation": "Asking first shows respect."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "social-stories",
+   "title": "Social Stories",
+   "summary": "Picture stories about new places and new people. Read them before something new happens.",
+   "lessons": [
+    {
+     "slug": "my-first-day-at-school",
+     "title": "My First Day at School",
+     "summary": "A social story about starting at a new school.",
+     "kind": "story",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT SOCIAL STORY. Soon I will start at a new school. New things can feel exciting, worrying or both. All of those feelings are okay."
+      },
+      {
+       "type": "picture",
+       "icon": "🏫",
+       "text": "My grown-up takes me to school. I might see lots of children and hear lots of noise."
+      },
+      {
+       "type": "picture",
+       "icon": "🧑‍🏫",
+       "text": "My teacher says hello. I can say hello in my own way."
+      },
+      {
+       "type": "picture",
+       "icon": "🪑",
+       "text": "I find my seat or my spot. It may have my name on it."
+      },
+      {
+       "type": "picture",
+       "icon": "📋",
+       "text": "The teacher shows the plan for the day. It helps me know what comes next."
+      },
+      {
+       "type": "picture",
+       "icon": "🎧",
+       "text": "If it gets too loud, I can ask for a quiet space or use my headphones."
+      },
+      {
+       "type": "picture",
+       "icon": "🏠",
+       "text": "At the end of the day, my grown-up picks me up. I can tell them about my day."
+      },
+      {
+       "type": "question",
+       "text": "What would you like to bring to help you on your first day?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT STORY. My new school."
+      },
+      {
+       "type": "picture",
+       "icon": "🏫",
+       "text": "I go to school."
+      },
+      {
+       "type": "picture",
+       "icon": "🧑‍🏫",
+       "text": "My teacher says hello."
+      },
+      {
+       "type": "picture",
+       "icon": "📋",
+       "text": "I see the plan for the day."
+      },
+      {
+       "type": "picture",
+       "icon": "🏠",
+       "text": "I go home."
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "Too loud",
+      "prompt": "School feels too loud. What could you do? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "🎧",
+         "label": "Use headphones",
+         "good": true
+        },
+        {
+         "icon": "🙋",
+         "label": "Ask for a quiet space",
+         "good": true
+        },
+        {
+         "icon": "🃏",
+         "label": "Show a break card",
+         "good": true
+        },
+        {
+         "icon": "🚪",
+         "label": "Leave school by yourself",
+         "good": false
+        }
+       ],
+       "explanation": "Asking for what you need is a great skill. A grown-up at school can help."
+      }
+     }
+    },
+    {
+     "slug": "meeting-someone-new",
+     "title": "Meeting Someone New",
+     "summary": "A social story about making a new friend.",
+     "kind": "story",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT SOCIAL STORY. Sometimes I meet someone new, at the park, at school or at a club."
+      },
+      {
+       "type": "picture",
+       "icon": "👋",
+       "text": "I can say hello in my way: with words, a wave, a sign or my talker."
+      },
+      {
+       "type": "picture",
+       "icon": "📛",
+       "text": "I can tell them my name. I can ask their name."
+      },
+      {
+       "type": "picture",
+       "icon": "⚽",
+       "text": "I can ask, \"Do you want to play?\" or show them a game."
+      },
+      {
+       "type": "picture",
+       "icon": "🙂",
+       "text": "They might say yes. We play together!"
+      },
+      {
+       "type": "picture",
+       "icon": "🙃",
+       "text": "They might say no or not right now. That is okay. I can try again another day or play with someone else."
+      },
+      {
+       "type": "question",
+       "text": "What is a game you could ask someone new to play?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT STORY. A new friend."
+      },
+      {
+       "type": "picture",
+       "icon": "👋",
+       "text": "I say hello."
+      },
+      {
+       "type": "picture",
+       "icon": "📛",
+       "text": "I share my name."
+      },
+      {
+       "type": "picture",
+       "icon": "⚽",
+       "text": "I ask: play?"
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "Want to play?",
+      "prompt": "How could you ask someone to play? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "🗣️",
+         "label": "Say \"Want to play?\"",
+         "good": true
+        },
+        {
+         "icon": "⚽",
+         "label": "Hold out the ball",
+         "good": true
+        },
+        {
+         "icon": "📱",
+         "label": "Show it on your talker or card",
+         "good": true
+        },
+        {
+         "icon": "😠",
+         "label": "Shout at them",
+         "good": false
+        }
+       ],
+       "explanation": "There are lots of friendly ways to ask."
+      }
+     }
+    },
+    {
+     "slug": "going-to-a-birthday-party",
+     "title": "Going to a Birthday Party",
+     "summary": "A social story about parties, noise and fun.",
+     "kind": "story",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT SOCIAL STORY. I am invited to a birthday party!"
+      },
+      {
+       "type": "picture",
+       "icon": "🎁",
+       "text": "I can bring a card or a present for the birthday child."
+      },
+      {
+       "type": "picture",
+       "icon": "🎈",
+       "text": "There may be balloons, music and lots of people. It might be loud."
+      },
+      {
+       "type": "picture",
+       "icon": "🎂",
+       "text": "People may sing Happy Birthday. I can sing, clap, or just watch."
+      },
+      {
+       "type": "picture",
+       "icon": "🍰",
+       "text": "There may be cake. I can say \"No, thank you\" if I do not want some."
+      },
+      {
+       "type": "picture",
+       "icon": "🌿",
+       "text": "If I need a break, I can tell my grown-up and go somewhere quieter."
+      },
+      {
+       "type": "picture",
+       "icon": "👋",
+       "text": "When it is time to go, I can say thank you and goodbye."
+      },
+      {
+       "type": "question",
+       "text": "What part of a birthday party do you like?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT STORY. A party."
+      },
+      {
+       "type": "picture",
+       "icon": "🎈",
+       "text": "It might be loud."
+      },
+      {
+       "type": "picture",
+       "icon": "🎂",
+       "text": "People sing."
+      },
+      {
+       "type": "picture",
+       "icon": "🌿",
+       "text": "I can take a break."
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "At the party",
+      "prompt": "The singing is very loud. What could you do? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "👐",
+         "label": "Cover your ears",
+         "good": true
+        },
+        {
+         "icon": "🌿",
+         "label": "Ask for a break somewhere quiet",
+         "good": true
+        },
+        {
+         "icon": "👏",
+         "label": "Clap instead of singing",
+         "good": true
+        },
+        {
+         "icon": "💥",
+         "label": "Pop the balloons",
+         "good": false
+        }
+       ],
+       "explanation": "Your comfort matters. Any of these is a good choice."
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -112,6 +112,8 @@ export async function saveLesson(_prev: LessonState, form: FormData): Promise<Le
     summary: String(form.get("summary") ?? "").slice(0, 300),
     estimated_minutes: Math.min(60, Math.max(1, Number(form.get("estimated_minutes")) || current.estimated_minutes)),
     is_sample: form.get("is_sample") === "on",
+    free_preview: form.get("free_preview") === "on",
+    kind: form.get("kind") === "story" ? "story" : current.kind === "story" ? "reading" : current.kind,
     body: body.data,
     status,
     publish_at: status === "scheduled" ? new Date(publishAt).toISOString() : null,

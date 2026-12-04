@@ -54,6 +54,8 @@ function QuizBody({ quiz, onResult }: { quiz: Quiz; onResult: (ok: boolean) => v
       return <TrueFalse statements={quiz.config.statements} onResult={onResult} />;
     case "order_steps":
       return <OrderSteps id={quiz.id} steps={quiz.config.steps} explanation={quiz.config.explanation} onResult={onResult} />;
+    case "scenario":
+      return <PickAny options={quiz.config.options} explanation={quiz.config.explanation} onResult={onResult} />;
     case "match":
       return <Match id={quiz.id} pairs={quiz.config.pairs} explanation={quiz.config.explanation} onResult={onResult} />;
     case "table_setting":
@@ -80,6 +82,36 @@ function PickOne({ options, explanation, onResult }: { options: { icon: string; 
         ))}
       </div>
       {picked !== null && <Feedback ok={options[picked].correct} text={explanation} />}
+    </div>
+  );
+}
+
+/** Several answers are good. Any good one counts; the child can try them all. */
+function PickAny({ options, explanation, onResult }: { options: { icon: string; label: string; good: boolean }[]; explanation: string; onResult: (ok: boolean) => void }) {
+  const [picked, setPicked] = useState<Set<number>>(new Set());
+  const last = [...picked].at(-1);
+  return (
+    <div className="space-y-3">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {options.map((o, i) => (
+          <button
+            key={i}
+            type="button"
+            aria-pressed={picked.has(i)}
+            onClick={() => { setPicked((s) => new Set([...[...s].filter((x) => x !== i), i])); onResult(o.good); }}
+            className={`flex min-h-28 flex-col items-center justify-center gap-2 rounded-3xl p-4 text-center font-bold ring-4 ${picked.has(i) ? (o.good ? "bg-leaf/20 ring-leaf" : "bg-sun/20 ring-sun") : "bg-ivory ring-transparent hover:ring-royal/30"}`}
+          >
+            <span aria-hidden="true" className="text-5xl">{o.icon}</span>
+            {o.label}
+            {picked.has(i) && <span className="text-sm">{o.good ? "A good choice" : "Not this one"}</span>}
+          </button>
+        ))}
+      </div>
+      {last !== undefined && (
+        <p role="status" className={`rounded-2xl p-4 text-lg font-bold ${options[last].good ? "bg-leaf/20 text-green-900" : "bg-sun/20 text-ink"}`}>
+          {options[last].good ? `Yes! ${explanation} You can try the others too.` : "That one might not help. Try another!"}
+        </p>
+      )}
     </div>
   );
 }

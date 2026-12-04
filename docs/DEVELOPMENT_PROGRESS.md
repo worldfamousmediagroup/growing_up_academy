@@ -2,6 +2,19 @@
 
 Updated 2026-12-04. "Done" means implemented **and** covered by a passing test. "Built, not yet tested" means the code exists and builds but has no automated test yet. Nothing is deployed.
 
+## Every Ability, Phase Two: first three courses (2026-12-04)
+
+| Area | Status | Notes |
+| --- | --- | --- |
+| My Everyday Life, Social Stars, Understanding My Feelings (18 DRAFT lessons with simplified versions and quizzes) | Done | Unit tests validate every lesson, variant and quiz; E2E opens a lesson |
+| Free first lesson per course, rest Premium | Done | Database and E2E tested |
+| Social stories, story library, parent picks | Done | Database and E2E tested |
+| Routine builder, templates, First–Then, printable schedule | Done | E2E tested (build, reorder, save, print) |
+| Child routine ticks per day | Done | Database and E2E tested |
+| Every Ability Handbook, first 30 DRAFT challenges | Done | Database and unit tested |
+| How-it-was-done on approvals | Built | Database check tested; approval form not yet E2E tested |
+| Reviewer sign-off of the draft content | Not started | Needs named reviewers |
+
 ## Every Ability, Phase One: inclusive foundation (2026-12-04)
 
 | Area | Status | Notes |

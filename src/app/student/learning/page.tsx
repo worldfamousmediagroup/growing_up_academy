@@ -6,9 +6,9 @@ import { getCampus, type PlaceState } from "@/lib/student";
 
 export const metadata = { title: "My Learning" };
 
-const ICONS: Record<string, string> = { hall: "🏛️", school: "🎓", dining: "🍽️", library: "📚", trophy: "🏅", star: "⭐", coin: "🪙", spark: "✨", heart: "💛", leaf: "🌿", garden: "🌻", shield: "🛡️", rocket: "🚀", flag: "🚩", cap: "🎓", building: "🏫", tools: "🛠️", apple: "🍎", friends: "🤝", traffic: "🚦", mountain: "⛰️" };
+const ICONS: Record<string, string> = { hall: "🏛️", school: "🎓", dining: "🍽️", library: "📚", trophy: "🏅", star: "⭐", coin: "🪙", spark: "✨", heart: "💛", leaf: "🌿", garden: "🌻", shield: "🛡️", rocket: "🚀", flag: "🚩", cap: "🎓", rainbow: "🌈", building: "🏫", tools: "🛠️", apple: "🍎", friends: "🤝", traffic: "🚦", mountain: "⛰️" };
 // Roof colors for places that are not programs.
-const FEATURE_COLOR: Record<string, string> = { welcome: "#1F8FE5", library: "#3FA9F5", achievements: "#FF7A59", trophies: "#FFC83D", graduation: "#1F2A4D" };
+const FEATURE_COLOR: Record<string, string> = { welcome: "#1F8FE5", library: "#3FA9F5", achievements: "#FF7A59", trophies: "#FFC83D", graduation: "#1F2A4D", every_ability: "#36B0F5" };
 
 const STATE_TEXT: Record<PlaceState, string> = { open: "Open!", coming_later: "Being built", locked: "Ask your grown-up" };
 
