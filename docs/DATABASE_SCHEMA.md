@@ -1,0 +1,70 @@
+# Database schema
+
+Postgres on Supabase. Every table in `public` has row-level security enabled. Migrations are in `supabase/migrations/`, applied in order.
+
+## Security helpers (security definer, fixed `search_path`)
+
+| Function | Returns true when |
+| --- | --- |
+| `is_household_member(h)` | the signed-in user belongs to household `h` |
+| `is_household_owner(h)` | the user is the household's owner |
+| `has_active_consent(h)` | the household has an unrevoked consent record |
+| `has_staff_role(roles[])` | the user holds one of the roles (or owner) **and** the session is `aal2` |
+| `is_staff()` | the user holds any staff role **and** the session is `aal2` |
+| `my_staff_roles()` | the user's roles (used to send staff to two-step sign-in) |
+| `is_live(status, publish_at)` | content is published, or scheduled and its time has passed |
+| `household_plan(h)` / `household_has_entitlement(h, e)` | the plan in force and what it unlocks |
+| `resolve_qr(code)` | the destination of a QR code, counting the scan anonymously |
+| `log_audit(...)` | writes an audit entry (the only way to write the audit log) |
+
+## Accounts and consent (`…000100`)
+
+- `staff_roles(user_id, role)` with roles owner, content_editor, content_reviewer, support.
+- `adult_profiles(user_id, display_name)`.
+- `households(id, name, created_by, stripe_customer_id)` and `household_members(household_id, user_id, role)`.
+- `consent_records(household_id, given_by, notice_version, method, signer_name, granted_at, revoked_at)`. Only `revoked_at` can be updated; consent text is never edited.
+- `divisions(slug, name, tagline, min_age, max_age, theme, is_launched)`.
+- `child_profiles(household_id, nickname, birth_year, division_id, avatar, interests, picture_pin_hash)`. Nicknames must match `^[A-Za-z][A-Za-z0-9 ]{1,19}$`. **Inserting a child requires active consent**, enforced by policy.
+
+## Catalog and content (`…000200`)
+
+- `programs` (release_state available, coming_later or hidden; requires_premium), `program_divisions`.
+- `courses`, `modules`, `lessons` (body is an ordered JSON array of blocks: paragraph, tip, question; `is_sample`), `learning_paths`, `path_steps`.
+- `storybooks`, `storybook_pages` (layered page content), `activities`.
+- `characters`, `character_versions` (appearance approval: proposed, approved, retired).
+- `media_assets`, `campus_locations` (map position, feature, program).
+- `content_versions(entity_type, entity_id, version, snapshot)`: every lesson save stores the previous state for rollback.
+- `lesson_progress(child_id, lesson_id, household_id, status)`, with a trigger that keeps the household consistent.
+- Content workflow status on content tables: draft, in_review, scheduled, published, archived. The public sees only live content.
+
+## Achievements (`…000300`, `…000500`, `…000700`)
+
+- `achievement_programs`, `badges` (required_count), `achievements` (number, objective, instructions, materials, verification requirements, estimated minutes, recurring and multi-day fields), `levels` (Bronze 30, Silver 60, Gold 100).
+- `achievement_adaptations`: a parent's adapted instructions for one child.
+- `achievement_submissions(status)`: not_started, in_progress, ready_for_review, more_practice, approved, completed. A trigger requires the reviewer of an approval to be an adult in the same household; every status change is written to `submission_events`.
+- `achievement_checkins` for multi-day challenges.
+- `badge_awards`, `level_awards`, `certificates`: written only by the `award_on_approval` trigger, never by clients.
+
+## Commerce and operations (`…000400`, `…000500`)
+
+- `plans`, `plan_prices`, `plan_entitlements`; `subscriptions` (written only by the server from Stripe webhooks); `stripe_events` (idempotency, no client access).
+- `check_child_limit` trigger: the plan's `max_children` is enforced in the database.
+- `qr_links` (permanent codes, editable destination, anonymous scan count).
+- `organizations`, `org_members`, `classrooms` (institutions, behind the `institutions` flag).
+- `feature_flags`, `audit_log` (append-only), `notification_preferences`, `notifications`, `support_tickets`, `data_requests`.
+- `content_translations`, `parent_resources`, `family_events`, `brand_assets`, `media_jobs` (production queue with costs and license notes), `newsletter_signups` (adults only).
+
+## Policy summary
+
+| Data | Who can read | Who can write |
+| --- | --- | --- |
+| Household, children, progress, submissions, awards | adults in the household; support staff can read some for help | adults in the household (awards: database only) |
+| Consent | household adults, support | household adults insert; owner revokes |
+| Published catalog | everyone | content staff with two-step sign-in |
+| Drafts and versions | content staff | content staff |
+| Plans, flags | everyone (active ones) | owner |
+| Subscriptions | household adults, support | server only |
+| Audit log | owner | `log_audit()` only |
+| Support tickets | support staff | anyone can create an open ticket |
+
+Tested in `supabase/tests/database/` (see TESTING_GUIDE).

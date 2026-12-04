@@ -1,0 +1,42 @@
+# Testing guide
+
+A feature counts as done only when it is implemented and covered by a passing test.
+
+## Suites
+
+| Suite | Command | What it covers | Count |
+| --- | --- | --- | --- |
+| Lint and types | `npm run lint && npm run typecheck` | ESLint (Next.js rules), TypeScript strict | |
+| Unit | `npm test` | nickname rules, divisions and birth years, child-mode cookie signing and expiry, adult-only routes, lesson editor format, content workflow, avatars, Stripe key modes, live-billing guard | 47 tests (incl. billing) |
+| Billing integration | `npm test` (needs local Supabase) | Stripe webhook events applied once, duplicates ignored, cancel returns to free plan, failed events can retry | in the 47 |
+| Database | `npm run test:db` | family isolation, consent before children, plan child limit, cross-household reviews refused, staff need two-step sign-in, audit log hidden, badge awards | 35 assertions |
+| End-to-end | `npm run test:e2e` | sign-up, consent, add child (validation), child mode, lesson completion, blocked parent and billing routes, password exit, free-plan child limit, signed-out redirects, staff two-step sign-in, editor cannot publish or change live lessons, lesson versioning, owner-only pages, parents kept out of admin | 5 tests |
+
+End-to-end tests run at **iPad (gen 7) landscape** size, the primary device for children.
+
+## Running locally
+
+```bash
+npx supabase start
+npx supabase db reset           # fresh schema and seed
+npm test
+npm run test:db
+npm run build
+npm run test:e2e                # starts `next start` on port 3000
+```
+
+If Playwright's own browser is not installed, either run `npx playwright install chromium` or point it at an existing Chromium with `PLAYWRIGHT_CHROMIUM_PATH=/path/to/chromium`.
+
+Note: after changing `supabase/config.jsonc` (for example the MFA settings) run `npx supabase stop && npx supabase start`, because Auth settings are applied when its container starts.
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on every pull request: install, lint, typecheck, start Supabase, database tests, write a local-only `.env.local`, unit tests, build, end-to-end tests. It uses only local services; no secrets are needed.
+
+## Still to test (planned)
+
+- Accessibility audit (axe and manual screen reader passes on iPad and desktop).
+- Performance budgets on a low-end tablet.
+- Phone and laptop end-to-end projects.
+- Live Stripe test-mode checkout with a test webhook (needs a Stripe test account; see DEPLOYMENT_GUIDE).
+- Family usability testing before launch.
