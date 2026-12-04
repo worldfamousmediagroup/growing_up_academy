@@ -28,6 +28,7 @@ Nothing launches until every item is checked and the owner approves. Items marke
 - [ ] Healthy Habits sample lessons, picture games and challenge wording approved or removed (marked available in the local seed for review)
 - [ ] Friendships and Relationships sample lessons, picture games and challenge wording approved or removed (marked available in the local seed for review), with the body-safety lesson reviewed by a qualified child-safety professional
 - [ ] Safety and Awareness sample lessons, picture games and challenge wording approved or removed (marked available in the local seed for review), with the stranger-safety, secrets and emergency advice reviewed by a qualified child-safety professional
+- [ ] Resilience and Mindset sample lessons, picture games and challenge wording approved or removed (marked available in the local seed for review)
 - [ ] Money Masters sample lessons, quizzes, simulator and challenge wording approved or removed
 - [ ] No testimonials, reviews, counts or outcome claims anywhere
 

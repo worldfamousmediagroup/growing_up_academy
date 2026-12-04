@@ -1,0 +1,45 @@
+import { expect, test } from "@playwright/test";
+import { familyWithChild, serviceClient } from "./helpers";
+
+const nick = (prefix: string) => `${prefix}${Date.now().toString().slice(-5)}`.replace(/\d/g, (d) => "abcdefghij"[Number(d)]);
+
+/** Resilience and Mindset (sample): a premium child plays a patience game and finds the program's challenges. */
+test("a premium child learns to keep going", async ({ page }) => {
+  const nickname = nick("Grit");
+  await familyWithChild(page, nickname);
+  const db = serviceClient();
+  const { data: child } = await db.from("child_profiles").select("household_id").eq("nickname", nickname).single();
+  const { data: plan } = await db.from("plans").select("id").eq("slug", "premium").single();
+  expect((await db.from("subscriptions").insert({ household_id: child!.household_id, plan_id: plan!.id, status: "active" })).error).toBeNull();
+
+  await page.goto("/parent");
+  await page.getByRole("button", { name: `Open the academy for ${nickname}` }).click();
+  await expect(page).toHaveURL(/\/student$/);
+  await page.goto("/student/place/growth-tower");
+  await expect(page.getByRole("heading", { name: "Growth Tower" })).toBeVisible();
+  for (const course of ["Growing My Brain", "Keep Going", "Goals and Good Habits"]) await expect(page.getByRole("heading", { name: course })).toBeVisible();
+
+  await page.getByRole("link", { name: /Waiting Patiently/ }).click();
+  await expect(page.getByText(/^SAMPLE LESSON\./)).toBeVisible();
+  await page.getByRole("button", { name: /Taking deep breaths while waiting/ }).click();
+  await expect(page.getByText("Not quite. Have another try!")).toBeVisible();
+  await page.getByRole("button", { name: /Shouting/ }).click();
+  await expect(page.getByText("1 of 1 games finished")).toBeVisible();
+  await page.getByRole("link", { name: "← Back" }).click();
+
+  await expect(page.getByText("The Bounce Back Badge")).toBeVisible();
+  await page.getByRole("link", { name: "See the challenges" }).click();
+  await expect(page.getByRole("heading", { name: "The Bounce Back Badge" })).toBeVisible();
+  await expect(page.locator("#badge-resilience-and-mindset").getByText("Find your yet.")).toBeVisible();
+});
+
+test("a free family's child sees the Growth Tower closed", async ({ page }) => {
+  const nickname = nick("Hope");
+  await familyWithChild(page, nickname);
+  await page.getByRole("button", { name: `Open the academy for ${nickname}` }).click();
+  await expect(page).toHaveURL(/\/student$/);
+  await page.goto("/student/place/growth-tower");
+  await expect(page.getByText("This building is closed for now. Ask your grown-up about it.")).toBeVisible();
+  await page.goto("/student/achievements");
+  await expect(page.getByRole("heading", { name: "The Bounce Back Badge" })).toHaveCount(0);
+});

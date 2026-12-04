@@ -1,0 +1,541 @@
+{
+  "status_note": "SAMPLE lesson, quiz and challenge text written for development. Not approved by the owner.",
+  "program": "resilience-and-mindset",
+  "courses": [
+    {
+      "slug": "growing-my-brain",
+      "title": "Growing My Brain",
+      "summary": "The power of yet, learning from mistakes, and bouncing back.",
+      "lessons": [
+        {
+          "slug": "the-power-of-yet",
+          "title": "The Power of Yet",
+          "summary": "\"I can't do it\" becomes \"I can't do it yet.\"",
+          "minutes": 5,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Elijah tries to tie his shoes and the loops keep falling apart. \"I can't do it!\" he says. Ms. Grace smiles. \"You can't do it yet.\""
+            },
+            {
+              "type": "paragraph",
+              "text": "Your brain grows stronger every time you practise something hard, a bit like a muscle. Adding the word \"yet\" reminds you that you are still learning."
+            },
+            {
+              "type": "tip",
+              "text": "Not yet is not never."
+            },
+            {
+              "type": "question",
+              "text": "What is something you can't do yet?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Growing words",
+            "prompt": "Which words help you keep trying?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🌱",
+                  "label": "I can't do it yet",
+                  "correct": true
+                },
+                {
+                  "icon": "🚫",
+                  "label": "I'm just bad at this",
+                  "correct": false
+                },
+                {
+                  "icon": "🙈",
+                  "label": "I give up",
+                  "correct": false
+                }
+              ],
+              "explanation": "Adding \"yet\" helps you keep going."
+            }
+          }
+        },
+        {
+          "slug": "mistakes-help-us-learn",
+          "title": "Mistakes Help Us Learn",
+          "summary": "Every mistake shows you something new to try.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Maya spells \"because\" wrong on her practice sheet. Instead of crumpling it up, she looks at what went wrong and tries again."
+            },
+            {
+              "type": "paragraph",
+              "text": "Everybody makes mistakes, even grown-ups and famous inventors. A mistake is a clue: it shows you what to try differently next time."
+            },
+            {
+              "type": "tip",
+              "text": "Oops means I'm learning."
+            },
+            {
+              "type": "question",
+              "text": "What did you learn from a mistake this week?"
+            }
+          ],
+          "quiz": {
+            "type": "order_steps",
+            "title": "Fixing a mistake",
+            "prompt": "Put the steps in order.",
+            "config": {
+              "steps": [
+                "Notice the mistake",
+                "Take a calm breath",
+                "Think about what went wrong",
+                "Try a new way"
+              ],
+              "explanation": "Notice, breathe, think, try again."
+            }
+          }
+        },
+        {
+          "slug": "bouncing-back",
+          "title": "Bouncing Back",
+          "summary": "When things go wrong, you can get back up.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Jordan's team loses the soccer game. He feels sad on the way home. The next day he says, \"We'll practise our passing and try again.\""
+            },
+            {
+              "type": "paragraph",
+              "text": "Being resilient means bouncing back like a ball. It's OK to feel sad or mad first. Then you rest, talk to someone you trust, and try again."
+            },
+            {
+              "type": "tip",
+              "text": "Feel it, then bounce back."
+            },
+            {
+              "type": "question",
+              "text": "Who helps you bounce back when things go wrong?"
+            }
+          ],
+          "quiz": {
+            "type": "true_false",
+            "title": "Bouncing back",
+            "prompt": "Tap True or False for each one.",
+            "config": {
+              "statements": [
+                {
+                  "text": "It's OK to feel sad when something goes wrong.",
+                  "answer": true,
+                  "explanation": "All feelings are OK. Then you bounce back."
+                },
+                {
+                  "text": "Resilient people never feel upset.",
+                  "answer": false,
+                  "explanation": "They feel upset too, and then they keep going."
+                },
+                {
+                  "text": "Talking to someone you trust can help you bounce back.",
+                  "answer": true,
+                  "explanation": "You don't have to do it alone."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "keep-going",
+      "title": "Keep Going",
+      "summary": "Perseverance, patience, and asking for help.",
+      "lessons": [
+        {
+          "slug": "never-give-up",
+          "title": "Keep Trying",
+          "summary": "Hard things get easier when you keep practising.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Sofia wants to ride her bike without training wheels. She wobbles and stops many times. Every day she tries a little longer, and one day she rides all the way down the path."
+            },
+            {
+              "type": "paragraph",
+              "text": "Perseverance means keeping going even when something is hard. Small tries every day add up to big results."
+            },
+            {
+              "type": "tip",
+              "text": "Little tries, big results."
+            },
+            {
+              "type": "question",
+              "text": "What is something you kept trying until you could do it?"
+            }
+          ],
+          "quiz": {
+            "type": "order_steps",
+            "title": "Learning to ride",
+            "prompt": "Put Sofia's story in order.",
+            "config": {
+              "steps": [
+                "Sofia wobbles and stops",
+                "She practises a little every day",
+                "She rides a bit further each time",
+                "She rides all the way down the path"
+              ],
+              "explanation": "Practising every day helped Sofia succeed."
+            }
+          }
+        },
+        {
+          "slug": "waiting-patiently",
+          "title": "Waiting Patiently",
+          "summary": "Good things often take time.",
+          "minutes": 5,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Cameron plants a sunflower seed. Every morning he checks, but nothing happens. After two weeks, a tiny green sprout pops up."
+            },
+            {
+              "type": "paragraph",
+              "text": "Patience means waiting calmly. While you wait, you can take deep breaths, find something else to do, or count slowly."
+            },
+            {
+              "type": "tip",
+              "text": "Breathe, wait, find something to do."
+            },
+            {
+              "type": "question",
+              "text": "What is hard for you to wait for?"
+            }
+          ],
+          "quiz": {
+            "type": "spot_the_mistake",
+            "title": "Patient or not?",
+            "prompt": "Which one is NOT patient?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🧘",
+                  "label": "Taking deep breaths while waiting",
+                  "correct": false
+                },
+                {
+                  "icon": "🎨",
+                  "label": "Drawing while you wait your turn",
+                  "correct": false
+                },
+                {
+                  "icon": "😤",
+                  "label": "Shouting \"Hurry up!\" over and over",
+                  "correct": true
+                }
+              ],
+              "explanation": "Shouting doesn't make waiting faster. Breathing and keeping busy help."
+            }
+          }
+        },
+        {
+          "slug": "stuck-ask-for-help",
+          "title": "Asking for Help Is Strong",
+          "summary": "Smart learners ask for help when they're stuck.",
+          "minutes": 5,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Maya is stuck on a puzzle for a long time. She asks her big brother, and he shows her how to start with the corners."
+            },
+            {
+              "type": "paragraph",
+              "text": "Asking for help doesn't mean you've given up. It means you're a smart learner. Try first, then ask a grown-up, a teacher or a friend."
+            },
+            {
+              "type": "tip",
+              "text": "Try first, then ask."
+            },
+            {
+              "type": "question",
+              "text": "Who could you ask for help when you're stuck?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Stuck!",
+            "prompt": "What could you do when you're stuck on homework?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🙋",
+                  "label": "Try again, then ask a grown-up for help",
+                  "correct": true
+                },
+                {
+                  "icon": "🗑️",
+                  "label": "Throw it away",
+                  "correct": false
+                },
+                {
+                  "icon": "😴",
+                  "label": "Pretend it's finished",
+                  "correct": false
+                }
+              ],
+              "explanation": "Trying, then asking for help, is what strong learners do."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "goals-and-habits",
+      "title": "Goals and Good Habits",
+      "summary": "Setting goals, small steps, positive thinking, and being proud of yourself.",
+      "lessons": [
+        {
+          "slug": "setting-a-goal",
+          "title": "Setting a Goal",
+          "summary": "A goal is something you want to do, broken into small steps.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Jordan wants to read a whole chapter book. That's his goal. He plans to read five pages every night before bed."
+            },
+            {
+              "type": "paragraph",
+              "text": "A good goal is something you really can do. Break it into small steps, and check off each one. Ask a grown-up to help you plan if it feels big."
+            },
+            {
+              "type": "tip",
+              "text": "Big goal, small steps."
+            },
+            {
+              "type": "question",
+              "text": "What is a goal you'd like to reach?"
+            }
+          ],
+          "quiz": {
+            "type": "order_steps",
+            "title": "Reaching a goal",
+            "prompt": "Put the steps in order.",
+            "config": {
+              "steps": [
+                "Pick a goal you can really do",
+                "Break it into small steps",
+                "Do one step at a time",
+                "Celebrate when you reach it"
+              ],
+              "explanation": "Pick, plan, do, celebrate."
+            }
+          }
+        },
+        {
+          "slug": "positive-self-talk",
+          "title": "Kind Words to Myself",
+          "summary": "Talk to yourself the way a good friend would.",
+          "minutes": 5,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Elijah is about to try a hard math problem. Instead of thinking \"I'm not smart,\" he whispers, \"I can figure this out, one step at a time.\""
+            },
+            {
+              "type": "paragraph",
+              "text": "The words you say to yourself matter. Kind, helpful words give you courage to keep going."
+            },
+            {
+              "type": "tip",
+              "text": "Be your own best coach."
+            },
+            {
+              "type": "question",
+              "text": "What kind words can you say to yourself?"
+            }
+          ],
+          "quiz": {
+            "type": "match",
+            "title": "Coach words",
+            "prompt": "Match each unkind thought to a kind coach thought.",
+            "config": {
+              "pairs": [
+                {
+                  "left": "😞 I'm bad at this",
+                  "right": "I'm still learning"
+                },
+                {
+                  "left": "😣 This is too hard",
+                  "right": "I'll try one small step"
+                },
+                {
+                  "left": "😟 I made a mistake",
+                  "right": "Mistakes help me learn"
+                },
+                {
+                  "left": "😔 I'll never get it",
+                  "right": "I can't do it yet"
+                }
+              ],
+              "explanation": "Coach words help you keep going."
+            }
+          }
+        },
+        {
+          "slug": "good-habits",
+          "title": "Building Good Habits",
+          "summary": "Little things you do every day make you stronger.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Sofia practises piano for ten minutes every day after snack. After a while, she doesn't even need a reminder."
+            },
+            {
+              "type": "paragraph",
+              "text": "A habit is something you do so often it becomes easy. Doing a little bit at the same time every day helps a habit grow. A grown-up can help you make a habit chart."
+            },
+            {
+              "type": "tip",
+              "text": "Same time, every day."
+            },
+            {
+              "type": "question",
+              "text": "What good habit would you like to build?"
+            }
+          ],
+          "quiz": {
+            "type": "true_false",
+            "title": "Habits",
+            "prompt": "Tap True or False for each one.",
+            "config": {
+              "statements": [
+                {
+                  "text": "Doing something a little every day can make it a habit.",
+                  "answer": true,
+                  "explanation": "Practice makes habits."
+                },
+                {
+                  "text": "You need to do a habit for hours each day.",
+                  "answer": false,
+                  "explanation": "A few minutes each day is enough to start."
+                },
+                {
+                  "text": "A chart can help you remember your habit.",
+                  "answer": true,
+                  "explanation": "Checking off a chart feels great."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "proud-of-my-effort",
+          "title": "Proud of My Effort",
+          "summary": "Being proud of how hard you tried, not just how it turned out.",
+          "minutes": 5,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Cameron's painting doesn't look exactly how he imagined. But he worked hard on it for a long time, and he feels proud of his effort."
+            },
+            {
+              "type": "paragraph",
+              "text": "Effort is the work you put in. You can be proud of trying hard, practising and not giving up, even when the result isn't perfect."
+            },
+            {
+              "type": "tip",
+              "text": "I'm proud of how hard I tried."
+            },
+            {
+              "type": "question",
+              "text": "What are you proud of trying hard at?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Effort words",
+            "prompt": "Which one is about effort?",
+            "config": {
+              "options": [
+                {
+                  "icon": "💪",
+                  "label": "\"I practised every day!\"",
+                  "correct": true
+                },
+                {
+                  "icon": "🏆",
+                  "label": "\"I'm the best ever!\"",
+                  "correct": false
+                },
+                {
+                  "icon": "🎲",
+                  "label": "\"I just got lucky.\"",
+                  "correct": false
+                }
+              ],
+              "explanation": "Effort is the practice and hard work you put in."
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "badge": {
+    "slug": "resilience-and-mindset",
+    "name": "The Bounce Back Badge",
+    "color": "#D9A441",
+    "program_name": "Resilience and Mindset Challenges",
+    "challenges": [
+      [
+        "Find your yet.",
+        "Write or draw something you can't do yet, and stick it somewhere you'll see it.",
+        "What is your yet?"
+      ],
+      [
+        "Practise something hard.",
+        "Pick something that's hard for you and practise it for 10 minutes a day for a week.",
+        "What changed after a week?"
+      ],
+      [
+        "Learn from a mistake.",
+        "Next time you make a mistake, tell your grown-up what you learned from it.",
+        "What did the mistake teach you?"
+      ],
+      [
+        "Set a goal with small steps.",
+        "With your grown-up, pick a goal and write three small steps to get there.",
+        "What are your three steps?"
+      ],
+      [
+        "Wait patiently.",
+        "Plant a seed or wait for something special without complaining. Find something fun to do while you wait.",
+        "What helped you wait?"
+      ],
+      [
+        "Ask for help.",
+        "When you get stuck on something, try first, then ask a grown-up or friend for help.",
+        "Who helped you, and how?"
+      ],
+      [
+        "Use coach words.",
+        "For one day, catch an unkind thought and change it to a kind coach thought.",
+        "What coach words did you use?"
+      ],
+      [
+        "Build a habit chart.",
+        "Make a chart with your grown-up and check off one good habit every day for a week.",
+        "How many days did you check off?"
+      ],
+      [
+        "Bounce back.",
+        "After something disappointing, take a break, talk about it, then try again.",
+        "How did you bounce back?"
+      ],
+      [
+        "Celebrate effort.",
+        "Tell someone in your family that you're proud of how hard they tried at something.",
+        "What did they try hard at?"
+      ]
+    ]
+  }
+}
