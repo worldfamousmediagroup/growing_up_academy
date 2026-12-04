@@ -5,7 +5,7 @@ import { getCampus, type PlaceState } from "@/lib/student";
 
 export const metadata = { title: "Campus" };
 
-const ICONS: Record<string, string> = { hall: "🏛️", school: "🎓", dining: "🍽️", library: "📚", trophy: "🏅", star: "⭐", coin: "🪙", spark: "✨", heart: "💛", leaf: "🌿", garden: "🌻", shield: "🛡️", rocket: "🚀", flag: "🚩", cap: "🎓", building: "🏫", tools: "🛠️", apple: "🍎", friends: "🤝" };
+const ICONS: Record<string, string> = { hall: "🏛️", school: "🎓", dining: "🍽️", library: "📚", trophy: "🏅", star: "⭐", coin: "🪙", spark: "✨", heart: "💛", leaf: "🌿", garden: "🌻", shield: "🛡️", rocket: "🚀", flag: "🚩", cap: "🎓", building: "🏫", tools: "🛠️", apple: "🍎", friends: "🤝", traffic: "🚦" };
 // Roof colors for places that are not programs.
 const FEATURE_COLOR: Record<string, string> = { welcome: "#5B2A86", library: "#3FA9F5", achievements: "#FF7A59", trophies: "#FFC83D", graduation: "#1F2A4D" };
 

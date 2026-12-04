@@ -52,7 +52,7 @@ programs = [
      ["Handwashing and brushing teeth", "Healthy sleep", "Physical activity", "Balanced nutrition", "Hydration", "Routines"]),
     ("friendships-and-relationships", "Friendships and Relationships", "Making friends and keeping relationships healthy.", "The Friendship Lounge", "#6FB7E8", "available", True, ["junior", "intermediate"],
      ["Making friends", "Supportive friendship", "Peer pressure", "Boundaries", "Including others", "Seeking help"]),
-    ("safety-and-awareness", "Safety and Awareness", "Recognizing unsafe situations and finding trusted help.", "The Digital Safety Center", "#1F2A4D", "coming_later", True, ["junior", "intermediate"],
+    ("safety-and-awareness", "Safety and Awareness", "Recognizing unsafe situations and finding trusted help.", "The Safety Station", "#1F2A4D", "available", True, ["junior", "intermediate"],
      ["Trusted adults", "Personal boundaries", "Emergency preparedness", "Road safety", "Inappropriate requests", "When to call for help"]),
     ("resilience-and-mindset", "Resilience and Mindset", "Perseverance, patience and learning from mistakes.", "The Confidence Center", "#D9A441", "coming_later", True, ["junior", "intermediate"],
      ["Overcoming failure", "Learning from mistakes", "Realistic goals", "Perseverance", "Patience", "Positive habits"]),
@@ -90,6 +90,7 @@ campus = [
     ("independence-workshop", "Independence Workshop", "Everyday Independence.", "everyday-independence", None, 30, 86, "tools"),
     ("wellness-center", "Wellness Center", "Healthy Habits.", "healthy-habits", None, 69, 87, "apple"),
     ("friendship-lounge", "Friendship Lounge", "Friendships and Relationships.", "friendships-and-relationships", None, 11, 58, "friends"),
+    ("safety-station", "Safety Station", "Safety and Awareness.", "safety-and-awareness", None, 91, 58, "traffic"),
     ("graduation-auditorium", "Graduation Auditorium", "Where graduates celebrate.", None, "graduation", 50, 40, "cap"),
 ]
 for i, (slug, name, desc, prog, feature, x, y, icon) in enumerate(campus):
@@ -418,10 +419,10 @@ for book in books:
         f"where number = {link['number']} and badge_id = (select id from public.badges where slug = {q(link['badge'])});"
     )
 
-# Premium program sample builds (Money Masters, Confidence Academy, Emotional Intelligence, Digital Citizenship, Everyday Independence, Leadership Academy, Young Entrepreneurs, Healthy Habits, Friendships and Relationships): courses,
+# Premium program sample builds (Money Masters, Confidence Academy, Emotional Intelligence, Digital Citizenship, Everyday Independence, Leadership Academy, Young Entrepreneurs, Healthy Habits, Friendships and Relationships, Safety and Awareness): courses,
 # lessons with one quiz each, and a challenge badge. All SAMPLE text. The Money
 # Lab simulator's catalog lives in money-masters.json too and is read by the app.
-for program_file in ["money-masters", "confidence-academy", "emotional-intelligence", "digital-citizenship", "everyday-independence", "leadership-academy", "young-entrepreneurs", "healthy-habits", "friendships-and-relationships"]:
+for program_file in ["money-masters", "confidence-academy", "emotional-intelligence", "digital-citizenship", "everyday-independence", "leadership-academy", "young-entrepreneurs", "healthy-habits", "friendships-and-relationships", "safety-and-awareness"]:
     prog = json.loads((content_dir / f"{program_file}.json").read_text())
     for ci, course in enumerate(prog["courses"]):
         out.append(
