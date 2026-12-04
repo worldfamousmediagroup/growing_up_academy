@@ -54,7 +54,7 @@ programs = [
      ["Making friends", "Supportive friendship", "Peer pressure", "Boundaries", "Including others", "Seeking help"]),
     ("safety-and-awareness", "Safety and Awareness", "Recognizing unsafe situations and finding trusted help.", "The Safety Station", "#1F2A4D", "available", True, ["junior", "intermediate"],
      ["Trusted adults", "Personal boundaries", "Emergency preparedness", "Road safety", "Inappropriate requests", "When to call for help"]),
-    ("resilience-and-mindset", "Resilience and Mindset", "Perseverance, patience and learning from mistakes.", "The Confidence Center", "#D9A441", "coming_later", True, ["junior", "intermediate"],
+    ("resilience-and-mindset", "Resilience and Mindset", "Perseverance, patience and learning from mistakes.", "The Growth Tower", "#D9A441", "available", True, ["junior", "intermediate"],
      ["Overcoming failure", "Learning from mistakes", "Realistic goals", "Perseverance", "Patience", "Positive habits"]),
     ("community-and-compassion", "Community and Compassion", "Becoming a thoughtful member of your community.", "The Kindness Garden", "#7DB462", "coming_later", True, ["junior", "intermediate"],
      ["Volunteering", "Generosity", "Cultural awareness", "Caring for the environment", "Gratitude"]),
@@ -91,6 +91,7 @@ campus = [
     ("wellness-center", "Wellness Center", "Healthy Habits.", "healthy-habits", None, 69, 87, "apple"),
     ("friendship-lounge", "Friendship Lounge", "Friendships and Relationships.", "friendships-and-relationships", None, 11, 58, "friends"),
     ("safety-station", "Safety Station", "Safety and Awareness.", "safety-and-awareness", None, 91, 58, "traffic"),
+    ("growth-tower", "Growth Tower", "Resilience and Mindset.", "resilience-and-mindset", None, 92, 18, "mountain"),
     ("graduation-auditorium", "Graduation Auditorium", "Where graduates celebrate.", None, "graduation", 50, 40, "cap"),
 ]
 for i, (slug, name, desc, prog, feature, x, y, icon) in enumerate(campus):
@@ -422,7 +423,7 @@ for book in books:
 # Premium program sample builds (Money Masters, Confidence Academy, Emotional Intelligence, Digital Citizenship, Everyday Independence, Leadership Academy, Young Entrepreneurs, Healthy Habits, Friendships and Relationships, Safety and Awareness): courses,
 # lessons with one quiz each, and a challenge badge. All SAMPLE text. The Money
 # Lab simulator's catalog lives in money-masters.json too and is read by the app.
-for program_file in ["money-masters", "confidence-academy", "emotional-intelligence", "digital-citizenship", "everyday-independence", "leadership-academy", "young-entrepreneurs", "healthy-habits", "friendships-and-relationships", "safety-and-awareness"]:
+for program_file in ["money-masters", "confidence-academy", "emotional-intelligence", "digital-citizenship", "everyday-independence", "leadership-academy", "young-entrepreneurs", "healthy-habits", "friendships-and-relationships", "safety-and-awareness", "resilience-and-mindset"]:
     prog = json.loads((content_dir / f"{program_file}.json").read_text())
     for ci, course in enumerate(prog["courses"]):
         out.append(

@@ -20,6 +20,7 @@ const GUIDES: Record<string, [CrewSlug, string]> = {
   "confidence-center": ["elijah", "I used to feel shy too. Let's be brave together!"],
   "emotional-intelligence-center": ["maya", "Every feeling has a name. Let's learn them together!"],
   "independence-workshop": ["sofia", "I can do it myself! Let's learn some everyday skills."],
+  "growth-tower": ["elijah", "Not yet doesn't mean never! Let's grow our brains together."],
   "safety-station": ["ms-grace", "Safe and smart, that's us! Let's practise staying safe."],
   "friendship-lounge": ["maya", "Friends make everything better. Come on in!"],
   "wellness-center": ["sofia", "Strong bodies, happy minds! Let's build healthy habits."],
