@@ -30,8 +30,9 @@ Nothing launches until every item is checked and the owner approves. Items marke
 
 ## Security
 
-- [ ] Restricted child session token in place (closes the known child-mode gap)
-- [ ] Rate limiting and bot protection on sign-up, sign-in, contact and child-mode exit
+- [x] Restricted child session token in place (closes the known child-mode gap)
+- [x] Rate limiting and bot protection on sign-up, sign-in, contact and child-mode exit
+- [ ] Decide on a managed bot challenge (for example Turnstile) once real traffic shows the need
 - [ ] Email confirmation on; production SMTP configured
 - [ ] All staff enrolled in two-step sign-in
 - [ ] Independent security review completed, findings fixed

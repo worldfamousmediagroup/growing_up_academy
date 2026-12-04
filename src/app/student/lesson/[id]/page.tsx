@@ -4,26 +4,20 @@ import { ContentBlocks } from "@/components/content-blocks";
 import { Button, SampleLabel } from "@/components/ui";
 import { requireChild } from "@/lib/auth";
 import { contentBody } from "@/lib/content";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/server";
 import { completeLesson } from "../../actions";
 
 export default async function LessonPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ done?: string }> }) {
-  const { child } = await requireChild();
+  const { token, child } = await requireChild();
   const [{ id }, { done }] = await Promise.all([params, searchParams]);
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
-  const supabase = await createClient();
-  const { data: lesson } = await supabase.from("lessons").select("id, title, summary, body, is_sample, course:courses(program:programs(slug, requires_premium))").eq("id", id).maybeSingle();
+  const supabase = createPublicClient();
+  const { data: lesson } = await supabase.from("lessons").select("id, title, summary, body, is_sample").eq("id", id).maybeSingle();
   if (!lesson) notFound();
-  const program = (lesson.course as unknown as { program: { slug: string; requires_premium: boolean } | null } | null)?.program;
-  if (program?.requires_premium) {
-    const { data: ok } = await supabase.rpc("household_has_entitlement", { target: child.household_id, wanted: "premium_programs" });
-    if (!ok) notFound();
-  }
-  // Opening a lesson records that it was started (never downgrades a finished one).
-  await supabase.from("lesson_progress").upsert(
-    { child_id: child.id, lesson_id: lesson.id, household_id: child.household_id, status: "started" },
-    { onConflict: "child_id,lesson_id", ignoreDuplicates: true },
-  );
+  // The database checks that the lesson is live and, for a premium program, that
+  // the family has it; then records that it was started (never downgrading a finished one).
+  const { data: allowed } = await supabase.rpc("child_mark_lesson", { token, lesson: lesson.id, finished: false });
+  if (!allowed) notFound();
   const body = contentBody.safeParse(lesson.body);
   return (
     <article className="mx-auto max-w-3xl space-y-6">

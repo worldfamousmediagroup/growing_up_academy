@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { createPublicClient } from "@/lib/supabase/server";
+import { RATE_LIMITED_MESSAGE, allow, clientIp } from "@/lib/rate-limit";
 
 export type ContactState = { ok: boolean; message: string; errors?: Record<string, string>; values?: Record<string, string> };
 
@@ -31,6 +32,7 @@ export async function sendContactMessage(_prev: ContactState, form: FormData): P
     const values = { name: String(form.get("name") ?? ""), email: String(form.get("email") ?? ""), topic: String(form.get("topic") ?? "general"), message: String(form.get("message") ?? "") };
     return { ok: false, message: "Please check the highlighted fields.", errors, values };
   }
+  if (!(await allow(["contactIp", await clientIp()]))) return { ok: false, message: RATE_LIMITED_MESSAGE, values: parsed.data };
   const db = createPublicClient();
   const { error } = await db.from("support_tickets").insert({ ...parsed.data, status: "open" });
   if (error) return { ok: false, message: "We could not send your message. Please try again in a moment." };

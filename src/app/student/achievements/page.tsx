@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui";
 import { requireChild } from "@/lib/auth";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/server";
 import { sendForReview, startAchievement } from "../actions";
 
 export const metadata = { title: "My challenges" };
@@ -14,13 +14,14 @@ const STATUS: Record<string, string> = {
 };
 
 export default async function ChallengesPage() {
-  const { child } = await requireChild();
-  const supabase = await createClient();
+  const { token } = await requireChild();
+  const supabase = createPublicClient();
   const [{ data: achievements }, { data: mine }] = await Promise.all([
     supabase.from("achievements").select("id, number, title, objective, instructions, reflection_prompt, badge:badges(name, sort_order)").eq("status", "published").order("number").limit(40),
-    supabase.from("achievement_submissions").select("id, achievement_id, status, parent_feedback").eq("child_id", child.id),
+    supabase.rpc("child_submissions", { token }),
   ]);
-  const byAchievement = new Map((mine ?? []).map((s) => [s.achievement_id, s]));
+  type Mine = { id: string; achievement_id: string; status: string; parent_feedback: string | null };
+  const byAchievement = new Map(((mine ?? []) as Mine[]).map((s) => [s.achievement_id, s]));
   return (
     <div className="space-y-6">
       <h1 className="font-display text-4xl text-royal">My challenges</h1>

@@ -4,14 +4,14 @@ import { ButtonLink, SampleLabel } from "@/components/ui";
 import { requireChild } from "@/lib/auth";
 import { BRAND } from "@/lib/brand";
 import { getCampus } from "@/lib/student";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/server";
 
 export default async function PlacePage({ params }: { params: Promise<{ slug: string }> }) {
-  const { child, adult } = await requireChild();
+  const { token, child } = await requireChild();
   const { slug } = await params;
-  const place = (await getCampus(adult.householdId)).find((p) => p.slug === slug);
+  const place = (await getCampus(child.premium)).find((p) => p.slug === slug);
   if (!place) notFound();
-  const supabase = await createClient();
+  const supabase = createPublicClient();
 
   const header = (
     <div>
@@ -71,9 +71,9 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
   const { data: program } = await supabase.from("programs").select("id").eq("slug", place.program?.slug ?? "").maybeSingle();
   const [{ data: courses }, { data: progress }] = await Promise.all([
     supabase.from("courses").select("id, title, summary, lessons(id, title, summary, estimated_minutes, sort_order, is_sample)").eq("program_id", program?.id ?? "").order("sort_order"),
-    supabase.from("lesson_progress").select("lesson_id, status").eq("child_id", child.id),
+    supabase.rpc("child_progress", { token }),
   ]);
-  const done = new Set((progress ?? []).filter((p) => p.status === "completed").map((p) => p.lesson_id));
+  const done = new Set(((progress ?? []) as { lesson_id: string; status: string }[]).filter((p) => p.status === "completed").map((p) => p.lesson_id));
   return (
     <div className="space-y-6">
       {header}

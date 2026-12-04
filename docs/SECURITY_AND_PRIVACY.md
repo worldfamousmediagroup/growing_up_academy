@@ -25,11 +25,24 @@
 
 ## Parent and child separation
 
-- Children never have credentials. A parent opens the child's profile; a signed, httpOnly cookie marks the device as being in child mode for up to 12 hours.
-- In child mode the proxy and the server both refuse parent, admin, billing and account routes; leaving requires the parent's password.
+- Children never have credentials. A parent opens the child's profile, which **signs the parent out on that device** and leaves only a child session: a random token in a signed, httpOnly cookie, stored in the database as a hash, valid for up to 12 hours.
+- The child token can only do what a child may do, through a fixed set of database functions: see the child's own nickname, avatar, progress, challenges and trophies, record lesson progress, start a challenge and send it for review. It cannot read the household, other children, settings or billing, and cannot approve anything.
+- Child sessions end when the parent leaves child mode, signs in again on the device, after 12 hours, or when the household's consent is revoked. A copied cookie stops working once the session ends.
+- In child mode the proxy and the server both refuse parent, admin, billing and account routes. Leaving requires the password of the grown-up who opened it; their email is looked up on the server and never sent to the device.
 - Children never see prices or upgrade prompts. Locked programs say "Ask your grown-up".
 - Child pages can only record progress and send a challenge for review. Approval is only possible from the parent area and the database requires the reviewer to be an adult in the household.
-- **Known gap (to fix before launch):** child mode uses the parent's session on the device. A technically skilled child with developer tools could call the API as the parent. Planned fix: a restricted child token with its own database role, so the child session cannot approve, change settings or read billing.
+
+## Abuse protection
+
+- Rate limits, counted in the database so they hold across servers. Keys are hashes, so no IP address or email is stored:
+  - sign-in: 20 tries per 15 minutes per network address, and 8 per 15 minutes per email;
+  - sign-up: 5 per hour per address;
+  - password reset: 5 per hour per address, and 3 per hour per email;
+  - contact and school inquiries: 5 per hour per address;
+  - leaving child mode: 5 password tries per 15 minutes per device session.
+- Hidden "honeypot" fields on sign-up and contact catch simple bots.
+- Supabase Auth applies its own limits on sign-in, sign-up and emails as well.
+- If the limiter itself is unavailable, attempts are allowed (and logged), so a database hiccup cannot lock families out. Supabase's own limits still apply then.
 
 ## Access control
 
@@ -57,8 +70,7 @@
 
 ## Not yet in place (planned before launch)
 
-- Rate limiting and bot protection on sign-up, sign-in, contact and the child-mode exit.
-- Restricted child session token (see the gap above).
+- A managed bot challenge (for example Cloudflare Turnstile, which has a free tier) on sign-up and contact if abuse appears; needs an account and your approval.
 - Picture PIN for children (column exists, not used yet).
 - Production email provider, monitoring and alerting, backups and restore drill.
 - Penetration test or independent security review.

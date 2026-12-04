@@ -19,7 +19,7 @@ Every setting is listed in `.env.example`. Never commit real values.
 | `NEXT_PUBLIC_SITE_URL` | Vercel | The site's URL, used in email links and Stripe redirects |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Vercel | Safe for the browser; row-level security protects data |
 | `SUPABASE_SECRET_KEY` | Vercel (server only) | Bypasses row-level security; used only by the webhook, account deletion and admin counts |
-| `CHILD_MODE_SECRET` | Vercel (server only) | 32+ random characters; rotating it signs every device out of child mode |
+| `CHILD_MODE_SECRET` | Vercel (server only) | 32+ random characters; signs the child-mode cookie. Rotating it ends child mode on every device |
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Vercel (server only) | Test keys (`sk_test_`) until live billing is authorized |
 | `ALLOW_LIVE_BILLING` | Vercel | Leave unset. Set to `yes` only with the owner's written authorization |
 

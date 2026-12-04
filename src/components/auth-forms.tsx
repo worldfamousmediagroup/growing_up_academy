@@ -32,6 +32,12 @@ export function SignUpForm() {
           {state.errors?.adult && <span className="mt-1 block text-sm font-bold text-red-700">{state.errors.adult}</span>}
         </span>
       </label>
+      <div aria-hidden="true" className="hidden">
+        <label>
+          Leave this empty
+          <input name="website" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
       <Button type="submit" variant="gold" disabled={pending} className="w-full">
         {pending ? "Creating your account…" : "Create parent account"}
       </Button>

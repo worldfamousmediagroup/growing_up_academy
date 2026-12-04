@@ -8,9 +8,9 @@ import { openChildMode } from "./actions";
 
 export const metadata = { title: "Parent dashboard" };
 
-export default async function ParentDashboard({ searchParams }: { searchParams: Promise<{ added?: string; deleted?: string }> }) {
+export default async function ParentDashboard({ searchParams }: { searchParams: Promise<{ added?: string; deleted?: string; childMode?: string }> }) {
   const adult = await requireParent();
-  const { added, deleted } = await searchParams;
+  const { added, deleted, childMode } = await searchParams;
   const supabase = await createClient();
   const [{ data: consent }, { data: children }, { data: progress }, { data: badges }, { data: pending }] = await Promise.all([
     supabase.from("consent_records").select("id").eq("household_id", adult.householdId).is("revoked_at", null).limit(1),
@@ -35,6 +35,7 @@ export default async function ParentDashboard({ searchParams }: { searchParams: 
 
       {added && <Notice tone="success">Your child&apos;s profile is ready. Tap &quot;Open the academy&quot; to hand over the tablet.</Notice>}
       {deleted && <Notice tone="success">The profile and all of its progress were deleted.</Notice>}
+      {childMode === "failed" && <Notice tone="error">We could not open the academy for that profile. Please check that consent is still on, then try again.</Notice>}
 
       {!hasConsent ? (
         <Card className="space-y-3">

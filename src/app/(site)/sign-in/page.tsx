@@ -5,12 +5,13 @@ import { Card, Container, Notice } from "@/components/ui";
 
 export const metadata = { title: "Sign in" };
 
-async function LinkError({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
-  const { error } = await searchParams;
+async function LinkError({ searchParams }: { searchParams: Promise<{ error?: string; ended?: string }> }) {
+  const { error, ended } = await searchParams;
+  if (ended) return <Notice tone="info">The academy session on this device has ended. A grown-up can sign in to open it again.</Notice>;
   return error === "link" ? <Notice tone="error">That link has expired or was already used. Please sign in or request a new one.</Notice> : null;
 }
 
-export default function SignInPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+export default function SignInPage({ searchParams }: { searchParams: Promise<{ error?: string; ended?: string }> }) {
   return (
     <Container className="max-w-lg py-14">
       <h1 className="text-4xl">Welcome back</h1>

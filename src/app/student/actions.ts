@@ -1,68 +1,74 @@
 "use server";
 
+import { createHash } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { getActiveChild, requireChild } from "@/lib/auth";
+import { getChildToken, requireChild } from "@/lib/auth";
 import { CHILD_COOKIE } from "@/lib/child-session";
-import { createClient } from "@/lib/supabase/server";
+import { RATE_LIMITED_MESSAGE, allow } from "@/lib/rate-limit";
+import { createClient, createPublicClient, createServiceClient } from "@/lib/supabase/server";
 
 /**
- * Child actions. They act through the parent's session on this device, so the
- * server limits what a child may do: record progress and send a challenge for
- * review. Approving is never possible from here.
+ * Child actions. They run on the child session token alone, through database
+ * functions that can record progress and send a challenge for review, and
+ * nothing more. Approving is never possible from here.
  */
 
 export async function completeLesson(form: FormData) {
-  const { child } = await requireChild();
+  const { token } = await requireChild();
   const lessonId = String(form.get("lessonId"));
-  const supabase = await createClient();
-  await supabase.from("lesson_progress").upsert({
-    child_id: child.id,
-    lesson_id: lessonId,
-    household_id: child.household_id,
-    status: "completed",
-    completed_at: new Date().toISOString(),
-  });
+  await createPublicClient().rpc("child_mark_lesson", { token, lesson: lessonId, finished: true });
   revalidatePath("/student", "layout");
   redirect(`/student/lesson/${lessonId}?done=1`);
 }
 
 export async function startAchievement(form: FormData) {
-  const { child } = await requireChild();
-  const supabase = await createClient();
-  await supabase.from("achievement_submissions").upsert(
-    { child_id: child.id, household_id: child.household_id, achievement_id: String(form.get("achievementId")), status: "in_progress" },
-    { onConflict: "child_id,achievement_id", ignoreDuplicates: true },
-  );
+  const { token } = await requireChild();
+  await createPublicClient().rpc("child_start_achievement", { token, achievement: String(form.get("achievementId")) });
   revalidatePath("/student/achievements");
 }
 
 export async function sendForReview(form: FormData) {
-  const { child } = await requireChild();
-  const reflection = String(form.get("reflection") ?? "").trim().slice(0, 500);
-  const supabase = await createClient();
-  await supabase
-    .from("achievement_submissions")
-    .update({ status: "ready_for_review", child_reflection: reflection || null })
-    .eq("id", String(form.get("id")))
-    .eq("child_id", child.id)
-    .in("status", ["not_started", "in_progress", "more_practice"]);
+  const { token } = await requireChild();
+  const reflection = String(form.get("reflection") ?? "").slice(0, 500);
+  await createPublicClient().rpc("child_send_for_review", { token, submission: String(form.get("id")), reflection });
   revalidatePath("/student/achievements");
 }
 
 export type ExitState = { message: string };
 
-/** Leaving child mode requires the parent's password. */
+/**
+ * Leaving child mode requires the password of the grown-up who opened it.
+ * Their email is looked up on the server; the device never holds it.
+ */
 export async function exitChildMode(_prev: ExitState, form: FormData): Promise<ExitState> {
-  const active = await getActiveChild();
-  if (!active) {
-    (await cookies()).delete(CHILD_COOKIE);
-    redirect("/parent");
+  const token = await getChildToken();
+  const store = await cookies();
+  if (!token) {
+    store.delete(CHILD_COOKIE);
+    redirect("/sign-in");
   }
+  if (!(await allow(["childExitDevice", token]))) return { message: RATE_LIMITED_MESSAGE };
+
+  const service = createServiceClient();
+  const { data: session } = await service
+    .from("child_device_sessions")
+    .select("opened_by")
+    .eq("token_hash", createHash("sha256").update(token).digest("hex"))
+    .maybeSingle();
+  const opener = session?.opened_by ? (await service.auth.admin.getUserById(session.opened_by)).data.user : null;
+  if (!opener?.email) {
+    // The grown-up's account is gone or the session is unknown: end child mode.
+    await createPublicClient().rpc("child_session_close", { token });
+    store.delete(CHILD_COOKIE);
+    redirect("/sign-in");
+  }
+
   const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithPassword({ email: active.adult.email, password: String(form.get("password") ?? "") });
+  const { error } = await supabase.auth.signInWithPassword({ email: opener.email, password: String(form.get("password") ?? "") });
   if (error) return { message: "That password is not right. Please ask your grown-up." };
-  (await cookies()).delete(CHILD_COOKIE);
+  await createPublicClient().rpc("child_session_close", { token });
+  store.delete(CHILD_COOKIE);
   redirect("/parent");
 }
