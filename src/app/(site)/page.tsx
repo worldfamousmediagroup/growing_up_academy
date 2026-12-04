@@ -25,7 +25,7 @@ export default async function HomePage() {
         ))}
         <Container className="relative grid items-center gap-6 pt-10 md:grid-cols-[1fr_1.05fr] md:pt-12">
           <div className="pb-10 md:pb-28">
-            <Logo width={200} priority card />
+            <Logo width={200} priority />
             <h1 className="mt-6 text-5xl leading-[1.02] text-navy sm:text-6xl md:text-5xl lg:text-6xl xl:text-7xl">{BRAND.headline}</h1>
             <p className="mt-5 max-w-xl text-lg font-semibold text-navy/80 sm:text-xl">{BRAND.supporting}</p>
             <div className="mt-8 flex flex-wrap gap-4">

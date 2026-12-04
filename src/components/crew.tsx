@@ -83,7 +83,7 @@ const LINE = "#3A2418";
 /** Bold dark-brown outlines, like the characters in the logo. */
 const outline = { stroke: LINE, strokeOpacity: 0.9, strokeWidth: 2, strokeLinejoin: "round" as const };
 
-function Face({ cx, cy, r, look, mood, id }: { cx: number; cy: number; r: number; look: Look; mood: "happy" | "cheer" | "think"; id: string }) {
+function Face({ cx, cy, r, look, mood, id, blinkDelay }: { cx: number; cy: number; r: number; look: Look; mood: "happy" | "cheer" | "think"; id: string; blinkDelay: number }) {
   const ex = r * 0.37;
   const ey = cy + r * 0.08;
   const brow = tone(look.hair, look.hair === "#D9622B" ? -0.25 : 0);
@@ -97,13 +97,15 @@ function Face({ cx, cy, r, look, mood, id }: { cx: number; cy: number; r: number
         const look_ = mood === "think" ? r * 0.04 : 0;
         return (
           <g key={s}>
-            <ellipse cx={x} cy={ey} rx={r * 0.2} ry={r * 0.25} fill="#FFFFFF" stroke={LINE} strokeOpacity="0.6" strokeWidth="1.2" />
-            <ellipse cx={x} cy={ey - r * 0.12} rx={r * 0.17} ry={r * 0.07} fill={tone(look.skin, -0.35)} opacity="0.18" />
-            <circle cx={x + look_} cy={ey + r * 0.03 - look_} r={r * 0.165} fill={`url(#${id}-iris)`} />
-            <circle cx={x + look_} cy={ey + r * 0.04 - look_} r={r * 0.075} fill="#120A08" />
-            <circle cx={x + look_ + r * 0.06} cy={ey - r * 0.04 - look_} r={r * 0.05} fill="#FFFFFF" />
-            <circle cx={x + look_ - r * 0.05} cy={ey + r * 0.09 - look_} r={r * 0.022} fill="#FFFFFF" opacity="0.85" />
-            <path d={`M${x - r * 0.21} ${ey - r * 0.06} q${r * 0.21} -${r * 0.3} ${r * 0.42} 0`} stroke={LINE} strokeWidth={r * 0.055} fill="none" strokeLinecap="round" />
+            <g className="crew-eye" style={{ animationDelay: `${blinkDelay}s` }}>
+              <ellipse cx={x} cy={ey} rx={r * 0.22} ry={r * 0.28} fill="#FFFFFF" stroke={LINE} strokeOpacity="0.6" strokeWidth="1.2" />
+              <ellipse cx={x} cy={ey - r * 0.14} rx={r * 0.19} ry={r * 0.08} fill={tone(look.skin, -0.35)} opacity="0.18" />
+              <circle cx={x + look_} cy={ey + r * 0.03 - look_} r={r * 0.19} fill={`url(#${id}-iris)`} />
+              <circle cx={x + look_} cy={ey + r * 0.05 - look_} r={r * 0.09} fill="#120A08" />
+              <circle cx={x + look_ + r * 0.07} cy={ey - r * 0.05 - look_} r={r * 0.062} fill="#FFFFFF" />
+              <circle cx={x + look_ - r * 0.06} cy={ey + r * 0.1 - look_} r={r * 0.028} fill="#FFFFFF" opacity="0.85" />
+              <path d={`M${x - r * 0.23} ${ey - r * 0.07} q${r * 0.23} -${r * 0.33} ${r * 0.46} 0`} stroke={LINE} strokeWidth={r * 0.07} fill="none" strokeLinecap="round" />
+            </g>
             {look.lashes && (
               <path d={`M${x + s * r * 0.19} ${ey - r * 0.1} l${s * r * 0.09} -${r * 0.06} M${x + s * r * 0.13} ${ey - r * 0.17} l${s * r * 0.07} -${r * 0.08}`} stroke={LINE} strokeWidth={r * 0.04} strokeLinecap="round" />
             )}
@@ -219,8 +221,70 @@ function HairFront({ look, cx, cy, r, fill }: { look: Look; cx: number; cy: numb
   }
 }
 
+type HandKind = "rest" | "open" | "fist" | "thumb";
+type Arm = { elbow: [number, number]; hand: [number, number]; kind: HandKind; wave?: boolean };
+
+/** Each character's usual pose, so the Crew stand like people, not mannequins. */
+const POSE: Record<CrewSlug, { front: "relaxed" | "hip" | "thumb"; back: "relaxed" | "hip" }> = {
+  jordan: { front: "thumb", back: "relaxed" },
+  maya: { front: "hip", back: "hip" },
+  cameron: { front: "relaxed", back: "relaxed" },
+  sofia: { front: "relaxed", back: "hip" },
+  elijah: { front: "relaxed", back: "relaxed" },
+  "ms-grace": { front: "relaxed", back: "relaxed" },
+};
+
+/** Offsets so a row of characters never breathes or blinks in step. */
+const OFFSET: Record<CrewSlug, number> = { jordan: 0, maya: 1.3, cameron: 2.1, sofia: 0.7, elijah: 2.8, "ms-grace": 1.8 };
+
+/** A hand: resting, open and waving, a fist, or a thumbs-up. Outlined like the logo kids. */
+function Hand({ x, y, kind, fill, dir }: { x: number; y: number; kind: HandKind; fill: string; dir: 1 | -1 }) {
+  const finger = (d: string, key: string) => (
+    <g key={key}>
+      <path d={d} stroke={LINE} strokeOpacity="0.9" strokeWidth="6" strokeLinecap="round" fill="none" />
+      <path d={d} stroke={fill} strokeWidth="3.8" strokeLinecap="round" fill="none" />
+    </g>
+  );
+  if (kind === "open")
+    return (
+      <g>
+        {finger(`M${x - 4.5} ${y - 4} l-2.5 -7`, "f1")}
+        {finger(`M${x - 1.5} ${y - 5} l-0.6 -8.5`, "f2")}
+        {finger(`M${x + 1.8} ${y - 5} l1.2 -8`, "f3")}
+        {finger(`M${x + 4.6} ${y - 3.5} l2.6 -6`, "f4")}
+        {finger(`M${x - dir * 6} ${y + 1} l${-dir * 5} -3`, "th")}
+        <ellipse cx={x} cy={y} rx="7" ry="6.5" fill={fill} {...outline} />
+        <path d={`M${x - 3} ${y - 1} q3 3 6 0`} stroke={LINE} strokeOpacity="0.35" strokeWidth="1" fill="none" strokeLinecap="round" />
+      </g>
+    );
+  if (kind === "thumb")
+    return (
+      <g>
+        {finger(`M${x - dir * 1} ${y - 5} v-8`, "th")}
+        <rect x={x - 7} y={y - 6} width="14" height="12" rx="5.5" fill={fill} {...outline} />
+        <path d={`M${x - 6} ${y - 1.5} h${dir > 0 ? 9 : 12} M${x - 6} ${y + 2} h${dir > 0 ? 9 : 12}`} stroke={LINE} strokeOpacity="0.35" strokeWidth="1" strokeLinecap="round" />
+      </g>
+    );
+  if (kind === "fist")
+    return (
+      <g>
+        <rect x={x - 7.5} y={y - 7} width="15" height="13" rx="6" fill={fill} {...outline} />
+        <path d={`M${x - 3} ${y - 6.5} v4 M${x + 1} ${y - 6.5} v4 M${x + 5} ${y - 6} v3.5`} stroke={LINE} strokeOpacity="0.35" strokeWidth="1" strokeLinecap="round" />
+      </g>
+    );
+  return (
+    <g>
+      <ellipse cx={x} cy={y} rx="6.5" ry="7.5" fill={fill} {...outline} />
+      <circle cx={x - 2} cy={y - 2.5} r="2" fill="#FFFFFF" opacity="0.25" />
+    </g>
+  );
+}
+
 /**
  * One Charm Crew member, drawn with soft shading in a modern cartoon style.
+ * Arms bend at the elbow, each character has a natural signature pose, and
+ * the Crew gently breathe, blink, tilt their heads and wave. All motion stops
+ * when the device or the family's settings ask for reduced motion.
  * `size` is the height in pixels. `wave` raises an arm. Decorative unless `label` is given.
  */
 export function CrewCharacter({
@@ -249,16 +313,61 @@ export function CrewCharacter({
   const skin = `url(#${id}-skin)`;
   const hair = `url(#${id}-hair)`;
   const outfit = `url(#${id}-outfit)`;
-  /** An arm from the shoulder to the hand: an outlined sleeve with a highlight, ending in a shaded hand. */
-  const arm = (sx: number, sy: number, hx: number, hy: number) => (
-    <g>
-      <path d={`M${sx} ${sy} L${hx} ${hy}`} stroke={LINE} strokeOpacity="0.9" strokeWidth="17" strokeLinecap="round" />
-      <path d={`M${sx} ${sy} L${hx} ${hy}`} stroke={look.outfit} strokeWidth="13" strokeLinecap="round" />
-      <path d={`M${sx - 2} ${sy + 2} L${hx - 2} ${hy + (hy < sy ? 6 : -6)}`} stroke="#FFFFFF" strokeOpacity="0.22" strokeWidth="3" strokeLinecap="round" />
-      <circle cx={hx} cy={hy} r="7.5" fill={skin} {...outline} />
-      <circle cx={hx - 2} cy={hy - 2.5} r="2.2" fill="#FFFFFF" opacity="0.25" />
-    </g>
-  );
+  const delay = -OFFSET[slug];
+  const neck: [number, number] = [60, cy + r];
+
+  // Shoulders, then where elbows and hands go for each pose.
+  const sy = bodyTop + (adult ? 8 : 10);
+  const back: [number, number] = [adult ? 44 : 41, sy];
+  const front: [number, number] = [adult ? 76 : 79, sy];
+  const k = adult ? 1.15 : 1; // adults have longer arms
+  const pose = POSE[slug];
+  const at = (o: [number, number], dx: number, dy: number): [number, number] => [o[0] + dx, o[1] + dy * k];
+  const backArm: Arm =
+    pose.back === "hip" ? { elbow: at(back, -17, 15), hand: at(back, -3, 31), kind: "rest" } : { elbow: at(back, -8, 19), hand: at(back, -11, 38), kind: "rest" };
+  const frontArm: Arm = wave
+    ? { elbow: at(front, 18, -4), hand: at(front, 24, -34), kind: "open", wave: true }
+    : mood === "cheer" && !adult
+      ? { elbow: at(front, 22, -8), hand: at(front, 27, -40), kind: "fist" }
+      : pose.front === "thumb"
+        ? { elbow: at(front, 13, 21), hand: at(front, 19, 2), kind: "thumb" }
+        : pose.front === "hip"
+          ? { elbow: at(front, 17, 15), hand: at(front, 3, 31), kind: "rest" }
+          : { elbow: at(front, 8, 19), hand: at(front, 11, 38), kind: "rest" };
+
+  const raised = frontArm.hand[1] < sy;
+
+  /** An arm in two parts that bends at the elbow: an outlined sleeve with a highlight, then the hand. */
+  const drawArm = (shoulder: [number, number], a: Arm, dir: 1 | -1) => {
+    const [ex, ey] = a.elbow;
+    const [hx, hy] = a.hand;
+    const segment = (x1: number, y1: number, x2: number, y2: number) => (
+      <g>
+        <path d={`M${x1} ${y1} L${x2} ${y2}`} stroke={LINE} strokeOpacity="0.9" strokeWidth="16" strokeLinecap="round" />
+        <path d={`M${x1} ${y1} L${x2} ${y2}`} stroke={look.outfit} strokeWidth="12" strokeLinecap="round" />
+        <path d={`M${x1 - 2} ${y1 + 1} L${x2 - 2} ${y2 + 1}`} stroke="#FFFFFF" strokeOpacity="0.2" strokeWidth="3" strokeLinecap="round" />
+      </g>
+    );
+    const forearm = (
+      <g>
+        {segment(ex, ey, hx + (hx - ex) * -0.12, hy + (hy - ey) * -0.12)}
+        <Hand x={hx} y={hy} kind={a.kind} fill={skin} dir={dir} />
+      </g>
+    );
+    return (
+      <g>
+        {segment(shoulder[0], shoulder[1], ex, ey)}
+        {a.wave ? (
+          <g className="crew-wave" style={{ transformOrigin: `${ex}px ${ey}px`, animationDelay: `${delay}s` }}>
+            {forearm}
+          </g>
+        ) : (
+          forearm
+        )}
+      </g>
+    );
+  };
+
   return (
     <svg
       viewBox="0 0 120 210"
@@ -271,75 +380,75 @@ export function CrewCharacter({
     >
       <Shading id={id} look={look} />
       <ellipse cx="60" cy="203" rx="36" ry="6" fill="#1B2A4A" opacity="0.16" />
-      <HairBack look={look} cx={cx} cy={cy} r={r} fill={hair} />
-      {/* legs and sneakers */}
+      {/* legs and sneakers, weight on one leg for a relaxed stance */}
       {adult ? (
         <g>
           <rect x="47" y="170" width="10" height="27" rx="5" fill={skin} {...outline} />
-          <rect x="63" y="170" width="10" height="27" rx="5" fill={skin} {...outline} />
+          <rect x="63" y="170" width="10" height="27" rx="5" fill={skin} {...outline} transform="rotate(-4 68 170)" />
         </g>
       ) : (
         <g>
           <path d="M43 148 h15 l-1 48 h-12 z" fill={`url(#${id}-pants)`} {...outline} />
-          <path d="M62 148 h15 l-2 48 h-12 z" fill={`url(#${id}-pants)`} {...outline} />
+          <path d="M62 148 h15 l1 47 h-12 z" fill={`url(#${id}-pants)`} {...outline} transform="rotate(-5 70 148)" />
           <path d="M45 150 v40" stroke="#FFFFFF" strokeOpacity="0.18" strokeWidth="2.5" strokeLinecap="round" />
         </g>
       )}
-      {[49, 71].map((x, i) => (
-        <g key={x}>
+      {[49, 74].map((x, i) => (
+        <g key={x} transform={i ? `rotate(-6 ${x} 200)` : undefined}>
           <path d={`M${x - 12} 200 q0 -9 ${i ? 9 : 7} -9 h${i ? 7 : 9} q8 0 8 9 z`} fill={`url(#${id}-shoes)`} {...outline} />
           <path d={`M${x - 12} 200 h24`} stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" />
         </g>
       ))}
-      {/* back arm */}
-      {adult ? arm(44, bodyTop + 8, 22, bodyTop + 58) : arm(41, bodyTop + 10, 24, bodyTop + 46)}
-      {/* body */}
-      {adult ? (
-        <path d={`M40 ${bodyTop} q20 -9 40 0 q4 2 5 8 l10 ${bodyBottom - bodyTop - 8} q-35 8 -70 0 l10 ${-(bodyBottom - bodyTop - 8)} q1 -6 5 -8 z`} fill={outfit} {...outline} />
-      ) : (
-        <path d={`M36 ${bodyTop + 10} q0 -11 12 -12 h24 q12 1 12 12 v${bodyBottom - bodyTop - 18} q0 10 -10 10 h-28 q-10 0 -10 -10 z`} fill={outfit} {...outline} />
-      )}
-      {/* fold shadows and sheen */}
-      <path d={`M${adult ? 74 : 76} ${bodyTop + 14} q3 ${adult ? 40 : 22} -2 ${adult ? 72 : 40}`} stroke="#000" strokeOpacity="0.12" strokeWidth="3" fill="none" strokeLinecap="round" />
-      <path d={`M${adult ? 46 : 42} ${bodyTop + 10} q-2 14 0 26`} stroke="#FFFFFF" strokeOpacity="0.25" strokeWidth="3" fill="none" strokeLinecap="round" />
-      {/* outfit details */}
-      {slug === "jordan" && <path d={`M60 ${bodyTop + 16} l3 7 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1z`} fill={look.trim} stroke="#B98A1E" strokeWidth="0.8" />}
-      {slug === "jordan" && <path d={`M52 ${bodyTop + 4} v12 M68 ${bodyTop + 4} v12`} stroke="#FFFFFF" strokeOpacity="0.8" strokeWidth="1.6" strokeLinecap="round" />}
-      {slug === "maya" && <path d={`M37 ${bodyTop + 32} h46`} stroke={look.trim} strokeWidth="5" />}
-      {slug === "cameron" && <circle cx="60" cy={bodyTop + 24} r="8.5" fill="none" stroke={look.trim} strokeWidth="3.5" />}
-      {slug === "cameron" && <path d={`M46 ${bodyTop + 40} h28 v8 q-14 5 -28 0 z`} fill="#000" opacity="0.1" />}
-      {slug === "sofia" && <path d={`M44 ${bodyTop + 2} q16 14 32 0`} stroke={look.trim} strokeWidth="4" fill="none" strokeLinecap="round" />}
-      {slug === "elijah" && <path d={`M37 ${bodyTop + 22} h46 M37 ${bodyTop + 34} h46`} stroke={look.trim} strokeWidth="3" opacity="0.75" />}
-      {slug === "ms-grace" && <path d={`M48 ${bodyTop + 2} q12 12 24 0`} stroke={look.trim} strokeWidth="2.5" fill="none" />}
-      {slug === "ms-grace" && <circle cx="60" cy={bodyTop + 11} r="3.5" fill={look.trim} stroke="#FFF3C4" strokeWidth="1" />}
-      {/* front arm */}
-      {wave
-        ? adult
-          ? arm(76, bodyTop + 6, 104, bodyTop - 32)
-          : arm(79, bodyTop + 8, 101, bodyTop - 38)
-        : adult
-          ? arm(76, bodyTop + 8, 98, bodyTop + 58)
-          : arm(79, bodyTop + 10, 96, bodyTop + 46)}
-      {/* neck with a shadow under the chin */}
-      <rect x="53" y={cy + r - 8} width="14" height="14" rx="5" fill={skin} />
-      <ellipse cx="60" cy={cy + r - 1} rx="8" ry="3.5" fill={tone(look.skin, -0.35)} opacity="0.45" />
-      {/* ears */}
-      {[-1, 1].map((s) => (
-        <g key={s}>
-          <ellipse cx={cx + s * r * 0.97} cy={cy + r * 0.15} rx={r * 0.17} ry={r * 0.21} fill={skin} {...outline} />
-          <ellipse cx={cx + s * r * 0.98} cy={cy + r * 0.15} rx={r * 0.07} ry={r * 0.1} fill={tone(look.skin, -0.3)} opacity="0.5" />
+      {/* everything above the legs breathes gently */}
+      <g className="crew-breathe" style={{ animationDelay: `${delay}s` }}>
+        <g className="crew-head" style={{ transformOrigin: `${neck[0]}px ${neck[1]}px`, animationDelay: `${delay}s` }}>
+          <HairBack look={look} cx={cx} cy={cy} r={r} fill={hair} />
         </g>
-      ))}
-      {(slug === "sofia" || slug === "ms-grace") && (
-        <g fill="none" stroke={slug === "sofia" ? "#F2C14E" : "#F6E7C8"} strokeWidth="2">
-          <circle cx={cx - r * 0.98} cy={cy + r * 0.44} r={r * 0.11} />
-          <circle cx={cx + r * 0.98} cy={cy + r * 0.44} r={r * 0.11} />
+        {drawArm(back, backArm, -1)}
+        {/* body */}
+        {adult ? (
+          <path d={`M40 ${bodyTop} q20 -9 40 0 q4 2 5 8 l10 ${bodyBottom - bodyTop - 8} q-35 8 -70 0 l10 ${-(bodyBottom - bodyTop - 8)} q1 -6 5 -8 z`} fill={outfit} {...outline} />
+        ) : (
+          <path d={`M36 ${bodyTop + 10} q0 -11 12 -12 h24 q12 1 12 12 v${bodyBottom - bodyTop - 18} q0 10 -10 10 h-28 q-10 0 -10 -10 z`} fill={outfit} {...outline} />
+        )}
+        {/* fold shadows and sheen */}
+        <path d={`M${adult ? 74 : 76} ${bodyTop + 14} q3 ${adult ? 40 : 22} -2 ${adult ? 72 : 40}`} stroke="#000" strokeOpacity="0.12" strokeWidth="3" fill="none" strokeLinecap="round" />
+        <path d={`M${adult ? 46 : 42} ${bodyTop + 10} q-2 14 0 26`} stroke="#FFFFFF" strokeOpacity="0.25" strokeWidth="3" fill="none" strokeLinecap="round" />
+        {/* outfit details */}
+        {slug === "jordan" && <path d={`M60 ${bodyTop + 16} l3 7 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1z`} fill={look.trim} stroke="#B98A1E" strokeWidth="0.8" />}
+        {slug === "jordan" && <path d={`M52 ${bodyTop + 4} v12 M68 ${bodyTop + 4} v12`} stroke="#FFFFFF" strokeOpacity="0.8" strokeWidth="1.6" strokeLinecap="round" />}
+        {slug === "maya" && <path d={`M37 ${bodyTop + 32} h46`} stroke={look.trim} strokeWidth="5" />}
+        {slug === "cameron" && <circle cx="60" cy={bodyTop + 24} r="8.5" fill="none" stroke={look.trim} strokeWidth="3.5" />}
+        {slug === "cameron" && <path d={`M46 ${bodyTop + 40} h28 v8 q-14 5 -28 0 z`} fill="#000" opacity="0.1" />}
+        {slug === "sofia" && <path d={`M44 ${bodyTop + 2} q16 14 32 0`} stroke={look.trim} strokeWidth="4" fill="none" strokeLinecap="round" />}
+        {slug === "elijah" && <path d={`M37 ${bodyTop + 22} h46 M37 ${bodyTop + 34} h46`} stroke={look.trim} strokeWidth="3" opacity="0.75" />}
+        {slug === "ms-grace" && <path d={`M48 ${bodyTop + 2} q12 12 24 0`} stroke={look.trim} strokeWidth="2.5" fill="none" />}
+        {slug === "ms-grace" && <circle cx="60" cy={bodyTop + 11} r="3.5" fill={look.trim} stroke="#FFF3C4" strokeWidth="1" />}
+        {!raised && drawArm(front, frontArm, 1)}
+        {/* neck with a shadow under the chin */}
+        <rect x="53" y={cy + r - 8} width="14" height="14" rx="5" fill={skin} />
+        <ellipse cx="60" cy={cy + r - 1} rx="8" ry="3.5" fill={tone(look.skin, -0.35)} opacity="0.45" />
+        {/* the head tilts a little, as people do when they listen */}
+        <g className="crew-head" style={{ transformOrigin: `${neck[0]}px ${neck[1]}px`, animationDelay: `${delay}s` }}>
+          {[-1, 1].map((s) => (
+            <g key={s}>
+              <ellipse cx={cx + s * r * 0.97} cy={cy + r * 0.15} rx={r * 0.17} ry={r * 0.21} fill={skin} {...outline} />
+              <ellipse cx={cx + s * r * 0.98} cy={cy + r * 0.15} rx={r * 0.07} ry={r * 0.1} fill={tone(look.skin, -0.3)} opacity="0.5" />
+            </g>
+          ))}
+          {(slug === "sofia" || slug === "ms-grace") && (
+            <g fill="none" stroke={slug === "sofia" ? "#F2C14E" : "#F6E7C8"} strokeWidth="2">
+              <circle cx={cx - r * 0.98} cy={cy + r * 0.44} r={r * 0.11} />
+              <circle cx={cx + r * 0.98} cy={cy + r * 0.44} r={r * 0.11} />
+            </g>
+          )}
+          <path d={`M${cx - r} ${cy - r * 0.05} q0 -${r * 0.95} ${r} -${r * 0.95} q${r} 0 ${r} ${r * 0.95} q0 ${r * 0.62} -${r * 0.42} ${r * 0.88} q-${r * 0.58} ${r * 0.24} -${r * 1.16} 0 q-${r * 0.42} -${r * 0.26} -${r * 0.42} -${r * 0.88} z`} fill={skin} {...outline} />
+          <HairFront look={look} cx={cx} cy={cy} r={r} fill={hair} />
+          <Face cx={cx} cy={cy} r={r} look={look} mood={mood} id={id} blinkDelay={delay * 1.7} />
         </g>
-      )}
-      {/* head */}
-      <path d={`M${cx - r} ${cy - r * 0.05} q0 -${r * 0.95} ${r} -${r * 0.95} q${r} 0 ${r} ${r * 0.95} q0 ${r * 0.62} -${r * 0.42} ${r * 0.88} q-${r * 0.58} ${r * 0.24} -${r * 1.16} 0 q-${r * 0.42} -${r * 0.26} -${r * 0.42} -${r * 0.88} z`} fill={skin} {...outline} />
-      <HairFront look={look} cx={cx} cy={cy} r={r} fill={hair} />
-      <Face cx={cx} cy={cy} r={r} look={look} mood={mood} id={id} />
+        {/* a raised arm (waving or cheering) is in front of the head */}
+        {raised && drawArm(front, frontArm, 1)}
+      </g>
     </svg>
   );
 }

@@ -12,13 +12,15 @@ All approved copy lives in `src/lib/brand.ts` so it is written once and reused.
 
 ## The logo
 
-The site's logo is `public/brand/growing-up-academy-logo-kids.png`, byte-identical to the kid-friendly logo the owner supplied on 2026-12-04 (smiling sun, three children with an open book, blue bubble "GROWING UP", gold "ACADEMY" ribbon, "Ready for Life.", cloud on a white background). It replaced the earlier dark logo across the site that day.
+The site's logo is `public/brand/growing-up-academy-logo-sticker.png`, byte-identical to the sticker logo the owner supplied on 2026-12-04 (the same kid-friendly artwork with a transparent background and a soft glow). The owner asked for it to be used everywhere with no background, so it sits directly on every page color.
+
+The white-background version, `public/brand/growing-up-academy-logo-kids.png`, is kept unchanged and is used only for link previews (the Open Graph image), because many chat apps show transparent images on black.
 
 The earlier logo, `public/brand/growing-up-academy-logo-primary.png` (gold globe, graduation cap, dark background), is kept unchanged in the repository but is no longer shown.
 
 - Never recreate, redraw, crop, distort, stretch, recolor, add effects to or otherwise modify either logo.
-- Always show it at its original 3:2 aspect ratio (`src/components/logo.tsx` does this). On dark or colored backgrounds it sits on a white card (`<Logo card />`), so nothing is clipped.
-- **Derivatives need the owner's approval before they are made:** favicon, app icon, horizontal logo, emblem, transparent version, light-background version, social avatar. None exist yet. The owner said "not now" to other versions on 2026-12-04, so only the primary logo is used, and the site has no favicon or app icon until one is approved.
+- Always show it at its original 3:2 aspect ratio (`src/components/logo.tsx` does this). It is shown with no card or frame behind it.
+- **Derivatives need the owner's approval before they are made:** favicon, app icon, horizontal logo, emblem, light-background version, social avatar. None exist yet. The owner said "not now" to other versions on 2026-12-04, so only the primary logo is used, and the site has no favicon or app icon until one is approved.
 - The `brand_assets` table records every asset and its approval; only approved assets are shown.
 
 ## Color palette

@@ -20,7 +20,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   return (
     <div className="min-h-dvh bg-[#F4F2EC] lg:grid lg:grid-cols-[15rem_1fr]">
       <aside className="bg-midnight p-4 text-white">
-        <Link href="/admin" aria-label="Admin overview" className="block"><Logo width={120} card /></Link>
+        <Link href="/admin" aria-label="Admin overview" className="block"><Logo width={120} /></Link>
         <p className="mt-2 text-xs font-bold uppercase tracking-widest text-gold-light">Admin center</p>
         <nav aria-label="Admin" className="mt-4 flex gap-1 overflow-x-auto lg:flex-col">
           {NAV.map(([href, label]) => (

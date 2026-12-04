@@ -200,3 +200,20 @@ h1, h2, h3, .font-display {
 .hover-wiggle:hover { animation: wiggle 0.5s ease-in-out; }
 @media (prefers-reduced-motion: reduce) { .crew-bob, .hover-wiggle:hover { animation: none; } }
 [data-motion="reduced"] .crew-bob { animation: none; }
+
+/* Charm Crew motion: breathing, a small head tilt, blinking and waving.
+   Origins are set per character in crew.tsx. None when motion is reduced. */
+@keyframes crew-breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.4px); } }
+@keyframes crew-head { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes crew-blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(0.1); } }
+@keyframes crew-wave { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(16deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .crew-breathe { animation: crew-breathe 3.4s ease-in-out infinite; }
+  .crew-head { transform-box: view-box; animation: crew-head 6s ease-in-out infinite; }
+  .crew-eye { transform-box: fill-box; transform-origin: center; animation: crew-blink 4.8s linear infinite; }
+  .crew-wave { transform-box: view-box; animation: crew-wave 1.5s ease-in-out infinite; }
+}
+[data-motion="reduced"] .crew-breathe,
+[data-motion="reduced"] .crew-head,
+[data-motion="reduced"] .crew-eye,
+[data-motion="reduced"] .crew-wave { animation: none; }
