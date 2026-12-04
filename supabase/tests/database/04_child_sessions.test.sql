@@ -24,7 +24,7 @@ insert into public.consent_records (household_id, given_by, notice_version, meth
 select house_e, '66666666-6666-6666-6666-666666666666', 'test', 'email_plus', 'Parent E' from t;
 insert into public.child_profiles (household_id, nickname, birth_year, division_id)
 select house_e, 'Eli', 2017, junior from t;
-create temporary table ach as select id from public.achievements order by number, id limit 2;
+create temporary table ach as select a.id from public.achievements a join public.badges b on b.id = a.badge_id join public.achievement_programs ap on ap.id = b.achievement_program_id where ap.slug = 'charm-school-handbook' order by a.number, a.id limit 2;
 grant select on ach to anon, authenticated;
 update public.achievements set status = 'published' where id in (select id from ach);
 create temporary table other as

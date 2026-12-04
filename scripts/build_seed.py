@@ -36,7 +36,7 @@ programs = [
      ["Everyday manners", "Proper greetings", "Introductions", "Please and thank you", "Listening without interrupting", "Dinner table etiquette", "Restaurant etiquette", "Being a respectful guest", "Sharing and taking turns", "Gratitude", "Sportsmanship", "Respecting boundaries"]),
     ("money-masters", "Money Masters", "How money works and how to build responsible money habits.", "The Money Lab", "#2E9C93", "available", True, ["junior", "intermediate"],
      ["Understanding money", "Saving", "Budgeting", "Needs versus wants", "Earning", "Responsible spending", "Banks", "Savings goals", "Interest", "Recognizing scams"]),
-    ("confidence-academy", "Confidence Academy", "Believing in yourself without becoming arrogant.", "The Confidence Center", "#E8735A", "coming_later", True, ["junior", "intermediate"],
+    ("confidence-academy", "Confidence Academy", "Believing in yourself without becoming arrogant.", "The Confidence Center", "#E8735A", "available", True, ["junior", "intermediate"],
      ["Self-esteem", "Public speaking", "Introducing yourself", "Asking for help", "Handling criticism", "Overcoming fear", "Standing up for yourself"]),
     ("emotional-intelligence", "Emotional Intelligence", "Understanding and managing feelings, without hiding them.", "The Kindness Garden", "#7DB462", "coming_later", True, ["junior", "intermediate"],
      ["Recognizing emotions", "Managing anger", "Handling frustration", "Empathy", "Resolving disagreements", "Calming techniques"]),
@@ -415,43 +415,44 @@ for book in books:
         f"where number = {link['number']} and badge_id = (select id from public.badges where slug = {q(link['badge'])});"
     )
 
-# Money Masters (sample build): courses, lessons with one quiz each, a challenge
-# badge, and the Money Lab simulator's catalog (read by the app from the same file).
-# All SAMPLE text, pretend coins only.
-money = json.loads((content_dir / "money-masters.json").read_text())
-for ci, course in enumerate(money["courses"]):
-    out.append(
-        "insert into public.courses (program_id, slug, title, summary, sort_order, status) "
-        f"select id, {q(course['slug'])}, {q(course['title'])}, {q(course['summary'])}, {ci}, 'published' "
-        f"from public.programs where slug = {q(money['program'])};"
-    )
-    for li, lesson in enumerate(course["lessons"]):
+# Premium program sample builds (Money Masters, Confidence Academy): courses,
+# lessons with one quiz each, and a challenge badge. All SAMPLE text. The Money
+# Lab simulator's catalog lives in money-masters.json too and is read by the app.
+for program_file in ["money-masters", "confidence-academy"]:
+    prog = json.loads((content_dir / f"{program_file}.json").read_text())
+    for ci, course in enumerate(prog["courses"]):
         out.append(
-            "insert into public.lessons (course_id, slug, title, summary, kind, body, estimated_minutes, sort_order, is_sample, status) "
-            f"select c.id, {q(lesson['slug'])}, {q(lesson['title'])}, {q(lesson['summary'])}, 'reading', {q(json.dumps(lesson['body']))}::jsonb, "
-            f"{lesson['minutes']}, {li}, true, 'published' from public.courses c where c.slug = {q(course['slug'])};"
+            "insert into public.courses (program_id, slug, title, summary, sort_order, status) "
+            f"select id, {q(course['slug'])}, {q(course['title'])}, {q(course['summary'])}, {ci}, 'published' "
+            f"from public.programs where slug = {q(prog['program'])};"
         )
-        quiz = lesson["quiz"]
-        out.append(
-            "insert into public.activities (lesson_id, type, title, prompt, config, sort_order, status, is_sample) "
-            f"select l.id, {q(quiz['type'])}, {q(quiz['title'])}, {q(quiz['prompt'])}, {q(json.dumps(quiz['config']))}::jsonb, 1, 'published', true "
-            f"from public.lessons l join public.courses c on c.id = l.course_id where c.slug = {q(course['slug'])} and l.slug = {q(lesson['slug'])};"
-        )
-mb = money["badge"]
-out.append(
-    "insert into public.achievement_programs (slug, name, description, program_id) "
-    f"select {q(mb['slug'] + '-challenges')}, {q(mb['program_name'])}, 'Ten real-world money challenges, verified by a parent or guardian. Sample wording.', id "
-    f"from public.programs where slug = {q(money['program'])};"
-)
-out.append(
-    "insert into public.badges (achievement_program_id, slug, name, signature_color, required_count, sort_order, status) "
-    f"select id, {q(mb['slug'])}, {q(mb['name'])}, {q(mb['color'])}, 10, 1, 'published' from public.achievement_programs where slug = {q(mb['slug'] + '-challenges')};"
-)
-for n, (title, instructions, prompt) in enumerate(mb["challenges"], start=1):
+        for li, lesson in enumerate(course["lessons"]):
+            out.append(
+                "insert into public.lessons (course_id, slug, title, summary, kind, body, estimated_minutes, sort_order, is_sample, status) "
+                f"select c.id, {q(lesson['slug'])}, {q(lesson['title'])}, {q(lesson['summary'])}, 'reading', {q(json.dumps(lesson['body']))}::jsonb, "
+                f"{lesson['minutes']}, {li}, true, 'published' from public.courses c where c.slug = {q(course['slug'])};"
+            )
+            quiz = lesson["quiz"]
+            out.append(
+                "insert into public.activities (lesson_id, type, title, prompt, config, sort_order, status, is_sample) "
+                f"select l.id, {q(quiz['type'])}, {q(quiz['title'])}, {q(quiz['prompt'])}, {q(json.dumps(quiz['config']))}::jsonb, 1, 'published', true "
+                f"from public.lessons l join public.courses c on c.id = l.course_id where c.slug = {q(course['slug'])} and l.slug = {q(lesson['slug'])};"
+            )
+    pb = prog["badge"]
     out.append(
-        "insert into public.achievements (badge_id, number, title, instructions, reflection_prompt, is_sample, status) "
-        f"select id, {n}, {q(title)}, {q(instructions)}, {q(prompt)}, true, 'published' from public.badges where slug = {q(mb['slug'])};"
+        "insert into public.achievement_programs (slug, name, description, program_id) "
+        f"select {q(pb['slug'] + '-challenges')}, {q(pb['program_name'])}, 'Ten real-world challenges, verified by a parent or guardian. Sample wording.', id "
+        f"from public.programs where slug = {q(prog['program'])};"
     )
+    out.append(
+        "insert into public.badges (achievement_program_id, slug, name, signature_color, required_count, sort_order, status) "
+        f"select id, {q(pb['slug'])}, {q(pb['name'])}, {q(pb['color'])}, 10, 1, 'published' from public.achievement_programs where slug = {q(pb['slug'] + '-challenges')};"
+    )
+    for n, (title, instructions, prompt) in enumerate(pb["challenges"], start=1):
+        out.append(
+            "insert into public.achievements (badge_id, number, title, instructions, reflection_prompt, is_sample, status) "
+            f"select id, {n}, {q(title)}, {q(instructions)}, {q(prompt)}, true, 'published' from public.badges where slug = {q(pb['slug'])};"
+        )
 
 out.append("commit;")
 Path(__file__).resolve().parent.parent.joinpath("supabase", "seed.sql").write_text("\n".join(out) + "\n")
