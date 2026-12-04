@@ -42,6 +42,9 @@ export async function signUp(_prev: FormState, form: FormData): Promise<FormStat
     return { ok: true, message: "Almost there. We sent you an email: open the link inside to confirm your address and continue." };
   }
   if (!parsed.success) return { message: "Please check the highlighted fields.", errors: fieldErrors(parsed.error), values };
+  // Someone accepting a caregiver invite goes back to the invite, not to consent.
+  const invite = safeNext(form.get("next"), "");
+  const after = /^\/invite\/[a-f0-9]{48}$/.test(invite) ? invite : "/parent/consent";
   if (!(await allow(["signUpIp", await clientIp()]))) return { message: RATE_LIMITED_MESSAGE, values };
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
@@ -49,7 +52,7 @@ export async function signUp(_prev: FormState, form: FormData): Promise<FormStat
     password: parsed.data.password,
     options: {
       data: { display_name: parsed.data.displayName },
-      emailRedirectTo: `${publicEnv.siteUrl}/auth/confirm?next=/parent/consent`,
+      emailRedirectTo: `${publicEnv.siteUrl}/auth/confirm?next=${encodeURIComponent(after)}`,
     },
   });
   if (error) {
@@ -58,7 +61,7 @@ export async function signUp(_prev: FormState, form: FormData): Promise<FormStat
   if (!data.session) {
     return { ok: true, message: "Almost there. We sent you an email: open the link inside to confirm your address and continue." };
   }
-  redirect("/parent/consent");
+  redirect(after);
 }
 
 const signInSchema = z.object({

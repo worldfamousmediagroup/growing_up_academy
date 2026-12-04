@@ -17,6 +17,7 @@ export const LIMITS = {
   contactIp: { max: 5, windowSeconds: 60 * 60 },
   childExitDevice: { max: 5, windowSeconds: 15 * 60 },
   previewAccessIp: { max: 10, windowSeconds: 15 * 60 },
+  inviteUser: { max: 20, windowSeconds: 60 * 60 },
 } as const;
 
 export type LimitName = keyof typeof LIMITS;
