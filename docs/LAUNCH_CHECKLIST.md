@@ -24,6 +24,7 @@ Nothing launches until every item is checked and the owner approves. Items marke
 - [ ] Digital Citizenship sample lessons, picture games and challenge wording approved or removed, with the online-safety advice reviewed by someone qualified
 - [ ] Everyday Independence sample lessons, picture games and challenge wording approved or removed (marked available in the local seed for review)
 - [ ] Leadership Academy sample lessons, picture games and challenge wording approved or removed (marked available in the local seed for review)
+- [ ] Young Entrepreneurs sample lessons, picture games and challenge wording approved or removed (marked available in the local seed for review)
 - [ ] Money Masters sample lessons, quizzes, simulator and challenge wording approved or removed
 - [ ] No testimonials, reviews, counts or outcome claims anywhere
 

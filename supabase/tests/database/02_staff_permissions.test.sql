@@ -25,7 +25,7 @@ select is(public.my_staff_roles(), '{content_editor}'::public.staff_role[], 'the
 -- Editor with MFA
 set local request.jwt.claims = '{"sub":"44444444-4444-4444-4444-444444444444","role":"authenticated","aal":"aal2"}';
 select lives_ok($$ insert into public.programs (slug, name) values ('new-one', 'New') $$, 'an editor with MFA can create a program');
-select ok((select count(*) from public.badges) = 16, 'an editor with MFA sees every badge, drafts included');
+select ok((select count(*) from public.badges) = 17, 'an editor with MFA sees every badge, drafts included');
 update public.plans set max_children = 50;
 select is((select max_children from public.plans where slug = 'family'), 5, 'an editor cannot change plan limits');
 
