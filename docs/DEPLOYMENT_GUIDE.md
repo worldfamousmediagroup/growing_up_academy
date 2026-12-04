@@ -37,10 +37,10 @@ The owner approved a password-protected private preview on free plans. Public la
 The accounts must be the owner's, so these steps are done by the owner (about 20 minutes). Nothing here costs money or needs a credit card.
 
 1. **Supabase project.** At supabase.com, sign in with GitHub, create a project named `growing-up-academy-preview` in a US region, and save the database password it shows you in a password manager.
-2. **Database secrets for GitHub.** In the GitHub repository, open Settings, then Secrets and variables, then Actions, and add three secrets:
-   - `SUPABASE_PREVIEW_PROJECT_REF`: the project's reference id (the part of its URL after `/project/`).
-   - `SUPABASE_PREVIEW_DB_PASSWORD`: the database password from step 1.
+2. **Database secrets for GitHub.** In the GitHub repository, open Settings, then Secrets and variables, then Actions, and add two secrets:
+   - `SUPABASE_PREVIEW_PROJECT_REF`: the project's reference id (the 20 letters in its URL after `/project/`).
    - `SUPABASE_ACCESS_TOKEN`: a token from supabase.com, Account, Access Tokens.
+   No database password secret is needed: the workflow signs in with the access token.
 3. **Set up the database.** In GitHub, open Actions, choose "Set up preview database", and press "Run workflow" (leave "Load the sample catalog" ticked the first time). It applies every migration and the sample programs. Run it again, unticked, after future database changes.
 4. **Supabase sign-in settings.** In the Supabase dashboard, under Authentication:
    - URL Configuration: set Site URL to the Netlify address from step 6, and add `<that address>/auth/confirm` as a redirect URL.
