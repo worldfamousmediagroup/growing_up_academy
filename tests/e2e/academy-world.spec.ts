@@ -9,6 +9,8 @@ import { familyWithChild } from "./helpers";
  * Headless Chromium draws WebGL in software, so the device check picks "low".
  */
 test.describe("Academy World fixture", () => {
+  // Software WebGL on CI runners draws a few frames a second, so walking takes longer than on a real device.
+  test.describe.configure({ timeout: 120_000 });
   test("loads the courtyard, walks to the fountain without steering and reads its words", async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
