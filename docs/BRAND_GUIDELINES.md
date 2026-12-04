@@ -12,10 +12,12 @@ All approved copy lives in `src/lib/brand.ts` so it is written once and reused.
 
 ## The logo
 
-The approved primary logo is `public/brand/growing-up-academy-logo-primary.png`, byte-identical to the file the owner supplied (gold globe, graduation cap, three figures, open book, silver "Growing Up", gold "ACADEMY", dark background).
+The site's logo is `public/brand/growing-up-academy-logo-kids.png`, byte-identical to the kid-friendly logo the owner supplied on 2026-12-04 (smiling sun, three children with an open book, blue bubble "GROWING UP", gold "ACADEMY" ribbon, "Ready for Life.", cloud on a white background). It replaced the earlier dark logo across the site that day.
 
-- Never recreate, redraw, crop, distort, stretch, recolor, add effects to or otherwise modify it.
-- Always show it at its original 3:2 aspect ratio (`src/components/logo.tsx` does this) and on a dark background.
+The earlier logo, `public/brand/growing-up-academy-logo-primary.png` (gold globe, graduation cap, dark background), is kept unchanged in the repository but is no longer shown.
+
+- Never recreate, redraw, crop, distort, stretch, recolor, add effects to or otherwise modify either logo.
+- Always show it at its original 3:2 aspect ratio (`src/components/logo.tsx` does this). On dark or colored backgrounds it sits on a white card (`<Logo card />`), so nothing is clipped.
 - **Derivatives need the owner's approval before they are made:** favicon, app icon, horizontal logo, emblem, transparent version, light-background version, social avatar. None exist yet. The owner said "not now" to other versions on 2026-12-04, so only the primary logo is used, and the site has no favicon or app icon until one is approved.
 - The `brand_assets` table records every asset and its approval; only approved assets are shown.
 

@@ -20,7 +20,7 @@ export default function ParentLayout({ children }: { children: React.ReactNode }
       <header className="bg-midnight text-white">
         <Container className="flex flex-wrap items-center justify-between gap-3 py-2">
           <Link href="/parent" aria-label="Parent dashboard">
-            <Logo width={92} />
+            <Logo width={96} card />
           </Link>
           <nav aria-label="Parent" className="order-last w-full overflow-x-auto lg:order-none lg:w-auto">
             <ul className="flex gap-1">

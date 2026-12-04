@@ -17,7 +17,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b-4 border-[#FFC83D] bg-white/95 text-navy backdrop-blur">
       <Container className="flex items-center justify-between gap-4 py-2">
         <Link href="/" className="shrink-0 rounded-md" aria-label="Growing Up Academy home">
-          <Logo width={108} priority />
+          <Logo width={126} priority />
         </Link>
         <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-1">
@@ -101,7 +101,7 @@ export function SiteFooter() {
     <footer className="bg-midnight text-platinum">
       <Container className="grid gap-10 py-14 md:grid-cols-[1.2fr_repeat(4,1fr)]">
         <div>
-          <Logo width={180} />
+          <Logo width={180} card />
           <p className="mt-4 max-w-xs text-sm">{BRAND.mission}</p>
         </div>
         {footerGroups.map((group) => (

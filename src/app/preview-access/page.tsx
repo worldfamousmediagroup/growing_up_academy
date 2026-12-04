@@ -28,7 +28,7 @@ export default function PreviewAccessPage({ searchParams }: { searchParams: Para
   return (
     <main id="main" className="kid-zone kid-sky grid min-h-dvh place-items-center px-5 py-10">
       <div className="w-full max-w-md space-y-6">
-        <div className="flex justify-center"><div className="rounded-2xl bg-midnight p-2 shadow-card"><Logo width={180} priority /></div></div>
+        <div className="flex justify-center"><Logo width={240} priority card /></div>
         <div className="rounded-[2rem] border-4 border-white bg-white/95 p-6 shadow-card">
           <h1 className="text-3xl text-navy">Private preview</h1>
           <p className="mt-2 text-ink-soft">This early version of Growing Up Academy is only open to invited guests. Enter the password you were given.</p>

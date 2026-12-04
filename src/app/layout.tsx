@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     siteName: "Growing Up Academy",
     type: "website",
-    images: [{ url: "/brand/growing-up-academy-logo-primary.png", width: 1536, height: 1024, alt: "Growing Up Academy. Ready for Life." }],
+    images: [{ url: "/brand/growing-up-academy-logo-kids.png", width: 1536, height: 1024, alt: "Growing Up Academy. Ready for Life." }],
   },
   robots: { index: false, follow: false }, // Pre-launch: keep out of search engines until launch is authorized.
 };
