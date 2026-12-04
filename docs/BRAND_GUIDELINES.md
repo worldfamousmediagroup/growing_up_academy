@@ -25,16 +25,22 @@ The earlier logo, `public/brand/growing-up-academy-logo-primary.png` (gold globe
 
 ## Color palette
 
+Approved 2026-12-04: **baby blue, white and sunshine yellow**, matched to the kids logo. The old midnight navy, royal purple, metallic gold and silver are retired. Token names were kept so the code did not have to change: "royal", "navy" and "midnight" now hold logo blues, and "gold" holds sunshine yellow.
+
 | Token | Hex | Use |
 | --- | --- | --- |
-| midnight | `#0D1530` | Headers, footers, dark sections behind the logo |
-| navy | `#1B2550` | Text on light backgrounds, secondary surfaces |
-| royal | `#4B2A7B` | Primary buttons, links, headings in child areas |
-| gold | `#C9A227` (with gold-light and gold-deep) | Accents, calls to action (metallic gradient) |
-| platinum / silver | `#E3E6EB` / `#A9B0BA` | Secondary text on dark, borders |
-| ivory | `#FBF7EE` | Page background |
+| midnight | `#0A5FB4` | Strong blue sections behind white or yellow text |
+| navy | `#0B3A7E` | Headings and text on light backgrounds (the logo's outline blue) |
+| royal | `#0A6FC9` | Primary buttons, links, focus outline |
+| sky / baby | `#36B0F5` / `#BFE6FF` | Logo blue and baby blue for backgrounds, never for small text |
+| gold (sunshine) | `#FFD21F` (gold-light `#FFE566`) | Calls to action, highlights, stars |
+| gold-deep | `#8A5C00` | Yellow-family text on white (yellow itself is too light to read) |
+| platinum / silver | `#E3F3FF` / `#9CC0DC` | Pale blue panels and borders |
+| ivory | `#F6FBFF` | Page background (near white) |
 | white | `#FFFFFF` | Cards |
-| Program accents | coral `#E8735A`, teal `#2E9C93`, sky `#4FA3E0`, leaf `#6DAE4F`, sun `#F2B33D` | Programs and the children's interface |
+| Program accents | coral `#E8735A`, teal `#2E9C93`, leaf `#6DAE4F`, sun `#FFC61A`, plus each program's own color | Programs and the children's interface |
+
+Text colors meet WCAG AA contrast on white. Charm School badge colors and the original Charm Crew colors were not changed.
 
 The children's interface stays colorful and light, never dark. Each division has its own theme (`data-division` in `globals.css`): Junior is brightest with larger text, Intermediate is calmer, Senior is more mature.
 
