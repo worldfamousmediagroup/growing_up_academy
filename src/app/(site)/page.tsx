@@ -67,7 +67,7 @@ export default async function HomePage() {
       </section>
 
       {/* Try it */}
-      <section className="bg-[linear-gradient(180deg,#efe7fa,#fbf7ee)] py-16 sm:py-20">
+      <section className="bg-[linear-gradient(180deg,#dff2ff,#ffffff)] py-16 sm:py-20">
         <Container className="grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <Eyebrow>Try it now, no sign-up</Eyebrow>
@@ -117,7 +117,7 @@ export default async function HomePage() {
       </section>
 
       {/* Divisions */}
-      <section className="kid-zone bg-[linear-gradient(135deg,#5B2A86,#3b6fd8)] py-16 text-white sm:py-20">
+      <section className="kid-zone bg-[linear-gradient(135deg,#0a5fb4,#0a6fc9)] py-16 text-white sm:py-20">
         <Container>
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-gold-light">Grows with your child</p>
           <h2 className="mt-2 text-3xl sm:text-4xl">Three age divisions, one academy.</h2>

@@ -7,7 +7,7 @@ export const metadata = { title: "Campus" };
 
 const ICONS: Record<string, string> = { hall: "🏛️", school: "🎓", dining: "🍽️", library: "📚", trophy: "🏅", star: "⭐", coin: "🪙", spark: "✨", heart: "💛", leaf: "🌿", garden: "🌻", shield: "🛡️", rocket: "🚀", flag: "🚩", cap: "🎓", building: "🏫", tools: "🛠️", apple: "🍎", friends: "🤝", traffic: "🚦", mountain: "⛰️" };
 // Roof colors for places that are not programs.
-const FEATURE_COLOR: Record<string, string> = { welcome: "#5B2A86", library: "#3FA9F5", achievements: "#FF7A59", trophies: "#FFC83D", graduation: "#1F2A4D" };
+const FEATURE_COLOR: Record<string, string> = { welcome: "#1F8FE5", library: "#3FA9F5", achievements: "#FF7A59", trophies: "#FFC83D", graduation: "#1F2A4D" };
 
 const STATE_TEXT: Record<PlaceState, string> = { open: "Open!", coming_later: "Being built", locked: "Ask your grown-up" };
 
@@ -91,7 +91,7 @@ function Scenery() {
       ))}
       {[[600, 860], [660, 880], [1150, 620], [380, 700], [1300, 560]].map(([x, y], i) => (
         <g key={i} transform={`translate(${x} ${y})`}>
-          <circle r="9" fill={["#FF7A59", "#FFC83D", "#FF8FC8", "#ffffff", "#B98CFF"][i]} /><circle r="4" fill="#FFD54A" />
+          <circle r="9" fill={["#FF7A59", "#FFC83D", "#FF8FC8", "#ffffff", "#7FD0FF"][i]} /><circle r="4" fill="#FFD54A" />
         </g>
       ))}
     </svg>
@@ -117,7 +117,7 @@ export default async function CampusPage() {
         <div className="absolute bottom-[3%] left-[3%] hidden lg:block" aria-hidden="true"><CrewCharacter slug="cameron" size={120} mood="cheer" /></div>
         <div className="absolute bottom-[3%] right-[2%] hidden lg:block" aria-hidden="true"><CrewCharacter slug="maya" size={116} wave /></div>
         {places.map((p) => {
-          const color = p.program?.accent_color ?? FEATURE_COLOR[p.feature ?? ""] ?? "#5B2A86";
+          const color = p.program?.accent_color ?? FEATURE_COLOR[p.feature ?? ""] ?? "#1F8FE5";
           return (
             <Link
               key={p.slug}
@@ -138,7 +138,7 @@ export default async function CampusPage() {
         <h2 id="places-heading" className="text-2xl text-navy md:text-3xl">Places on campus</h2>
         <ul className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {places.map((p) => {
-            const color = p.program?.accent_color ?? FEATURE_COLOR[p.feature ?? ""] ?? "#5B2A86";
+            const color = p.program?.accent_color ?? FEATURE_COLOR[p.feature ?? ""] ?? "#1F8FE5";
             return (
               <li key={p.slug}>
                 <Link

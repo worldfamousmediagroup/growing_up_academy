@@ -5,7 +5,7 @@ type Variant = "primary" | "gold" | "secondary" | "ghost" | "danger" | "onDark";
 
 const variants: Record<Variant, string> = {
   primary: "bg-royal text-white hover:bg-royal-soft shadow-card",
-  gold: "bg-metallic-gold text-midnight hover:brightness-105 shadow-card",
+  gold: "bg-metallic-gold text-navy hover:brightness-105 shadow-card",
   secondary: "bg-white text-navy ring-1 ring-navy/15 hover:ring-navy/35",
   ghost: "text-navy hover:bg-navy/5",
   danger: "bg-white text-red-700 ring-1 ring-red-300 hover:bg-red-50",
