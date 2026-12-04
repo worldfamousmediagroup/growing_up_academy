@@ -24,7 +24,8 @@ export const STUDENT_NAV: Item[] = [
 const PHONE = ["/student", "/student/learning", "/student/trophies", "/student/family"];
 
 export function SidebarNav({ familyDot = false, currentPath }: { familyDot?: boolean; currentPath?: string }) {
-  const path = currentPath ?? usePathname();
+  const routePath = usePathname();
+  const path = currentPath ?? routePath;
   return (
     <nav aria-label="Student" className="gua-card p-3">
       <ul className="space-y-2.5 py-1">
@@ -57,7 +58,8 @@ export function CalmCornerButton({ className = "" }: { className?: string }) {
 
 /** Tablet: a row of icon buttons under the logo. */
 export function TabletNav({ currentPath }: { currentPath?: string }) {
-  const path = currentPath ?? usePathname();
+  const routePath = usePathname();
+  const path = currentPath ?? routePath;
   return (
     <nav aria-label="Student" className="hidden tab:block desk:hidden">
       <ul className="flex flex-wrap justify-center gap-2">
@@ -76,7 +78,8 @@ export function TabletNav({ currentPath }: { currentPath?: string }) {
 
 /** Phone: a fixed bottom bar with large targets. */
 export function PhoneNav({ currentPath }: { currentPath?: string }) {
-  const path = currentPath ?? usePathname();
+  const routePath = usePathname();
+  const path = currentPath ?? routePath;
   return (
     <nav aria-label="Student" className="fixed inset-x-0 bottom-0 z-40 border-t-[3px] border-gua-baby/70 bg-white/95 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5 shadow-[0_-6px_20px_rgb(16_45_128/0.12)] tab:hidden">
       <ul className="grid grid-cols-4 gap-1">
