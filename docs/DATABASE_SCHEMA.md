@@ -66,6 +66,11 @@ Postgres on Supabase. Every table in `public` has row-level security enabled. Mi
 - `storybook_progress` (page, total, finished) and `activity_results` (attempts, solved, first try): parents read them; written only through `child_save_reading` and `child_record_activity`, read by the child through `child_reading` and `child_activity_results`.
 - Story pages live in `storybook_pages.content` (scene, cast, narration, dialogue lines, tip, decision, challenge link), validated by `src/lib/storybook.ts`. The source for Book One is `supabase/content/the-first-class.json`, loaded by `scripts/build_seed.py`.
 
+## Certificates and graduation (`…001000`)
+
+- `issue_certificate` trigger on `badge_awards` and `level_awards`: one certificate per badge and level, with a serial number; reaching Gold also issues the `academy` diploma.
+- `child_certificates(token)` and `child_graduation(token)` for the child's trophy room and Graduation Auditorium.
+
 ## Policy summary
 
 | Data | Who can read | Who can write |

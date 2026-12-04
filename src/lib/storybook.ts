@@ -6,7 +6,7 @@ import { z } from "zod";
  * schemas are the contract; anything that does not match is not shown.
  */
 
-export const SCENES = ["title", "gate", "hallway", "classroom", "snack", "library", "sunset"] as const;
+export const SCENES = ["title", "gate", "hallway", "classroom", "snack", "library", "sunset", "dining", "restaurant", "home", "playground", "garden"] as const;
 
 const line = z.object({ speaker: z.string().min(1).max(40), text: z.string().min(1).max(400) });
 
@@ -70,6 +70,13 @@ export const quizConfig = {
     statements: z.array(z.object({ text: z.string().min(1).max(200), answer: z.boolean(), explanation: z.string().max(300) })).min(1).max(6),
   }),
   order_steps: z.object({ steps: z.array(z.string().min(1).max(120)).min(2).max(6), explanation: z.string().max(300) }),
+  table_setting: z
+    .object({
+      slots: z.array(z.object({ id: z.string().min(1).max(30), label: z.string().min(1).max(80) })).min(2).max(8),
+      items: z.array(z.object({ id: z.string().min(1).max(30), icon: z.string().min(1).max(8), label: z.string().min(1).max(80), slot: z.string() })).min(2).max(8),
+      explanation: z.string().max(300),
+    })
+    .refine((c) => c.items.every((i) => c.slots.some((s) => s.id === i.slot)), "Every item needs a real place"),
   match: z.object({
     pairs: z.array(z.object({ left: z.string().min(1).max(120), right: z.string().min(1).max(60) })).min(2).max(6),
     explanation: z.string().max(300),
@@ -83,7 +90,8 @@ export type Quiz =
   | { id: string; title: string; prompt: string; isSample: boolean; type: "spot_the_mistake"; config: z.infer<typeof quizConfig.spot_the_mistake> }
   | { id: string; title: string; prompt: string; isSample: boolean; type: "true_false"; config: z.infer<typeof quizConfig.true_false> }
   | { id: string; title: string; prompt: string; isSample: boolean; type: "order_steps"; config: z.infer<typeof quizConfig.order_steps> }
-  | { id: string; title: string; prompt: string; isSample: boolean; type: "match"; config: z.infer<typeof quizConfig.match> };
+  | { id: string; title: string; prompt: string; isSample: boolean; type: "match"; config: z.infer<typeof quizConfig.match> }
+  | { id: string; title: string; prompt: string; isSample: boolean; type: "table_setting"; config: z.infer<typeof quizConfig.table_setting> };
 
 export function parseQuiz(row: { id: string; type: string; title: string; prompt: string; config: unknown; is_sample: boolean }): Quiz | null {
   if (!(row.type in quizConfig)) return null;

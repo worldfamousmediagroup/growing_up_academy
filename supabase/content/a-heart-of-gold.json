@@ -1,0 +1,692 @@
+{
+  "slug": "a-heart-of-gold",
+  "status_note": "SAMPLE story text written for development. Not approved by the owner. Placeholder art and computer voice.",
+  "pages": [
+    {
+      "layout": "intro",
+      "scene": "title",
+      "cast": [
+        "ms-grace",
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "title": "A Heart of Gold",
+      "narration": "Charm School Kids: The Art of Growing Up. Book Three."
+    },
+    {
+      "layout": "intro",
+      "scene": "title",
+      "cast": [
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "title": "Before we begin",
+      "narration": "This week, the Charm Crew discover that the best treasures are the ones we share."
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "ms-grace",
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "narration": "Ms. Grace held up a little golden heart.",
+      "lines": [
+        {
+          "speaker": "ms-grace",
+          "text": "This week we're learning about having a heart of gold."
+        }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "ms-grace",
+        "sofia"
+      ],
+      "narration": "Sofia raised her hand.",
+      "lines": [
+        {
+          "speaker": "sofia",
+          "text": "Is it a real gold heart?"
+        },
+        {
+          "speaker": "ms-grace",
+          "text": "Even better. It's about how generous and kind we are."
+        }
+      ]
+    },
+    {
+      "scene": "playground",
+      "cast": [
+        "cameron",
+        "elijah"
+      ],
+      "narration": "At recess, Cameron had a big bag of toys. Elijah sat nearby with nothing to play with.",
+      "lines": [
+        {
+          "speaker": "cameron",
+          "text": "Vroom! Zoom!"
+        }
+      ]
+    },
+    {
+      "scene": "playground",
+      "cast": [
+        "cameron",
+        "elijah"
+      ],
+      "narration": "Cameron looked at his toys. Then he looked at Elijah.",
+      "decision": {
+        "prompt": "What should Cameron do?",
+        "choices": [
+          {
+            "text": "Keep all the toys for himself.",
+            "best": false,
+            "response": "Cameron plays alone. Elijah watches quietly, and recess feels long for both of them."
+          },
+          {
+            "text": "Laugh at Elijah for not having any toys.",
+            "best": false,
+            "response": "Elijah looks down at the ground. Laughing at someone hurts their feelings."
+          },
+          {
+            "text": "Offer to share and take turns.",
+            "best": true,
+            "response": "Elijah's eyes light up. Soon they are racing cars together and laughing."
+          }
+        ],
+        "why": "Sharing and taking turns turns playing alone into playing together."
+      }
+    },
+    {
+      "scene": "playground",
+      "cast": [
+        "cameron",
+        "elijah"
+      ],
+      "narration": "Cameron held out a red race car.",
+      "lines": [
+        {
+          "speaker": "cameron",
+          "text": "Want to race? You can go first."
+        },
+        {
+          "speaker": "elijah",
+          "text": "Really? Thanks, Cameron!"
+        }
+      ]
+    },
+    {
+      "scene": "playground",
+      "cast": [
+        "maya",
+        "sofia"
+      ],
+      "narration": "Nearby, Maya and Sofia both wanted the same jump rope.",
+      "lines": [
+        {
+          "speaker": "sofia",
+          "text": "I had it first!"
+        },
+        {
+          "speaker": "maya",
+          "text": "No, I did!"
+        }
+      ]
+    },
+    {
+      "scene": "playground",
+      "cast": [
+        "maya",
+        "sofia"
+      ],
+      "narration": "Maya took a breath.",
+      "lines": [
+        {
+          "speaker": "maya",
+          "text": "What if we take turns? You jump ten, then I jump ten."
+        },
+        {
+          "speaker": "sofia",
+          "text": "Deal! Want to count for me?"
+        }
+      ],
+      "tip": "Taking turns means everyone gets a chance."
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "ms-grace",
+        "jordan"
+      ],
+      "narration": "Back in class, Jordan won the spelling contest.",
+      "lines": [
+        {
+          "speaker": "jordan",
+          "text": "Yes! I won!"
+        }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "jordan",
+        "maya"
+      ],
+      "narration": "Maya came second. She felt a bit sad, but she walked over to Jordan.",
+      "lines": [
+        {
+          "speaker": "maya",
+          "text": "Congratulations, Jordan. You spelled 'necessary' perfectly!"
+        }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "jordan",
+        "maya"
+      ],
+      "narration": "Jordan was surprised.",
+      "lines": [
+        {
+          "speaker": "jordan",
+          "text": "Thanks, Maya. You were really good too. Want to practice together next time?"
+        }
+      ],
+      "tip": "Celebrate other people's success."
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "ms-grace",
+        "elijah"
+      ],
+      "narration": "Ms. Grace asked everyone to name something they were grateful for.",
+      "lines": [
+        {
+          "speaker": "elijah",
+          "text": "I'm grateful for my new friend, Cameron."
+        }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "ms-grace",
+        "sofia",
+        "cameron"
+      ],
+      "narration": "One by one, the Charm Crew shared.",
+      "lines": [
+        {
+          "speaker": "sofia",
+          "text": "I'm grateful for my grandma's cooking."
+        },
+        {
+          "speaker": "cameron",
+          "text": "I'm grateful for recess!"
+        }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "ms-grace"
+      ],
+      "narration": "Ms. Grace smiled.",
+      "lines": [
+        {
+          "speaker": "ms-grace",
+          "text": "Gratitude means noticing the good things we have and the people who help us."
+        }
+      ],
+      "tip": "Gratitude is noticing the good."
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "ms-grace",
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "narration": "Then Ms. Grace announced a project: the Charm Crew would collect books for the school library.",
+      "lines": [
+        {
+          "speaker": "cameron",
+          "text": "Can we bring our old books?"
+        }
+      ]
+    },
+    {
+      "scene": "home",
+      "cast": [
+        "elijah"
+      ],
+      "narration": "At home, Elijah looked at his shelf. His favorite dragon book was there.",
+      "lines": [
+        {
+          "speaker": "elijah",
+          "text": "This is my favorite. But maybe someone else would love it too."
+        }
+      ]
+    },
+    {
+      "scene": "home",
+      "cast": [
+        "elijah"
+      ],
+      "narration": "Elijah thought hard.",
+      "decision": {
+        "prompt": "What could Elijah give?",
+        "choices": [
+          {
+            "text": "Nothing, because giving is hard.",
+            "best": false,
+            "response": "Elijah feels a little left out of the project. Even something small can make a big difference."
+          },
+          {
+            "text": "A book in good condition that someone else would enjoy, with his grown-up's permission.",
+            "best": true,
+            "response": "Elijah's grown-up helps him choose. He feels proud to share something he loves."
+          },
+          {
+            "text": "A torn book with missing pages.",
+            "best": false,
+            "response": "The library can't use it. Giving means sharing something that's still useful."
+          }
+        ],
+        "why": "Generous giving means sharing something useful, with a grown-up's permission, and feeling glad to help."
+      }
+    },
+    {
+      "scene": "home",
+      "cast": [
+        "elijah"
+      ],
+      "narration": "With his grown-up's help, Elijah chose two dragon books in great condition.",
+      "lines": [
+        {
+          "speaker": "elijah",
+          "text": "I hope someone loves these as much as I do."
+        }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "narration": "The book box filled up fast. Everyone brought something.",
+      "lines": [
+        {
+          "speaker": "sofia",
+          "text": "Look, it's overflowing!"
+        }
+      ]
+    },
+    {
+      "scene": "playground",
+      "cast": [
+        "sofia",
+        "maya"
+      ],
+      "narration": "But at lunch, a classmate kept asking Sofia for her snacks every single day.",
+      "lines": [
+        {
+          "speaker": "sofia",
+          "text": "I like sharing... but I'm hungry too."
+        }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "ms-grace",
+        "sofia"
+      ],
+      "narration": "Sofia asked Ms. Grace what to do.",
+      "lines": [
+        {
+          "speaker": "ms-grace",
+          "text": "Being generous doesn't mean giving away everything. It's okay to say, 'Not today, but thank you for asking.'"
+        }
+      ],
+      "tip": "Generous hearts have healthy boundaries."
+    },
+    {
+      "scene": "playground",
+      "cast": [
+        "sofia"
+      ],
+      "narration": "The next day, Sofia tried it.",
+      "lines": [
+        {
+          "speaker": "sofia",
+          "text": "Not today, but I'll share my grapes on Friday!"
+        }
+      ]
+    },
+    {
+      "scene": "playground",
+      "cast": [
+        "maya",
+        "elijah"
+      ],
+      "narration": "Later, Maya saw a new student sitting alone at lunch.",
+      "decision": {
+        "prompt": "What could Maya and Elijah do?",
+        "choices": [
+          {
+            "text": "Keep eating and talking to each other.",
+            "best": false,
+            "response": "The new student keeps eating alone. Nobody notices how lonely she feels."
+          },
+          {
+            "text": "Walk over and invite her to sit with them.",
+            "best": true,
+            "response": "The new student smiles and picks up her tray. Lunch is more fun with three."
+          },
+          {
+            "text": "Whisper about her.",
+            "best": false,
+            "response": "The new student sees them whispering and feels even more alone."
+          }
+        ],
+        "why": "Including someone who is left out can turn a lonely day into a happy one."
+      }
+    },
+    {
+      "scene": "playground",
+      "cast": [
+        "maya",
+        "elijah"
+      ],
+      "narration": "Maya and Elijah walked over together.",
+      "lines": [
+        {
+          "speaker": "maya",
+          "text": "Hi! I'm Maya. Would you like to sit with us?"
+        },
+        {
+          "speaker": "elijah",
+          "text": "We have room!"
+        }
+      ],
+      "tip": "Include someone who is left out."
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "cameron",
+        "ms-grace"
+      ],
+      "narration": "Cameron saw Ms. Grace carrying a heavy stack of books.",
+      "lines": [
+        {
+          "speaker": "cameron",
+          "text": "Can I help you carry those?"
+        },
+        {
+          "speaker": "ms-grace",
+          "text": "Thank you, Cameron. That's very kind."
+        }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "cameron",
+        "jordan"
+      ],
+      "narration": "Jordan noticed.",
+      "lines": [
+        {
+          "speaker": "jordan",
+          "text": "Did she give you a prize for helping?"
+        },
+        {
+          "speaker": "cameron",
+          "text": "Nope. It just felt good."
+        }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "ms-grace",
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "narration": "At the end of the week, Ms. Grace gathered everyone around.",
+      "lines": [
+        {
+          "speaker": "ms-grace",
+          "text": "This week you shared, took turns, celebrated each other, and gave without expecting anything back."
+        }
+      ]
+    },
+    {
+      "scene": "library",
+      "cast": [
+        "ms-grace",
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "narration": "They carried the book box to the library together.",
+      "lines": [
+        {
+          "speaker": "elijah",
+          "text": "Our books have a new home!"
+        }
+      ]
+    },
+    {
+      "scene": "library",
+      "cast": [
+        "maya",
+        "elijah"
+      ],
+      "narration": "The new student picked up one of Elijah's dragon books.",
+      "lines": [
+        {
+          "speaker": "elijah",
+          "text": "That one's really good. The dragon learns to share!"
+        }
+      ]
+    },
+    {
+      "scene": "sunset",
+      "cast": [
+        "ms-grace",
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "narration": "Ms. Grace gave each of them a tiny paper heart, painted gold.",
+      "lines": [
+        {
+          "speaker": "ms-grace",
+          "text": "Not because you're perfect. Because you're kind."
+        }
+      ]
+    },
+    {
+      "scene": "sunset",
+      "cast": [
+        "cameron",
+        "elijah"
+      ],
+      "narration": "Walking home, Cameron and Elijah held up their golden hearts.",
+      "lines": [
+        {
+          "speaker": "cameron",
+          "text": "Same time tomorrow, partner?"
+        },
+        {
+          "speaker": "elijah",
+          "text": "Same time tomorrow!"
+        }
+      ]
+    },
+    {
+      "layout": "challenge",
+      "scene": "title",
+      "cast": [
+        "ms-grace"
+      ],
+      "title": "Your real-world challenge",
+      "narration": "Share something you enjoy with someone today, like a toy, a game or a snack. Then tell your grown-up how it felt!",
+      "achievement": {
+        "badge": "golden-heart",
+        "number": 1
+      }
+    }
+  ],
+  "quizzes": [
+    {
+      "type": "choose_illustration",
+      "title": "Sharing toys",
+      "prompt": "Cameron has lots of toys. Elijah has none. What's the kindest choice?",
+      "config": {
+        "options": [
+          {
+            "icon": "🎒",
+            "label": "Keep all the toys",
+            "correct": false
+          },
+          {
+            "icon": "🤝",
+            "label": "Offer to share and take turns",
+            "correct": true
+          },
+          {
+            "icon": "😆",
+            "label": "Laugh at Elijah",
+            "correct": false
+          }
+        ],
+        "explanation": "Sharing and taking turns means everyone gets to play."
+      }
+    },
+    {
+      "type": "true_false",
+      "title": "Golden hearts",
+      "prompt": "Tap True or False for each one.",
+      "config": {
+        "statements": [
+          {
+            "text": "Celebrating a friend's win is kind, even if you wanted to win.",
+            "answer": true,
+            "explanation": "Maya congratulated Jordan, and they became study partners."
+          },
+          {
+            "text": "Being generous means you must give away everything you have.",
+            "answer": false,
+            "explanation": "Sofia learned it's okay to say 'not today'."
+          },
+          {
+            "text": "Helping without getting a prize can still feel good.",
+            "answer": true,
+            "explanation": "Cameron helped Ms. Grace just because."
+          }
+        ]
+      }
+    },
+    {
+      "type": "match",
+      "title": "Kind actions",
+      "prompt": "Match each moment to a kind action.",
+      "config": {
+        "pairs": [
+          {
+            "left": "🧍 Someone is sitting alone",
+            "right": "Invite them to join"
+          },
+          {
+            "left": "🏆 A friend wins a contest",
+            "right": "Say congratulations"
+          },
+          {
+            "left": "🪢 Two kids want the same rope",
+            "right": "Take turns"
+          },
+          {
+            "left": "📦 Someone carries a heavy load",
+            "right": "Offer to help"
+          }
+        ],
+        "explanation": "A heart of gold notices what others need."
+      }
+    },
+    {
+      "type": "order_steps",
+      "title": "Giving with care",
+      "prompt": "Put the steps for donating a book in order.",
+      "config": {
+        "steps": [
+          "Ask your grown-up for permission",
+          "Choose a book in good condition",
+          "Bring it to the collection box",
+          "Feel glad that someone will enjoy it"
+        ],
+        "explanation": "Generous giving is thoughtful, just like Elijah's dragon books."
+      }
+    },
+    {
+      "type": "spot_the_mistake",
+      "title": "Spot the mistake",
+      "prompt": "Which of these is NOT generous?",
+      "config": {
+        "options": [
+          {
+            "icon": "🍇",
+            "label": "Sharing grapes with a friend",
+            "correct": false
+          },
+          {
+            "icon": "📕",
+            "label": "Donating a torn book with missing pages",
+            "correct": true
+          },
+          {
+            "icon": "🪑",
+            "label": "Inviting someone to sit with you",
+            "correct": false
+          },
+          {
+            "icon": "🙌",
+            "label": "Helping carry books",
+            "correct": false
+          }
+        ],
+        "explanation": "Giving means sharing something that's still useful to someone else."
+      }
+    }
+  ]
+}

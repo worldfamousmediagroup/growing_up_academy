@@ -7,6 +7,7 @@ import { signOut } from "@/app/auth/actions";
 const NAV = [
   ["/parent", "Dashboard"],
   ["/parent/achievements", "Approvals"],
+  ["/parent/certificates", "Certificates"],
   ["/parent/calendar", "Calendar"],
   ["/parent/resources", "Resources"],
   ["/parent/billing", "Membership"],

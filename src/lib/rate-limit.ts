@@ -11,7 +11,7 @@ import { createServiceClient } from "@/lib/supabase/server";
 export const LIMITS = {
   signInIp: { max: 20, windowSeconds: 15 * 60 },
   signInEmail: { max: 8, windowSeconds: 15 * 60 },
-  signUpIp: { max: 5, windowSeconds: 60 * 60 },
+  signUpIp: { max: 10, windowSeconds: 60 * 60 },
   resetIp: { max: 5, windowSeconds: 60 * 60 },
   resetEmail: { max: 3, windowSeconds: 60 * 60 },
   contactIp: { max: 5, windowSeconds: 60 * 60 },

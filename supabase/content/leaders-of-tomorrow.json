@@ -1,0 +1,709 @@
+{
+  "slug": "leaders-of-tomorrow",
+  "status_note": "SAMPLE story text written for development. Not approved by the owner. Placeholder art and computer voice.",
+  "pages": [
+    {
+      "layout": "intro",
+      "scene": "title",
+      "cast": [
+        "ms-grace",
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "title": "Leaders of Tomorrow",
+      "narration": "Charm School Kids: The Art of Growing Up. Book Five."
+    },
+    {
+      "layout": "intro",
+      "scene": "title",
+      "cast": [
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "title": "Before we begin",
+      "narration": "The Charm Crew have a big job: plan the academy's Garden Day. They're about to find out what being a leader really means."
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "ms-grace",
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "narration": "Ms. Grace had exciting news.",
+      "lines": [
+        {
+          "speaker": "ms-grace",
+          "text": "The Charm Crew will plan Garden Day for the whole academy!"
+        }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "jordan"
+      ],
+      "narration": "Jordan jumped up.",
+      "lines": [
+        {
+          "speaker": "jordan",
+          "text": "I'll be the leader! I'll tell everyone what to do!"
+        }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "ms-grace",
+        "jordan"
+      ],
+      "narration": "Ms. Grace smiled.",
+      "lines": [
+        {
+          "speaker": "ms-grace",
+          "text": "Leaders don't just give orders, Jordan. They listen, they help, and they set a good example."
+        }
+      ],
+      "tip": "Leaders listen, help and set an example."
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "narration": "Everyone had ideas.",
+      "lines": [
+        {
+          "speaker": "cameron",
+          "text": "A race!"
+        },
+        {
+          "speaker": "maya",
+          "text": "A story corner!"
+        },
+        {
+          "speaker": "sofia",
+          "text": "Flowers everywhere!"
+        },
+        {
+          "speaker": "elijah",
+          "text": "A painted sign!"
+        }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "narration": "Jordan wanted to pick his own idea, a soccer game.",
+      "decision": {
+        "prompt": "How should the group decide?",
+        "choices": [
+          {
+            "text": "Jordan picks, because he wants to be the leader.",
+            "best": false,
+            "response": "The others go quiet. When one person decides everything, people stop sharing ideas."
+          },
+          {
+            "text": "Everyone shares, then they choose together fairly.",
+            "best": true,
+            "response": "They vote and find a way to fit in a garden race, a story corner and a painted sign."
+          },
+          {
+            "text": "Whoever shouts loudest wins.",
+            "best": false,
+            "response": "Now everyone is shouting! Loud doesn't mean fair."
+          }
+        ],
+        "why": "Fair decisions give everyone a voice. Good leaders make sure everyone is heard."
+      }
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "narration": "Jordan took a breath.",
+      "lines": [
+        {
+          "speaker": "jordan",
+          "text": "Let's all share, then vote."
+        },
+        {
+          "speaker": "sofia",
+          "text": "Great idea, Jordan!"
+        }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "narration": "They made a plan: planting, a story corner, a garden relay and a big painted sign.",
+      "lines": [
+        {
+          "speaker": "maya",
+          "text": "Everyone's idea made it in!"
+        }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "ms-grace",
+        "elijah"
+      ],
+      "narration": "Each person took a job. Elijah would paint the sign.",
+      "lines": [
+        {
+          "speaker": "elijah",
+          "text": "I promise I'll finish it by Friday."
+        }
+      ]
+    },
+    {
+      "scene": "garden",
+      "cast": [
+        "cameron",
+        "jordan"
+      ],
+      "narration": "On Monday, they began. Cameron was in charge of the watering cans.",
+      "lines": [
+        {
+          "speaker": "cameron",
+          "text": "I'll fill them later. First, skateboard break!"
+        }
+      ]
+    },
+    {
+      "scene": "garden",
+      "cast": [
+        "cameron",
+        "jordan",
+        "sofia"
+      ],
+      "narration": "But later, the seedlings were drooping. Nobody had watered them.",
+      "lines": [
+        {
+          "speaker": "sofia",
+          "text": "Oh no, the little plants!"
+        }
+      ]
+    },
+    {
+      "scene": "garden",
+      "cast": [
+        "cameron",
+        "jordan",
+        "sofia"
+      ],
+      "narration": "Everyone looked at Cameron.",
+      "decision": {
+        "prompt": "What should Cameron do?",
+        "choices": [
+          {
+            "text": "Say, \"It wasn't my job.\"",
+            "best": false,
+            "response": "The others feel let down, and the seedlings still need water."
+          },
+          {
+            "text": "Say, \"That was my job. I'm sorry. I'll water them now.\"",
+            "best": true,
+            "response": "Cameron grabs the watering cans. The seedlings perk up, and the team trusts him more."
+          },
+          {
+            "text": "Blame the hot weather.",
+            "best": false,
+            "response": "The excuse doesn't help the plants. Owning a mistake is the first step to fixing it."
+          }
+        ],
+        "why": "Taking responsibility for a mistake, and fixing it, earns trust. That's accountability."
+      }
+    },
+    {
+      "scene": "garden",
+      "cast": [
+        "cameron"
+      ],
+      "narration": "Cameron filled every can and watered every seedling.",
+      "lines": [
+        {
+          "speaker": "cameron",
+          "text": "That was my job. I'm sorry. I'll set a reminder so I don't forget again."
+        }
+      ],
+      "tip": "Own it, fix it, learn from it."
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "maya",
+        "sofia"
+      ],
+      "narration": "Maya found a beautiful idea for the story corner in Sofia's notebook.",
+      "lines": [
+        {
+          "speaker": "maya",
+          "text": "Sofia, this is your idea. I'll tell everyone it came from you."
+        }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "ms-grace",
+        "maya",
+        "sofia"
+      ],
+      "narration": "At the planning meeting, Maya spoke up.",
+      "lines": [
+        {
+          "speaker": "maya",
+          "text": "The reading tent was Sofia's idea!"
+        },
+        {
+          "speaker": "sofia",
+          "text": "Thanks, Maya!"
+        }
+      ],
+      "tip": "Give credit to others."
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "elijah"
+      ],
+      "narration": "On Thursday, Elijah's sign wasn't finished. He was tired, and his friends were going to play.",
+      "lines": [
+        {
+          "speaker": "elijah",
+          "text": "I could finish it tomorrow morning..."
+        }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "elijah"
+      ],
+      "narration": "But Elijah remembered his promise.",
+      "decision": {
+        "prompt": "What should Elijah do?",
+        "choices": [
+          {
+            "text": "Go play and hope there's time tomorrow.",
+            "best": false,
+            "response": "In the morning, the paint isn't dry, and the sign isn't ready. A promise is hard to keep at the last minute."
+          },
+          {
+            "text": "Finish the sign, like he promised.",
+            "best": true,
+            "response": "Elijah paints the last letters. It's ready, and he feels proud."
+          },
+          {
+            "text": "Ask someone else to finish it without asking first.",
+            "best": false,
+            "response": "His friend is surprised and has no time. Promises are ours to keep."
+          }
+        ],
+        "why": "Keeping a promise, even when it's hard, shows people they can count on you."
+      }
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "elijah",
+        "jordan"
+      ],
+      "narration": "Elijah stayed and painted the last letters. Jordan stayed to help hold the brushes.",
+      "lines": [
+        {
+          "speaker": "jordan",
+          "text": "I'm your assistant today!"
+        },
+        {
+          "speaker": "elijah",
+          "text": "Thanks, Jordan."
+        }
+      ]
+    },
+    {
+      "scene": "garden",
+      "cast": [
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "narration": "Garden Day arrived. The sign was bright: WELCOME TO GARDEN DAY!",
+      "lines": [
+        {
+          "speaker": "sofia",
+          "text": "Elijah, it's beautiful!"
+        }
+      ]
+    },
+    {
+      "scene": "garden",
+      "cast": [
+        "cameron",
+        "jordan"
+      ],
+      "narration": "During the garden relay, Jordan's team lost.",
+      "lines": [
+        {
+          "speaker": "cameron",
+          "text": "We win! We win!"
+        }
+      ]
+    },
+    {
+      "scene": "garden",
+      "cast": [
+        "cameron",
+        "jordan"
+      ],
+      "narration": "Jordan felt grumpy, but he walked over to Cameron's team.",
+      "lines": [
+        {
+          "speaker": "jordan",
+          "text": "Good game, everyone. That was fun!"
+        },
+        {
+          "speaker": "cameron",
+          "text": "Good game, Jordan. Rematch next year?"
+        }
+      ],
+      "tip": "Good sportsmanship, win or lose."
+    },
+    {
+      "scene": "garden",
+      "cast": [
+        "sofia",
+        "elijah"
+      ],
+      "narration": "Then Sofia saw an older kid tease a little one for spilling dirt.",
+      "lines": [
+        {
+          "speaker": "sofia",
+          "text": "That's not okay."
+        }
+      ]
+    },
+    {
+      "scene": "garden",
+      "cast": [
+        "sofia",
+        "ms-grace"
+      ],
+      "narration": "Sofia didn't argue with the older kid. She went straight to Ms. Grace.",
+      "lines": [
+        {
+          "speaker": "sofia",
+          "text": "Ms. Grace, someone needs help over there."
+        },
+        {
+          "speaker": "ms-grace",
+          "text": "Thank you for telling me, Sofia."
+        }
+      ],
+      "tip": "Speak up safely: tell a trusted adult."
+    },
+    {
+      "scene": "garden",
+      "cast": [
+        "sofia",
+        "elijah"
+      ],
+      "narration": "Sofia and Elijah helped the little one plant a flower.",
+      "lines": [
+        {
+          "speaker": "elijah",
+          "text": "Everybody spills dirt sometimes. Look, mine's crooked too!"
+        }
+      ]
+    },
+    {
+      "scene": "garden",
+      "cast": [
+        "maya"
+      ],
+      "narration": "In the story corner, Maya read to a group of younger kids.",
+      "lines": [
+        {
+          "speaker": "maya",
+          "text": "And the little dragon learned that leaders help others fly."
+        }
+      ]
+    },
+    {
+      "scene": "garden",
+      "cast": [
+        "ms-grace",
+        "jordan"
+      ],
+      "narration": "Jordan noticed that the trash was piling up. Nobody had asked him, but he picked up a bag.",
+      "lines": [
+        {
+          "speaker": "jordan",
+          "text": "Who wants to help me clean up?"
+        }
+      ]
+    },
+    {
+      "scene": "garden",
+      "cast": [
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "narration": "One by one, everyone joined in. Soon the garden sparkled.",
+      "lines": [
+        {
+          "speaker": "cameron",
+          "text": "Team Clean-Up!"
+        }
+      ]
+    },
+    {
+      "scene": "garden",
+      "cast": [
+        "ms-grace",
+        "jordan"
+      ],
+      "narration": "Ms. Grace walked over to Jordan.",
+      "lines": [
+        {
+          "speaker": "ms-grace",
+          "text": "Do you know what I saw today? A real leader. You listened, you helped, and others followed your example."
+        }
+      ]
+    },
+    {
+      "scene": "garden",
+      "cast": [
+        "ms-grace",
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "narration": "Ms. Grace looked at all of them.",
+      "lines": [
+        {
+          "speaker": "ms-grace",
+          "text": "Every one of you led today, in your own way: by being honest, keeping promises, giving credit, and helping."
+        }
+      ]
+    },
+    {
+      "scene": "sunset",
+      "cast": [
+        "ms-grace",
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "narration": "The Charm Crew stood together and said their pledge.",
+      "lines": [
+        {
+          "speaker": "jordan",
+          "text": "I will be kind, honest and respectful."
+        },
+        {
+          "speaker": "maya",
+          "text": "I will listen and help others."
+        },
+        {
+          "speaker": "elijah",
+          "text": "I will keep my promises."
+        }
+      ]
+    },
+    {
+      "scene": "sunset",
+      "cast": [
+        "ms-grace",
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "narration": "As the sun set over the garden, Ms. Grace smiled.",
+      "lines": [
+        {
+          "speaker": "ms-grace",
+          "text": "You are the leaders of tomorrow. And tomorrow starts today."
+        }
+      ]
+    },
+    {
+      "layout": "challenge",
+      "scene": "title",
+      "cast": [
+        "ms-grace"
+      ],
+      "title": "Your real-world challenge",
+      "narration": "Lead a family-approved activity, like a game or a cleanup, and make sure everyone gets a turn and a voice. Then tell your grown-up how it went!",
+      "achievement": {
+        "badge": "leadership",
+        "number": 1
+      }
+    }
+  ],
+  "quizzes": [
+    {
+      "type": "choose_illustration",
+      "title": "Choosing fairly",
+      "prompt": "Which is the fairest way for a group to decide?",
+      "config": {
+        "options": [
+          {
+            "icon": "👑",
+            "label": "One person decides everything",
+            "correct": false
+          },
+          {
+            "icon": "🗳️",
+            "label": "Everyone shares ideas, then votes",
+            "correct": true
+          },
+          {
+            "icon": "📢",
+            "label": "Whoever shouts loudest wins",
+            "correct": false
+          }
+        ],
+        "explanation": "Fair decisions give everyone a voice."
+      }
+    },
+    {
+      "type": "order_steps",
+      "title": "Fixing a mistake",
+      "prompt": "Put the steps for owning a mistake in order.",
+      "config": {
+        "steps": [
+          "Say it was your job",
+          "Say sorry",
+          "Fix it",
+          "Plan how to do better next time"
+        ],
+        "explanation": "Own it, fix it, learn from it, just like Cameron."
+      }
+    },
+    {
+      "type": "true_false",
+      "title": "Leaders of tomorrow",
+      "prompt": "Tap True or False for each one.",
+      "config": {
+        "statements": [
+          {
+            "text": "Leaders only give orders.",
+            "answer": false,
+            "explanation": "Leaders listen, help and set a good example."
+          },
+          {
+            "text": "Saying 'good game' after losing is good sportsmanship.",
+            "answer": true,
+            "explanation": "Jordan congratulated the other team."
+          },
+          {
+            "text": "If someone is being mistreated, telling a trusted adult is a safe way to help.",
+            "answer": true,
+            "explanation": "Sofia went straight to Ms. Grace."
+          }
+        ]
+      }
+    },
+    {
+      "type": "match",
+      "title": "Leader moments",
+      "prompt": "Match each moment to what a leader does.",
+      "config": {
+        "pairs": [
+          {
+            "left": "🤝 You made a promise",
+            "right": "Keep it"
+          },
+          {
+            "left": "💡 A friend had a great idea",
+            "right": "Give them credit"
+          },
+          {
+            "left": "🥀 You forgot your job",
+            "right": "Own it and fix it"
+          },
+          {
+            "left": "🗑️ The garden needs cleaning",
+            "right": "Start helping"
+          }
+        ],
+        "explanation": "Leaders are honest, dependable and helpful."
+      }
+    },
+    {
+      "type": "spot_the_mistake",
+      "title": "Spot the mistake",
+      "prompt": "Which of these is NOT what a good leader does?",
+      "config": {
+        "options": [
+          {
+            "icon": "👂",
+            "label": "Listening to everyone's ideas",
+            "correct": false
+          },
+          {
+            "icon": "🙅",
+            "label": "Blaming others for your mistake",
+            "correct": true
+          },
+          {
+            "icon": "🎨",
+            "label": "Keeping a promise",
+            "correct": false
+          },
+          {
+            "icon": "🧹",
+            "label": "Helping clean up without being asked",
+            "correct": false
+          }
+        ],
+        "explanation": "Leaders take responsibility. That's how they earn trust."
+      }
+    }
+  ]
+}

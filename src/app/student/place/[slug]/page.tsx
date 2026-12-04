@@ -71,6 +71,38 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
     );
   }
 
+  if (place.feature === "graduation") {
+    const { data } = await supabase.rpc("child_graduation", { token });
+    const g = (data ?? { graduated: false, approved: 0, needed: 100, badges: 0, badges_total: 10, levels: [] }) as {
+      graduated: boolean; approved: number; needed: number; badges: number; badges_total: number; levels: string[];
+    };
+    return (
+      <div className="space-y-6">
+        {header}
+        {g.graduated ? (
+          <div className="rounded-3xl bg-midnight p-8 text-center text-white shadow-card">
+            <p className="font-display text-3xl text-gold-light">You are a Charm School Graduate!</p>
+            <div className="mt-4"><ButtonLink href="/student/graduation" variant="gold">Open my graduation ceremony</ButtonLink></div>
+          </div>
+        ) : (
+          <div className="space-y-4 rounded-3xl bg-white p-6 shadow-card">
+            <p className="text-xl">Your graduation ceremony opens when you reach the <b>Gold level</b>: every challenge approved and all {g.badges_total} badges earned.</p>
+            <Progress label="Challenges approved by your grown-up" value={g.approved} max={g.needed} />
+            <Progress label="Badges earned" value={g.badges} max={g.badges_total} />
+            <ul className="flex flex-wrap gap-3" aria-label="Levels">
+              {[["bronze", "Bronze"], ["silver", "Silver"], ["gold", "Gold"]].map(([slug, name]) => (
+                <li key={slug} className={`rounded-full px-4 py-2 font-bold ${g.levels.includes(slug) ? "bg-gold text-ink" : "bg-ivory text-ink-soft"}`}>
+                  {g.levels.includes(slug) ? "★ " : ""}{name}
+                </li>
+              ))}
+            </ul>
+            <ButtonLink href="/student/achievements" variant="gold">Keep going with my challenges</ButtonLink>
+          </div>
+        )}
+      </div>
+    );
+  }
+
   if (place.feature === "achievements") {
     return <div className="space-y-6">{header}<ButtonLink href="/student/achievements" variant="gold">See my challenges</ButtonLink></div>;
   }
@@ -110,6 +142,18 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
           </ol>
         </section>
       ))}
+    </div>
+  );
+}
+
+function Progress({ label, value, max }: { label: string; value: number; max: number }) {
+  const pct = Math.min(100, Math.round((value / Math.max(max, 1)) * 100));
+  return (
+    <div>
+      <p className="flex justify-between font-bold"><span>{label}</span><span>{value} of {max}</span></p>
+      <div className="mt-1 h-4 overflow-hidden rounded-full bg-ivory" role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={max}>
+        <div className="h-full rounded-full bg-gold" style={{ width: `${pct}%` }} />
+      </div>
     </div>
   );
 }

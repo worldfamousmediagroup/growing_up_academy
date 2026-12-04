@@ -1,0 +1,726 @@
+{
+  "slug": "a-seat-at-the-table",
+  "status_note": "SAMPLE story text written for development. Not approved by the owner. Placeholder art and computer voice.",
+  "pages": [
+    {
+      "layout": "intro",
+      "scene": "title",
+      "cast": [
+        "ms-grace",
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "title": "A Seat at the Table",
+      "narration": "Charm School Kids: The Art of Growing Up. Book Two."
+    },
+    {
+      "layout": "intro",
+      "scene": "title",
+      "cast": [
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "title": "Before we begin",
+      "narration": "Tonight the Charm Crew are invited to a special dinner. Everyone wants to be a wonderful guest, but there is so much to remember!"
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "ms-grace",
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "narration": "Ms. Grace held up a golden envelope.",
+      "lines": [
+        {
+          "speaker": "ms-grace",
+          "text": "You are all invited to a Charm Crew dinner on Friday!"
+        },
+        {
+          "speaker": "cameron",
+          "text": "Is there dessert?"
+        }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "ms-grace",
+        "cameron"
+      ],
+      "narration": "Everyone laughed, even Ms. Grace.",
+      "lines": [
+        {
+          "speaker": "ms-grace",
+          "text": "There is dessert. But first, we learn how to be wonderful dinner guests."
+        }
+      ]
+    },
+    {
+      "scene": "dining",
+      "cast": [
+        "ms-grace",
+        "maya",
+        "elijah"
+      ],
+      "narration": "In the dining room, a long table waited with plates, glasses and shiny forks, knives and spoons.",
+      "lines": [
+        {
+          "speaker": "elijah",
+          "text": "There are so many pieces!"
+        }
+      ]
+    },
+    {
+      "scene": "dining",
+      "cast": [
+        "ms-grace",
+        "maya"
+      ],
+      "narration": "Ms. Grace pointed to a plate.",
+      "lines": [
+        {
+          "speaker": "ms-grace",
+          "text": "Forks go on the left. Knives and spoons go on the right. The glass sits above the knife."
+        }
+      ],
+      "tip": "Fork on the left, knife and spoon on the right, glass above the knife."
+    },
+    {
+      "scene": "dining",
+      "cast": [
+        "maya",
+        "elijah"
+      ],
+      "narration": "Maya whispered a trick to Elijah.",
+      "lines": [
+        {
+          "speaker": "maya",
+          "text": "Fork and left both have four letters. Knife and right both have five!"
+        },
+        {
+          "speaker": "elijah",
+          "text": "That's clever!"
+        }
+      ]
+    },
+    {
+      "scene": "dining",
+      "cast": [
+        "jordan",
+        "sofia"
+      ],
+      "narration": "Jordan and Sofia set their places. Jordan put his knife with the sharp edge facing out.",
+      "lines": [
+        {
+          "speaker": "sofia",
+          "text": "I think the blade faces the plate, Jordan."
+        }
+      ]
+    },
+    {
+      "scene": "dining",
+      "cast": [
+        "jordan",
+        "sofia"
+      ],
+      "narration": "Jordan frowned. He didn't like being corrected.",
+      "decision": {
+        "prompt": "What should Jordan say?",
+        "choices": [
+          {
+            "text": "\"I knew that already.\"",
+            "best": false,
+            "response": "Sofia shrugs and walks away. Jordan's place is still not quite right."
+          },
+          {
+            "text": "\"Thanks, Sofia. Like this?\"",
+            "best": true,
+            "response": "Sofia smiles and nods. Now both of their places look perfect."
+          },
+          {
+            "text": "Say nothing and leave it wrong.",
+            "best": false,
+            "response": "The knife stays the wrong way, and Jordan misses a chance to learn."
+          }
+        ],
+        "why": "Saying thank you when someone helps us, even with a mistake, shows respect and helps us grow."
+      }
+    },
+    {
+      "scene": "dining",
+      "cast": [
+        "jordan",
+        "sofia"
+      ],
+      "narration": "Jordan turned the knife around.",
+      "lines": [
+        {
+          "speaker": "jordan",
+          "text": "Thanks, Sofia. Like this?"
+        },
+        {
+          "speaker": "sofia",
+          "text": "Perfect!"
+        }
+      ]
+    },
+    {
+      "scene": "dining",
+      "cast": [
+        "ms-grace",
+        "cameron"
+      ],
+      "narration": "Ms. Grace picked up a napkin.",
+      "lines": [
+        {
+          "speaker": "ms-grace",
+          "text": "When we sit down, the napkin goes on our lap. It catches crumbs and keeps us tidy."
+        }
+      ],
+      "tip": "Napkin on your lap."
+    },
+    {
+      "scene": "dining",
+      "cast": [
+        "cameron"
+      ],
+      "narration": "Cameron tucked his napkin into his collar like a superhero cape.",
+      "lines": [
+        {
+          "speaker": "cameron",
+          "text": "Captain Napkin, ready for dinner!"
+        }
+      ]
+    },
+    {
+      "scene": "dining",
+      "cast": [
+        "ms-grace",
+        "cameron"
+      ],
+      "narration": "Ms. Grace smiled.",
+      "lines": [
+        {
+          "speaker": "ms-grace",
+          "text": "A wonderful hero! And heroes keep their capes on their laps at the table."
+        },
+        {
+          "speaker": "cameron",
+          "text": "Captain Napkin, lap mode."
+        }
+      ]
+    },
+    {
+      "scene": "home",
+      "cast": [
+        "maya",
+        "elijah",
+        "cameron",
+        "jordan",
+        "sofia"
+      ],
+      "narration": "On Friday, the Charm Crew arrived at the dinner in their nicest clothes.",
+      "lines": [
+        {
+          "speaker": "elijah",
+          "text": "Good evening!"
+        },
+        {
+          "speaker": "maya",
+          "text": "Thank you for inviting us."
+        }
+      ]
+    },
+    {
+      "scene": "dining",
+      "cast": [
+        "maya",
+        "elijah",
+        "cameron",
+        "jordan",
+        "sofia"
+      ],
+      "narration": "Everyone found their seat. The food smelled delicious.",
+      "lines": [
+        {
+          "speaker": "cameron",
+          "text": "I'm sooo hungry."
+        }
+      ]
+    },
+    {
+      "scene": "dining",
+      "cast": [
+        "cameron",
+        "ms-grace"
+      ],
+      "narration": "Cameron picked up his fork. Nobody else had started eating yet.",
+      "decision": {
+        "prompt": "What should Cameron do?",
+        "choices": [
+          {
+            "text": "Start eating right away.",
+            "best": false,
+            "response": "Cameron takes a big bite, then notices everyone is still waiting. He feels a little embarrassed."
+          },
+          {
+            "text": "Wait until the host sits down and begins.",
+            "best": true,
+            "response": "The host sits, smiles, and says, \"Please, enjoy!\" Now everyone begins together."
+          },
+          {
+            "text": "Ask loudly why nobody is eating.",
+            "best": false,
+            "response": "Everyone turns to look. Waiting quietly would have been kinder."
+          }
+        ],
+        "why": "Waiting until the host begins shows respect for the person who made and served the meal."
+      }
+    },
+    {
+      "scene": "dining",
+      "cast": [
+        "cameron"
+      ],
+      "narration": "Cameron put his fork down and waited. When the host began, he took a small bite.",
+      "lines": [
+        {
+          "speaker": "cameron",
+          "text": "Mmm, this is so good!"
+        }
+      ]
+    },
+    {
+      "scene": "dining",
+      "cast": [
+        "sofia",
+        "maya"
+      ],
+      "narration": "Sofia started telling a story with her mouth full of potatoes.",
+      "lines": [
+        {
+          "speaker": "sofia",
+          "text": "And thff the dmmf..."
+        }
+      ]
+    },
+    {
+      "scene": "dining",
+      "cast": [
+        "sofia",
+        "maya"
+      ],
+      "narration": "Maya waited, smiling, until Sofia swallowed.",
+      "lines": [
+        {
+          "speaker": "sofia",
+          "text": "Oops. Let me finish chewing first."
+        },
+        {
+          "speaker": "maya",
+          "text": "Then I want to hear the whole story!"
+        }
+      ],
+      "tip": "Chew with your mouth closed, and finish chewing before you speak."
+    },
+    {
+      "scene": "dining",
+      "cast": [
+        "elijah",
+        "jordan"
+      ],
+      "narration": "Elijah wanted the bread, but it was all the way at the other end.",
+      "lines": [
+        {
+          "speaker": "elijah",
+          "text": "Hmm..."
+        }
+      ]
+    },
+    {
+      "scene": "dining",
+      "cast": [
+        "elijah",
+        "jordan"
+      ],
+      "narration": "The bread basket was far away.",
+      "decision": {
+        "prompt": "What should Elijah do?",
+        "choices": [
+          {
+            "text": "Stand up and reach across everyone's plates.",
+            "best": false,
+            "response": "Elijah's sleeve almost dips into the soup! Reaching across the table can cause spills."
+          },
+          {
+            "text": "Say, \"Jordan, could you please pass the bread?\"",
+            "best": true,
+            "response": "Jordan passes the basket right away. Elijah says thank you, and nothing spills."
+          },
+          {
+            "text": "Go without bread.",
+            "best": false,
+            "response": "Elijah stays hungry. It's okay to ask politely for what you need."
+          }
+        ],
+        "why": "Asking someone to pass an item, with please and thank you, is safe and polite."
+      }
+    },
+    {
+      "scene": "dining",
+      "cast": [
+        "elijah",
+        "jordan"
+      ],
+      "narration": "Elijah took a breath.",
+      "lines": [
+        {
+          "speaker": "elijah",
+          "text": "Jordan, could you please pass the bread?"
+        },
+        {
+          "speaker": "jordan",
+          "text": "Here you go."
+        },
+        {
+          "speaker": "elijah",
+          "text": "Thank you!"
+        }
+      ]
+    },
+    {
+      "scene": "dining",
+      "cast": [
+        "jordan"
+      ],
+      "narration": "Jordan's tablet buzzed in his pocket. He pulled it out under the table.",
+      "lines": [
+        {
+          "speaker": "jordan",
+          "text": "Just one quick look..."
+        }
+      ]
+    },
+    {
+      "scene": "dining",
+      "cast": [
+        "jordan",
+        "ms-grace"
+      ],
+      "narration": "Then he noticed everyone laughing at Maya's funny story. He had missed it.",
+      "lines": [
+        {
+          "speaker": "jordan",
+          "text": "What did I miss?"
+        },
+        {
+          "speaker": "ms-grace",
+          "text": "Mealtime is for the people at the table. Our devices can wait."
+        }
+      ]
+    },
+    {
+      "scene": "dining",
+      "cast": [
+        "jordan"
+      ],
+      "narration": "Jordan put his tablet away in his coat.",
+      "lines": [
+        {
+          "speaker": "jordan",
+          "text": "Maya, can you tell it again? I'm listening now."
+        }
+      ],
+      "tip": "Devices away during meals."
+    },
+    {
+      "scene": "restaurant",
+      "cast": [
+        "ms-grace",
+        "maya",
+        "sofia"
+      ],
+      "narration": "The next week, Ms. Grace took the Charm Crew to a real restaurant.",
+      "lines": [
+        {
+          "speaker": "ms-grace",
+          "text": "When the server comes, look at them, smile, and say please and thank you."
+        }
+      ]
+    },
+    {
+      "scene": "restaurant",
+      "cast": [
+        "maya"
+      ],
+      "narration": "Maya felt shy, but she looked up at the server and smiled.",
+      "lines": [
+        {
+          "speaker": "maya",
+          "text": "May I please have the pasta? Thank you."
+        }
+      ]
+    },
+    {
+      "scene": "restaurant",
+      "cast": [
+        "sofia",
+        "cameron"
+      ],
+      "narration": "When the food came, Sofia's order was a little wrong.",
+      "lines": [
+        {
+          "speaker": "sofia",
+          "text": "Excuse me. I think I ordered the soup, please. Thank you for checking!"
+        }
+      ]
+    },
+    {
+      "scene": "restaurant",
+      "cast": [
+        "ms-grace",
+        "sofia"
+      ],
+      "narration": "Ms. Grace leaned over.",
+      "lines": [
+        {
+          "speaker": "ms-grace",
+          "text": "Polite words work even when something goes wrong. Well done, Sofia."
+        }
+      ]
+    },
+    {
+      "scene": "restaurant",
+      "cast": [
+        "cameron",
+        "elijah"
+      ],
+      "narration": "At the end of the meal, Cameron and Elijah folded their napkins and put them beside their plates.",
+      "lines": [
+        {
+          "speaker": "elijah",
+          "text": "That was the best dinner."
+        }
+      ]
+    },
+    {
+      "scene": "restaurant",
+      "cast": [
+        "maya",
+        "elijah",
+        "cameron",
+        "jordan",
+        "sofia"
+      ],
+      "narration": "Before they left, the Charm Crew went to thank the cook.",
+      "lines": [
+        {
+          "speaker": "cameron",
+          "text": "Thank you for the delicious food!"
+        },
+        {
+          "speaker": "elijah",
+          "text": "The bread was my favorite."
+        }
+      ]
+    },
+    {
+      "scene": "sunset",
+      "cast": [
+        "ms-grace",
+        "maya",
+        "elijah",
+        "cameron",
+        "jordan",
+        "sofia"
+      ],
+      "narration": "Walking home, Ms. Grace smiled at her students.",
+      "lines": [
+        {
+          "speaker": "ms-grace",
+          "text": "Good manners at the table make everyone feel welcome. You were wonderful guests."
+        }
+      ]
+    },
+    {
+      "layout": "challenge",
+      "scene": "title",
+      "cast": [
+        "ms-grace"
+      ],
+      "title": "Your real-world challenge",
+      "narration": "Help set the table for a family meal: plate in the middle, fork on the left, knife and spoon on the right, glass above the knife, napkin on the left or on the plate. Then tell your grown-up!",
+      "achievement": {
+        "badge": "dining",
+        "number": 1
+      }
+    }
+  ],
+  "quizzes": [
+    {
+      "type": "table_setting",
+      "title": "Set the table",
+      "prompt": "Tap an item, then tap where it goes.",
+      "config": {
+        "slots": [
+          {
+            "id": "left",
+            "label": "Left of the plate"
+          },
+          {
+            "id": "right-inner",
+            "label": "Right of the plate, next to it"
+          },
+          {
+            "id": "right-outer",
+            "label": "Right of the plate, on the outside"
+          },
+          {
+            "id": "top-right",
+            "label": "Above the knife"
+          },
+          {
+            "id": "napkin",
+            "label": "On the left, under or beside the fork"
+          }
+        ],
+        "items": [
+          {
+            "id": "fork",
+            "icon": "🍴",
+            "label": "Fork",
+            "slot": "left"
+          },
+          {
+            "id": "knife",
+            "icon": "🔪",
+            "label": "Knife (blade facing the plate)",
+            "slot": "right-inner"
+          },
+          {
+            "id": "spoon",
+            "icon": "🥄",
+            "label": "Spoon",
+            "slot": "right-outer"
+          },
+          {
+            "id": "glass",
+            "icon": "🥛",
+            "label": "Glass",
+            "slot": "top-right"
+          },
+          {
+            "id": "napkin",
+            "icon": "🧻",
+            "label": "Napkin",
+            "slot": "napkin"
+          }
+        ],
+        "explanation": "Fork on the left, knife and spoon on the right, glass above the knife. Just like Maya's trick: fork and left have four letters!"
+      }
+    },
+    {
+      "type": "true_false",
+      "title": "Table talk",
+      "prompt": "Tap True or False for each one.",
+      "config": {
+        "statements": [
+          {
+            "text": "It's okay to talk with food in your mouth if your story is exciting.",
+            "answer": false,
+            "explanation": "Finish chewing first, like Sofia learned."
+          },
+          {
+            "text": "Waiting until the host begins eating is polite.",
+            "answer": true,
+            "explanation": "Cameron waited, and everyone began together."
+          },
+          {
+            "text": "Reaching across the table is faster, so it's best.",
+            "answer": false,
+            "explanation": "Ask someone to pass it, please!"
+          }
+        ]
+      }
+    },
+    {
+      "type": "choose_illustration",
+      "title": "Where does the napkin go?",
+      "prompt": "When you sit down to eat, where does your napkin go?",
+      "config": {
+        "options": [
+          {
+            "icon": "🦸",
+            "label": "Tucked in like a cape",
+            "correct": false
+          },
+          {
+            "icon": "🪑",
+            "label": "On your lap",
+            "correct": true
+          },
+          {
+            "icon": "🧢",
+            "label": "On your head",
+            "correct": false
+          }
+        ],
+        "explanation": "The napkin goes on your lap to catch crumbs. Captain Napkin, lap mode!"
+      }
+    },
+    {
+      "type": "order_steps",
+      "title": "A restaurant visit",
+      "prompt": "Put these restaurant steps in order.",
+      "config": {
+        "steps": [
+          "Look at the server and smile",
+          "Order with please",
+          "Say thank you when the food arrives",
+          "Thank the cook or server before you leave"
+        ],
+        "explanation": "Polite words from start to finish make the visit nice for everyone."
+      }
+    },
+    {
+      "type": "spot_the_mistake",
+      "title": "Spot the mistake",
+      "prompt": "Which of these is NOT good table manners?",
+      "config": {
+        "options": [
+          {
+            "icon": "🙏",
+            "label": "Asking someone to pass the bread",
+            "correct": false
+          },
+          {
+            "icon": "📱",
+            "label": "Playing on a tablet during dinner",
+            "correct": true
+          },
+          {
+            "icon": "😋",
+            "label": "Chewing with your mouth closed",
+            "correct": false
+          },
+          {
+            "icon": "💬",
+            "label": "Thanking the cook",
+            "correct": false
+          }
+        ],
+        "explanation": "Devices away during meals, so we can enjoy the people at the table."
+      }
+    }
+  ]
+}

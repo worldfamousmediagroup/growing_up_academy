@@ -36,7 +36,7 @@
 
 - Rate limits, counted in the database so they hold across servers. Keys are hashes, so no IP address or email is stored:
   - sign-in: 20 tries per 15 minutes per network address, and 8 per 15 minutes per email;
-  - sign-up: 5 per hour per address;
+  - sign-up: 10 per hour per address (families on shared school or office networks);
   - password reset: 5 per hour per address, and 3 per hour per email;
   - contact and school inquiries: 5 per hour per address;
   - leaving child mode: 5 password tries per 15 minutes per device session.

@@ -1,12 +1,18 @@
 import { expect, test, type Page } from "@playwright/test";
 
 async function attempt(page: Page, email: string, password: string) {
-  await page.locator('input[name="email"]').first().fill(email);
-  await page.locator('input[name="password"]').first().fill(password);
-  // Wait for this attempt's own answer, not the message left from the last one.
+  // Fill and submit in one step, so a form reset from the previous answer cannot clear the fields in between.
   await Promise.all([
     page.waitForResponse((r) => r.request().method() === "POST" && new URL(r.url()).pathname === "/sign-in"),
-    page.getByRole("button", { name: "Sign in" }).click(),
+    page.evaluate(
+      ([e, p]) => {
+        const form = document.querySelector<HTMLFormElement>('form:has(input[name="password"])')!;
+        (form.elements.namedItem("email") as HTMLInputElement).value = e;
+        (form.elements.namedItem("password") as HTMLInputElement).value = p;
+        form.requestSubmit();
+      },
+      [email, password],
+    ),
   ]);
 }
 
