@@ -124,7 +124,7 @@ select is(
 -- Only an adult in the household can approve an achievement.
 select throws_ok(
   $$ insert into public.achievement_submissions (household_id, child_id, achievement_id, status, reviewed_by)
-     select house_a, (select id from public.child_profiles where nickname = 'Ava'),
+     select house_a, (select id from public.child_profiles where nickname = 'Ava' and household_id = ids.house_a),
             (select id from public.achievements limit 1), 'approved', '22222222-2222-2222-2222-222222222222' from ids $$,
   'P0001', 'only an adult in the household can review an achievement',
   'an adult from another household cannot approve'
@@ -132,7 +132,7 @@ select throws_ok(
 
 select lives_ok(
   $$ insert into public.achievement_submissions (household_id, child_id, achievement_id, status, reviewed_by)
-     select house_a, (select id from public.child_profiles where nickname = 'Ava'),
+     select house_a, (select id from public.child_profiles where nickname = 'Ava' and household_id = ids.house_a),
             (select id from public.achievements limit 1), 'approved', '11111111-1111-1111-1111-111111111111' from ids $$,
   'the child''s own parent can approve'
 );
