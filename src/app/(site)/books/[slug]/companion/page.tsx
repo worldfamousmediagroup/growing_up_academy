@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { TrueCharmDemo, DEMO_QUESTIONS } from "@/components/true-charm-demo";
 import { Container, PageHeader, SampleLabel } from "@/components/ui";
-import { getStorybooks } from "@/lib/catalog";
+import { QuizList } from "@/components/storybook/quiz";
+import { getBook, getStorybooks } from "@/lib/catalog";
 
 export async function generateStaticParams() {
   return (await getStorybooks()).map((b) => ({ slug: b.slug }));
@@ -12,6 +13,8 @@ export default async function CompanionPage({ params }: { params: Promise<{ slug
   const { slug } = await params;
   const book = (await getStorybooks()).find((b) => b.slug === slug);
   if (!book) notFound();
+  // The same quiz games as in the academy, from the book's approved source. No results are saved here.
+  const quizzes = (await getBook(slug))?.quizzes ?? [];
   return (
     <>
       <PageHeader eyebrow={`Companion activities · Book ${book.book_number}`} title={`${book.title}: try it at home`}>
@@ -19,7 +22,7 @@ export default async function CompanionPage({ params }: { params: Promise<{ slug
       </PageHeader>
       <Container className="space-y-6 py-14">
         <SampleLabel>Sample activities until the book&apos;s final activities are approved</SampleLabel>
-        <TrueCharmDemo questions={DEMO_QUESTIONS} />
+        {quizzes.length > 0 ? <QuizList quizzes={quizzes} /> : <TrueCharmDemo questions={DEMO_QUESTIONS} />}
         <div className="rounded-(--radius-card) bg-white p-6 shadow-card">
           <h2 className="text-2xl">Real-world challenge</h2>
           <p className="mt-2 text-ink-soft">

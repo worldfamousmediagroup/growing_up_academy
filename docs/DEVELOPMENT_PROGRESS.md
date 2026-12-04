@@ -30,6 +30,15 @@ Updated 2026-12-04. "Done" means implemented **and** covered by a passing test. 
 | Media management | In progress | Production queue and asset approval done; file uploads to storage planned |
 | Security headers and CSP | Done | Verified in the end-to-end run (pages work under the policy) |
 | Rate limiting and bot protection | Done (managed challenge not added) | Sign-in, sign-up, reset, contact, child-mode exit; honeypots on sign-up and contact. Sign-in limit E2E tested, limiter database tested |
+| Storybook reader (Phase Two) | Done | Page turns (none with reduced motion), read by myself, read to me with word highlighting, speed, text size, transcript, full screen, swipe and arrow keys, decision moments with kind retries, place saved after every page. E2E tested except narration audio (needs a device voice) |
+| *The First Class* sample story | Built, sample | 2 intro pages, 30 story pages with dialogue, 4 decision moments, challenge page. **Sample text written for development, not approved.** Placeholder art (character tokens in signature colors) |
+| Narration | Built, placeholder | Uses the device's own voices only (no text leaves the device), slightly different pitch per character. Not tested automatically. Recorded character voices wait on decision 7 |
+| Visual quizzes (5 for Book One) | Done, sample | Pick the picture, true or false, put steps in order, match the magic words, spot the mistake. Results saved per child, retries counted, never penalized. E2E tested |
+| First 20 challenges (Manners and Respect badges) | Done, sample wording | Titles are the handbook's approved copy; instructions and reflection questions are sample text. Published in the local seed only |
+| Parent view of reading and quizzes | Done | Child profile page. E2E tested |
+| Book companion page and QR (`/q/b1`) | Done | Uses the same quiz games, no account, nothing saved. E2E tested |
+| Background music, sound effects, animated characters | Planned | Need licensed or original audio and approved art |
+| Storybook editing in the admin center | Planned | Pages live in `supabase/content/*.json` and the database for now |
 | Picture PIN for children | Planned | Optional, column exists |
 | Email notifications (approvals, weekly report, reminders) | Planned | Preferences stored; no email provider connected |
 | Localization | Planned | Table exists; English only |
@@ -39,9 +48,10 @@ Updated 2026-12-04. "Done" means implemented **and** covered by a passing test. 
 
 - Decisions 5 to 12 in the proposal (palette finalization, character art, voices, consent method, legal review, market, prices, domain and marketing budget).
 - Any logo derivative (favicon, app icon, light version).
-- Publishing the handbook achievements (currently drafts from the brief).
+- Publishing the handbook achievements beyond the first 20 sample ones, and approving the sample wording.
+- The sample *First Class* story text, quiz wording and challenge wording.
 - Paid services, public deployment and live billing.
 
-## Next (Phase Two)
+## Next
 
-The First Class storybook engine and pages, first 20 achievements published, Manners and Respect badges, visual quizzes, narration.
+Dining and Golden Heart modules (early follow-ups the brief names), approved art and recorded voices once decisions 6 and 7 are made, and the admin storybook editor.

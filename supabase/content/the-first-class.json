@@ -1,0 +1,360 @@
+{
+  "slug": "the-first-class",
+  "status_note": "SAMPLE story text written for development. Not approved by the owner. Placeholder art and computer voice.",
+  "pages": [
+    {
+      "layout": "intro",
+      "scene": "title",
+      "cast": ["ms-grace", "jordan", "maya", "cameron", "sofia", "elijah"],
+      "title": "The First Class",
+      "narration": "Charm School Kids: The Art of Growing Up. Book One."
+    },
+    {
+      "layout": "intro",
+      "scene": "title",
+      "cast": ["jordan", "maya", "cameron", "sofia", "elijah"],
+      "title": "Meet the Charm Crew",
+      "narration": "Jordan loves to lead. Maya is full of ideas. Cameron is always on the move. Sofia has a lot to say. Elijah is kind and a little shy. Today is their very first day at Charm School."
+    },
+    {
+      "scene": "gate",
+      "cast": ["elijah"],
+      "narration": "The big golden gates of Growing Up Academy sparkled in the morning sun. Elijah hugged his books and took a deep breath.",
+      "lines": [{ "speaker": "elijah", "text": "What if nobody talks to me?" }]
+    },
+    {
+      "scene": "gate",
+      "cast": ["elijah", "cameron"],
+      "narration": "Just then, Cameron came racing around the corner. Bump! Elijah's books tumbled to the ground.",
+      "lines": [{ "speaker": "cameron", "text": "Whoa!" }]
+    },
+    {
+      "scene": "gate",
+      "cast": ["elijah", "cameron"],
+      "narration": "Cameron looked at the books on the ground. Elijah looked at Cameron.",
+      "decision": {
+        "prompt": "What should Cameron do?",
+        "choices": [
+          { "text": "Keep running so he is not late.", "best": false, "response": "Elijah is left alone, picking up his books. Cameron gets to class first, but he does not feel very good about it." },
+          { "text": "Laugh because it looked funny.", "best": false, "response": "Elijah's cheeks turn red. Laughing at someone who is having a hard moment can hurt their feelings." },
+          { "text": "Say \"Excuse me, I'm sorry,\" and help pick up the books.", "best": true, "response": "Elijah smiles. Cameron's quick apology turns an oops into a new friendship." }
+        ],
+        "why": "When we bump into someone, saying \"Excuse me\" or \"I'm sorry\" and helping out shows we care about how they feel."
+      }
+    },
+    {
+      "scene": "gate",
+      "cast": ["elijah", "cameron"],
+      "narration": "Cameron knelt down and gathered the books.",
+      "lines": [
+        { "speaker": "cameron", "text": "Excuse me, I'm sorry! I was going too fast. Here you go." },
+        { "speaker": "elijah", "text": "Thank you. I'm Elijah." },
+        { "speaker": "cameron", "text": "I'm Cameron. Let's walk in together!" }
+      ]
+    },
+    {
+      "scene": "hallway",
+      "cast": ["ms-grace", "cameron", "elijah"],
+      "narration": "At the door of Charm School stood a woman with a warm smile.",
+      "lines": [
+        { "speaker": "ms-grace", "text": "Good morning, and welcome to Charm School. I'm Ms. Grace." },
+        { "speaker": "cameron", "text": "Good morning, Ms. Grace!" }
+      ]
+    },
+    {
+      "scene": "hallway",
+      "cast": ["ms-grace", "jordan"],
+      "narration": "Jordan walked up next, looking down at his shoes.",
+      "lines": [
+        { "speaker": "jordan", "text": "Hey." },
+        { "speaker": "ms-grace", "text": "Good morning! Would you like to try that greeting one more time, with your eyes up?" }
+      ]
+    },
+    {
+      "scene": "hallway",
+      "cast": ["ms-grace", "jordan"],
+      "narration": "Ms. Grace held up three fingers.",
+      "lines": [
+        { "speaker": "ms-grace", "text": "A great greeting has three parts. Look at the person. Smile. Speak clearly." }
+      ],
+      "tip": "Look, smile, speak."
+    },
+    {
+      "scene": "hallway",
+      "cast": ["ms-grace", "jordan"],
+      "narration": "Jordan stood tall, looked Ms. Grace in the eye and smiled.",
+      "lines": [
+        { "speaker": "jordan", "text": "Good morning, Ms. Grace. I'm Jordan." },
+        { "speaker": "ms-grace", "text": "Good morning, Jordan. It's lovely to meet you." }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": ["sofia", "maya", "jordan", "cameron", "elijah"],
+      "narration": "Inside, the classroom was bright and cheerful. Sofia was already telling everyone about her summer.",
+      "lines": [{ "speaker": "sofia", "text": "And then we went to the beach, and then we built a castle, and then..." }]
+    },
+    {
+      "scene": "classroom",
+      "cast": ["ms-grace", "sofia", "maya", "jordan", "cameron", "elijah"],
+      "narration": "Ms. Grace rang a little silver bell, and the room grew quiet.",
+      "lines": [{ "speaker": "ms-grace", "text": "Our first lesson is about first impressions. Who can tell me what a first impression is?" }]
+    },
+    {
+      "scene": "classroom",
+      "cast": ["maya", "sofia"],
+      "narration": "Maya raised her hand slowly.",
+      "lines": [
+        { "speaker": "maya", "text": "I think it's what people feel when they first meet you, and..." },
+        { "speaker": "sofia", "text": "Oh! Oh! It's like when..." }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": ["maya", "sofia"],
+      "narration": "Sofia stopped. Maya had not finished talking.",
+      "decision": {
+        "prompt": "What should Sofia do?",
+        "choices": [
+          { "text": "Keep talking, because her idea is exciting.", "best": false, "response": "Maya stops talking and looks down. Her idea never gets heard." },
+          { "text": "Say \"Sorry, Maya, please finish,\" and wait.", "best": true, "response": "Maya smiles and finishes her idea. Everyone gets to hear both of them." },
+          { "text": "Talk louder so everyone hears her.", "best": false, "response": "Now nobody can hear anybody. Talking over someone makes it hard for everyone to listen." }
+        ],
+        "why": "Waiting for someone to finish shows that their ideas matter too. Your turn will come."
+      }
+    },
+    {
+      "scene": "classroom",
+      "cast": ["maya", "sofia"],
+      "narration": "Sofia took a breath.",
+      "lines": [
+        { "speaker": "sofia", "text": "Sorry, Maya. Please finish." },
+        { "speaker": "maya", "text": "Thanks. I think a first impression starts with how we treat people." }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": ["ms-grace", "maya"],
+      "narration": "Ms. Grace nodded.",
+      "lines": [
+        { "speaker": "ms-grace", "text": "Exactly, Maya. True charm isn't about how you look, what you wear, or how much you have. It's about how you carry yourself and how you treat others." }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": ["ms-grace"],
+      "narration": "Next it was time to practice introductions.",
+      "lines": [
+        { "speaker": "ms-grace", "text": "Find a partner. Say your name, share one thing about yourself, then ask about them." }
+      ],
+      "tip": "Name, something about you, a question for them."
+    },
+    {
+      "scene": "classroom",
+      "cast": ["elijah", "cameron"],
+      "narration": "Elijah and Cameron sat together. Elijah's voice was very small.",
+      "lines": [
+        { "speaker": "cameron", "text": "You can do it. Pretend I'm a friendly dragon." },
+        { "speaker": "elijah", "text": "A dragon?" }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": ["elijah", "cameron"],
+      "narration": "Elijah giggled, sat up straight and tried again.",
+      "lines": [
+        { "speaker": "elijah", "text": "Hi, I'm Elijah. I like drawing dragons. What do you like to do?" },
+        { "speaker": "cameron", "text": "I love skateboarding! Will you draw me a skateboarding dragon?" }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": ["jordan", "maya"],
+      "narration": "Across the room, Jordan and Maya were partners.",
+      "lines": [
+        { "speaker": "jordan", "text": "I'm Jordan. I'm captain of my soccer team, and I scored six goals, and I'm going to run for class president, and..." }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": ["jordan", "maya"],
+      "narration": "Maya waited and waited. Jordan was still talking about Jordan.",
+      "decision": {
+        "prompt": "What could Jordan do to make this a great introduction?",
+        "choices": [
+          { "text": "Ask Maya a question and listen to her answer.", "best": true, "response": "Maya lights up and tells Jordan about the stories she writes. Now it feels like a real conversation." },
+          { "text": "Tell Maya about even more of his goals.", "best": false, "response": "Maya starts looking around the room. A conversation needs two people sharing." },
+          { "text": "Check the clock until the activity is over.", "best": false, "response": "Maya can tell Jordan isn't interested. Nobody feels welcome." }
+        ],
+        "why": "Asking questions and listening shows the other person that you are interested in them, not only in yourself."
+      }
+    },
+    {
+      "scene": "classroom",
+      "cast": ["jordan", "maya"],
+      "narration": "Jordan stopped and smiled.",
+      "lines": [
+        { "speaker": "jordan", "text": "Sorry, I've been talking a lot. What about you, Maya?" },
+        { "speaker": "maya", "text": "I write stories. Some of them have soccer players in them." },
+        { "speaker": "jordan", "text": "Really? Can I read one sometime?" }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": ["ms-grace", "jordan", "maya", "cameron", "sofia", "elijah"],
+      "narration": "Ms. Grace drew a big ear on the board.",
+      "lines": [
+        { "speaker": "ms-grace", "text": "Good listeners keep their eyes on the speaker, keep their hands still, wait their turn, and ask a question at the end." }
+      ],
+      "tip": "Eyes on the speaker, still hands, wait your turn, ask a question."
+    },
+    {
+      "scene": "classroom",
+      "cast": ["ms-grace", "jordan", "maya", "cameron", "sofia", "elijah"],
+      "narration": "Then the Charm Crew made a poster of magic words: please, thank you, excuse me, and I'm sorry.",
+      "lines": [{ "speaker": "sofia", "text": "Can we add \"May I\"? That's a magic word too!" }]
+    },
+    {
+      "scene": "snack",
+      "cast": ["cameron", "elijah", "sofia"],
+      "narration": "At snack time, there was just one cookie left on the plate. Cameron reached for it. Then he saw that Elijah didn't have one.",
+      "lines": [{ "speaker": "cameron", "text": "Hmm..." }]
+    },
+    {
+      "scene": "snack",
+      "cast": ["cameron", "elijah"],
+      "narration": "Cameron was very hungry.",
+      "decision": {
+        "prompt": "What should Cameron do with the last cookie?",
+        "choices": [
+          { "text": "Grab it quickly before anyone notices.", "best": false, "response": "Elijah notices. He doesn't say anything, but he feels left out." },
+          { "text": "Offer to split it with Elijah.", "best": true, "response": "Elijah's face lights up. Half a cookie shared with a friend tastes even better." },
+          { "text": "Hide it in his backpack for later.", "best": false, "response": "The cookie gets squished, and Elijah still has no snack." }
+        ],
+        "why": "Thinking about others, even when we want something too, is called consideration. It makes everyone feel included."
+      }
+    },
+    {
+      "scene": "snack",
+      "cast": ["cameron", "elijah"],
+      "narration": "Cameron broke the cookie in two.",
+      "lines": [
+        { "speaker": "cameron", "text": "Elijah, would you like half?" },
+        { "speaker": "elijah", "text": "Yes, please! Thank you, Cameron." }
+      ]
+    },
+    {
+      "scene": "library",
+      "cast": ["ms-grace", "sofia", "jordan"],
+      "narration": "After snack, a visitor came to the classroom: the academy librarian.",
+      "lines": [
+        { "speaker": "ms-grace", "text": "When we meet a grown-up for the first time, we stand, smile, and say \"Nice to meet you.\"" }
+      ]
+    },
+    {
+      "scene": "library",
+      "cast": ["sofia", "jordan"],
+      "narration": "Jordan held the door open. Sofia stood up, looked at the librarian and smiled.",
+      "lines": [
+        { "speaker": "sofia", "text": "Hello, I'm Sofia. Nice to meet you. Welcome to our class!" }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": ["ms-grace", "jordan", "maya", "cameron", "sofia", "elijah"],
+      "narration": "At the end of the day, Ms. Grace asked everyone to share one thing they learned.",
+      "lines": [
+        { "speaker": "maya", "text": "Kind words make a good first impression." },
+        { "speaker": "jordan", "text": "Ask questions, then listen." },
+        { "speaker": "sofia", "text": "Let people finish." }
+      ]
+    },
+    {
+      "scene": "sunset",
+      "cast": ["cameron", "elijah"],
+      "narration": "Elijah and Cameron walked out through the golden gates together.",
+      "lines": [
+        { "speaker": "elijah", "text": "This morning I was nervous. Now I have a friend." },
+        { "speaker": "cameron", "text": "Same time tomorrow?" }
+      ]
+    },
+    {
+      "scene": "sunset",
+      "cast": ["ms-grace", "jordan", "maya", "cameron", "sofia", "elijah"],
+      "narration": "And that was the very first class of the Charm Crew. Tomorrow, there would be so much more to learn.",
+      "lines": [{ "speaker": "ms-grace", "text": "Well done, Charm Crew. Tonight, try greeting someone at home: look, smile, speak!" }]
+    },
+    {
+      "layout": "challenge",
+      "scene": "title",
+      "cast": ["ms-grace"],
+      "title": "Your real-world challenge",
+      "narration": "Greet someone politely and introduce yourself. Look at them, smile, say your name, and ask about them. When you've done it, tell your grown-up!",
+      "achievement": { "badge": "manners", "number": 2 }
+    }
+  ],
+  "quizzes": [
+    {
+      "type": "choose_illustration",
+      "title": "The best greeting",
+      "prompt": "Which greeting makes a great first impression?",
+      "config": {
+        "options": [
+          { "icon": "📱", "label": "Looking at a phone and saying \"hey\"", "correct": false },
+          { "icon": "😊", "label": "Looking at the person, smiling and saying \"Good morning!\"", "correct": true },
+          { "icon": "🙈", "label": "Looking away and saying nothing", "correct": false }
+        ],
+        "explanation": "Look, smile, speak: just like Jordan learned from Ms. Grace."
+      }
+    },
+    {
+      "type": "true_false",
+      "title": "Polite or not?",
+      "prompt": "Tap True or False for each one.",
+      "config": {
+        "statements": [
+          { "text": "It's polite to interrupt when you have a great idea.", "answer": false, "explanation": "Wait until the other person finishes, like Sofia did for Maya." },
+          { "text": "Saying \"Excuse me\" after you bump someone is polite.", "answer": true, "explanation": "Cameron said \"Excuse me, I'm sorry\" and helped Elijah." },
+          { "text": "A good introduction includes a question about the other person.", "answer": true, "explanation": "Jordan learned to ask Maya about herself." }
+        ]
+      }
+    },
+    {
+      "type": "order_steps",
+      "title": "Introduce yourself",
+      "prompt": "Put the steps of an introduction in order.",
+      "config": {
+        "steps": ["Look at the person and smile", "Say your name", "Share something about yourself", "Ask about them"],
+        "explanation": "Name, something about you, then a question for them."
+      }
+    },
+    {
+      "type": "match",
+      "title": "Magic words",
+      "prompt": "Match each moment to the magic words.",
+      "config": {
+        "pairs": [
+          { "left": "🎁 Someone gives you a gift", "right": "Thank you" },
+          { "left": "🚶 You need to get past someone", "right": "Excuse me" },
+          { "left": "💥 You bumped into someone", "right": "I'm sorry" },
+          { "left": "🖍️ You would like to borrow the crayons", "right": "May I, please?" }
+        ],
+        "explanation": "The Charm Crew's magic words poster: please, thank you, excuse me, I'm sorry, and may I."
+      }
+    },
+    {
+      "type": "spot_the_mistake",
+      "title": "Spot the mistake",
+      "prompt": "Which of these is NOT good listening?",
+      "config": {
+        "options": [
+          { "icon": "👀", "label": "Eyes on the speaker", "correct": false },
+          { "icon": "✋", "label": "Hands still", "correct": false },
+          { "icon": "🗣️", "label": "Talking while someone else is talking", "correct": true },
+          { "icon": "❓", "label": "Asking a question at the end", "correct": false }
+        ],
+        "explanation": "Good listeners wait their turn to talk."
+      }
+    }
+  ]
+}

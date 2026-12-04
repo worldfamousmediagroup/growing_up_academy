@@ -4,6 +4,7 @@ import { ButtonLink, SampleLabel } from "@/components/ui";
 import { requireChild } from "@/lib/auth";
 import { BRAND } from "@/lib/brand";
 import { getCampus } from "@/lib/student";
+import { isFlagOn } from "@/lib/catalog";
 import { createPublicClient } from "@/lib/supabase/server";
 
 export default async function PlacePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -42,7 +43,10 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
   }
 
   if (place.feature === "library") {
-    const { data: books } = await supabase.from("storybooks").select("slug, title, book_number, summary, is_sample").order("book_number");
+    const [{ data: books }, readerOn] = await Promise.all([
+      supabase.from("storybooks").select("slug, title, book_number, summary, is_sample, storybook_pages(count)").order("book_number"),
+      isFlagOn("storybook_engine"),
+    ]);
     return (
       <div className="space-y-6">
         {header}
@@ -52,7 +56,14 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
               <p className="text-sm font-bold text-gold-deep">Book {b.book_number}</p>
               <h2 className="font-display text-2xl">{b.title}</h2>
               <p className="mt-1 text-ink-soft">{b.summary}</p>
-              {b.is_sample && <div className="mt-2"><SampleLabel>Interactive reader coming soon</SampleLabel></div>}
+              {readerOn && ((b.storybook_pages as unknown as { count: number }[])?.[0]?.count ?? 0) > 0 ? (
+                <div className="mt-3 flex flex-wrap items-center gap-3">
+                  <ButtonLink href={`/student/book/${b.slug}`} variant="gold">Read this book</ButtonLink>
+                  {b.is_sample && <SampleLabel>Sample story</SampleLabel>}
+                </div>
+              ) : (
+                <div className="mt-2"><SampleLabel>Interactive reader coming soon</SampleLabel></div>
+              )}
             </li>
           ))}
         </ul>

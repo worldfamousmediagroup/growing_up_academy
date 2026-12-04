@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui";
+import { Button, SampleLabel } from "@/components/ui";
 import { requireChild } from "@/lib/auth";
 import { createPublicClient } from "@/lib/supabase/server";
 import { sendForReview, startAchievement } from "../actions";
@@ -17,7 +17,7 @@ export default async function ChallengesPage() {
   const { token } = await requireChild();
   const supabase = createPublicClient();
   const [{ data: achievements }, { data: mine }] = await Promise.all([
-    supabase.from("achievements").select("id, number, title, objective, instructions, reflection_prompt, badge:badges(name, sort_order)").eq("status", "published").order("number").limit(40),
+    supabase.from("achievements").select("id, number, title, objective, instructions, reflection_prompt, is_sample, badge:badges(name, sort_order)").eq("status", "published").order("number").limit(40),
     supabase.rpc("child_submissions", { token }),
   ]);
   type Mine = { id: string; achievement_id: string; status: string; parent_feedback: string | null };
@@ -34,7 +34,7 @@ export default async function ChallengesPage() {
           const s = byAchievement.get(a.id);
           return (
             <li key={a.id} className="space-y-3 rounded-3xl bg-white p-6 shadow-card">
-              <p className="text-sm font-bold text-gold-deep">{(a.badge as unknown as { name: string } | null)?.name}</p>
+              <p className="flex flex-wrap items-center gap-2 text-sm font-bold text-gold-deep">{(a.badge as unknown as { name: string } | null)?.name}{a.is_sample && <SampleLabel>Sample wording</SampleLabel>}</p>
               <h2 className="font-display text-2xl">{a.title}</h2>
               <p>{a.instructions || a.objective}</p>
               {s && <p className="font-bold text-royal">{STATUS[s.status] ?? s.status}</p>}
