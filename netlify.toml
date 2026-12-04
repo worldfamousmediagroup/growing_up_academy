@@ -1,0 +1,10 @@
+# Netlify settings for the private preview. Netlify detects Next.js on its own;
+# this file only pins the build command and Node version so builds match local ones.
+# Secrets (Supabase keys, CHILD_MODE_SECRET, PREVIEW_PASSWORD) go in the Netlify
+# dashboard, never here.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"

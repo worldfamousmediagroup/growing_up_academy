@@ -8,7 +8,7 @@
 | Styling | Tailwind CSS 4 | Design tokens in `src/app/globals.css` |
 | Database and auth | Supabase (Postgres, Auth with TOTP MFA) | Row-level security on every table |
 | Payments | Stripe (test mode only) | Checkout, customer portal, webhooks |
-| Hosting (planned) | Vercel | Not deployed; see DEPLOYMENT_GUIDE |
+| Hosting | Netlify (free plan) for the private preview | Production host decided before launch; see DEPLOYMENT_GUIDE |
 | Tests | Vitest, Playwright, pgTAP | See TESTING_GUIDE |
 
 ## Repository layout

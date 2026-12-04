@@ -1,5 +1,5 @@
 /**
- * Private preview gate. When PREVIEW_PASSWORD is set (for example on a Vercel
+ * Private preview gate. When PREVIEW_PASSWORD is set (for example on a Netlify
  * preview), every page asks for that password first. The browser keeps a
  * signed cookie, never the password itself. Leave PREVIEW_PASSWORD unset for
  * local development and tests.

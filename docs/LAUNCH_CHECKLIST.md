@@ -48,7 +48,7 @@ Nothing launches until every item is checked and the owner approves. Items marke
 - [ ] Email confirmation on; production SMTP configured
 - [ ] All staff enrolled in two-step sign-in
 - [ ] Independent security review completed, findings fixed
-- [ ] Secrets only in Vercel; keys rotated from any used in testing
+- [ ] Secrets only in the hosting dashboard (Netlify) and GitHub secrets; keys rotated from any used in testing
 - [ ] Backups confirmed and a restore drill done
 - [ ] Monitoring and alerting for errors and webhook failures
 - [ ] Incident response plan written
