@@ -21,16 +21,18 @@ const DIVISIONS: Record<string, string[]> = {
   "preparing-for-life": ["senior"],
 };
 const NAMES: Record<string, string> = { "charm-school": "Charm School" };
+/** Every Ability courses: all divisions, suggested apart from the plan. */
+const EVERY_ABILITY = new Set(["my-everyday-life", "social-stars", "understanding-my-feelings"]);
 
 export function catalog(): { programs: Program[]; items: Item[] } {
   const programs: Program[] = Object.entries(bank.catalog.programs).map(([slug, p]) => ({
     slug,
     name: NAMES[slug] ?? slug.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" "),
-    divisions: DIVISIONS[slug],
+    divisions: DIVISIONS[slug] ?? ["junior", "intermediate", "senior"],
     release_state: slug === "preparing-for-life" ? "hidden" : "available",
     published: true,
     premium: slug !== "charm-school",
-    collection: "core",
+    collection: EVERY_ABILITY.has(slug) ? "every_ability" : "core",
     themes: p.themes,
     objectives: p.objectives,
   }));

@@ -35,6 +35,13 @@ export default async function EditChildPage({ params }: { params: Promise<{ id: 
         </div>
         <Link href={`/parent/children/${child.id}/learning`} className="rounded-full bg-royal px-5 py-3 font-bold text-white">Learning settings</Link>
       </Card>
+      <Card className="flex flex-wrap items-center justify-between gap-4 bg-sun/15">
+        <div>
+          <h2 className="text-2xl">Growth Journey</h2>
+          <p className="text-ink-soft">{child.nickname}&apos;s learning plan, this week&apos;s calendar, goals and progress.</p>
+        </div>
+        <Link href={`/parent/children/${child.id}/journey`} className="rounded-full bg-royal px-5 py-3 font-bold text-white">Open Growth Journey</Link>
+      </Card>
       <Card className="space-y-3">
         <h2 className="text-2xl">Reading and quiz games</h2>
         {(reading ?? []).length === 0 ? (

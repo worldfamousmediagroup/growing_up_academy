@@ -130,6 +130,7 @@ type ProgramRow = {
   id: string;
   slug: string;
   name: string;
+  collection?: string | null;
   release_state: Program["release_state"];
   requires_premium: boolean;
   status: string;
@@ -139,7 +140,7 @@ type ProgramRow = {
 /** The catalog as the engine sees it. Only published content is ever returned by row-level security. */
 export async function loadCatalog(db: SupabaseClient): Promise<{ programs: Program[]; items: Item[] }> {
   const [{ data: progs }, { data: maps }, { data: lessons }, { data: books }, { data: achievements }] = await Promise.all([
-    db.from("programs").select("id, slug, name, release_state, requires_premium, status, program_divisions(divisions(slug))").order("sort_order"),
+    db.from("programs").select("id, slug, name, release_state, requires_premium, status, collection, program_divisions(divisions(slug))").order("sort_order"),
     db.from("objective_mappings").select("objective_key, target_kind, target_key").in("target_kind", ["program", "course", "lesson", "storybook", "badge", "achievement"]),
     db
       .from("lessons")
@@ -165,7 +166,7 @@ export async function loadCatalog(db: SupabaseClient): Promise<{ programs: Progr
     release_state: p.release_state,
     published: p.status === "published",
     premium: p.requires_premium,
-    collection: "core",
+    collection: p.collection === "every_ability" ? "every_ability" : "core",
     themes: starterBank.catalog.programs[p.slug]?.themes ?? [],
     objectives: map.get(`program:${p.slug}`) ?? [],
   }));

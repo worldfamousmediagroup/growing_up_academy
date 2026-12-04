@@ -194,6 +194,8 @@ export async function finishJourney(childId: string): Promise<SaveResult> {
       version_id: session.version_id,
       created_by: adult.id,
       rules_snapshot: questionnaire.defs.rules,
+      // Optional Every Ability courses, shown apart from the plan; never added without the parent.
+      suggestions: plan.every_ability_suggestions.map((p) => ({ program: p.program, name: p.name, reason: p.reason, premium: p.premium })),
     })
     .select("id")
     .single();
@@ -330,4 +332,71 @@ export async function retakeJourney(form: FormData) {
     }
   }
   redirect(`/parent/journey/${child.id}?step=about`);
+}
+
+/**
+ * Adds a course to the child's current plan by hand: an Every Ability
+ * suggestion the parent chose, or any available course for the child's
+ * division. Hidden or unreleased programs can never be added.
+ */
+export async function addProgramToPlan(form: FormData) {
+  const { adult, supabase, child } = await ownChild(String(form.get("childId")));
+  const planId = uuid.parse(String(form.get("planId")));
+  const slug = String(form.get("program") ?? "");
+  const back = String(form.get("back") ?? "") === "plan" ? `/parent/journey/${child.id}/plan` : `/parent/children/${child.id}/journey`;
+  if (!/^[a-z0-9-]{2,60}$/.test(slug)) redirect(`${back}?error=program`);
+  const division = (child.division as unknown as { slug: string } | null)?.slug ?? "junior";
+  const [{ data: plan }, { data: program }] = await Promise.all([
+    supabase.from("learning_plans").select("id").eq("id", planId).eq("child_id", child.id).in("status", ["draft", "approved"]).maybeSingle(),
+    supabase.from("programs").select("slug, name, release_state, requires_premium, program_divisions(divisions(slug))").eq("slug", slug).maybeSingle(),
+  ]);
+  const divisions = ((program?.program_divisions ?? []) as unknown as { divisions: { slug: string } | null }[]).map((d) => d.divisions?.slug);
+  if (!plan || !program || program.release_state !== "available" || !divisions.includes(division)) redirect(`${back}?error=program`);
+  const { count } = await supabase.from("learning_plan_items").select("id", { count: "exact", head: true }).eq("plan_id", plan.id).eq("kind", "program");
+  const { error } = await supabase.from("learning_plan_items").upsert(
+    {
+      plan_id: plan.id,
+      household_id: adult.householdId,
+      kind: "program",
+      item_key: `program:${program.slug}`,
+      title: program.name,
+      program_slug: program.slug,
+      horizon: 30,
+      sort_order: (count ?? 0) + 1,
+      reason: "You added this course.",
+      factors: {},
+      is_premium: program.requires_premium,
+      source: "parent",
+      status: "planned",
+    },
+    { onConflict: "plan_id,kind,item_key" },
+  );
+  if (error) redirect(`${back}?error=program`);
+  revalidatePath(back);
+  redirect(`${back}?added=${program.slug}`);
+}
+
+const scheduleSchema = z.object({
+  days: z.enum(["2", "3", "4", "5", "flexible"]),
+  minutes: z.coerce.number().int().min(3).max(60),
+  times: z.array(z.enum(["before-school", "after-school", "evening", "weekends", "flexible"])).max(5),
+  involvement: z.enum(["together", "supervise", "review", "approve", "flexible"]),
+});
+
+/** Changes the weekly schedule. Missed days never count against the child. */
+export async function saveJourneySchedule(form: FormData) {
+  const { adult, supabase, child } = await ownChild(String(form.get("childId")));
+  const parsed = scheduleSchema.safeParse({
+    days: form.get("days"),
+    minutes: form.get("minutes"),
+    times: form.getAll("times").map(String),
+    involvement: form.get("involvement"),
+  });
+  if (!parsed.success) redirect(`/parent/children/${child.id}/journey?error=schedule#schedule`);
+  const { error } = await supabase
+    .from("child_journey_profiles")
+    .upsert({ child_id: child.id, household_id: adult.householdId, ...parsed.data, updated_at: new Date().toISOString() }, { onConflict: "child_id" });
+  if (error) redirect(`/parent/children/${child.id}/journey?error=schedule#schedule`);
+  revalidatePath(`/parent/children/${child.id}/journey`);
+  redirect(`/parent/children/${child.id}/journey?saved=schedule#schedule`);
 }
