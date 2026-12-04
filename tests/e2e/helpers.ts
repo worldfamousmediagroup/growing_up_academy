@@ -36,6 +36,9 @@ export function totp(secretBase32: string, now = Date.now()) {
 
 /** Signs up a parent, gives consent and adds one child. Leaves the parent on the dashboard. */
 export async function familyWithChild(page: Page, nickname: string) {
+  // Each test family signs up from its own (test) address, so the suite's many
+  // sign-ups don't trip the per-address sign-up limit, which has its own test.
+  await page.setExtraHTTPHeaders({ "x-real-ip": `10.0.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}` });
   const email = `reader.${Date.now()}@example.test`;
   const password = "correct-horse-battery";
   await page.goto("/get-started");
