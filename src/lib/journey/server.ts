@@ -40,8 +40,10 @@ export type Questionnaire = {
   defs: Definitions;
 };
 
-export async function loadQuestionnaire(db: SupabaseClient): Promise<Questionnaire | null> {
-  const { data: version } = await db.from("onboarding_versions").select("id, version, is_sample").eq("status", "published").maybeSingle();
+/** The live questionnaire, or (for the admin preview) a given version. */
+export async function loadQuestionnaire(db: SupabaseClient, versionId?: string): Promise<Questionnaire | null> {
+  const base = db.from("onboarding_versions").select("id, version, is_sample");
+  const { data: version } = await (versionId ? base.eq("id", versionId) : base.eq("status", "published")).maybeSingle();
   if (!version) return null;
   const [{ data: cats }, { data: qs }, { data: objectives }, { data: maps }, { data: rules }] = await Promise.all([
     db.from("assessment_categories").select("key, letter, name, sensitive, min_age, sort_order").eq("version_id", version.id).order("sort_order"),
