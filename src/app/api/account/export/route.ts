@@ -12,7 +12,7 @@ export async function GET() {
     ["household", supabase.from("households").select("id, name, created_at").eq("id", h)],
     ["adult_profile", supabase.from("adult_profiles").select("display_name, created_at").eq("user_id", adult.id)],
     ["consent_records", supabase.from("consent_records").select("notice_version, method, signer_name, granted_at, revoked_at").eq("household_id", h)],
-    ["children", supabase.from("child_profiles").select("id, nickname, birth_year, avatar, interests, created_at").eq("household_id", h)],
+    ["children", supabase.from("child_profiles").select("id, nickname, birth_year, avatar, interests, preferred_language, difficulty, created_at").eq("household_id", h)],
     ["lesson_progress", supabase.from("lesson_progress").select("child_id, lesson_id, status, started_at, completed_at").eq("household_id", h)],
     ["achievement_submissions", supabase.from("achievement_submissions").select("child_id, achievement_id, status, child_reflection, parent_feedback, completed_on, created_at").eq("household_id", h)],
     ["achievement_checkins", supabase.from("achievement_checkins").select("submission_id, day, note").eq("household_id", h)],
@@ -24,6 +24,12 @@ export async function GET() {
     ["learning_goals", supabase.from("learning_goals").select("child_id, title, program_id, rank, source, status, achieved_at, created_at").eq("household_id", h)],
     ["family_events", supabase.from("family_events").select("title, starts_on, child_id, created_at").eq("household_id", h)],
     ["subscriptions", supabase.from("subscriptions").select("status, current_period_end, created_at").eq("household_id", h)],
+    ["onboarding_sessions", supabase.from("onboarding_sessions").select("id, child_id, status, depth, current_step, started_at, completed_at").eq("household_id", h)],
+    ["onboarding_answers", supabase.from("assessment_responses").select("session_id, child_id, question_key, value, accommodated, more_practice, updated_at").eq("household_id", h)],
+    ["journey_profiles", supabase.from("child_journey_profiles").select("child_id, strengths, traits, environment, progress_hopes, days, minutes, times, involvement, updated_at").eq("household_id", h)],
+    ["learning_plans", supabase.from("learning_plans").select("id, child_id, status, created_at, approved_at").eq("household_id", h)],
+    ["learning_plan_items", supabase.from("learning_plan_items").select("plan_id, kind, item_key, title, horizon, reason, source, status").eq("household_id", h)],
+    ["learning_milestones", supabase.from("learning_milestones").select("plan_id, goal, title, horizon, status, confirmed_at").eq("household_id", h)],
     ["notification_preferences", supabase.from("notification_preferences").select("approval_emails, weekly_report, product_news").eq("user_id", adult.id)],
   ] as const;
   const results = await Promise.all(tables.map(([, q]) => q));
