@@ -340,7 +340,9 @@ export function recommend(defs: Definitions, child: Child, programs: Program[], 
     const goals = child.goals
       .filter((g) => defs.goals.find((x) => x.value === g)?.objectives.some((o) => i.objectives.includes(o)))
       .map((g) => defs.goals.find((x) => x.value === g)!.short);
-    return goals.length ? `Practices ${listWords(goals)}.` : `Builds on ${child.nickname}'s plan.`;
+    if (goals.length) return `Practices ${listWords(goals)}.`;
+    const program = programs.find((p) => p.slug === i.program);
+    return program ? `Part of ${program.name}, recommended for ${child.nickname}.` : `Builds on ${child.nickname}'s plan.`;
   };
   // An item is only usable when its own program is eligible for this child too.
   const eligibleSlugs = new Set(eligible.map((p) => p.slug));
@@ -388,12 +390,18 @@ export function recommend(defs: Definitions, child: Child, programs: Program[], 
   const games = usable
     .filter((i) => i.kind === "game" && itemRelevance(i) > 0)
     .sort((a, b) => itemRelevance(b) - itemRelevance(a) || a.sort - b.sort);
-  const weekOne = [...lessons.filter((l) => openNow(l) && fitsSession(l)), ...books.filter(openNow), ...games.filter(openNow)];
+  // Goal-linked items come first; other lessons from the chosen programs only fill any gap.
+  const linked = (i: Item) => i.objectives.some((o) => goalObjectiveSet.has(o));
+  const weekOne = [
+    ...lessons.filter((l) => openNow(l) && fitsSession(l) && linked(l)),
+    ...books.filter(openNow),
+    ...games.filter(openNow),
+    ...lessons.filter((l) => openNow(l) && fitsSession(l) && !linked(l)),
+  ];
   for (const i of weekOne.slice(0, firstWeekCount)) add(i, 7);
 
   // First 30 days: up to 12 more goal-linked lessons, 2 storybooks, games.
-  const goalLinked = (i: Item) => i.objectives.some((o) => goalObjectiveSet.has(o));
-  lessons.filter((l) => !used.has(l.key) && goalLinked(l)).slice(0, 12).forEach((l) => add(l, 30));
+  lessons.filter((l) => !used.has(l.key) && linked(l)).slice(0, 12).forEach((l) => add(l, 30));
   books.filter((b) => !used.has(b.key)).slice(0, 2).forEach((b) => add(b, 30));
   games.filter((g) => !used.has(g.key)).slice(0, 2).forEach((g) => add(g, 30));
   // First 90 days: the rest of the chosen programs' lessons and books.

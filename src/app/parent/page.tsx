@@ -13,13 +13,25 @@ export default async function ParentDashboard({ searchParams }: { searchParams: 
   const adult = await requireParent();
   const { added, deleted, childMode } = await searchParams;
   const supabase = await createClient();
-  const [{ data: consent }, { data: children }, { data: progress }, { data: badges }, { data: pending }] = await Promise.all([
+  const [{ data: consent }, { data: children }, { data: progress }, { data: badges }, { data: pending }, { data: journeys }, { data: plans }] = await Promise.all([
     supabase.from("consent_records").select("id").eq("household_id", adult.householdId).is("revoked_at", null).limit(1),
     supabase.from("child_profiles").select("id, nickname, birth_year, avatar, division:divisions(name)").eq("household_id", adult.householdId).order("created_at"),
     supabase.from("lesson_progress").select("child_id, status").eq("household_id", adult.householdId),
     supabase.from("badge_awards").select("child_id").eq("household_id", adult.householdId),
     supabase.from("achievement_submissions").select("id, child_id").eq("household_id", adult.householdId).eq("status", "ready_for_review"),
+    supabase.from("onboarding_sessions").select("child_id").eq("household_id", adult.householdId).eq("status", "in_progress"),
+    supabase.from("learning_plans").select("child_id, status").eq("household_id", adult.householdId).in("status", ["draft", "approved"]),
   ]);
+  // My Growth Journey: start, continue, review the draft, or open the plan.
+  const journeyLabel = (id: string) => {
+    if ((journeys ?? []).some((j) => j.child_id === id)) return "Continue My Growth Journey";
+    const plan = (plans ?? []).find((p) => p.child_id === id);
+    if (plan?.status === "draft") return "Review the learning plan";
+    if (plan) return "Learning plan";
+    return "Start My Growth Journey";
+  };
+  const journeyHref = (id: string) =>
+    !(journeys ?? []).some((j) => j.child_id === id) && (plans ?? []).some((p) => p.child_id === id) ? `/parent/journey/${id}/plan` : `/parent/journey/${id}`;
   const hasConsent = (consent ?? []).length > 0;
   const count = <T extends { child_id: string }>(rows: T[] | null, id: string, filter: (r: T) => boolean = () => true) =>
     (rows ?? []).filter((r) => r.child_id === id && filter(r)).length;
@@ -86,6 +98,7 @@ export default async function ParentDashboard({ searchParams }: { searchParams: 
                     <input type="hidden" name="childId" value={child.id} />
                     <Button type="submit" variant="gold">Open the academy for {child.nickname}</Button>
                   </form>
+                  <ButtonLink href={journeyHref(child.id)} variant="secondary">{journeyLabel(child.id)}</ButtonLink>
                   <ButtonLink href={`/parent/children/${child.id}`} variant="secondary">Edit</ButtonLink>
                   {waiting > 0 && <ButtonLink href="/parent/achievements" variant="ghost">Review {waiting}</ButtonLink>}
                 </div>

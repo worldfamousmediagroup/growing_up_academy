@@ -1,0 +1,288 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { z } from "zod";
+import { requireParent } from "@/lib/auth";
+import { createClient } from "@/lib/supabase/server";
+import { approximateAge } from "@/lib/divisions";
+import { recommend } from "@/lib/journey/engine";
+import { isAskable, validGoals } from "@/lib/journey/questions";
+import { childFromAnswers, loadCatalog, loadCompleted, loadQuestionnaire, type Answers } from "@/lib/journey/server";
+
+const uuid = z.string().uuid();
+
+async function ownChild(childId: string) {
+  const adult = await requireParent();
+  const supabase = await createClient();
+  const { data: child } = await supabase
+    .from("child_profiles")
+    .select("id, household_id, nickname, birth_year, difficulty, division:divisions(slug)")
+    .eq("id", uuid.parse(childId))
+    .eq("household_id", adult.householdId)
+    .maybeSingle();
+  if (!child) redirect("/parent");
+  return { adult, supabase, child };
+}
+
+/** Starts (or resumes) onboarding for one child. Never copies a sibling's answers. */
+export async function startJourney(form: FormData) {
+  const childId = String(form.get("childId"));
+  const { adult, supabase, child } = await ownChild(childId);
+  const { data: open } = await supabase.from("onboarding_sessions").select("id").eq("child_id", child.id).eq("status", "in_progress").maybeSingle();
+  if (!open) {
+    const { data: version } = await supabase.from("onboarding_versions").select("id").eq("status", "published").maybeSingle();
+    if (!version) redirect("/parent?journey=unavailable");
+    const { error } = await supabase
+      .from("onboarding_sessions")
+      .insert({ household_id: adult.householdId, child_id: child.id, version_id: version.id, started_by: adult.id, current_step: "about" });
+    if (error?.code === "42501") redirect("/parent/consent");
+  }
+  redirect(`/parent/journey/${child.id}?step=about`);
+}
+
+const answerSchema = z.object({
+  key: z.string().regex(/^[a-z0-9-]+$/).max(80),
+  value: z.union([
+    z.string().max(200),
+    z.array(z.string().max(80)).max(30),
+    z.object({ days: z.string().max(10), minutes: z.string().max(4), times: z.array(z.string().max(20)).max(5), involvement: z.string().max(20) }),
+  ]),
+  accommodated: z.boolean().optional(),
+  more_practice: z.boolean().optional(),
+});
+const saveSchema = z.object({ step: z.string().max(80), answers: z.array(answerSchema).max(40), depth: z.enum(["standard", "deep"]).optional() });
+
+const PROFILE_FIELDS: Record<string, "strengths" | "traits" | "environment" | "progress_hopes"> = {
+  strengths: "strengths",
+  traits: "traits",
+  environment: "environment",
+  "progress-hopes": "progress_hopes",
+};
+
+export type SaveResult = { ok: boolean; message?: string };
+
+/**
+ * Saves one screen's answers. Every key and value is checked against the
+ * published questionnaire on the server, so a hidden or unknown question can
+ * never be answered by accident.
+ */
+export async function saveJourneyStep(childId: string, input: unknown): Promise<SaveResult> {
+  const parsed = saveSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, message: "Some answers could not be read. Please try again." };
+  const { adult, supabase, child } = await ownChild(childId);
+  const [{ data: session }, questionnaire] = await Promise.all([
+    supabase.from("onboarding_sessions").select("id").eq("child_id", child.id).eq("status", "in_progress").maybeSingle(),
+    loadQuestionnaire(supabase),
+  ]);
+  if (!session || !questionnaire) return { ok: false, message: "This onboarding has finished or is not available. Please start again from your dashboard." };
+
+  const { data: saved } = await supabase.from("assessment_responses").select("question_key, value").eq("session_id", session.id);
+  const prior = Object.fromEntries((saved ?? []).map((r) => [r.question_key, r.value]));
+  const merged = { ...prior, ...Object.fromEntries(parsed.data.answers.map((a) => [a.key, a.value])) };
+  const ctx = {
+    age: approximateAge(child.birth_year),
+    goals: Array.isArray(merged.goals) ? (merged.goals as string[]) : [],
+    interests: Array.isArray(merged.interests) ? (merged.interests as string[]) : [],
+  };
+  const scale = new Set(questionnaire.bank.skill_scale.map((s) => s.value));
+  const rows = [];
+  for (const a of parsed.data.answers) {
+    const isSkill = questionnaire.defs.skills.some((s) => s.key === a.key);
+    if (isSkill) {
+      if (!isAskable(questionnaire.bank, a.key, ctx) || typeof a.value !== "string" || !scale.has(a.value)) continue;
+    } else if (a.key === "goals") {
+      a.value = validGoals(questionnaire.bank, Array.isArray(a.value) ? a.value : []);
+    } else if (a.key === "schedule") {
+      if (typeof a.value !== "object" || Array.isArray(a.value)) continue;
+    } else if (a.key === "language") {
+      const allowed = (questionnaire.options.language ?? []).map((o) => o.value);
+      if (typeof a.value !== "string" || !allowed.includes(a.value)) continue;
+    } else if (a.key === "difficulty") {
+      if (typeof a.value !== "string" || !["easier", "matched", "challenging"].includes(a.value)) continue;
+    } else {
+      const allowed = new Set((questionnaire.options[a.key] ?? []).map((o) => o.value));
+      if (allowed.size === 0) continue;
+      const list = Array.isArray(a.value) ? a.value.filter((v) => allowed.has(v)) : [];
+      a.value = list;
+    }
+    rows.push({
+      session_id: session.id,
+      household_id: adult.householdId,
+      child_id: child.id,
+      question_key: a.key,
+      value: a.value,
+      accommodated: !!a.accommodated,
+      more_practice: !!a.more_practice,
+      answered_by: adult.id,
+    });
+  }
+  if (rows.length) {
+    const { error } = await supabase.from("assessment_responses").upsert(rows, { onConflict: "session_id,question_key" });
+    if (error) return { ok: false, message: "We could not save that answer. Please try again." };
+  }
+
+  // Answers that also live on the child's profile.
+  const byKey = Object.fromEntries(rows.map((r) => [r.question_key, r.value]));
+  const profileUpdate: Record<string, unknown> = {};
+  if (typeof byKey.language === "string") profileUpdate.preferred_language = byKey.language;
+  if (typeof byKey.difficulty === "string") profileUpdate.difficulty = byKey.difficulty;
+  if (Object.keys(profileUpdate).length) await supabase.from("child_profiles").update(profileUpdate).eq("id", child.id);
+
+  const journey: Record<string, unknown> = {};
+  for (const [key, column] of Object.entries(PROFILE_FIELDS)) if (Array.isArray(byKey[key])) journey[column] = byKey[key];
+  const schedule = byKey.schedule as { days?: string; minutes?: string; times?: string[]; involvement?: string } | undefined;
+  if (schedule) {
+    if (["2", "3", "4", "5", "flexible"].includes(schedule.days ?? "")) journey.days = schedule.days;
+    const minutes = Number(schedule.minutes);
+    if (Number.isInteger(minutes) && minutes >= 3 && minutes <= 60) journey.minutes = minutes;
+    journey.times = (schedule.times ?? []).filter((t) => ["before-school", "after-school", "evening", "weekends", "flexible"].includes(t));
+    if (["together", "supervise", "review", "approve", "flexible"].includes(schedule.involvement ?? "")) journey.involvement = schedule.involvement;
+  }
+  if (Object.keys(journey).length) {
+    await supabase
+      .from("child_journey_profiles")
+      .upsert({ child_id: child.id, household_id: adult.householdId, ...journey, updated_at: new Date().toISOString() }, { onConflict: "child_id" });
+  }
+
+  await supabase
+    .from("onboarding_sessions")
+    .update({ current_step: parsed.data.step, updated_at: new Date().toISOString(), ...(parsed.data.depth ? { depth: parsed.data.depth } : {}) })
+    .eq("id", session.id);
+  return { ok: true };
+}
+
+/** Finishes onboarding, runs the recommender and saves a draft plan for the parent to review. */
+export async function finishJourney(childId: string): Promise<SaveResult> {
+  const { adult, supabase, child } = await ownChild(childId);
+  const [{ data: session }, questionnaire, catalog, completed, { data: consent }, { data: premium }] = await Promise.all([
+    supabase.from("onboarding_sessions").select("id, version_id").eq("child_id", child.id).eq("status", "in_progress").maybeSingle(),
+    loadQuestionnaire(supabase),
+    loadCatalog(supabase),
+    loadCompleted(supabase, child.id),
+    supabase.rpc("has_active_consent", { target: adult.householdId }),
+    supabase.rpc("household_has_entitlement", { target: adult.householdId, wanted: "premium_programs" }),
+  ]);
+  if (!session || !questionnaire) return { ok: false, message: "This onboarding has already finished." };
+  const { data: saved } = await supabase.from("assessment_responses").select("question_key, value, accommodated, more_practice").eq("session_id", session.id);
+  const answers: Answers = Object.fromEntries((saved ?? []).map((r) => [r.question_key, { value: r.value, accommodated: r.accommodated, more_practice: r.more_practice }]));
+  const engineChild = childFromAnswers(
+    {
+      nickname: child.nickname,
+      age: approximateAge(child.birth_year),
+      division: (child.division as unknown as { slug: string } | null)?.slug ?? "junior",
+      difficulty: child.difficulty as "easier" | "matched" | "challenging",
+      completed,
+      entitled_premium: !!premium,
+      consent_active: !!consent,
+    },
+    answers,
+    new Set(questionnaire.defs.skills.map((s) => s.key)),
+  );
+  const plan = recommend(questionnaire.defs, engineChild, catalog.programs, catalog.items);
+
+  // Any earlier unapproved draft for this child is replaced by the new one.
+  await supabase.from("learning_plans").delete().eq("child_id", child.id).eq("status", "draft");
+  const { data: saved_plan, error } = await supabase
+    .from("learning_plans")
+    .insert({
+      household_id: adult.householdId,
+      child_id: child.id,
+      session_id: session.id,
+      version_id: session.version_id,
+      created_by: adult.id,
+      rules_snapshot: questionnaire.defs.rules,
+    })
+    .select("id")
+    .single();
+  if (error || !saved_plan) return { ok: false, message: "We could not build the plan. Please try again." };
+
+  const programItems = plan.programs.map((p, i) => ({
+    plan_id: saved_plan.id,
+    household_id: adult.householdId,
+    kind: "program",
+    item_key: `program:${p.program}`,
+    title: p.name,
+    program_slug: p.program,
+    horizon: 30,
+    sort_order: i,
+    reason: p.reason,
+    factors: p.factors,
+    is_premium: p.premium,
+  }));
+  const items = plan.items.map((it, i) => ({
+    plan_id: saved_plan.id,
+    household_id: adult.householdId,
+    kind: it.kind,
+    item_key: it.key,
+    title: it.title,
+    program_slug: it.program ?? null,
+    horizon: it.horizon,
+    sort_order: i,
+    reason: it.reason,
+    factors: {},
+    is_premium: it.premium,
+  }));
+  // Every row carries the same columns: a bulk insert sends null for any missing one.
+  const { error: itemsError } = await supabase.from("learning_plan_items").insert([...programItems, ...items]);
+  if (itemsError) return { ok: false, message: "We could not save the plan. Please try again." };
+  if (plan.milestones.length) {
+    await supabase.from("learning_milestones").insert(
+      plan.milestones.map((m, i) => ({
+        plan_id: saved_plan.id,
+        household_id: adult.householdId,
+        goal: m.goal,
+        objective_key: m.objective,
+        title: m.title,
+        child_title: m.child_title,
+        horizon: m.horizon,
+        sort_order: i,
+      })),
+    );
+  }
+  await supabase.from("onboarding_sessions").update({ status: "completed", completed_at: new Date().toISOString(), current_step: "done" }).eq("id", session.id);
+  revalidatePath("/parent");
+  return { ok: true };
+}
+
+export async function approvePlan(form: FormData) {
+  const { supabase, child } = await ownChild(String(form.get("childId")));
+  await supabase.rpc("approve_learning_plan", { plan: uuid.parse(String(form.get("planId"))) });
+  revalidatePath("/parent");
+  redirect(`/parent/journey/${child.id}/plan?approved=1`);
+}
+
+export async function setPlanItemStatus(form: FormData) {
+  const { supabase, child } = await ownChild(String(form.get("childId")));
+  const status = form.get("status") === "removed" ? "removed" : "planned";
+  await supabase.from("learning_plan_items").update({ status, source: "parent" }).eq("id", uuid.parse(String(form.get("itemId"))));
+  revalidatePath(`/parent/journey/${child.id}/plan`);
+}
+
+/**
+ * Change answers: a new session for the same child, starting from that child's
+ * own latest answers (never a sibling's). Earlier plans stay in history.
+ */
+export async function retakeJourney(form: FormData) {
+  const { adult, supabase, child } = await ownChild(String(form.get("childId")));
+  await supabase.from("onboarding_sessions").update({ status: "abandoned" }).eq("child_id", child.id).eq("status", "in_progress");
+  const [{ data: last }, { data: version }] = await Promise.all([
+    supabase.from("onboarding_sessions").select("id").eq("child_id", child.id).eq("status", "completed").order("completed_at", { ascending: false }).limit(1).maybeSingle(),
+    supabase.from("onboarding_versions").select("id").eq("status", "published").maybeSingle(),
+  ]);
+  if (!version) redirect("/parent?journey=unavailable");
+  const { data: session } = await supabase
+    .from("onboarding_sessions")
+    .insert({ household_id: adult.householdId, child_id: child.id, version_id: version.id, started_by: adult.id, current_step: "about" })
+    .select("id")
+    .single();
+  if (session && last) {
+    const { data: old } = await supabase.from("assessment_responses").select("question_key, value, accommodated, more_practice").eq("session_id", last.id);
+    if (old?.length) {
+      await supabase.from("assessment_responses").insert(
+        old.map((r) => ({ ...r, session_id: session.id, household_id: adult.householdId, child_id: child.id, answered_by: adult.id })),
+      );
+    }
+  }
+  redirect(`/parent/journey/${child.id}?step=about`);
+}

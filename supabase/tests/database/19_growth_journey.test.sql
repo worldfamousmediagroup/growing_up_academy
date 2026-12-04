@@ -27,14 +27,14 @@ insert into public.child_profiles (household_id, nickname, birth_year, division_
   select house_a, 'Leo', 2015, junior from ids union all
   select house_b, 'Sam', 2016, junior from ids;
 alter table ids add column maya uuid, add column leo uuid, add column sam uuid;
-update ids set maya = (select id from public.child_profiles where nickname = 'Maya'),
-               leo = (select id from public.child_profiles where nickname = 'Leo'),
-               sam = (select id from public.child_profiles where nickname = 'Sam');
+update ids set maya = (select id from public.child_profiles c where nickname = 'Maya' and c.household_id = ids.house_a),
+               leo = (select id from public.child_profiles c where nickname = 'Leo' and c.household_id = ids.house_a),
+               sam = (select id from public.child_profiles c where nickname = 'Sam' and c.household_id = ids.house_b);
 grant select on ids to authenticated, anon;
 
 select is((select count(*)::int from public.assessment_categories where version_id = (select v1 from ids)), 14, 'version 1 has categories A to N');
-select ok((select count(*) from public.assessment_questions where kind = 'skill') > 100, 'version 1 has over 100 skill questions');
-select is((select weight_priorities + weight_practice + weight_readiness + weight_interests + weight_engagement from public.recommendation_rules), 100, 'weights add up to 100');
+select ok((select count(*) from public.assessment_questions where kind = 'skill' and version_id = (select v1 from ids)) > 100, 'version 1 has over 100 skill questions');
+select is((select weight_priorities + weight_practice + weight_readiness + weight_interests + weight_engagement from public.recommendation_rules where version_id = (select v1 from ids)), 100, 'weights add up to 100');
 select throws_ok($$ update public.recommendation_rules set weight_priorities = 90 $$, '23514', null, 'weights that do not add up to 100 are refused');
 
 -- --------------------------------------------------------------- anonymous
@@ -57,10 +57,10 @@ select throws_ok($$ insert into public.assessment_responses (session_id, househo
 select lives_ok($$ insert into public.learning_plans (household_id, child_id) select house_a, maya from ids $$, 'parent A saves a draft plan');
 select throws_ok($$ insert into public.learning_plans (household_id, child_id, status, approved_at) select house_a, maya, 'approved', now() from ids $$, '42501', null, 'a plan cannot be created already approved');
 select lives_ok($$ insert into public.learning_plan_items (plan_id, household_id, kind, item_key, title, horizon, reason)
-  select p.id, house_a, 'storybook', 'a-heart-of-gold', 'A Heart of Gold', 7, 'Practices sharing.' from ids, public.learning_plans p $$, 'parent A adds a plan item');
-select ok(public.approve_learning_plan((select id from public.learning_plans limit 1)), 'parent A approves the plan');
+  select p.id, house_a, 'storybook', 'a-heart-of-gold', 'A Heart of Gold', 7, 'Practices sharing.' from ids, public.learning_plans p where p.household_id = ids.house_a $$, 'parent A adds a plan item');
+select ok(public.approve_learning_plan((select id from public.learning_plans p, ids where p.household_id = ids.house_a)), 'parent A approves the plan');
 reset role;
-select is((select count(*)::int from public.audit_log where action = 'learning_plan.approve'), 1, 'approval is written to the audit log');
+select is((select count(*)::int from public.audit_log where action = 'learning_plan.approve' and target_id = (select id::text from public.learning_plans p, ids where p.household_id = ids.house_a)), 1, 'approval is written to the audit log');
 set local role authenticated;
 
 -- --------------------------------------------------------------- Parent B

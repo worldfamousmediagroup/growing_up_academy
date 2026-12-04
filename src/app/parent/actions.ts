@@ -127,7 +127,8 @@ export async function createChild(_prev: ActionState, form: FormData): Promise<A
     return { message: "We could not add your child. Please try again." };
   }
   await supabase.rpc("log_audit", { p_action: "child.created", p_target_type: "child_profile", p_target_id: data.id });
-  redirect(`/parent?added=${data.id}`);
+  // New children go straight to the My Growth Journey welcome; "Complete This Later" returns to the dashboard.
+  redirect(`/parent/journey/${data.id}`);
 }
 
 export async function updateChild(_prev: ActionState, form: FormData): Promise<ActionState> {

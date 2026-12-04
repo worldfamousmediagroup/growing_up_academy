@@ -30,6 +30,9 @@ test("parent sign-up to child lesson and back", async ({ page }) => {
 
   await page.getByLabel("First name or nickname").fill("Ava");
   await page.getByRole("button", { name: "Add child" }).click();
+  // A new child goes straight to the My Growth Journey welcome, which can be done later.
+  await expect(page).toHaveURL(/\/parent\/journey\//);
+  await page.getByRole("link", { name: "Complete This Later" }).click();
   await expect(page).toHaveURL(/\/parent\?added=/);
   await expect(page.getByRole("heading", { name: "Ava" })).toBeVisible();
 

@@ -56,6 +56,9 @@ export async function familyWithChild(page: Page, nickname: string) {
   await page.getByLabel("First name or nickname").fill(nickname);
   await page.getByLabel("Birth year").selectOption(String(new Date().getUTCFullYear() - 8));
   await page.getByRole("button", { name: "Add child" }).click();
+  // A new child goes straight to the My Growth Journey welcome, which can be done later.
+  await expect(page).toHaveURL(/\/parent\/journey\//);
+  await page.getByRole("link", { name: "Complete This Later" }).click();
   await expect(page).toHaveURL(/\/parent\?added=/);
   return { email, password };
 }
