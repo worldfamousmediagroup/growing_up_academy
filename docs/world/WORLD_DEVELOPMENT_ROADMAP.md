@@ -1,0 +1,23 @@
+# World development roadmap
+
+Each phase is one or more PRs that Jay approves. Estimates are Claude build time; art and expert review usually set the real pace.
+
+| Phase | Scope | Estimate |
+| --- | --- | --- |
+| 1. Technical foundation | 3D engine, Blender pipeline and checks, graphics levels, comfort settings, draft courtyard, flag, docs | 2 to 3 days |
+| 2. First playable | Restaurant, draft Ms. Grace, "A Seat at the Table" mission engine and mission, saving, badge, parent panel, `world_preferences`, dashboard entry (after redesign PR #30 merges), iPad test | 3 to 5 days |
+| 3. Official campus | Main building, plaza, district exteriors, campus map, travel, Avatar Studio, draft Crew models | 2 to 3 weeks |
+| 4. Core adventures | Grocery Store, My First Business, Responsibility at Home, A Heart of Gold | 2 to 3 weeks |
+| 5. Complete world | Remaining districts tied to all 14 programs | 4 to 6 weeks |
+| 6. Every Ability | 10 adaptive adventures, switch scanning, visual routines | 3 to 4 weeks |
+| 7. Rewards | Academy Stars earn-only ledger (cosmetics only), wardrobe, Clubhouse, Trophy Hall, Graduation Auditorium | 3 to 4 weeks |
+| 8. Admin | Mission builder, dialogue manager, 3D asset studio, review and publishing | 3 to 4 weeks |
+| 9. Future | Desktop app, native apps, seasonal worlds, family co-op: each needs separate approval | - |
+
+## Approved decisions (2026-12-04)
+
+1. First playable as above. 2. Blender runs in the cloud workspace and GitHub, not on Jay's PC. 3. Draft Crew now; artist for Ms. Grace later with a separate budget. 4. Ms. Grace is the first 3D character. 5. Netlify serves files now; Cloudflare R2 past about 1,000 students (ask again then). 6. Every hair style and accessory open to every child. 7. Stars: keep the redesign's count now; earn-only ledger in Phase 7. 8. Free: courtyard, A Seat at the Table, basic avatar; Premium: the rest; Family: a profile per child; accessibility on every plan; no price change. 9. React Three Fiber, Drei, Rapier, Meshopt (KTX2 when textures arrive). 10. These docs and the rules in `AGENTS.md`.
+
+## Dashboard entry (agreed with the redesign thread)
+
+After PR #30 merges: a fourth big tile on the simplified dashboard and a full-width card on the regular dashboard (between Continue Learning / My Goals and My places), using the redesign's card and blue button, shown only when the flag is on and the parent allows 3D.
