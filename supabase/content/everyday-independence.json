@@ -1,0 +1,544 @@
+{
+  "status_note": "SAMPLE lesson, quiz and challenge text written for development. Not approved by the owner.",
+  "program": "everyday-independence",
+  "courses": [
+    {
+      "slug": "my-space",
+      "title": "My Space",
+      "summary": "Making your bed, keeping your room tidy and helping with laundry.",
+      "lessons": [
+        {
+          "slug": "make-your-bed",
+          "title": "Make Your Bed",
+          "summary": "A made bed is a small win to start the day.",
+          "minutes": 5,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Every morning Cameron's blanket ends up on the floor. Ms. Grace teaches him a quick trick: pull the sheet up, pull the blanket up, smooth it flat, and put the pillow on top. It takes one minute!"
+            },
+            {
+              "type": "paragraph",
+              "text": "Making your bed is a small job that makes your whole room look better, and it's your first job done before breakfast."
+            },
+            {
+              "type": "tip",
+              "text": "Sheet, blanket, smooth, pillow. Done!"
+            },
+            {
+              "type": "question",
+              "text": "How long do you think it takes you to make your bed?"
+            }
+          ],
+          "quiz": {
+            "type": "order_steps",
+            "title": "Make your bed",
+            "prompt": "Put the steps in order.",
+            "config": {
+              "steps": [
+                "Pull the sheet up",
+                "Pull the blanket up",
+                "Smooth it flat",
+                "Put the pillow on top"
+              ],
+              "explanation": "Sheet, blanket, smooth, pillow!"
+            }
+          }
+        },
+        {
+          "slug": "a-place-for-everything",
+          "title": "A Place for Everything",
+          "summary": "When everything has a home, tidying is quick.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Maya can never find her hairbrush. Her room is full of piles. She and her dad give everything a home: books on the shelf, toys in the bin, clothes in the drawer. Now tidying takes five minutes."
+            },
+            {
+              "type": "paragraph",
+              "text": "Organizing means giving each thing a home. When you finish using it, put it back home. A little tidying every day stops big messes from growing."
+            },
+            {
+              "type": "tip",
+              "text": "Done with it? Put it home."
+            },
+            {
+              "type": "question",
+              "text": "Which thing in your room needs a home?"
+            }
+          ],
+          "quiz": {
+            "type": "match",
+            "title": "Find its home",
+            "prompt": "Where does each thing belong?",
+            "config": {
+              "pairs": [
+                {
+                  "left": "📚 Books",
+                  "right": "Bookshelf"
+                },
+                {
+                  "left": "🧸 Toys",
+                  "right": "Toy bin"
+                },
+                {
+                  "left": "👕 Clean clothes",
+                  "right": "Drawer"
+                },
+                {
+                  "left": "🧦 Dirty socks",
+                  "right": "Laundry basket"
+                }
+              ],
+              "explanation": "Everything has a home!"
+            }
+          }
+        },
+        {
+          "slug": "laundry-helper",
+          "title": "Laundry Helper",
+          "summary": "Sort, carry, fold and put away: you can help with laundry.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Sofia helps her mom with laundry. She sorts the dirty clothes into lights and darks, and after the clothes are washed and dried, she folds her own T-shirts and puts them away."
+            },
+            {
+              "type": "paragraph",
+              "text": "Kids can be great laundry helpers: putting dirty clothes in the basket, sorting colors, matching socks, folding and putting clothes away. Let a grown-up handle the washing machine, dryer and soap."
+            },
+            {
+              "type": "tip",
+              "text": "Matching socks is a perfect first laundry job."
+            },
+            {
+              "type": "question",
+              "text": "What laundry job could you do this week?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Laundry jobs",
+            "prompt": "Which one is a kid's laundry job?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🧦",
+                  "label": "Match the socks",
+                  "correct": true
+                },
+                {
+                  "icon": "🧴",
+                  "label": "Pour the detergent without a grown-up",
+                  "correct": false
+                },
+                {
+                  "icon": "🔥",
+                  "label": "Use the iron by yourself",
+                  "correct": false
+                }
+              ],
+              "explanation": "Sorting, matching and folding are great jobs. Machines, soap and irons are for grown-ups."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "my-time",
+      "title": "My Time",
+      "summary": "Routines, using time wisely, and getting ready for school.",
+      "lessons": [
+        {
+          "slug": "morning-routine",
+          "title": "My Morning Routine",
+          "summary": "The same steps every morning make mornings calmer.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Jordan's mornings are always a rush. He makes a picture chart: get dressed, make bed, eat breakfast, brush teeth, pack bag. Now he checks the chart and nobody has to remind him."
+            },
+            {
+              "type": "paragraph",
+              "text": "A routine is a set of steps you do in the same order every time. Routines help your brain remember, so you feel calm and ready."
+            },
+            {
+              "type": "tip",
+              "text": "Make a picture chart and stick it where you can see it."
+            },
+            {
+              "type": "question",
+              "text": "What are the steps in your morning routine?"
+            }
+          ],
+          "quiz": {
+            "type": "order_steps",
+            "title": "A smooth morning",
+            "prompt": "Put Jordan's routine in order.",
+            "config": {
+              "steps": [
+                "Get dressed",
+                "Make the bed",
+                "Eat breakfast",
+                "Brush teeth",
+                "Pack the school bag"
+              ],
+              "explanation": "Same steps, same order, calm mornings."
+            }
+          }
+        },
+        {
+          "slug": "using-time-wisely",
+          "title": "Using Time Wisely",
+          "summary": "Timers and plans help you do the important things first.",
+          "minutes": 7,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Elijah has homework, a show he wants to watch, and his room to tidy. He makes a plan: homework first, tidy for ten minutes with a timer, then his show."
+            },
+            {
+              "type": "paragraph",
+              "text": "Managing time means planning what to do first and how long it will take. Doing important things first means the fun things don't get interrupted."
+            },
+            {
+              "type": "tip",
+              "text": "Important first, fun after, with a timer to help."
+            },
+            {
+              "type": "question",
+              "text": "What do you like to do first after school?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Plan first",
+            "prompt": "What should Elijah do first?",
+            "config": {
+              "options": [
+                {
+                  "icon": "📝",
+                  "label": "Homework",
+                  "correct": true
+                },
+                {
+                  "icon": "📺",
+                  "label": "Watch three shows",
+                  "correct": false
+                },
+                {
+                  "icon": "🛋️",
+                  "label": "Nap until dinner",
+                  "correct": false
+                }
+              ],
+              "explanation": "Doing important things first leaves time for fun."
+            }
+          }
+        },
+        {
+          "slug": "ready-for-school",
+          "title": "Ready for School",
+          "summary": "Pack your bag the night before.",
+          "minutes": 5,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Sofia used to forget her library book every week. Now she packs her bag the night before: homework, library book, water bottle, and lunch box by the door."
+            },
+            {
+              "type": "paragraph",
+              "text": "Getting ready the night before means calm mornings and fewer forgotten things. A checklist helps."
+            },
+            {
+              "type": "tip",
+              "text": "Pack tonight, relax tomorrow."
+            },
+            {
+              "type": "question",
+              "text": "What do you always need in your school bag?"
+            }
+          ],
+          "quiz": {
+            "type": "true_false",
+            "title": "Ready or not?",
+            "prompt": "Tap True or False for each one.",
+            "config": {
+              "statements": [
+                {
+                  "text": "Packing your bag the night before makes mornings calmer.",
+                  "answer": true,
+                  "explanation": "Less rushing, fewer forgotten things."
+                },
+                {
+                  "text": "A checklist can help you remember what to pack.",
+                  "answer": true,
+                  "explanation": "Checklists help your brain."
+                },
+                {
+                  "text": "Only grown-ups can pack school bags.",
+                  "answer": false,
+                  "explanation": "You can do it yourself!"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "kitchen-helper",
+      "title": "Kitchen Helper",
+      "summary": "Kitchen safety and simple food jobs, always with a grown-up.",
+      "lessons": [
+        {
+          "slug": "kitchen-safety",
+          "title": "Kitchen Safety Rules",
+          "summary": "Always with a grown-up. Wash hands. Hot and sharp things are for grown-ups.",
+          "minutes": 7,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Before Maya helps make dinner, her grandma goes over the kitchen rules: a grown-up is always in the kitchen, wash hands first, and the stove, oven and sharp knives are grown-up jobs."
+            },
+            {
+              "type": "paragraph",
+              "text": "Kitchens are fun places to learn, and they also have hot and sharp things. Always cook with a grown-up nearby, wash your hands, and leave the stove, oven and sharp knives to them."
+            },
+            {
+              "type": "tip",
+              "text": "Grown-up nearby, clean hands, hot and sharp are for grown-ups."
+            },
+            {
+              "type": "question",
+              "text": "What are your family's kitchen rules?"
+            }
+          ],
+          "quiz": {
+            "type": "spot_the_mistake",
+            "title": "Kitchen rules",
+            "prompt": "Which one breaks a kitchen rule?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🧼",
+                  "label": "Washing hands before cooking",
+                  "correct": false
+                },
+                {
+                  "icon": "🧑‍🍳",
+                  "label": "Cooking with a grown-up nearby",
+                  "correct": false
+                },
+                {
+                  "icon": "🔪",
+                  "label": "Using a sharp knife alone",
+                  "correct": true
+                }
+              ],
+              "explanation": "Sharp knives and hot stoves are grown-up jobs."
+            }
+          }
+        },
+        {
+          "slug": "make-a-sandwich",
+          "title": "Make a Sandwich",
+          "summary": "Spread, stack and close: a simple meal you can make.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. With his dad nearby, Cameron makes his own sandwich. He uses a butter knife to spread, stacks his fillings, and puts the top on. He's proud to make his own lunch!"
+            },
+            {
+              "type": "paragraph",
+              "text": "A sandwich is a great first meal to make yourself, with a grown-up nearby. Use a butter knife, not a sharp one, and clean up when you're done."
+            },
+            {
+              "type": "tip",
+              "text": "Wash hands, spread, stack, close, clean up."
+            },
+            {
+              "type": "question",
+              "text": "What would you put in your sandwich?"
+            }
+          ],
+          "quiz": {
+            "type": "order_steps",
+            "title": "Sandwich steps",
+            "prompt": "Put the steps in order.",
+            "config": {
+              "steps": [
+                "Wash your hands",
+                "Spread on the bread",
+                "Stack the fillings",
+                "Put the top on",
+                "Clean up"
+              ],
+              "explanation": "Clean hands first, clean counter last."
+            }
+          }
+        },
+        {
+          "slug": "measuring-and-pouring",
+          "title": "Measuring and Pouring",
+          "summary": "Measuring cups and spoons help recipes turn out right.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Sofia and her mom bake muffins. Sofia's job is measuring: one cup of flour, leveled flat with the back of a butter knife, and two spoons of sugar."
+            },
+            {
+              "type": "paragraph",
+              "text": "Recipes need the right amounts. Measuring cups and spoons help. Pour slowly over the bowl so nothing spills, and let a grown-up handle the hot oven."
+            },
+            {
+              "type": "tip",
+              "text": "Level it flat, pour it slow."
+            },
+            {
+              "type": "question",
+              "text": "What recipe would you like to help make?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Kitchen helper job",
+            "prompt": "Which is Sofia's job while baking?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🥄",
+                  "label": "Measure the flour and sugar",
+                  "correct": true
+                },
+                {
+                  "icon": "🔥",
+                  "label": "Take the hot tray out of the oven",
+                  "correct": false
+                },
+                {
+                  "icon": "🔪",
+                  "label": "Chop with a sharp knife",
+                  "correct": false
+                }
+              ],
+              "explanation": "Measuring is a great helper job. The hot oven is for grown-ups."
+            }
+          }
+        },
+        {
+          "slug": "clean-up-crew",
+          "title": "Clean-Up Crew",
+          "summary": "Good cooks clean up: clear, wipe, and put away.",
+          "minutes": 5,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. After dinner, Jordan joins the clean-up crew. He clears his plate, wipes the table, and puts the clean cups away."
+            },
+            {
+              "type": "paragraph",
+              "text": "Cleaning up is part of cooking and eating. When everyone helps, it's quick, and the person who cooked gets a break. Leave hot pans and sharp knives for a grown-up to put away."
+            },
+            {
+              "type": "tip",
+              "text": "Clear, wipe, put away."
+            },
+            {
+              "type": "question",
+              "text": "Which clean-up job will you do after dinner?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Clean-up time",
+            "prompt": "Dinner's done. What should Jordan do?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🍽️",
+                  "label": "Clear his plate and wipe the table",
+                  "correct": true
+                },
+                {
+                  "icon": "🏃",
+                  "label": "Run off to play",
+                  "correct": false
+                },
+                {
+                  "icon": "🙈",
+                  "label": "Hide his plate under the table",
+                  "correct": false
+                }
+              ],
+              "explanation": "Everyone helps clean up. It's quick when we do it together."
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "badge": {
+    "slug": "everyday-independence",
+    "name": "The Everyday Independence Badge",
+    "color": "#D9A441",
+    "program_name": "Everyday Independence Challenges",
+    "challenges": [
+      [
+        "Make your bed every morning for a week.",
+        "Sheet, blanket, smooth, pillow. Do it before breakfast for seven days.",
+        "How did your room look by the end of the week?"
+      ],
+      [
+        "Give five things in your room a home.",
+        "Choose five things that are often lost and decide where they live.",
+        "Which thing was hardest to find a home for?"
+      ],
+      [
+        "Match all the socks.",
+        "After laundry day, match the clean socks and put them away.",
+        "How many pairs did you match?"
+      ],
+      [
+        "Fold and put away your own clothes.",
+        "With a grown-up's help, fold your clean clothes and put them in your drawers.",
+        "What was easiest to fold?"
+      ],
+      [
+        "Make a morning routine chart.",
+        "Draw or write your morning steps and follow your chart for five days.",
+        "Which step do you forget most?"
+      ],
+      [
+        "Use a timer to tidy for ten minutes.",
+        "Set a timer and tidy as much as you can before it beeps.",
+        "How much did you get done?"
+      ],
+      [
+        "Pack your school bag the night before.",
+        "Pack your bag every night for a week using a checklist.",
+        "Did you forget anything?"
+      ],
+      [
+        "Learn your family's kitchen rules.",
+        "Ask your grown-up to explain the kitchen rules, then tell them back.",
+        "Which rule is most important?"
+      ],
+      [
+        "Make a simple snack or sandwich with a grown-up.",
+        "With a grown-up nearby, make a simple snack or sandwich and clean up afterward.",
+        "What did you make?"
+      ],
+      [
+        "Join the clean-up crew after dinner.",
+        "Clear your plate and help wipe the table after dinner for five days.",
+        "How did your family feel about your help?"
+      ]
+    ]
+  }
+}

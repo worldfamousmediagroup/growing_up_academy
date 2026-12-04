@@ -42,7 +42,7 @@ programs = [
      ["Recognizing emotions", "Managing anger", "Handling frustration", "Empathy", "Resolving disagreements", "Calming techniques"]),
     ("digital-citizenship", "Digital Citizenship", "Using technology safely, kindly and responsibly.", "The Digital Safety Center", "#6FB7E8", "available", True, ["intermediate"],
      ["Internet safety", "Protecting personal information", "Cyberbullying", "Digital footprints", "Screen-time balance", "Responsible use of AI"]),
-    ("everyday-independence", "Everyday Independence", "Practical life skills for home and school.", "The Independence Workshop", "#D9A441", "coming_later", True, ["junior", "intermediate"],
+    ("everyday-independence", "Everyday Independence", "Practical life skills for home and school.", "The Independence Workshop", "#D9A441", "available", True, ["junior", "intermediate"],
      ["Cleaning and organization", "Laundry", "Making a bed", "Time management", "Routines", "Simple meals with supervision"]),
     ("leadership-academy", "Leadership Academy", "Responsibility, integrity, teamwork and positive leadership.", "The Leadership Hall", "#1F2A4D", "coming_later", True, ["intermediate"],
      ["Accountability", "Honesty", "Keeping promises", "Leading by example", "Teamwork", "Fair decisions", "Conflict resolution"]),
@@ -87,6 +87,7 @@ campus = [
     ("digital-safety-center", "Digital Safety Center", "Digital Citizenship.", "digital-citizenship", None, 26, 18, "shield"),
     ("entrepreneur-center", "Entrepreneur Center", "Young Entrepreneurs.", "young-entrepreneurs", None, 50, 14, "rocket"),
     ("leadership-hall", "Leadership Hall", "Leadership Academy.", "leadership-academy", None, 74, 18, "flag"),
+    ("independence-workshop", "Independence Workshop", "Everyday Independence.", "everyday-independence", None, 30, 86, "tools"),
     ("graduation-auditorium", "Graduation Auditorium", "Where graduates celebrate.", None, "graduation", 50, 40, "cap"),
 ]
 for i, (slug, name, desc, prog, feature, x, y, icon) in enumerate(campus):
@@ -415,10 +416,10 @@ for book in books:
         f"where number = {link['number']} and badge_id = (select id from public.badges where slug = {q(link['badge'])});"
     )
 
-# Premium program sample builds (Money Masters, Confidence Academy, Emotional Intelligence, Digital Citizenship): courses,
+# Premium program sample builds (Money Masters, Confidence Academy, Emotional Intelligence, Digital Citizenship, Everyday Independence): courses,
 # lessons with one quiz each, and a challenge badge. All SAMPLE text. The Money
 # Lab simulator's catalog lives in money-masters.json too and is read by the app.
-for program_file in ["money-masters", "confidence-academy", "emotional-intelligence", "digital-citizenship"]:
+for program_file in ["money-masters", "confidence-academy", "emotional-intelligence", "digital-citizenship", "everyday-independence"]:
     prog = json.loads((content_dir / f"{program_file}.json").read_text())
     for ci, course in enumerate(prog["courses"]):
         out.append(

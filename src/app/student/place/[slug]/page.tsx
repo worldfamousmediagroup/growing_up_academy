@@ -19,6 +19,7 @@ const GUIDES: Record<string, [CrewSlug, string]> = {
   "money-lab": ["cameron", "Coins, jars and big goals! Let's learn how money works."],
   "confidence-center": ["elijah", "I used to feel shy too. Let's be brave together!"],
   "emotional-intelligence-center": ["maya", "Every feeling has a name. Let's learn them together!"],
+  "independence-workshop": ["sofia", "I can do it myself! Let's learn some everyday skills."],
   "digital-safety-center": ["jordan", "Screens are fun when we're safe and kind. Let's learn how!"],
   "graduation-auditorium": ["ms-grace", "One day you'll walk across this stage. I can't wait!"],
 };
