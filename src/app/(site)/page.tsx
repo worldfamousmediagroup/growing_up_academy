@@ -19,7 +19,7 @@ export default async function HomePage() {
           <path d="M0 300 Q 400 180 800 280 T 1600 240 V600 H0 Z" fill="#A8DF7A" />
           <path d="M0 420 Q 500 330 1000 420 T 1600 400 V600 H0 Z" fill="#7CC653" />
         </svg>
-        <div aria-hidden="true" className="absolute right-[8%] top-10 size-24 rounded-full bg-[#FFD54A] shadow-[0_0_0_18px_rgba(255,213,74,0.25)]" />
+        <div aria-hidden="true" className="absolute right-[8%] top-10 size-24 rounded-full bg-[radial-gradient(circle_at_35%_35%,#FFF3A8,#FFD54A_60%,#FFC21F)] shadow-[0_0_0_18px_rgba(255,213,74,0.25)]" />
         {[["left-[6%] top-12 w-40"], ["left-[40%] top-6 w-28"], ["right-[24%] top-28 w-36"]].map(([c]) => (
           <div key={c} aria-hidden="true" className={`absolute h-10 rounded-full bg-white/90 ${c}`} />
         ))}

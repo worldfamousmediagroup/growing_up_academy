@@ -11,17 +11,40 @@ const FEATURE_COLOR: Record<string, string> = { welcome: "#5B2A86", library: "#3
 
 const STATE_TEXT: Record<PlaceState, string> = { open: "Open!", coming_later: "Being built", locked: "Ask your grown-up" };
 
-/** A cartoon building: colored roof, windows, a door and a sign with its icon. */
+/** A cartoon building with light and shade: a glossy roof, a shaded side wall, shining windows and a sign. */
 function Building({ color, icon, state }: { color: string; icon: string; state: PlaceState }) {
   const open = state === "open";
+  const roof = open ? color : "#9CA3AF";
+  const gid = `roof-${roof.slice(1)}`;
+  const line = { stroke: "#3A2418", strokeOpacity: 0.75, strokeWidth: 2, strokeLinejoin: "round" as const };
   return (
     <svg viewBox="0 0 80 74" className="h-auto w-[4.5rem] drop-shadow-[0_6px_0_rgba(20,49,90,0.15)] lg:w-24" aria-hidden="true">
-      <rect x="10" y="30" width="60" height="40" rx="6" fill={open ? "#FFF8EC" : "#E5E7EB"} stroke="#2A2035" strokeOpacity="0.12" strokeWidth="2" />
-      <path d="M4 34 L40 6 L76 34 Z" fill={open ? color : "#9CA3AF"} stroke="#2A2035" strokeOpacity="0.15" strokeWidth="2" strokeLinejoin="round" />
-      <rect x="33" y="48" width="14" height="22" rx="7" fill={open ? color : "#9CA3AF"} opacity="0.85" />
-      <rect x="17" y="40" width="10" height="10" rx="3" fill={open ? "#9FDBFF" : "#CBD5E1"} />
-      <rect x="53" y="40" width="10" height="10" rx="3" fill={open ? "#9FDBFF" : "#CBD5E1"} />
-      <circle cx="40" cy="24" r="11" fill="#fff" />
+      <defs>
+        <linearGradient id={gid} x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity="0.45" />
+          <stop offset="0.45" stopColor="#fff" stopOpacity="0" />
+          <stop offset="1" stopColor="#000" stopOpacity="0.18" />
+        </linearGradient>
+        <linearGradient id="wall-shade" x1="0" x2="1">
+          <stop offset="0.6" stopColor="#000" stopOpacity="0" />
+          <stop offset="1" stopColor="#000" stopOpacity="0.12" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="40" cy="71" rx="34" ry="3" fill="#1B2A4A" opacity="0.15" />
+      <rect x="10" y="30" width="60" height="40" rx="6" fill={open ? "#FFF8EC" : "#E5E7EB"} {...line} />
+      <rect x="10" y="30" width="60" height="40" rx="6" fill="url(#wall-shade)" />
+      <path d="M4 34 L40 6 L76 34 Z" fill={roof} {...line} />
+      <path d="M4 34 L40 6 L76 34 Z" fill={`url(#${gid})`} />
+      <path d="M14 30 L40 10" stroke="#fff" strokeOpacity="0.45" strokeWidth="2.5" strokeLinecap="round" />
+      <rect x="33" y="48" width="14" height="22" rx="7" fill={roof} {...line} />
+      <circle cx="44" cy="60" r="1.3" fill="#FFE08A" />
+      {[17, 53].map((x) => (
+        <g key={x}>
+          <rect x={x} y="40" width="10" height="10" rx="3" fill={open ? "#9FDBFF" : "#CBD5E1"} {...line} strokeWidth={1.5} />
+          <path d={`M${x + 2} ${x === 17 ? 46 : 46} l4 -4`} stroke="#fff" strokeOpacity="0.8" strokeWidth="1.5" strokeLinecap="round" />
+        </g>
+      ))}
+      <circle cx="40" cy="24" r="11" fill="#fff" {...line} strokeWidth={1.5} />
       <text x="40" y="29" textAnchor="middle" fontSize="13">{icon}</text>
       {state === "coming_later" && <path d="M8 70 L18 52 L28 70 Z" fill="#FF9F1C" stroke="#fff" strokeWidth="2" />}
       {state === "locked" && (
@@ -39,25 +62,30 @@ function Scenery() {
   return (
     <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full" aria-hidden="true">
       <defs>
-        <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#7FCBFF" /><stop offset="1" stopColor="#D6F1FF" /></linearGradient>
+        <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#6EC3FF" /><stop offset="1" stopColor="#DFF4FF" /></linearGradient>
+        <linearGradient id="hill1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#B9E98A" /><stop offset="1" stopColor="#93D466" /></linearGradient>
+        <linearGradient id="hill2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#9EDB6E" /><stop offset="1" stopColor="#7CC653" /></linearGradient>
+        <linearGradient id="hill3" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#84CB57" /><stop offset="1" stopColor="#5EAE3E" /></linearGradient>
+        <radialGradient id="sun"><stop offset="0" stopColor="#FFF3A8" /><stop offset="0.7" stopColor="#FFD54A" /><stop offset="1" stopColor="#FFC21F" /></radialGradient>
+        <radialGradient id="leaf" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stopColor="#7FD86A" /><stop offset="1" stopColor="#3E9A2E" /></radialGradient>
       </defs>
       <rect width="1600" height="1000" fill="url(#sky)" />
-      <circle cx="1440" cy="120" r="70" fill="#FFD54A" />
+      <circle cx="1440" cy="120" r="70" fill="url(#sun)" />
       <circle cx="1440" cy="120" r="95" fill="#FFD54A" opacity="0.25" />
       {[[220, 110, 1], [700, 70, 0.8], [1100, 150, 1.1]].map(([x, y, s], i) => (
         <g key={i} transform={`translate(${x} ${y}) scale(${s})`} fill="#fff">
           <ellipse cx="0" cy="0" rx="70" ry="28" /><ellipse cx="45" cy="-18" rx="45" ry="30" /><ellipse cx="-40" cy="-10" rx="38" ry="24" />
         </g>
       ))}
-      <path d="M0 360 Q 300 250 650 330 T 1600 300 V1000 H0 Z" fill="#A8DF7A" />
-      <path d="M0 520 Q 400 430 800 500 T 1600 470 V1000 H0 Z" fill="#8BCF5E" />
-      <path d="M0 760 Q 500 690 900 760 T 1600 740 V1000 H0 Z" fill="#74BF4A" />
+      <path d="M0 360 Q 300 250 650 330 T 1600 300 V1000 H0 Z" fill="url(#hill1)" />
+      <path d="M0 520 Q 400 430 800 500 T 1600 470 V1000 H0 Z" fill="url(#hill2)" />
+      <path d="M0 760 Q 500 690 900 760 T 1600 740 V1000 H0 Z" fill="url(#hill3)" />
       <path d="M800 990 C 640 860, 520 820, 560 700 S 920 560, 980 470 S 820 280, 800 150" stroke="#FFF3D6" strokeWidth="46" fill="none" strokeLinecap="round" />
       <path d="M120 470 Q 800 600 1480 470" stroke="#FFF3D6" strokeWidth="34" fill="none" strokeLinecap="round" />
       {[[90, 640], [300, 900], [1250, 880], [1520, 650], [1380, 400], [140, 330], [1020, 940], [470, 420]].map(([x, y], i) => (
         <g key={i} transform={`translate(${x} ${y})`}>
           <rect x="-7" y="0" width="14" height="40" rx="5" fill="#8B5E3C" />
-          <circle cx="0" cy="-10" r="38" fill={i % 2 ? "#4FAE3B" : "#5CC04A"} />
+          <circle cx="0" cy="-10" r="38" fill="url(#leaf)" stroke="#2F6B22" strokeOpacity="0.5" strokeWidth="3" />
           <circle cx="-14" cy="-20" r="10" fill="#fff" opacity="0.18" />
         </g>
       ))}
