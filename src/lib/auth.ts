@@ -2,7 +2,7 @@ import "server-only";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { io } from "next/cache";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, createPublicClient } from "@/lib/supabase/server";
 import { serverEnv } from "@/lib/env";
 import { CHILD_COOKIE, decodeChildSession } from "@/lib/child-session";
 
@@ -36,38 +36,46 @@ export async function getAdult(): Promise<Adult | null> {
   };
 }
 
-/** The child whose profile is open on this device, verified against the signed-in household. */
-export async function getActiveChild() {
-  const store = await cookies();
-  await io(); // the session's age is checked against the current time
+export type ActiveChild = {
+  id: string;
+  nickname: string;
+  avatar: unknown;
+  interests: string[];
+  division: { slug: string; name: string; tagline: string | null; theme: unknown } | null;
+  premium: boolean;
+};
 
-  const session = decodeChildSession(store.get(CHILD_COOKIE)?.value, serverEnv().childModeSecret);
-  if (!session) return null;
-  const adult = await getAdult();
-  if (!adult || adult.householdId !== session.householdId) return null;
-  const supabase = await createClient();
-  const { data: child } = await supabase
-    .from("child_profiles")
-    .select("id, nickname, birth_year, avatar, interests, household_id, division:divisions(id, slug, name, tagline, theme)")
-    .eq("id", session.childId)
-    .maybeSingle();
-  return child ? { adult, child } : null;
+/** The child session token on this device, if the cookie is genuine and not expired. */
+export async function getChildToken(): Promise<string | null> {
+  const store = await cookies();
+  await io(); // the cookie's age is checked against the current time
+  return decodeChildSession(store.get(CHILD_COOKIE)?.value, serverEnv().childModeSecret)?.token ?? null;
+}
+
+/**
+ * The child whose profile is open on this device. Resolved by the database
+ * from the child session token alone: no parent session is involved.
+ */
+export async function getActiveChild(): Promise<{ token: string; child: ActiveChild } | null> {
+  const token = await getChildToken();
+  if (!token) return null;
+  const { data } = await createPublicClient().rpc("child_me", { token });
+  return data ? { token, child: data as ActiveChild } : null;
 }
 
 /** Parent area: requires a signed-in adult and that the device is not in child mode. */
 export async function requireParent(): Promise<Adult> {
-  const store = await cookies();
-  await io();
-  if (decodeChildSession(store.get(CHILD_COOKIE)?.value, serverEnv().childModeSecret)) redirect("/student");
+  if (await getActiveChild()) redirect("/student");
   const adult = await getAdult();
   if (!adult) redirect("/sign-in");
   return adult;
 }
 
-/** Student area: requires an open child profile on this device. */
+/** Student area: requires an open child session on this device. */
 export async function requireChild() {
   const active = await getActiveChild();
-  if (!active) redirect("/parent");
+  // An ended or expired child session is cleared, then a grown-up signs in again.
+  if (!active) redirect("/child-mode/ended");
   return active;
 }
 
@@ -86,4 +94,11 @@ export async function requireStaff(allowed: StaffRole[] = ["owner", "content_edi
 
 export function hasRole(roles: StaffRole[], role: StaffRole) {
   return roles.includes("owner") || roles.includes(role);
+}
+
+/** Ends this device's child session, if any, and clears its cookie. For actions only. */
+export async function endChildSessionOnDevice() {
+  const token = await getChildToken();
+  if (token) await createPublicClient().rpc("child_session_close", { token });
+  (await cookies()).delete(CHILD_COOKIE);
 }

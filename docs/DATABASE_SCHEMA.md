@@ -54,6 +54,12 @@ Postgres on Supabase. Every table in `public` has row-level security enabled. Mi
 - `feature_flags`, `audit_log` (append-only), `notification_preferences`, `notifications`, `support_tickets`, `data_requests`.
 - `content_translations`, `parent_resources`, `family_events`, `brand_assets`, `media_jobs` (production queue with costs and license notes), `newsletter_signups` (adults only).
 
+## Child sessions and rate limits (`…000800`)
+
+- `child_device_sessions`: one row per device in child mode. Stores only a SHA-256 hash of the random token, the child, the household, who opened it, and when it expires (12 hours) or was ended. No direct inserts: `child_session_open(child)` checks the household and consent and returns the token.
+- The token's only powers are these functions: `child_me`, `child_progress`, `child_mark_lesson` (live lessons only; premium only with the entitlement), `child_submissions`, `child_start_achievement`, `child_send_for_review`, `child_trophies`, `child_session_close`. Each resolves the token through `child_session_child`, which is not callable from outside and refuses ended or expired sessions, or households whose consent was revoked.
+- `rate_limit_hits` and `rate_limit_take(bucket, max, window)`: fixed-window counters, service role only. Keys are hashes made on the server.
+
 ## Policy summary
 
 | Data | Who can read | Who can write |
@@ -66,5 +72,7 @@ Postgres on Supabase. Every table in `public` has row-level security enabled. Mi
 | Subscriptions | household adults, support | server only |
 | Audit log | owner | `log_audit()` only |
 | Support tickets | support staff | anyone can create an open ticket |
+| Child sessions | household adults | `child_session_open` only; household adults can end them |
+| Rate-limit counters | nobody | `rate_limit_take` (service role) |
 
 Tested in `supabase/tests/database/` (see TESTING_GUIDE).

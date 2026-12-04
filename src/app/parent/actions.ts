@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { requireParent } from "@/lib/auth";
+import { endChildSessionOnDevice, requireParent } from "@/lib/auth";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { serverEnv } from "@/lib/env";
 import { CONSENT_NOTICE_VERSION } from "@/lib/brand";
@@ -179,7 +179,12 @@ export async function openChildMode(form: FormData) {
   const supabase = await createClient();
   const { data: child } = await supabase.from("child_profiles").select("id").eq("id", id).eq("household_id", adult.householdId).maybeSingle();
   if (!child) redirect("/parent");
-  const value = encodeChildSession({ childId: child.id, householdId: adult.householdId, issuedAt: Date.now() }, serverEnv().childModeSecret);
+  // The database checks the household and consent, and returns the child token.
+  const { data: token, error } = await supabase.rpc("child_session_open", { child: child.id });
+  if (error || typeof token !== "string") redirect("/parent?childMode=failed");
+  // The parent is signed out on this device: only the child session remains.
+  await supabase.auth.signOut({ scope: "local" });
+  const value = encodeChildSession({ token, issuedAt: Date.now() }, serverEnv().childModeSecret);
   (await cookies()).set(CHILD_COOKIE, value, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -288,6 +293,6 @@ export async function deleteAccount(_prev: ActionState, form: FormData): Promise
   const { error } = await service.auth.admin.deleteUser(adult.id);
   if (error) return { message: "We could not delete your account. Please contact us and we will help." };
   await supabase.auth.signOut();
-  (await cookies()).delete(CHILD_COOKIE);
+  await endChildSessionOnDevice();
   redirect("/?account=deleted");
 }

@@ -36,6 +36,10 @@ test("parent sign-up to child lesson and back", async ({ page }) => {
   await page.getByRole("button", { name: "Open the academy for Ava" }).click();
   await expect(page).toHaveURL(/\/student$/);
   await expect(page.getByText("Hi, Ava!")).toBeVisible();
+  // The parent is signed out on this device: only the child session cookie is left.
+  const cookieNames = (await page.context().cookies()).map((c) => c.name);
+  expect(cookieNames).toContain("gua_child");
+  expect(cookieNames.filter((n) => n.startsWith("sb-"))).toEqual([]);
   // No prices or upgrade prompts anywhere in the child's area.
   await expect(page.getByText(/\$\d/)).toHaveCount(0);
 
@@ -59,6 +63,20 @@ test("parent sign-up to child lesson and back", async ({ page }) => {
   await expect(page).toHaveURL(/\/parent$/);
   await expect(page.getByText("Lessons done")).toBeVisible();
   await expect(page.locator("dd").first()).toHaveText("1");
+
+  // Leaving child mode ended that child session for good: reusing the old cookie opens nothing.
+  await page.getByRole("button", { name: "Open the academy for Ava" }).click();
+  await expect(page).toHaveURL(/\/student$/);
+  const childCookie = (await page.context().cookies()).find((c) => c.name === "gua_child")!;
+  await page.goto("/student/grown-up");
+  await page.getByLabel("Parent password").fill(password);
+  await page.getByRole("button", { name: "Open the parent area" }).click();
+  await expect(page).toHaveURL(/\/parent$/);
+  await page.context().clearCookies();
+  await page.context().addCookies([childCookie]);
+  await page.goto("/student");
+  await expect(page).toHaveURL(/\/sign-in\?ended=1/);
+  await expect(page.getByText("The academy session on this device has ended")).toBeVisible();
 });
 
 test("a second child is refused on the free plan", async ({ page }) => {

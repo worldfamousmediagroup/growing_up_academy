@@ -44,7 +44,7 @@ docs/              project documentation and the master brief
 
 ## Request flow
 
-1. `src/proxy.ts` refreshes the Supabase session cookie and applies the child-mode guard.
+1. `src/proxy.ts` refreshes the Supabase session cookie and applies the child-mode guard. In child mode there is no adult session on the device: student pages read published content anonymously and reach the child's own data only through the `child_*` database functions, using the child token (`src/lib/auth.ts`).
 2. Pages call `requireParent()`, `requireChild()` or `requireStaff(roles)` from `src/lib/auth.ts`, which verify the user with the auth server.
 3. Reads and writes use the user's own Supabase session, so row-level security applies to everything. The service-role client is used only for verified Stripe webhooks, account deletion, and aggregate counts on the admin overview.
 4. Mutations are Server Actions that validate input with zod and re-check permissions; the database checks again.
@@ -62,6 +62,5 @@ Public catalog reads (`src/lib/catalog.ts`) use `"use cache"`, `cacheLife("minut
 
 ## Known limitations in Phase One
 
-- Child mode runs on the parent's Supabase session on the device. The server never lets child pages approve achievements, but a technically skilled child with access to the browser's developer tools could act as the parent through the API. A dedicated, restricted child token is planned before launch (see SECURITY_AND_PRIVACY).
-- Rate limiting and bot protection are not yet in place (planned with deployment).
+- No managed bot challenge (such as Turnstile) yet; rate limits and honeypots are in place (see SECURITY_AND_PRIVACY).
 - Email delivery uses the local Mailpit server; no production email provider is connected.

@@ -1,11 +1,12 @@
 "use server";
 
-import { cookies, headers } from "next/headers";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { publicEnv } from "@/lib/env";
-import { CHILD_COOKIE } from "@/lib/child-session";
+import { endChildSessionOnDevice } from "@/lib/auth";
+import { RATE_LIMITED_MESSAGE, allow, clientIp } from "@/lib/rate-limit";
 
 export type FormState = { ok?: boolean; message: string; errors?: Record<string, string>; values?: Record<string, string> };
 
@@ -36,7 +37,12 @@ export async function signUp(_prev: FormState, form: FormData): Promise<FormStat
     adult: form.get("adult"),
   });
   const values = { displayName: String(form.get("displayName") ?? ""), email: String(form.get("email") ?? "") };
+  // A hidden field people never see; simple bots fill it in.
+  if (String(form.get("website") ?? "") !== "") {
+    return { ok: true, message: "Almost there. We sent you an email: open the link inside to confirm your address and continue." };
+  }
   if (!parsed.success) return { message: "Please check the highlighted fields.", errors: fieldErrors(parsed.error), values };
+  if (!(await allow(["signUpIp", await clientIp()]))) return { message: RATE_LIMITED_MESSAGE, values };
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email,
@@ -64,11 +70,12 @@ export async function signIn(_prev: FormState, form: FormData): Promise<FormStat
   const parsed = signInSchema.safeParse({ email: form.get("email"), password: form.get("password") });
   const values = { email: String(form.get("email") ?? "") };
   if (!parsed.success) return { message: "Please check the highlighted fields.", errors: fieldErrors(parsed.error), values };
+  if (!(await allow(["signInIp", await clientIp()], ["signInEmail", parsed.data.email]))) return { message: RATE_LIMITED_MESSAGE, values };
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
   if (error) return { message: "That email and password do not match. Please try again.", values };
   // A new sign-in always starts in the parent area, never in a child's profile.
-  (await cookies()).delete(CHILD_COOKIE);
+  await endChildSessionOnDevice();
   // The hidden field fills in after hydration; the page address is the fallback.
   let next = form.get("next");
   if (!next) {
@@ -82,13 +89,14 @@ export async function signIn(_prev: FormState, form: FormData): Promise<FormStat
 export async function signOut() {
   const supabase = await createClient();
   await supabase.auth.signOut();
-  (await cookies()).delete(CHILD_COOKIE);
+  await endChildSessionOnDevice();
   redirect("/");
 }
 
 export async function requestPasswordReset(_prev: FormState, form: FormData): Promise<FormState> {
   const email = z.string().trim().toLowerCase().email().safeParse(form.get("email"));
   if (!email.success) return { message: "Please enter a valid email address.", errors: { email: "Please enter a valid email address." } };
+  if (!(await allow(["resetIp", await clientIp()], ["resetEmail", email.data]))) return { message: RATE_LIMITED_MESSAGE };
   const supabase = await createClient();
   await supabase.auth.resetPasswordForEmail(email.data, { redirectTo: `${publicEnv.siteUrl}/auth/confirm?next=/parent/settings` });
   // Same answer whether or not the account exists.

@@ -10,8 +10,8 @@ const STATE_TEXT: Record<PlaceState, string> = { open: "Open", coming_later: "Co
 
 /** The interactive campus. Placeholder map art until the approved campus illustration is ready. */
 export default async function CampusPage() {
-  const { adult } = await requireChild();
-  const places = await getCampus(adult.householdId);
+  const { child } = await requireChild();
+  const places = await getCampus(child.premium);
   return (
     <div className="space-y-6">
       <h1 className="font-display text-3xl text-royal sm:text-4xl">Welcome to campus</h1>

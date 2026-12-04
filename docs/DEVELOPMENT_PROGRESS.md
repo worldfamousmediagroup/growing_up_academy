@@ -10,12 +10,12 @@ Updated 2026-12-04. "Done" means implemented **and** covered by a passing test. 
 | Brand implementation (approved logo unaltered, palette, fonts) | Done | No favicon or app icon until a derivative is approved |
 | Design system (tokens, components, division themes, reduced motion, text size) | Done | |
 | Public website (all brief pages, demo, QR redirects) | Done | Built and rendered; homepage checked at iPad size; legal pages marked draft for review |
-| Contact and school inquiry forms | Built, not yet tested | Store support tickets; honeypot only, no rate limiting yet |
+| Contact and school inquiry forms | Built, not yet tested | Store support tickets; honeypot and rate limit (limiter tested on sign-in) |
 | Parent registration, sign-in, sign-out, password reset | Done | E2E tested (sign-up, sign-in); reset email verified only locally |
 | Consent architecture | Done | Database-enforced, E2E and database tested. Launch method needs approval |
 | Child profiles (nickname rules, birth year, avatar, interests, edit, delete) | Done | E2E and unit tested |
 | Plan child-profile limit | Done | Database and E2E tested |
-| Child mode (open, guard, password exit) | Done | E2E tested. Known gap: uses the parent session; restricted child token planned |
+| Child mode (open, guard, password exit) | Done | Restricted child session: parent signed out on the device, token limited to child actions. Database and E2E tested |
 | Student campus (data-driven map, list alternative, building states) | Done | E2E tested at iPad size; sample map art |
 | Lesson reader and progress | Done | E2E tested |
 | Real-world challenges and parent approvals | Done | Workflow built and database tested; handbook achievements are drafts, so children see none until published |
@@ -29,8 +29,7 @@ Updated 2026-12-04. "Done" means implemented **and** covered by a passing test. 
 | Subscription infrastructure (Stripe test mode) | In progress | Webhook logic tested against the local database; checkout and portal need a Stripe test account to test end to end |
 | Media management | In progress | Production queue and asset approval done; file uploads to storage planned |
 | Security headers and CSP | Done | Verified in the end-to-end run (pages work under the policy) |
-| Rate limiting and bot protection | Planned | Before any public deployment |
-| Restricted child session token | Planned | Before launch |
+| Rate limiting and bot protection | Done (managed challenge not added) | Sign-in, sign-up, reset, contact, child-mode exit; honeypots on sign-up and contact. Sign-in limit E2E tested, limiter database tested |
 | Picture PIN for children | Planned | Optional, column exists |
 | Email notifications (approvals, weekly report, reminders) | Planned | Preferences stored; no email provider connected |
 | Localization | Planned | Table exists; English only |
