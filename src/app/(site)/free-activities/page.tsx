@@ -22,7 +22,7 @@ export default function FreeActivitiesPage() {
           <h2 className="text-3xl">Challenges to try at home</h2>
           <ul className="mt-5 grid gap-4 md:grid-cols-3">
             {HOME_CHALLENGES.map(([title, text]) => (
-              <li key={title} className="rounded-[--radius-card] bg-white p-6 shadow-card">
+              <li key={title} className="rounded-(--radius-card) bg-white p-6 shadow-card">
                 <h3 className="text-xl">{title}</h3>
                 <p className="mt-2 text-ink-soft">{text}</p>
               </li>

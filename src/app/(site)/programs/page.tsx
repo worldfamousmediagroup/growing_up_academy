@@ -14,7 +14,7 @@ export default async function ProgramsPage() {
       </PageHeader>
       <Container className="grid gap-5 py-14 md:grid-cols-2">
         {programs.map((p) => (
-          <Link key={p.slug} href={`/programs/${p.slug}`} className="group flex gap-4 rounded-[--radius-card] bg-white p-6 shadow-card ring-1 ring-navy/5">
+          <Link key={p.slug} href={`/programs/${p.slug}`} className="group flex gap-4 rounded-(--radius-card) bg-white p-6 shadow-card ring-1 ring-navy/5">
             <span aria-hidden className="mt-1 size-4 shrink-0 rounded-full" style={{ background: p.accent_color }} />
             <div>
               <p className="text-xs font-bold uppercase tracking-wide text-ink-soft">

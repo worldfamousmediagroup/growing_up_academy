@@ -28,7 +28,7 @@ export function Container({ className = "", ...props }: ComponentProps<"div">) {
 }
 
 export function Card({ className = "", ...props }: ComponentProps<"div">) {
-  return <div className={`rounded-[--radius-card] bg-white p-6 shadow-card ring-1 ring-navy/5 ${className}`} {...props} />;
+  return <div className={`rounded-(--radius-card) bg-white p-6 shadow-card ring-1 ring-navy/5 ${className}`} {...props} />;
 }
 
 export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {

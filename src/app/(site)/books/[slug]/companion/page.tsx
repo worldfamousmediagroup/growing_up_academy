@@ -20,7 +20,7 @@ export default async function CompanionPage({ params }: { params: Promise<{ slug
       <Container className="space-y-6 py-14">
         <SampleLabel>Sample activities until the book&apos;s final activities are approved</SampleLabel>
         <TrueCharmDemo questions={DEMO_QUESTIONS} />
-        <div className="rounded-[--radius-card] bg-white p-6 shadow-card">
+        <div className="rounded-(--radius-card) bg-white p-6 shadow-card">
           <h2 className="text-2xl">Real-world challenge</h2>
           <p className="mt-2 text-ink-soft">
             Greet someone politely today and introduce yourself: smile, say hello, say your name, and ask theirs. Talk about

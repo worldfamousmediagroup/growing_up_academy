@@ -20,6 +20,8 @@ export async function getCampus(householdId: string) {
   return (places ?? []).map((p) => {
     const program = p.program as unknown as { slug: string; name: string; release_state: string; requires_premium: boolean; accent_color: string } | null;
     let state: PlaceState = "open";
+    // Graduation opens when a program's graduation ceremony is released.
+    if (p.feature === "graduation") state = "coming_later";
     if (program) {
       if (program.release_state !== "available") state = "coming_later";
       else if (program.requires_premium && !premium) state = "locked";

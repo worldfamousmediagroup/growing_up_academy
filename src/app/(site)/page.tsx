@@ -87,14 +87,14 @@ export default async function HomePage() {
           </p>
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {available.map((p) => (
-              <Link key={p.slug} href={`/programs/${p.slug}`} className="group rounded-[--radius-card] bg-midnight p-6 text-white shadow-lift">
+              <Link key={p.slug} href={`/programs/${p.slug}`} className="group rounded-(--radius-card) bg-midnight p-6 text-white shadow-lift">
                 <span className="rounded-full bg-leaf px-3 py-1 text-xs font-bold text-midnight">Open now</span>
                 <h3 className="mt-4 text-2xl group-hover:underline">{p.name}</h3>
                 <p className="mt-2 text-platinum">{p.summary}</p>
               </Link>
             ))}
             {coming.slice(0, 5).map((p) => (
-              <Link key={p.slug} href={`/programs/${p.slug}`} className="group rounded-[--radius-card] bg-white p-6 shadow-card ring-1 ring-navy/5">
+              <Link key={p.slug} href={`/programs/${p.slug}`} className="group rounded-(--radius-card) bg-white p-6 shadow-card ring-1 ring-navy/5">
                 <span className="inline-block size-3 rounded-full" style={{ background: p.accent_color }} aria-hidden />
                 <span className="ml-2 text-xs font-bold uppercase tracking-wide text-ink-soft">Coming later</span>
                 <h3 className="mt-3 text-2xl group-hover:underline">{p.name}</h3>
@@ -115,7 +115,7 @@ export default async function HomePage() {
           <h2 className="mt-2 text-3xl sm:text-4xl">Three age divisions, one academy.</h2>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {divisions.map((d) => (
-              <div key={d.slug} className="rounded-[--radius-card] bg-white/5 p-6 ring-1 ring-white/10">
+              <div key={d.slug} className="rounded-(--radius-card) bg-white/5 p-6 ring-1 ring-white/10">
                 <p className="text-sm text-gold-light">
                   Ages {d.min_age} to {d.max_age}
                   {!d.is_launched && " · Coming later"}

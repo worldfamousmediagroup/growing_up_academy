@@ -36,7 +36,7 @@ export function TrueCharmDemo({ questions }: { questions: DemoQuestion[] }) {
   const choice = q.choices.find((c) => c.id === picked);
 
   return (
-    <div className="rounded-[--radius-card] bg-white p-6 shadow-lift ring-1 ring-navy/5 sm:p-8">
+    <div className="rounded-(--radius-card) bg-white p-6 shadow-lift ring-1 ring-navy/5 sm:p-8">
       <p className="text-sm font-bold uppercase tracking-[0.18em] text-royal">Which One Shows True Charm?</p>
       <p className="mt-3 text-lg text-ink-soft">{q.prompt}</p>
       <h3 id={groupId} className="mt-1 text-2xl text-ink">
