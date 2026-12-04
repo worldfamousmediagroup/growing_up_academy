@@ -42,3 +42,42 @@ export async function getChildLearning(token: string): Promise<ChildLearning> {
   }
   return { profile: readProfile(raw.profile), support, goals: Array.isArray(raw.goals) ? raw.goals.slice(0, 20) : [] };
 }
+
+export type EveryAbilityLesson = { id: string; title: string; summary: string; kind: string; minutes: number; open: boolean; isSample: boolean };
+export type EveryAbilityProgram = {
+  slug: string; name: string; summary: string; accent: string;
+  courses: { id: string; title: string; summary: string; lessons: EveryAbilityLesson[] }[];
+};
+
+/**
+ * Every Ability courses for the campus. The first lesson of each course is
+ * free on every plan; the rest open with Premium. The database checks this
+ * again when a lesson is opened.
+ */
+export async function getEveryAbility(premium: boolean): Promise<EveryAbilityProgram[]> {
+  const { data } = await createPublicClient()
+    .from("programs")
+    .select("slug, name, summary, accent_color, requires_premium, sort_order, courses(id, title, summary, sort_order, lessons(id, title, summary, kind, estimated_minutes, sort_order, free_preview, is_sample))")
+    .eq("collection", "every_ability")
+    .eq("release_state", "available")
+    .order("sort_order");
+  type Row = {
+    slug: string; name: string; summary: string; accent_color: string; requires_premium: boolean;
+    courses: { id: string; title: string; summary: string; sort_order: number; lessons: { id: string; title: string; summary: string; kind: string; estimated_minutes: number; sort_order: number; free_preview: boolean; is_sample: boolean }[] }[];
+  };
+  return ((data ?? []) as unknown as Row[]).map((p) => ({
+    slug: p.slug,
+    name: p.name,
+    summary: p.summary,
+    accent: p.accent_color,
+    courses: [...p.courses].sort((a, b) => a.sort_order - b.sort_order).map((c) => ({
+      id: c.id,
+      title: c.title,
+      summary: c.summary,
+      lessons: [...c.lessons].sort((a, b) => a.sort_order - b.sort_order).map((l) => ({
+        id: l.id, title: l.title, summary: l.summary, kind: l.kind, minutes: l.estimated_minutes, isSample: l.is_sample,
+        open: !p.requires_premium || premium || l.free_preview,
+      })),
+    })),
+  }));
+}

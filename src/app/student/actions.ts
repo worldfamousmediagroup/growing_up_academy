@@ -99,3 +99,23 @@ export async function saveMoney(state: unknown) {
   const { data } = await createPublicClient().rpc("child_money_save", { token, state: parsed });
   return data === true;
 }
+
+// ---------------------------------------------------------------- Routines
+
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Today's routines for the device's own date (so a routine resets at the family's midnight). */
+export async function loadRoutines(day: string) {
+  const { token } = await requireChild();
+  if (!DAY.test(day)) return [];
+  const { readChildRoutines } = await import("@/lib/routines");
+  const { data } = await createPublicClient().rpc("child_routines", { token, day });
+  return readChildRoutines(data);
+}
+
+export async function checkRoutineStep(routineId: string, day: string, step: number, done: boolean) {
+  const { token } = await requireChild();
+  if (!DAY.test(day) || !/^[0-9a-f-]{36}$/i.test(routineId) || !Number.isInteger(step)) return false;
+  const { data } = await createPublicClient().rpc("child_check_routine_step", { token, routine: routineId, day, step, done });
+  return data === true;
+}

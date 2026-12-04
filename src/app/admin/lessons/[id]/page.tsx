@@ -14,7 +14,7 @@ export default async function LessonAdmin({ params, searchParams }: { params: Pr
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const { data: lesson } = await supabase
     .from("lessons")
-    .select("id, title, summary, body, estimated_minutes, is_sample, status, publish_at, current_version, course:courses(program:programs(slug))")
+    .select("id, title, summary, body, estimated_minutes, is_sample, free_preview, kind, status, publish_at, current_version, course:courses(program:programs(slug))")
     .eq("id", id)
     .maybeSingle();
   if (!lesson) notFound();

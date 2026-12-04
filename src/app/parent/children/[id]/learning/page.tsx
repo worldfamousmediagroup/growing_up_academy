@@ -27,7 +27,7 @@ const ERRORS: Record<string, string> = {
 };
 
 const LABEL: Record<string, string> = {
-  goals: "My goals", challenges: "Challenges", trophies: "Trophies", calm: "Calm Corner", settings: "Settings",
+  goals: "My goals", routines: "My routines", stories: "Social stories", challenges: "Challenges", trophies: "Trophies", calm: "Calm Corner", settings: "Settings",
   text_size: "Text size", read_aloud: "Read-aloud", reduced_motion: "Moving pictures", high_contrast: "High contrast",
   picture: "Pictures", symbol: "Symbols", text: "Writing or typing", spoken: "Speaking", touch: "Pointing or touch", sign: "Sign language", device: "A communication device or app",
 };

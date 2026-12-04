@@ -19,7 +19,7 @@ select (select id from public.households where created_by = 'd1d1d1d1-d1d1-d1d1-
        (select id from public.households where created_by = 'd2d2d2d2-d2d2-d2d2-d2d2-d2d2d2d2d2d2') as house2,
        (select id from public.divisions where slug = 'junior') as junior,
        (select id from public.programs where slug = 'charm-school') as charm,
-       (select id from public.lessons where status = 'published' order by created_at limit 1) as lesson;
+       (select id from public.lessons where slug = 'hello-and-welcome') as lesson;
 grant select on t to anon, authenticated;
 
 insert into public.consent_records (household_id, given_by, notice_version, method, signer_name)
@@ -99,11 +99,11 @@ reset role;
 insert into public.lesson_variants (lesson_id, level, body, status)
 select lesson, 'simplified', '[{"type":"paragraph","text":"Say hello."}]', 'draft' from t;
 set local role anon;
-select is((select count(*)::int from public.lesson_variants), 0, 'draft variants are hidden from families');
+select is((select count(*)::int from public.lesson_variants where lesson_id = (select lesson from t)), 0, 'draft variants are hidden from families');
 reset role;
 update public.lesson_variants set status = 'published';
 set local role anon;
-select is((select count(*)::int from public.lesson_variants), 1, 'published variants are visible');
+select is((select count(*)::int from public.lesson_variants where lesson_id = (select lesson from t)), 1, 'published variants are visible');
 
 -- Review sign-offs: only reviewers record them; families never see them.
 reset role;

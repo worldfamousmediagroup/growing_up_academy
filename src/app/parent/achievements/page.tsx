@@ -1,5 +1,6 @@
 import { Button, Card, Container, Notice, inputClass } from "@/components/ui";
 import { requireParent } from "@/lib/auth";
+import { HOW_DONE, HOW_DONE_LABEL, type HowDone } from "@/lib/learning-profile";
 import { createClient } from "@/lib/supabase/server";
 import { reviewSubmission } from "../actions";
 
@@ -10,6 +11,7 @@ type Row = {
   status: string;
   child_reflection: string | null;
   parent_feedback: string | null;
+  how_done: HowDone[] | null;
   updated_at: string;
   child: { nickname: string } | null;
   achievement: { title: string; completion_requirements: string; badge: { name: string } | null } | null;
@@ -20,7 +22,7 @@ export default async function ApprovalsPage() {
   const supabase = await createClient();
   const { data } = await supabase
     .from("achievement_submissions")
-    .select("id, status, child_reflection, parent_feedback, updated_at, child:child_profiles(nickname), achievement:achievements(title, completion_requirements, badge:badges(name))")
+    .select("id, status, child_reflection, parent_feedback, how_done, updated_at, child:child_profiles(nickname), achievement:achievements(title, completion_requirements, badge:badges(name))")
     .eq("household_id", adult.householdId)
     .in("status", ["ready_for_review", "approved", "more_practice"])
     .order("updated_at", { ascending: false })
@@ -55,6 +57,15 @@ export default async function ApprovalsPage() {
               <span className="font-bold">A note for {s.child?.nickname} (optional)</span>
               <textarea name="feedback" maxLength={500} rows={2} className={`${inputClass} mt-2`} placeholder="I noticed how kindly you…" />
             </label>
+            <fieldset className="rounded-xl bg-ivory p-3">
+              <legend className="px-1 font-bold">How was it done? (optional, for your records)</legend>
+              <p className="text-sm text-ink-soft">Every way earns exactly the same badge. Help and supports always count.</p>
+              <div className="mt-2 grid gap-1 sm:grid-cols-2">
+                {HOW_DONE.map((h) => (
+                  <label key={h} className="flex min-h-11 items-center gap-3"><input type="checkbox" name="how_done" value={h} className="size-5 accent-royal" />{HOW_DONE_LABEL[h]}</label>
+                ))}
+              </div>
+            </fieldset>
             <div className="flex flex-wrap gap-2">
               <Button name="decision" value="approved" variant="gold">Approve</Button>
               <Button name="decision" value="more_practice" variant="secondary">Ask for more practice</Button>
@@ -68,7 +79,10 @@ export default async function ApprovalsPage() {
           <ul className="mt-3 divide-y divide-navy/10 rounded-2xl bg-white shadow-card">
             {done.map((s) => (
               <li key={s.id} className="flex flex-wrap justify-between gap-2 p-4">
-                <span>{s.child?.nickname}: {s.achievement?.title}</span>
+                <span>
+                  {s.child?.nickname}: {s.achievement?.title}
+                  {(s.how_done ?? []).length > 0 && <span className="block text-sm text-ink-soft">{(s.how_done ?? []).map((h) => HOW_DONE_LABEL[h]).join(", ")}</span>}
+                </span>
                 <span className="font-bold text-ink-soft">{s.status === "approved" ? "Approved" : "More practice"}</span>
               </li>
             ))}
