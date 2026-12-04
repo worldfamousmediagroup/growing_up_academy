@@ -1,0 +1,104 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ButtonLink, SampleLabel } from "@/components/ui";
+import { requireChild } from "@/lib/auth";
+import { BRAND } from "@/lib/brand";
+import { getCampus } from "@/lib/student";
+import { createClient } from "@/lib/supabase/server";
+
+export default async function PlacePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { child, adult } = await requireChild();
+  const { slug } = await params;
+  const place = (await getCampus(adult.householdId)).find((p) => p.slug === slug);
+  if (!place) notFound();
+  const supabase = await createClient();
+
+  const header = (
+    <div>
+      <Link href="/student" className="font-bold text-royal">← Back to campus</Link>
+      <h1 className="mt-2 font-display text-4xl text-royal">{place.name}</h1>
+      <p className="mt-1 text-lg text-ink-soft">{place.description}</p>
+    </div>
+  );
+
+  if (place.state === "coming_later") {
+    return <div className="space-y-6">{header}<p className="rounded-3xl bg-white p-8 text-center text-xl shadow-card">This building is still being built. Come back soon!</p></div>;
+  }
+  if (place.state === "locked") {
+    return <div className="space-y-6">{header}<p className="rounded-3xl bg-white p-8 text-center text-xl shadow-card">This building is closed for now. Ask your grown-up about it.</p></div>;
+  }
+
+  if (place.feature === "welcome") {
+    return (
+      <div className="space-y-6">
+        {header}
+        <div className="rounded-3xl bg-midnight p-8 text-center text-white shadow-card">
+          <p className="text-sm font-bold uppercase tracking-widest text-gold-light">The Charm Crew pledge</p>
+          {BRAND.pledge.map((line) => <p key={line} className="mt-3 font-display text-xl sm:text-2xl">{line}</p>)}
+        </div>
+        <ButtonLink href="/student/place/charm-school" variant="gold">Go to Charm School</ButtonLink>
+      </div>
+    );
+  }
+
+  if (place.feature === "library") {
+    const { data: books } = await supabase.from("storybooks").select("slug, title, book_number, summary, is_sample").order("book_number");
+    return (
+      <div className="space-y-6">
+        {header}
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {(books ?? []).map((b) => (
+            <li key={b.slug} className="rounded-3xl bg-white p-5 shadow-card">
+              <p className="text-sm font-bold text-gold-deep">Book {b.book_number}</p>
+              <h2 className="font-display text-2xl">{b.title}</h2>
+              <p className="mt-1 text-ink-soft">{b.summary}</p>
+              {b.is_sample && <div className="mt-2"><SampleLabel>Interactive reader coming soon</SampleLabel></div>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
+  if (place.feature === "achievements") {
+    return <div className="space-y-6">{header}<ButtonLink href="/student/achievements" variant="gold">See my challenges</ButtonLink></div>;
+  }
+  if (place.feature === "trophies") {
+    return <div className="space-y-6">{header}<ButtonLink href="/student/trophies" variant="gold">Open my trophy room</ButtonLink></div>;
+  }
+
+  // A program building: its courses and lessons, with this child's progress.
+  const { data: program } = await supabase.from("programs").select("id").eq("slug", place.program?.slug ?? "").maybeSingle();
+  const [{ data: courses }, { data: progress }] = await Promise.all([
+    supabase.from("courses").select("id, title, summary, lessons(id, title, summary, estimated_minutes, sort_order, is_sample)").eq("program_id", program?.id ?? "").order("sort_order"),
+    supabase.from("lesson_progress").select("lesson_id, status").eq("child_id", child.id),
+  ]);
+  const done = new Set((progress ?? []).filter((p) => p.status === "completed").map((p) => p.lesson_id));
+  return (
+    <div className="space-y-6">
+      {header}
+      {(courses ?? []).length === 0 && <p className="rounded-3xl bg-white p-8 text-center text-xl shadow-card">Lessons for this building are on the way!</p>}
+      {(courses ?? []).map((c) => (
+        <section key={c.id} className="rounded-3xl bg-white p-6 shadow-card">
+          <h2 className="font-display text-2xl">{c.title}</h2>
+          <p className="text-ink-soft">{c.summary}</p>
+          <ol className="mt-4 space-y-3">
+            {(c.lessons ?? []).sort((a, b) => a.sort_order - b.sort_order).map((l, i) => (
+              <li key={l.id}>
+                <Link href={`/student/lesson/${l.id}`} className="flex min-h-16 items-center gap-4 rounded-2xl bg-ivory p-4 ring-2 ring-transparent hover:ring-royal/40">
+                  <span className={`grid size-11 shrink-0 place-items-center rounded-full font-bold ${done.has(l.id) ? "bg-leaf text-white" : "bg-royal/10 text-royal"}`}>
+                    {done.has(l.id) ? "✓" : i + 1}
+                  </span>
+                  <span className="flex-1">
+                    <span className="block text-lg font-bold">{l.title}</span>
+                    <span className="text-sm text-ink-soft">{l.estimated_minutes} minutes{done.has(l.id) ? " · Finished!" : ""}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+  );
+}
