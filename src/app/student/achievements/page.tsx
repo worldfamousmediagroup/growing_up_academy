@@ -52,6 +52,7 @@ export default async function ChallengesPage() {
         <section key={b.id} id={`badge-${b.slug}`} aria-labelledby={`h-${b.slug}`} className="scroll-mt-4 space-y-4">
           <h2 id={`h-${b.slug}`} className="font-display text-3xl text-royal">{b.name}</h2>
           {b.program?.slug !== "charm-school-handbook" && b.program?.program && <p className="-mt-3 text-ink-soft">{b.program.program.name}</p>}
+          {b.program?.slug === "every-ability-handbook" && <p className="-mt-3 text-ink-soft">Every Ability Handbook. Doing it with help or your own tools counts just the same.</p>}
           <ul className="grid gap-4 md:grid-cols-2">
             {[...b.achievements].sort((x, y) => x.number - y.number).map((a) => {
               const s = byAchievement.get(a.id);
