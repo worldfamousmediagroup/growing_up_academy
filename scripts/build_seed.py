@@ -56,7 +56,7 @@ programs = [
      ["Trusted adults", "Personal boundaries", "Emergency preparedness", "Road safety", "Inappropriate requests", "When to call for help"]),
     ("resilience-and-mindset", "Resilience and Mindset", "Perseverance, patience and learning from mistakes.", "The Growth Tower", "#D9A441", "available", True, ["junior", "intermediate"],
      ["Overcoming failure", "Learning from mistakes", "Realistic goals", "Perseverance", "Patience", "Positive habits"]),
-    ("community-and-compassion", "Community and Compassion", "Becoming a thoughtful member of your community.", "The Kindness Garden", "#7DB462", "coming_later", True, ["junior", "intermediate"],
+    ("community-and-compassion", "Community and Compassion", "Becoming a thoughtful member of your community.", "The Kindness Garden", "#7DB462", "available", True, ["junior", "intermediate"],
      ["Volunteering", "Generosity", "Cultural awareness", "Caring for the environment", "Gratitude"]),
     ("preparing-for-life", "Preparing for Life", "Careers, money and independent living for teenagers.", "The Graduation Auditorium", "#1F2A4D", "hidden", True, ["senior"],
      ["Career exploration", "Interviews", "Resumes", "Personal budgeting", "Credit and debt", "Independent living"]),
@@ -423,7 +423,7 @@ for book in books:
 # Premium program sample builds (Money Masters, Confidence Academy, Emotional Intelligence, Digital Citizenship, Everyday Independence, Leadership Academy, Young Entrepreneurs, Healthy Habits, Friendships and Relationships, Safety and Awareness): courses,
 # lessons with one quiz each, and a challenge badge. All SAMPLE text. The Money
 # Lab simulator's catalog lives in money-masters.json too and is read by the app.
-for program_file in ["money-masters", "confidence-academy", "emotional-intelligence", "digital-citizenship", "everyday-independence", "leadership-academy", "young-entrepreneurs", "healthy-habits", "friendships-and-relationships", "safety-and-awareness", "resilience-and-mindset"]:
+for program_file in ["money-masters", "confidence-academy", "emotional-intelligence", "digital-citizenship", "everyday-independence", "leadership-academy", "young-entrepreneurs", "healthy-habits", "friendships-and-relationships", "safety-and-awareness", "resilience-and-mindset", "community-and-compassion"]:
     prog = json.loads((content_dir / f"{program_file}.json").read_text())
     for ci, course in enumerate(prog["courses"]):
         out.append(
