@@ -18,6 +18,7 @@ const GUIDES: Record<string, [CrewSlug, string]> = {
   "trophy-room": ["sofia", "Look at everything you've earned! Shiny!"],
   "money-lab": ["cameron", "Coins, jars and big goals! Let's learn how money works."],
   "confidence-center": ["elijah", "I used to feel shy too. Let's be brave together!"],
+  "emotional-intelligence-center": ["maya", "Every feeling has a name. Let's learn them together!"],
   "graduation-auditorium": ["ms-grace", "One day you'll walk across this stage. I can't wait!"],
 };
 

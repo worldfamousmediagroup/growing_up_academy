@@ -1,0 +1,550 @@
+{
+  "status_note": "SAMPLE lesson, quiz and challenge text written for development. Not approved by the owner.",
+  "program": "emotional-intelligence",
+  "courses": [
+    {
+      "slug": "name-your-feelings",
+      "title": "Name Your Feelings",
+      "summary": "Every feeling has a name, a clue in your body, and a place in your heart.",
+      "lessons": [
+        {
+          "slug": "feelings-have-names",
+          "title": "Feelings Have Names",
+          "summary": "Happy, sad, angry, scared, excited, worried: naming a feeling helps it feel smaller.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Elijah's tummy feels twisty before the spelling test. Ms. Grace asks, \"What's that feeling called?\" Elijah thinks. \"Worried.\" Just saying the word makes him feel a tiny bit better."
+            },
+            {
+              "type": "paragraph",
+              "text": "Feelings are like weather inside us. When we can name them, we can understand them and choose what to do next."
+            },
+            {
+              "type": "tip",
+              "text": "Try finishing this sentence: \"I feel ___ because ___.\""
+            },
+            {
+              "type": "question",
+              "text": "What feeling did you have most today?"
+            }
+          ],
+          "quiz": {
+            "type": "match",
+            "title": "Match the feeling",
+            "prompt": "Which feeling fits each face?",
+            "config": {
+              "pairs": [
+                {
+                  "left": "😄 A big smile",
+                  "right": "Happy"
+                },
+                {
+                  "left": "😢 Tears on a cheek",
+                  "right": "Sad"
+                },
+                {
+                  "left": "😠 Scrunched eyebrows",
+                  "right": "Angry"
+                },
+                {
+                  "left": "😨 Wide eyes",
+                  "right": "Scared"
+                }
+              ],
+              "explanation": "Faces give us clues about feelings."
+            }
+          }
+        },
+        {
+          "slug": "body-clues",
+          "title": "Body Clues",
+          "summary": "Our bodies tell us how we feel: a hot face, a fast heart, a twisty tummy.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. When Cameron loses a game, his face gets hot and his hands make fists. Those are his body's clues that he is feeling angry."
+            },
+            {
+              "type": "paragraph",
+              "text": "Every feeling shows up somewhere in our body. Noticing the clue early gives us time to choose a calm way to handle it."
+            },
+            {
+              "type": "tip",
+              "text": "Ask yourself: Where do I feel it? Head, chest, tummy or hands?"
+            },
+            {
+              "type": "question",
+              "text": "Where in your body do you feel worried?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Spot the clue",
+            "prompt": "Cameron's face is hot and his hands are fists. What is he feeling?",
+            "config": {
+              "options": [
+                {
+                  "icon": "😠",
+                  "label": "Angry",
+                  "correct": true
+                },
+                {
+                  "icon": "😴",
+                  "label": "Sleepy",
+                  "correct": false
+                },
+                {
+                  "icon": "😋",
+                  "label": "Hungry",
+                  "correct": false
+                }
+              ],
+              "explanation": "A hot face and tight fists are common clues for anger."
+            }
+          }
+        },
+        {
+          "slug": "all-feelings-are-okay",
+          "title": "All Feelings Are Okay",
+          "summary": "Every feeling is allowed. What we do with it is our choice.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Maya feels jealous when her friend gets a new bike. She feels bad for feeling jealous. Ms. Grace says, \"All feelings are okay, Maya. It's what we do with them that matters.\""
+            },
+            {
+              "type": "paragraph",
+              "text": "Feelings aren't good or bad. They're messages. We can feel angry without hitting, sad without hiding, and jealous without being unkind. If a feeling ever gets too big or lasts a long time, tell a trusted grown-up. They can help."
+            },
+            {
+              "type": "tip",
+              "text": "Feel it, name it, then choose a kind action."
+            },
+            {
+              "type": "question",
+              "text": "Who is a trusted grown-up you can talk to about big feelings?"
+            }
+          ],
+          "quiz": {
+            "type": "true_false",
+            "title": "Feelings facts",
+            "prompt": "Tap True or False for each one.",
+            "config": {
+              "statements": [
+                {
+                  "text": "It's okay to feel angry.",
+                  "answer": true,
+                  "explanation": "All feelings are okay. Hitting or yelling at people is not."
+                },
+                {
+                  "text": "You should hide sad feelings so nobody knows.",
+                  "answer": false,
+                  "explanation": "Sharing sad feelings with someone you trust helps."
+                },
+                {
+                  "text": "A trusted grown-up can help with big feelings.",
+                  "answer": true,
+                  "explanation": "You never have to handle big feelings alone."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "calm-and-in-control",
+      "title": "Calm and in Control",
+      "summary": "Tools for big feelings: anger, frustration, and a calm-down toolbox.",
+      "lessons": [
+        {
+          "slug": "when-anger-feels-big",
+          "title": "When Anger Feels Big",
+          "summary": "Stop, breathe, and use words instead of hands.",
+          "minutes": 7,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Jordan's little brother knocks over his block tower. Jordan wants to shout. Instead he says, \"Stop!\" to himself, takes three slow breaths, and then says, \"I'm angry that my tower fell. Please ask before you play with it.\""
+            },
+            {
+              "type": "paragraph",
+              "text": "Anger is a normal feeling. The trick is to slow down before we act, so we can use words instead of hurting anyone or anything."
+            },
+            {
+              "type": "tip",
+              "text": "Stop. Breathe. Say how you feel. Ask for what you need."
+            },
+            {
+              "type": "question",
+              "text": "What helps you calm down when you are angry?"
+            }
+          ],
+          "quiz": {
+            "type": "order_steps",
+            "title": "Cooling down anger",
+            "prompt": "Put Jordan's steps in order.",
+            "config": {
+              "steps": [
+                "Stop",
+                "Take three slow breaths",
+                "Say \"I feel angry because...\"",
+                "Ask for what you need"
+              ],
+              "explanation": "Stop, breathe, say it, ask. That's how anger cools down."
+            }
+          }
+        },
+        {
+          "slug": "handling-frustration",
+          "title": "When Things Are Hard",
+          "summary": "Frustration means something is tricky. Take a break, then try a new way.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Sofia can't get her shoelaces to make a bow. She wants to throw the shoe. Instead she takes a little break, gets a drink of water, and comes back to try a different way."
+            },
+            {
+              "type": "paragraph",
+              "text": "Frustration is the feeling of being stuck. A short break helps our brains reset. Then we can try again or ask for help."
+            },
+            {
+              "type": "tip",
+              "text": "Break, breathe, try a new way, or ask for help."
+            },
+            {
+              "type": "question",
+              "text": "What is something that frustrates you? What could you try?"
+            }
+          ],
+          "quiz": {
+            "type": "spot_the_mistake",
+            "title": "Stuck and frustrated",
+            "prompt": "Which choice will NOT help Sofia?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🥤",
+                  "label": "Take a short break",
+                  "correct": false
+                },
+                {
+                  "icon": "🙋",
+                  "label": "Ask for help",
+                  "correct": false
+                },
+                {
+                  "icon": "👟",
+                  "label": "Throw the shoe across the room",
+                  "correct": true
+                }
+              ],
+              "explanation": "Throwing things can hurt someone. A break or help works better."
+            }
+          }
+        },
+        {
+          "slug": "calm-down-toolbox",
+          "title": "My Calm-Down Toolbox",
+          "summary": "Breathing, counting, squeezing and hugging are tools you can always carry.",
+          "minutes": 7,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Ms. Grace shows the Crew her calm-down toolbox. It isn't a real box. It's a set of tricks: smell the flower and blow out the candle, count to ten, squeeze your hands and let go, or ask for a hug."
+            },
+            {
+              "type": "paragraph",
+              "text": "Different tools work for different people. Try them all and find your favorites, so they're ready when a big feeling comes."
+            },
+            {
+              "type": "tip",
+              "text": "Smell the flower (breathe in), blow out the candle (breathe out). Do it three times."
+            },
+            {
+              "type": "question",
+              "text": "Which calm-down tool is your favorite?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Pick a calm tool",
+            "prompt": "Which one is a calm-down tool?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🌸",
+                  "label": "Smell the flower, blow out the candle",
+                  "correct": true
+                },
+                {
+                  "icon": "📢",
+                  "label": "Yell as loud as you can",
+                  "correct": false
+                },
+                {
+                  "icon": "🚪",
+                  "label": "Slam the door",
+                  "correct": false
+                }
+              ],
+              "explanation": "Slow breathing is a calm-down tool you can use anywhere."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "understanding-others",
+      "title": "Understanding Others",
+      "summary": "Empathy, reading feelings, working things out and making things right.",
+      "lessons": [
+        {
+          "slug": "in-their-shoes",
+          "title": "In Their Shoes",
+          "summary": "Empathy means imagining how someone else feels.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. A new girl sits alone at lunch. Cameron imagines how he would feel on his first day: nervous and lonely. He walks over and asks, \"Want to sit with us?\""
+            },
+            {
+              "type": "paragraph",
+              "text": "Empathy is when you imagine how someone else feels and let it guide what you do. It's one of the kindest things a person can do."
+            },
+            {
+              "type": "tip",
+              "text": "Ask yourself: How would I feel if that were me?"
+            },
+            {
+              "type": "question",
+              "text": "When did someone show you empathy?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Showing empathy",
+            "prompt": "The new girl is sitting alone. What shows empathy?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🪑",
+                  "label": "Invite her to sit with you",
+                  "correct": true
+                },
+                {
+                  "icon": "🙄",
+                  "label": "Ignore her",
+                  "correct": false
+                },
+                {
+                  "icon": "🤭",
+                  "label": "Whisper about her",
+                  "correct": false
+                }
+              ],
+              "explanation": "Empathy turns into kindness when we act on it."
+            }
+          }
+        },
+        {
+          "slug": "reading-faces",
+          "title": "Reading Faces and Voices",
+          "summary": "Faces, bodies and voices give clues about how people feel.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Elijah's friend says \"I'm fine,\" but his head is down and his voice is quiet. Elijah notices the clues and asks gently, \"Are you sure? Do you want to talk?\""
+            },
+            {
+              "type": "paragraph",
+              "text": "People don't always say how they feel. Looking at faces, bodies and voices helps us understand and be a good friend."
+            },
+            {
+              "type": "tip",
+              "text": "Look at the face, the body and the voice."
+            },
+            {
+              "type": "question",
+              "text": "How can you tell when someone in your family is tired?"
+            }
+          ],
+          "quiz": {
+            "type": "match",
+            "title": "Feeling detectives",
+            "prompt": "What might each person be feeling?",
+            "config": {
+              "pairs": [
+                {
+                  "left": "🙇 Head down, quiet voice",
+                  "right": "Sad"
+                },
+                {
+                  "left": "🤸 Jumping and laughing",
+                  "right": "Excited"
+                },
+                {
+                  "left": "😬 Biting nails, looking around",
+                  "right": "Nervous"
+                }
+              ],
+              "explanation": "Bodies and voices are feeling clues."
+            }
+          }
+        },
+        {
+          "slug": "working-it-out",
+          "title": "Working It Out",
+          "summary": "When friends disagree, take turns talking and look for a fair answer.",
+          "minutes": 7,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Maya and Sofia both want the swing. They start to argue. Then they stop, take turns saying what they want, and decide to count to fifty each."
+            },
+            {
+              "type": "paragraph",
+              "text": "Disagreements happen to every friend. Calm voices, listening, and finding a fair plan help everyone feel respected."
+            },
+            {
+              "type": "tip",
+              "text": "Calm down, take turns talking, listen, find a fair plan."
+            },
+            {
+              "type": "question",
+              "text": "How do you and your friends decide whose turn it is?"
+            }
+          ],
+          "quiz": {
+            "type": "order_steps",
+            "title": "Solving a disagreement",
+            "prompt": "Put the steps in order.",
+            "config": {
+              "steps": [
+                "Calm down",
+                "Take turns saying what you want",
+                "Listen to each other",
+                "Agree on a fair plan"
+              ],
+              "explanation": "Calm, talk, listen, plan."
+            }
+          }
+        },
+        {
+          "slug": "making-it-right",
+          "title": "Making It Right",
+          "summary": "A real apology says what happened and how you'll fix it.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Jordan accidentally bumps Cameron's drawing and smudges it. Jordan says, \"I'm sorry I smudged your drawing. Can I help you fix it?\""
+            },
+            {
+              "type": "paragraph",
+              "text": "A real apology names what happened, says sorry, and offers to make it right. It helps the other person feel cared for."
+            },
+            {
+              "type": "tip",
+              "text": "\"I'm sorry I ___. Next time I'll ___. Can I help?\""
+            },
+            {
+              "type": "question",
+              "text": "Why does a real apology help a friendship?"
+            }
+          ],
+          "quiz": {
+            "type": "spot_the_mistake",
+            "title": "A real apology",
+            "prompt": "Which one is NOT a real apology?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🙏",
+                  "label": "\"I'm sorry I smudged it. Can I help fix it?\"",
+                  "correct": false
+                },
+                {
+                  "icon": "🤝",
+                  "label": "\"Sorry, I'll be more careful next time.\"",
+                  "correct": false
+                },
+                {
+                  "icon": "🙄",
+                  "label": "\"Sorry, but it's your fault.\"",
+                  "correct": true
+                }
+              ],
+              "explanation": "A real apology doesn't blame the other person."
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "badge": {
+    "slug": "emotional-intelligence",
+    "name": "The Emotional Intelligence Badge",
+    "color": "#7DB462",
+    "program_name": "Emotional Intelligence Challenges",
+    "challenges": [
+      [
+        "Name your feelings for a whole day.",
+        "Three times today, tell your grown-up: \"I feel ___ because ___.\"",
+        "Which feeling came up the most?"
+      ],
+      [
+        "Make a feelings face chart.",
+        "Draw four faces: happy, sad, angry and scared. Hang it where you can see it.",
+        "Which face was hardest to draw?"
+      ],
+      [
+        "Find your body clues.",
+        "Next time you have a big feeling, notice where you feel it in your body and tell your grown-up.",
+        "Where did you feel it?"
+      ],
+      [
+        "Practice flower-and-candle breathing.",
+        "Smell the flower, blow out the candle, three times, every day for five days.",
+        "Did it help you feel calmer?"
+      ],
+      [
+        "Build your calm-down toolbox.",
+        "Choose three calm-down tools and write or draw them on a card.",
+        "Which tool will you try first?"
+      ],
+      [
+        "Take a break when you're frustrated.",
+        "When something is hard, take a short break, then try a new way or ask for help.",
+        "What did you try after your break?"
+      ],
+      [
+        "Show empathy to someone.",
+        "Notice someone who feels left out or sad and do something kind for them.",
+        "How do you think they felt?"
+      ],
+      [
+        "Be a feelings detective.",
+        "Watch a show or read a book with your grown-up and guess how each character feels.",
+        "What clues did you notice?"
+      ],
+      [
+        "Solve a disagreement fairly.",
+        "When you disagree with someone, take turns talking and agree on a fair plan.",
+        "What plan did you choose?"
+      ],
+      [
+        "Make a real apology.",
+        "When you make a mistake, say what happened, say sorry, and offer to help fix it.",
+        "How did the other person feel afterward?"
+      ]
+    ]
+  }
+}
