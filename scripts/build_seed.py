@@ -497,7 +497,7 @@ others = [
     ("learning", "schedule", "schedule", "How often would you like your child to take part?", [gj["schedule"]], False),
 ]
 for k, (chapter, key, kind, prompt, options, sensitive) in enumerate(others):
-    opts = [{kk: vv for kk, vv in o.items() if kk in ("value", "label", "days", "minutes", "times", "involvement")} for o in options]
+    opts = [{kk: vv for kk, vv in o.items() if kk in ("value", "label", "short", "child_name", "goal", "days", "minutes", "times", "involvement")} for o in options]
     out.append(
         "insert into public.assessment_questions (version_id, chapter, key, kind, prompt, options, is_standard, is_sensitive, sort_order) "
         f"select {V}, {q(chapter)}, {q(key)}, {q(kind)}, {q(prompt)}, {q(json.dumps(opts))}::jsonb, true, {str(sensitive).lower()}, {k};"
