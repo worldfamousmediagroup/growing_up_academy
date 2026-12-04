@@ -44,7 +44,7 @@ jobs:
             [ -n "${!v}" ] || { echo "Missing secret for $v"; exit 1; }
           done
       - name: Show what will change
-        run: npx supabase db push --remote="$PROJECT_REF" --dry-run --yes
+        run: npx supabase db push --remote="$PROJECT_REF" --dry-run --yes --debug
       - name: Apply migrations
         run: |
           if [ "${{ inputs.include_seed }}" = "true" ]; then SEED=--include-seed; else SEED=; fi
