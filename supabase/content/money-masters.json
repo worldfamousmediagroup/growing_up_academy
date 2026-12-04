@@ -1,0 +1,207 @@
+{
+  "status_note": "SAMPLE lesson, quiz, challenge and simulator text written for development. Not approved by the owner. Pretend coins only: no real money anywhere.",
+  "program": "money-masters",
+  "courses": [
+    {
+      "slug": "money-basics",
+      "title": "Money Basics",
+      "summary": "What money is, how we earn it, and the difference between needs and wants.",
+      "lessons": [
+        {
+          "slug": "what-is-money", "title": "What Is Money?", "summary": "Money is a tool we trade for things we need and want.", "minutes": 6,
+          "body": [
+            { "type": "paragraph", "text": "SAMPLE LESSON. Long ago, people traded things: three apples for a loaf of bread. That was tricky. What if the baker didn't want apples? So people invented money, something everyone agrees has value." },
+            { "type": "paragraph", "text": "Today, money can be coins, paper bills, or numbers on a card or a phone. They're all the same idea: a tool for trading." },
+            { "type": "tip", "text": "Money is a tool. Like any tool, it works best when we use it carefully." },
+            { "type": "question", "text": "What is one thing your family uses money for every week?" }
+          ],
+          "quiz": { "type": "true_false", "title": "Money facts", "prompt": "Tap True or False for each one.", "config": { "statements": [
+            { "text": "Before money, people traded things with each other.", "answer": true, "explanation": "Like three apples for a loaf of bread!" },
+            { "text": "Money on a card is not real money.", "answer": false, "explanation": "Card money is still real money, it's just numbers instead of coins." },
+            { "text": "Money is a tool for trading.", "answer": true, "explanation": "Everyone agrees it has value, so we can trade with it." }
+          ] } }
+        },
+        {
+          "slug": "needs-and-wants", "title": "Needs and Wants", "summary": "Needs keep us safe and healthy. Wants are nice to have.", "minutes": 7,
+          "body": [
+            { "type": "paragraph", "text": "SAMPLE LESSON. Cameron wants a shiny new skateboard. He also needs new shoes because his have a hole. Which should come first?" },
+            { "type": "paragraph", "text": "A need is something we must have to be safe and healthy: food, water, a home, clothes that fit. A want is something that would be nice, but we can live without it." },
+            { "type": "tip", "text": "Needs first, then wants." },
+            { "type": "question", "text": "Name one need and one want in your life." }
+          ],
+          "quiz": { "type": "match", "title": "Need or want?", "prompt": "Is each one a need or a want?", "config": { "pairs": [
+            { "left": "🥦 Healthy food", "right": "Need" },
+            { "left": "🎮 A new video game", "right": "Want" },
+            { "left": "🧥 A warm coat in winter", "right": "Need" },
+            { "left": "🍭 A giant lollipop", "right": "Want" }
+          ], "explanation": "Needs keep us safe and healthy. Wants are extras that are nice to have." } }
+        },
+        {
+          "slug": "earning-money", "title": "Earning Money", "summary": "People earn money by doing work that helps others.", "minutes": 6,
+          "body": [
+            { "type": "paragraph", "text": "SAMPLE LESSON. Ms. Grace's job is teaching. A baker's job is baking. A doctor's job is helping people get well. When people work, they earn money." },
+            { "type": "paragraph", "text": "Some families give children an allowance or let them earn by helping with extra jobs. Every family decides what works for them." },
+            { "type": "tip", "text": "Earning means trading your time and effort for money." },
+            { "type": "question", "text": "What job would you like to do one day? How would it help people?" }
+          ],
+          "quiz": { "type": "choose_illustration", "title": "Earning", "prompt": "Which of these is a way grown-ups earn money?", "config": { "options": [
+            { "icon": "👩‍🏫", "label": "Doing a job, like teaching", "correct": true },
+            { "icon": "🌳", "label": "Picking it from a money tree", "correct": false },
+            { "icon": "🪄", "label": "Making it appear with a wand", "correct": false }
+          ], "explanation": "Money doesn't grow on trees! People earn it by working." } }
+        }
+      ]
+    },
+    {
+      "slug": "smart-money-habits",
+      "title": "Smart Money Habits",
+      "summary": "Saving, setting goals, budgeting and spending wisely.",
+      "lessons": [
+        {
+          "slug": "saving", "title": "Saving", "summary": "Saving means keeping some money for later.", "minutes": 6,
+          "body": [
+            { "type": "paragraph", "text": "SAMPLE LESSON. Maya gets a few coins each week. She could spend them all on stickers right away, or she could save some for something bigger." },
+            { "type": "paragraph", "text": "Saving means not spending all your money now, so you have some later. Little by little, savings grow." },
+            { "type": "tip", "text": "Save a little every time you get money." },
+            { "type": "question", "text": "What would you like to save for?" }
+          ],
+          "quiz": { "type": "order_steps", "title": "Growing savings", "prompt": "Put Maya's saving steps in order.", "config": { "steps": [
+            "Get coins", "Put some in the save jar", "Wait and add more each week", "Buy the thing she saved for"
+          ], "explanation": "Little by little, savings grow." } }
+        },
+        {
+          "slug": "savings-goals", "title": "Savings Goals", "summary": "A goal helps us save for something special.", "minutes": 6,
+          "body": [
+            { "type": "paragraph", "text": "SAMPLE LESSON. Elijah wants a set of drawing pencils that costs 20 coins. He saves 5 coins a week. How many weeks will it take? Four weeks!" },
+            { "type": "paragraph", "text": "A savings goal tells you what you're saving for and how much you need. Drawing a picture of your goal can help you stay patient." },
+            { "type": "tip", "text": "Goal + plan + patience = success." },
+            { "type": "question", "text": "If you saved 2 coins a week, how long would it take to save 10?" }
+          ],
+          "quiz": { "type": "choose_illustration", "title": "Elijah's goal", "prompt": "Elijah saves 5 coins a week for pencils that cost 20 coins. How many weeks?", "config": { "options": [
+            { "icon": "2️⃣", "label": "2 weeks", "correct": false },
+            { "icon": "4️⃣", "label": "4 weeks", "correct": true },
+            { "icon": "🔟", "label": "10 weeks", "correct": false }
+          ], "explanation": "5 + 5 + 5 + 5 = 20. Four weeks!" } }
+        },
+        {
+          "slug": "budgeting", "title": "Making a Budget", "summary": "A budget is a plan for your money.", "minutes": 7,
+          "body": [
+            { "type": "paragraph", "text": "SAMPLE LESSON. Jordan has 10 coins. He decides: 5 to save, 3 to spend, and 2 to share. That plan is called a budget." },
+            { "type": "paragraph", "text": "A budget helps you decide before you spend, so your money goes where it matters most to you." },
+            { "type": "tip", "text": "Save, spend, share: give every coin a job." },
+            { "type": "question", "text": "If you had 10 coins, how would you split them?" }
+          ],
+          "quiz": { "type": "true_false", "title": "Budget check", "prompt": "Tap True or False for each one.", "config": { "statements": [
+            { "text": "A budget is a plan for your money.", "answer": true, "explanation": "It gives every coin a job." },
+            { "text": "Jordan's budget of 5 save, 3 spend, 2 share adds up to 10.", "answer": true, "explanation": "5 + 3 + 2 = 10." },
+            { "text": "You should make a budget after you spend all your money.", "answer": false, "explanation": "Plan first, then spend." }
+          ] } }
+        },
+        {
+          "slug": "spending-wisely", "title": "Spending Wisely", "summary": "Think before you buy.", "minutes": 6,
+          "body": [
+            { "type": "paragraph", "text": "SAMPLE LESSON. Sofia sees a toy in a shop window and wants it right now. Ms. Grace teaches her three questions to ask first." },
+            { "type": "tip", "text": "Do I need it? Can I wait? Is there a better choice?" },
+            { "type": "paragraph", "text": "Sofia waits a day. The next morning, she realizes she would rather save for art supplies." },
+            { "type": "question", "text": "Have you ever wanted something, waited, and changed your mind?" }
+          ],
+          "quiz": { "type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which of these is NOT a wise way to spend?", "config": { "options": [
+            { "icon": "🤔", "label": "Asking: do I need it?", "correct": false },
+            { "icon": "⏳", "label": "Waiting a day before buying", "correct": false },
+            { "icon": "💸", "label": "Spending all your coins on the first thing you see", "correct": true },
+            { "icon": "🔎", "label": "Comparing two choices", "correct": false }
+          ], "explanation": "Thinking before you buy helps your money go further." } }
+        }
+      ]
+    },
+    {
+      "slug": "money-in-the-world",
+      "title": "Money in the World",
+      "summary": "Banks, interest, and staying safe from tricks.",
+      "lessons": [
+        {
+          "slug": "banks", "title": "What Banks Do", "summary": "Banks keep money safe.", "minutes": 6,
+          "body": [
+            { "type": "paragraph", "text": "SAMPLE LESSON. Keeping lots of money under your bed isn't safe. A bank is a business that keeps money safe for people." },
+            { "type": "paragraph", "text": "Grown-ups can put money in a bank account and take it out when they need it. With a grown-up, some children have savings accounts too." },
+            { "type": "tip", "text": "Banks help keep money safe." },
+            { "type": "question", "text": "Why might a bank be safer than a piggy bank for a lot of money?" }
+          ],
+          "quiz": { "type": "true_false", "title": "Bank basics", "prompt": "Tap True or False for each one.", "config": { "statements": [
+            { "text": "A bank keeps money safe for people.", "answer": true, "explanation": "That's one of a bank's main jobs." },
+            { "text": "Keeping a lot of money under your bed is the safest choice.", "answer": false, "explanation": "A bank is much safer for large amounts." }
+          ] } }
+        },
+        {
+          "slug": "interest", "title": "Money That Grows", "summary": "Interest is extra money a bank pays you for saving.", "minutes": 6,
+          "body": [
+            { "type": "paragraph", "text": "SAMPLE LESSON. When you keep savings in a bank, the bank may pay you a little extra money called interest. It's a thank-you for letting the bank keep your money." },
+            { "type": "paragraph", "text": "The longer you save, the more interest can add up. That's why saving early is a smart habit." },
+            { "type": "tip", "text": "Interest helps savings grow over time." },
+            { "type": "question", "text": "Why do you think saving early helps?" }
+          ],
+          "quiz": { "type": "choose_illustration", "title": "Growing money", "prompt": "What is interest?", "config": { "options": [
+            { "icon": "🌱", "label": "Extra money a bank pays you for saving", "correct": true },
+            { "icon": "😴", "label": "Feeling bored about money", "correct": false },
+            { "icon": "🎁", "label": "A free toy from the store", "correct": false }
+          ], "explanation": "Interest helps savings grow, like a little plant." } }
+        },
+        {
+          "slug": "recognizing-scams", "title": "Spotting Money Tricks", "summary": "Some people try to trick others out of their money.", "minutes": 7,
+          "body": [
+            { "type": "paragraph", "text": "SAMPLE LESSON. A message pops up in a game: 'You won 1,000 free coins! Just enter your grown-up's card number!' Jordan stops. It sounds too good to be true." },
+            { "type": "paragraph", "text": "Some people try to trick others into giving away money or private information. If something sounds too good to be true, it usually is." },
+            { "type": "tip", "text": "Stop, don't share, and tell a grown-up." },
+            { "type": "question", "text": "What should you do if a message asks for a password or card number?" }
+          ],
+          "quiz": { "type": "order_steps", "title": "Too good to be true", "prompt": "Put the safe steps in order.", "config": { "steps": [
+            "Stop and don't click", "Don't share any passwords or numbers", "Tell a trusted grown-up", "Let the grown-up decide what to do"
+          ], "explanation": "Stop, don't share, and tell a grown-up." } }
+        }
+      ]
+    }
+  ],
+  "badge": {
+    "slug": "money-masters", "name": "The Money Masters Badge", "color": "#2E9C93",
+    "program_name": "Money Masters Challenges",
+    "challenges": [
+      ["Sort ten things in your home into needs and wants.", "Sort ten things in your home into needs and wants with your grown-up.", "Which one was hardest to decide?"],
+      ["Use a save jar for two weeks.", "Put some of any money you get into a save jar for two weeks. Pretend coins are fine too.", "How did it feel to watch your savings grow?"],
+      ["Choose a savings goal and draw it.", "Pick something to save for, draw it, and write how much it costs.", "What is your goal?"],
+      ["Make a save, spend, share plan.", "With your grown-up, split 10 pretend coins into save, spend and share.", "How did you decide?"],
+      ["Compare prices at a store or online with your grown-up.", "Find the same kind of item at two prices and talk about which is the better choice.", "What did you compare?"],
+      ["Wait one day before a purchase.", "When you want something, wait a whole day before deciding.", "Did you still want it the next day?"],
+      ["Learn what one grown-up does at their job.", "Ask a grown-up you know about their job and how it helps people.", "What did you learn?"],
+      ["Spot a too-good-to-be-true message.", "With your grown-up, look at an example and explain why it's a trick.", "What gave it away?"],
+      ["Help plan a family shopping list.", "Help your grown-up write a shopping list and mark the needs first.", "What was on your list?"],
+      ["Reach a small savings goal.", "Save up for a small goal you chose and reach it. Pretend coins count.", "What did you save for?"]
+    ]
+  },
+  "simulator": {
+    "jobs": [
+      { "id": "water-plants", "icon": "🪴", "label": "Water the plants", "coins": 3 },
+      { "id": "feed-pet", "icon": "🐶", "label": "Feed the pet", "coins": 2 },
+      { "id": "tidy-books", "icon": "📚", "label": "Tidy the bookshelf", "coins": 3 },
+      { "id": "help-cook", "icon": "🥕", "label": "Help wash vegetables", "coins": 4 },
+      { "id": "fold-laundry", "icon": "🧦", "label": "Match the socks", "coins": 2 }
+    ],
+    "store": [
+      { "id": "lunchbox", "icon": "🍱", "label": "Healthy lunch", "price": 4, "kind": "need" },
+      { "id": "toothbrush", "icon": "🪥", "label": "New toothbrush", "price": 2, "kind": "need" },
+      { "id": "socks", "icon": "🧦", "label": "Warm socks", "price": 3, "kind": "need" },
+      { "id": "stickers", "icon": "⭐", "label": "Sticker pack", "price": 2, "kind": "want" },
+      { "id": "yoyo", "icon": "🪀", "label": "Yo-yo", "price": 5, "kind": "want" },
+      { "id": "comic", "icon": "📖", "label": "Comic book", "price": 6, "kind": "want" }
+    ],
+    "goals": [
+      { "id": "kite", "icon": "🪁", "label": "A kite", "price": 15 },
+      { "id": "paints", "icon": "🎨", "label": "A paint set", "price": 25 },
+      { "id": "scooter", "icon": "🛴", "label": "A scooter", "price": 60 }
+    ],
+    "causes": [
+      { "id": "food-bank", "icon": "🥫", "label": "The food drive" },
+      { "id": "animal-shelter", "icon": "🐾", "label": "The animal shelter" },
+      { "id": "library", "icon": "📚", "label": "The school library" }
+    ]
+  }
+}

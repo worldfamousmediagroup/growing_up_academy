@@ -148,7 +148,8 @@ function OrderSteps({ id, steps, explanation, onResult }: { id: string; steps: s
 }
 
 function Match({ id, pairs, explanation, onResult }: { id: string; pairs: { left: string; right: string }[]; explanation: string; onResult: (ok: boolean) => void }) {
-  const answers = useMemo(() => stableShuffle(pairs.map((p) => p.right), `${id}-answers`), [pairs, id]);
+  // Several rows can share an answer (like "Need" and "Want"), so each answer is offered once.
+  const answers = useMemo(() => stableShuffle([...new Set(pairs.map((p) => p.right))], `${id}-answers`), [pairs, id]);
   const [chosen, setChosen] = useState<Record<number, string>>({});
   const [checked, setChecked] = useState<boolean | null>(null);
   return (
@@ -157,7 +158,7 @@ function Match({ id, pairs, explanation, onResult }: { id: string; pairs: { left
         {pairs.map((p, i) => (
           <li key={p.left} className="flex flex-wrap items-center gap-3 rounded-2xl bg-ivory p-3">
             <span className="flex-1 text-lg font-bold">{p.left}</span>
-            <label className="sr-only" htmlFor={`${id}-${i}`}>Magic words for: {p.left}</label>
+            <label className="sr-only" htmlFor={`${id}-${i}`}>Answer for: {p.left}</label>
             <select
               id={`${id}-${i}`}
               value={chosen[i] ?? ""}

@@ -120,6 +120,16 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
   return (
     <div className="space-y-6">
       {header}
+      {place.program?.slug === "money-masters" && (
+        <div className="flex flex-wrap items-center gap-4 rounded-3xl bg-teal p-6 text-white shadow-card">
+          <span aria-hidden="true" className="text-6xl">🪙</span>
+          <div className="flex-1">
+            <p className="font-display text-2xl">Coin Jar Challenge</p>
+            <p>Earn pretend coins, sort them into jars, shop, save and share.</p>
+          </div>
+          <ButtonLink href="/student/money-lab" variant="gold">Play the simulator</ButtonLink>
+        </div>
+      )}
       {(courses ?? []).length === 0 && <p className="rounded-3xl bg-white p-8 text-center text-xl shadow-card">Lessons for this building are on the way!</p>}
       {(courses ?? []).map((c) => (
         <section key={c.id} className="rounded-3xl bg-white p-6 shadow-card">

@@ -40,6 +40,9 @@ Updated 2026-12-04. "Done" means implemented **and** covered by a passing test. 
 | Virtual graduation | Done | Graduation Auditorium shows progress; at Gold the child gets a ceremony (welcome, pledge, diploma, confetti off with reduced motion) and a Charm School Diploma. E2E tested |
 | Parent view of reading and quizzes | Done | Child profile page. E2E tested |
 | Book companion page and QR (`/q/b1`) | Done | Uses the same quiz games, no account, nothing saved. E2E tested |
+| Money Masters program (sample) | Done | 3 courses, 10 sample lessons (needs and wants, saving, savings goals, budgeting, spending wisely, banks, interest, scams), one quiz each. Premium. E2E tested |
+| Money Lab simulator, Coin Jar Challenge (sample) | Done | Pretend coins only: earn with jobs (once a day), sort into spend, save and share jars, shop needs and wants, save toward a goal, share with a cause. Saved per child. Unit, database and E2E tested |
+| Money Masters challenges and badge (sample wording) | Done | 10 challenges, counted on their own: they never count toward Charm School levels or graduation |
 | Background music, sound effects, animated characters | Planned | Need licensed or original audio and approved art |
 | Storybook editing in the admin center | Planned | Pages live in `supabase/content/*.json` and the database for now |
 | Picture PIN for children | Planned | Optional, column exists |
@@ -53,6 +56,7 @@ Updated 2026-12-04. "Done" means implemented **and** covered by a passing test. 
 - Any logo derivative (favicon, app icon, light version).
 - Publishing the handbook achievements beyond the first 20 sample ones, and approving the sample wording.
 - The sample *First Class* story text, quiz wording and challenge wording.
+- The Money Masters sample lessons, quizzes, simulator items and challenge wording. The seed marks Money Masters as available so it can be reviewed locally; set it back to "coming later" in the admin center if it is not approved before launch.
 - Paid services, public deployment and live billing.
 
 ## Next
