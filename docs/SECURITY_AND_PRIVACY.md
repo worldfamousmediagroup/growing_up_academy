@@ -10,6 +10,7 @@
 | Consent record: signer name, method, notice version, time | Parent | Proof of parental consent | Account deletion (retention period to be confirmed by counsel) |
 | Child nickname, birth year, division, preset avatar, optional interests | Parent | Age-appropriate content | Profile deletion |
 | Lesson progress, challenge status, short reflections, awards | Child, inside the household | Learning and parent review | Profile deletion |
+| Money Lab simulator jars (pretend coins only, never real money) | Child, inside the household | Lets the child continue the game | Profile deletion |
 | Stripe customer reference | Stripe | Membership | Account deletion (card data stays with Stripe) |
 
 **Never collected:** a child's full name, email, phone, address, school, precise location, photos, video, voice recordings, contacts or advertising identifiers.

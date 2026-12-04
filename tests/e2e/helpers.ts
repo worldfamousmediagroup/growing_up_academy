@@ -1,5 +1,6 @@
 import { createHmac } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { expect, type Page } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
 
 /** Reads .env.local for the local Supabase keys (tests run only against the local stack). */
@@ -31,4 +32,27 @@ export function totp(secretBase32: string, now = Date.now()) {
   const offset = hmac[hmac.length - 1] & 0xf;
   const code = (hmac.readUInt32BE(offset) & 0x7fffffff) % 1_000_000;
   return code.toString().padStart(6, "0");
+}
+
+/** Signs up a parent, gives consent and adds one child. Leaves the parent on the dashboard. */
+export async function familyWithChild(page: Page, nickname: string) {
+  const email = `reader.${Date.now()}@example.test`;
+  const password = "correct-horse-battery";
+  await page.goto("/get-started");
+  await page.getByLabel("Your name").fill("Reading Parent");
+  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Password").fill(password);
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Create parent account" }).click();
+  await expect(page).toHaveURL(/\/parent\/consent/);
+  await page.getByRole("checkbox", { name: /parent or legal guardian/ }).check();
+  await page.getByRole("checkbox", { name: /I have read the notice/ }).check();
+  await page.getByLabel("Type your full name to sign").fill("Reading Parent");
+  await page.getByRole("button", { name: "Give consent and continue" }).click();
+  await expect(page).toHaveURL(/\/parent\/children\/new/);
+  await page.getByLabel("First name or nickname").fill(nickname);
+  await page.getByLabel("Birth year").selectOption(String(new Date().getUTCFullYear() - 8));
+  await page.getByRole("button", { name: "Add child" }).click();
+  await expect(page).toHaveURL(/\/parent\?added=/);
+  return { email, password };
 }

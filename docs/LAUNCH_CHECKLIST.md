@@ -18,7 +18,8 @@ Nothing launches until every item is checked and the owner approves. Items marke
 - [ ] First 20 achievements and the Manners and Respect badges approved and published
 - [ ] Character art and narration voices approved
 - [ ] Every remaining sample clearly labeled or removed
-- [ ] Unreleased programs show "coming later" only
+- [ ] Unreleased programs show "coming later" only (Money Masters is set to available in the local seed for review)
+- [ ] Money Masters sample lessons, quizzes, simulator and challenge wording approved or removed
 - [ ] No testimonials, reviews, counts or outcome claims anywhere
 
 ## Privacy and legal

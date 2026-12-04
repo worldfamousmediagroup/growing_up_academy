@@ -1,27 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
-import { serviceClient } from "./helpers";
-
-async function familyWithChild(page: Page, nickname: string) {
-  const email = `reader.${Date.now()}@example.test`;
-  const password = "correct-horse-battery";
-  await page.goto("/get-started");
-  await page.getByLabel("Your name").fill("Reading Parent");
-  await page.getByLabel("Email").fill(email);
-  await page.getByLabel("Password").fill(password);
-  await page.getByRole("checkbox").check();
-  await page.getByRole("button", { name: "Create parent account" }).click();
-  await expect(page).toHaveURL(/\/parent\/consent/);
-  await page.getByRole("checkbox", { name: /parent or legal guardian/ }).check();
-  await page.getByRole("checkbox", { name: /I have read the notice/ }).check();
-  await page.getByLabel("Type your full name to sign").fill("Reading Parent");
-  await page.getByRole("button", { name: "Give consent and continue" }).click();
-  await expect(page).toHaveURL(/\/parent\/children\/new/);
-  await page.getByLabel("First name or nickname").fill(nickname);
-  await page.getByLabel("Birth year").selectOption(String(new Date().getUTCFullYear() - 8));
-  await page.getByRole("button", { name: "Add child" }).click();
-  await expect(page).toHaveURL(/\/parent\?added=/);
-  return { email, password };
-}
+import { expect, test } from "@playwright/test";
+import { familyWithChild, serviceClient } from "./helpers";
 
 /**
  * Phase Two: a child reads The First Class (sample), makes a decision with a

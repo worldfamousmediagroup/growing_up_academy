@@ -32,7 +32,8 @@ select ok((select serial ~ '^[0-9A-F]{10}$' from public.certificates where house
 insert into public.achievement_submissions (household_id, child_id, achievement_id, status, reviewed_by)
 select t.house, c.id, a.id, 'approved', '99999999-9999-9999-9999-999999999999'
 from t, public.child_profiles c, public.achievements a join public.badges b on b.id = a.badge_id
-where c.nickname = 'Hana' and b.slug <> 'manners';
+join public.achievement_programs ap on ap.id = b.achievement_program_id
+where c.nickname = 'Hana' and b.slug <> 'manners' and ap.slug = 'charm-school-handbook';
 
 select is((select count(*)::int from public.certificates where household_id = (select house from t) and kind = 'badge'), 10, 'all ten badge certificates');
 select is((select count(*)::int from public.certificates where household_id = (select house from t) and kind = 'level'), 3, 'Bronze, Silver and Gold certificates');

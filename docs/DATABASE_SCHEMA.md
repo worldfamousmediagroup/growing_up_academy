@@ -71,6 +71,12 @@ Postgres on Supabase. Every table in `public` has row-level security enabled. Mi
 - `issue_certificate` trigger on `badge_awards` and `level_awards`: one certificate per badge and level, with a serial number; reaching Gold also issues the `academy` diploma.
 - `child_certificates(token)` and `child_graduation(token)` for the child's trophy room and Graduation Auditorium.
 
+## Money Masters (`…001100`)
+
+- Badges and levels are now counted per achievement program, so Money Masters challenges never move a child toward the Charm School levels; `child_graduation` counts only the Charm School handbook.
+- `child_start_achievement` and `child_record_activity` refuse premium-program content the family does not have (`program_blocked_for`).
+- `money_sim`: one row per child with the Money Lab simulator's pretend jars (`day`, `unsorted`, `spend`, `save`, `share`, `earned`, `given`, `goal`, `owned`, `done_today`), all with bounds checks. Parents can read their own children's rows; nobody writes it directly. `child_money_state(token)` and `child_money_save(token, state)`; a save that is out of shape or bounds changes nothing.
+
 ## Policy summary
 
 | Data | Who can read | Who can write |

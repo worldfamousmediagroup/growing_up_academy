@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { getChildToken, requireChild } from "@/lib/auth";
 import { CHILD_COOKIE } from "@/lib/child-session";
+import { parseSimState } from "@/lib/money-sim";
 import { RATE_LIMITED_MESSAGE, allow } from "@/lib/rate-limit";
 import { createClient, createPublicClient, createServiceClient } from "@/lib/supabase/server";
 
@@ -88,5 +89,13 @@ export async function recordActivity(activityId: string, solved: boolean) {
   const { token } = await requireChild();
   if (!uuid.test(activityId)) return false;
   const { data } = await createPublicClient().rpc("child_record_activity", { token, activity: activityId, solved: solved === true });
+  return data === true;
+}
+
+/** Saves the Money Lab simulator (pretend coins). The database checks shape, bounds and access again. */
+export async function saveMoney(state: unknown) {
+  const { token } = await requireChild();
+  const parsed = parseSimState(state);
+  const { data } = await createPublicClient().rpc("child_money_save", { token, state: parsed });
   return data === true;
 }
