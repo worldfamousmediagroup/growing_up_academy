@@ -1,0 +1,563 @@
+{
+  "status_note": "SAMPLE lesson, quiz and challenge text written for development. Not approved by the owner.",
+  "program": "digital-citizenship",
+  "courses": [
+    {
+      "slug": "safe-online",
+      "title": "Safe Online",
+      "summary": "Keeping your private information private, staying safe with people online, and clicking carefully.",
+      "lessons": [
+        {
+          "slug": "private-information",
+          "title": "Private Information Stays Private",
+          "summary": "Your full name, address, school, phone number and passwords are private.",
+          "minutes": 7,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. A game asks Sofia to type her home address to win a prize. Sofia stops. She remembers that her address is private information, so she closes the game and tells her mom."
+            },
+            {
+              "type": "paragraph",
+              "text": "Private information is anything that could help a stranger find you or pretend to be you: your full name, home address, school, phone number, birthday and passwords. Keep it private online, and ask a trusted grown-up whenever a website or app asks for it."
+            },
+            {
+              "type": "tip",
+              "text": "When in doubt, leave it out, and ask a grown-up."
+            },
+            {
+              "type": "question",
+              "text": "What information about you should always stay private?"
+            }
+          ],
+          "quiz": {
+            "type": "match",
+            "title": "Private or okay to share?",
+            "prompt": "Is it private or okay to share?",
+            "config": {
+              "pairs": [
+                {
+                  "left": "🏠 Your home address",
+                  "right": "Private"
+                },
+                {
+                  "left": "🔑 Your password",
+                  "right": "Private"
+                },
+                {
+                  "left": "🎨 Your favorite color",
+                  "right": "Okay to share"
+                },
+                {
+                  "left": "📞 Your phone number",
+                  "right": "Private"
+                }
+              ],
+              "explanation": "Things that help someone find you are private."
+            }
+          }
+        },
+        {
+          "slug": "people-online",
+          "title": "People You Meet Online",
+          "summary": "Someone online may not be who they say they are.",
+          "minutes": 7,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. In a game chat, a player says he's ten years old and asks Jordan for a photo and where he lives. Jordan feels uneasy. He doesn't answer, leaves the chat, and tells his dad right away."
+            },
+            {
+              "type": "paragraph",
+              "text": "People online can pretend to be anyone. Never share photos, your location or private information with someone you only know online, never agree to meet them, and always tell a trusted grown-up if someone makes you feel uncomfortable. You won't be in trouble for telling."
+            },
+            {
+              "type": "tip",
+              "text": "Uneasy feeling? Stop, leave, tell a grown-up."
+            },
+            {
+              "type": "question",
+              "text": "Who would you tell if someone online made you feel uncomfortable?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "What should Jordan do?",
+            "prompt": "A stranger in a game asks where Jordan lives. What should he do?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🙋",
+                  "label": "Leave the chat and tell a grown-up",
+                  "correct": true
+                },
+                {
+                  "icon": "🏠",
+                  "label": "Tell them his address",
+                  "correct": false
+                },
+                {
+                  "icon": "🤫",
+                  "label": "Keep chatting and keep it a secret",
+                  "correct": false
+                }
+              ],
+              "explanation": "Never share where you live online. Tell a trusted grown-up."
+            }
+          }
+        },
+        {
+          "slug": "strong-passwords",
+          "title": "Strong Passwords",
+          "summary": "A password is like a toothbrush: don't share it, and make it strong.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Cameron's friend asks for his game password so he can help him level up. Cameron says, \"Sorry, passwords are only for me and my mom.\""
+            },
+            {
+              "type": "paragraph",
+              "text": "Strong passwords are long and hard to guess. Only you and your grown-up should know them. Never share them with friends, even best friends."
+            },
+            {
+              "type": "tip",
+              "text": "Long silly phrases make strong passwords, like \"PurpleTigersEatTacos!\""
+            },
+            {
+              "type": "question",
+              "text": "Who is allowed to know your passwords?"
+            }
+          ],
+          "quiz": {
+            "type": "spot_the_mistake",
+            "title": "Password problems",
+            "prompt": "Which one is NOT safe?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🧑‍👩‍👧",
+                  "label": "Only you and your grown-up know it",
+                  "correct": false
+                },
+                {
+                  "icon": "🦁",
+                  "label": "A long, silly phrase",
+                  "correct": false
+                },
+                {
+                  "icon": "🗣️",
+                  "label": "Telling your best friend your password",
+                  "correct": true
+                }
+              ],
+              "explanation": "Even best friends shouldn't know your passwords."
+            }
+          }
+        },
+        {
+          "slug": "click-carefully",
+          "title": "Click Carefully",
+          "summary": "Pop-ups, prizes and downloads: ask before you click.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. A flashing box pops up on Maya's tablet: \"YOU WON A FREE PHONE! CLICK HERE!\" Maya doesn't click. She shows her grandma, who closes it."
+            },
+            {
+              "type": "paragraph",
+              "text": "Some pop-ups and messages are tricks to get your information or put something harmful on a device. If something says you won a prize, asks you to download something, or wants you to type in information, ask a grown-up first."
+            },
+            {
+              "type": "tip",
+              "text": "Too good to be true? It probably isn't true."
+            },
+            {
+              "type": "question",
+              "text": "What should you do when a pop-up says you won something?"
+            }
+          ],
+          "quiz": {
+            "type": "true_false",
+            "title": "Click or check?",
+            "prompt": "Tap True or False for each one.",
+            "config": {
+              "statements": [
+                {
+                  "text": "A pop-up saying you won a prize is always real.",
+                  "answer": false,
+                  "explanation": "Prize pop-ups are often tricks. Ask a grown-up."
+                },
+                {
+                  "text": "Ask a grown-up before downloading an app or game.",
+                  "answer": true,
+                  "explanation": "A grown-up can check it's safe."
+                },
+                {
+                  "text": "It's fine to type your password into any website that asks.",
+                  "answer": false,
+                  "explanation": "Only type passwords where your grown-up says it's safe."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "kind-online",
+      "title": "Kind Online",
+      "summary": "Standing up to cyberbullying and thinking before you post.",
+      "lessons": [
+        {
+          "slug": "cyberbullying",
+          "title": "Stop, Block, Tell",
+          "summary": "If someone is mean online, don't reply. Stop, block and tell.",
+          "minutes": 7,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Someone in a group chat keeps sending Elijah mean messages about his glasses. Elijah wants to send something mean back. Instead, he stops, blocks the person, and shows the messages to his mom."
+            },
+            {
+              "type": "paragraph",
+              "text": "Cyberbullying is being mean to someone online, again and again. It's never your fault. Don't reply, because that can make it worse. Stop, block, and tell a trusted grown-up. Save the messages so the grown-up can see them. And if you see someone else being bullied, tell a grown-up for them too."
+            },
+            {
+              "type": "tip",
+              "text": "Stop. Block. Tell."
+            },
+            {
+              "type": "question",
+              "text": "What would you do if you saw someone being bullied online?"
+            }
+          ],
+          "quiz": {
+            "type": "order_steps",
+            "title": "Stop, block, tell",
+            "prompt": "Put the steps in order.",
+            "config": {
+              "steps": [
+                "Stop: don't reply",
+                "Block the person",
+                "Save the messages",
+                "Tell a trusted grown-up"
+              ],
+              "explanation": "Stop, block, save, tell. You never have to handle it alone."
+            }
+          }
+        },
+        {
+          "slug": "think-before-you-post",
+          "title": "Think Before You Post",
+          "summary": "What goes online can stay online. That's your digital footprint.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Sofia wants to post a silly photo of her friend sleeping on the bus. She stops and asks, \"Would she want this online?\" She decides not to post it."
+            },
+            {
+              "type": "paragraph",
+              "text": "Everything we post leaves a digital footprint, a trail that can stay for a very long time, even if we delete it. Before posting, ask: Is it kind? Is it true? Would I be happy for my grandma to see it? Did everyone in it say yes?"
+            },
+            {
+              "type": "tip",
+              "text": "Is it kind? Is it true? Would Grandma be okay with it?"
+            },
+            {
+              "type": "question",
+              "text": "What kind of things are okay to share?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Okay to post?",
+            "prompt": "Which one is okay to share with your grown-up's permission?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🖼️",
+                  "label": "A drawing you made",
+                  "correct": true
+                },
+                {
+                  "icon": "😴",
+                  "label": "A photo of a friend without asking",
+                  "correct": false
+                },
+                {
+                  "icon": "🏫",
+                  "label": "A photo showing your school's name",
+                  "correct": false
+                }
+              ],
+              "explanation": "Your own creations are great to share, with permission. Never post others without asking."
+            }
+          }
+        },
+        {
+          "slug": "kind-comments",
+          "title": "Kind Comments",
+          "summary": "Behind every screen is a real person with real feelings.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Cameron sees a video his classmate made. The dance is a little wobbly. He almost types \"LOL so bad.\" Then he remembers there's a real person behind the screen and writes, \"Cool moves! You were brave to share.\""
+            },
+            {
+              "type": "paragraph",
+              "text": "It's easy to forget that people online have feelings, because we can't see their faces. Only write what you'd say to someone's face, kindly."
+            },
+            {
+              "type": "tip",
+              "text": "Would you say it to their face? If not, don't type it."
+            },
+            {
+              "type": "question",
+              "text": "What kind comment could you leave for a friend?"
+            }
+          ],
+          "quiz": {
+            "type": "spot_the_mistake",
+            "title": "Kind or unkind?",
+            "prompt": "Which comment is unkind?",
+            "config": {
+              "options": [
+                {
+                  "icon": "👏",
+                  "label": "\"Cool moves! You were brave to share.\"",
+                  "correct": false
+                },
+                {
+                  "icon": "🌟",
+                  "label": "\"I love your drawing!\"",
+                  "correct": false
+                },
+                {
+                  "icon": "😂",
+                  "label": "\"LOL so bad.\"",
+                  "correct": true
+                }
+              ],
+              "explanation": "Real people read comments. Keep them kind."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "balanced-and-smart",
+      "title": "Balanced and Smart",
+      "summary": "Screen-time balance, checking what's true, and using AI helpers wisely.",
+      "lessons": [
+        {
+          "slug": "screen-time-balance",
+          "title": "Screen-Time Balance",
+          "summary": "Screens are fun, and so is playing, reading, moving and sleeping.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Jordan has been playing his game for a long time. His eyes feel tired and he feels grumpy. His timer beeps, so he saves his game and goes outside to ride his bike."
+            },
+            {
+              "type": "paragraph",
+              "text": "Screens are one part of a healthy day. Our bodies and brains also need play, movement, time with people, and lots of sleep. Agree on screen-time rules with your family and use a timer to help."
+            },
+            {
+              "type": "tip",
+              "text": "When the timer beeps, save and switch."
+            },
+            {
+              "type": "question",
+              "text": "What are your favorite things to do without a screen?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Balanced day",
+            "prompt": "Jordan's timer beeped. What's a balanced choice?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🚲",
+                  "label": "Save the game and go ride his bike",
+                  "correct": true
+                },
+                {
+                  "icon": "🎮",
+                  "label": "Keep playing until bedtime",
+                  "correct": false
+                },
+                {
+                  "icon": "🛏️",
+                  "label": "Play in bed under the covers",
+                  "correct": false
+                }
+              ],
+              "explanation": "Balance means switching to something else when screen time is up."
+            }
+          }
+        },
+        {
+          "slug": "is-it-true",
+          "title": "Is It True?",
+          "summary": "Not everything online is true. Check with trusted sources and grown-ups.",
+          "minutes": 7,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Maya watches a video that says sharks can fly. She laughs, then wonders how many other videos are wrong. She and her mom look it up in a library book."
+            },
+            {
+              "type": "paragraph",
+              "text": "Anyone can put things online, and some of them aren't true. Before you believe or share something, ask: Who made this? Does it seem real? Can I check it somewhere trusted, like a book or a grown-up?"
+            },
+            {
+              "type": "tip",
+              "text": "Who made it? Can I check it?"
+            },
+            {
+              "type": "question",
+              "text": "Where can you check if something is true?"
+            }
+          ],
+          "quiz": {
+            "type": "true_false",
+            "title": "Fact or check?",
+            "prompt": "Tap True or False for each one.",
+            "config": {
+              "statements": [
+                {
+                  "text": "Everything in online videos is true.",
+                  "answer": false,
+                  "explanation": "Anyone can make a video. Some aren't true."
+                },
+                {
+                  "text": "You can check facts in books or with a trusted grown-up.",
+                  "answer": true,
+                  "explanation": "Trusted sources help us know what's real."
+                },
+                {
+                  "text": "Pictures online can be changed to look real.",
+                  "answer": true,
+                  "explanation": "Pictures and videos can be edited. Be a careful checker."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "ai-helpers",
+          "title": "AI Helpers",
+          "summary": "AI tools can help, but they make mistakes and shouldn't get your private information.",
+          "minutes": 7,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Elijah's dad shows him an AI helper that answers questions. It says a spider has six legs. Elijah knows spiders have eight! His dad says, \"AI can be helpful, but it can be wrong, so we always check.\""
+            },
+            {
+              "type": "paragraph",
+              "text": "AI helpers are computer programs that make answers, pictures or stories. They can be useful with a grown-up's permission, but they can make mistakes, they don't know you, and they should never be given your private information. Use your own brain first, check important answers, and be honest about when you used AI for schoolwork."
+            },
+            {
+              "type": "tip",
+              "text": "Ask a grown-up first, keep private things private, and double-check."
+            },
+            {
+              "type": "question",
+              "text": "Why is it important to check what an AI helper says?"
+            }
+          ],
+          "quiz": {
+            "type": "spot_the_mistake",
+            "title": "Using AI wisely",
+            "prompt": "Which one is NOT a wise way to use an AI helper?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🧑‍🏫",
+                  "label": "Use it with your grown-up's permission",
+                  "correct": false
+                },
+                {
+                  "icon": "🔍",
+                  "label": "Check its answers in a book",
+                  "correct": false
+                },
+                {
+                  "icon": "🏠",
+                  "label": "Tell it your address and school",
+                  "correct": true
+                }
+              ],
+              "explanation": "Never share private information with an AI helper."
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "badge": {
+    "slug": "digital-citizenship",
+    "name": "The Digital Citizenship Badge",
+    "color": "#6FB7E8",
+    "program_name": "Digital Citizenship Challenges",
+    "challenges": [
+      [
+        "Make a private-information list with your grown-up.",
+        "Write down the information about you that stays private online. Keep it near the computer or tablet.",
+        "What is on your list?"
+      ],
+      [
+        "Create a family tech agreement.",
+        "Agree with your family on screen-time limits, where devices live at night, and which apps are okay.",
+        "What rule do you think is most important?"
+      ],
+      [
+        "Practice \"Stop, Block, Tell.\"",
+        "Role-play with your grown-up what you'd do if someone was mean online.",
+        "Who is your trusted grown-up for online problems?"
+      ],
+      [
+        "Make up a strong password phrase.",
+        "With your grown-up, invent a long, silly phrase. (Don't write the real one down here!)",
+        "Why is a long phrase stronger?"
+      ],
+      [
+        "Spot a pop-up trick.",
+        "Next time you see an ad or pop-up, point it out to your grown-up instead of clicking.",
+        "What did it try to get you to do?"
+      ],
+      [
+        "Leave three kind comments.",
+        "With your grown-up's help, send three kind messages or comments to people you know.",
+        "How do you think they felt?"
+      ],
+      [
+        "Check a fact.",
+        "Find something you saw online and check it in a book or with a grown-up.",
+        "Was it true?"
+      ],
+      [
+        "Have a screen-free afternoon.",
+        "Spend one afternoon playing, reading or going outside without screens.",
+        "What was the best part?"
+      ],
+      [
+        "Ask before you download.",
+        "For one week, ask a grown-up before downloading any app or game.",
+        "Did your grown-up help you check anything?"
+      ],
+      [
+        "Use an AI helper wisely, with a grown-up.",
+        "With your grown-up, ask an AI helper a question you already know the answer to and check whether it gets it right.",
+        "Was the AI right? How did you check?"
+      ]
+    ]
+  }
+}

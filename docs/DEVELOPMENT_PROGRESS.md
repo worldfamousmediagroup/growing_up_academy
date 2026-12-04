@@ -45,6 +45,7 @@ Updated 2026-12-04. "Done" means implemented **and** covered by a passing test. 
 | Money Masters challenges and badge (sample wording) | Done | 10 challenges, counted on their own: they never count toward Charm School levels or graduation |
 | Confidence Academy program (sample) | Done | Confidence Center: 3 courses, 10 sample lessons (strengths, confidence without bragging, kind self-talk, introducing yourself, speaking to a group, asking for help, standing up for yourself, facing fears, feedback, trying again), a picture game each, and a badge with 10 sample challenges. Premium. Database, unit and E2E tested |
 | Emotional Intelligence program (sample) | Done | Emotional Intelligence Center: 3 courses (Name Your Feelings, Calm and in Control, Understanding Others), 10 sample lessons (naming feelings, body clues, all feelings are okay, anger, frustration, calm-down toolbox, empathy, reading faces, working out disagreements, real apologies), a picture game each, and a badge with 10 sample challenges. Big feelings always point to a trusted grown-up. Premium. Database, unit and E2E tested |
+| Digital Citizenship program (sample) | Done | Digital Safety Center: 3 courses (Safe Online, Kind Online, Balanced and Smart), 10 sample lessons (private information, people online, passwords, pop-ups, cyberbullying, digital footprint, kind comments, screen-time balance, checking what is true, AI helpers), a picture game each, and a badge with 10 sample challenges. Safety lessons always point to a trusted grown-up. Premium. Database, unit and E2E tested |
 | Program buildings link to their own challenges | Done | Any program with its own badge shows a "See the challenges" card |
 | Background music, sound effects, animated characters | Planned | Need licensed or original audio and approved art |
 | Storybook editing in the admin center | Planned | Pages live in `supabase/content/*.json` and the database for now |
@@ -63,6 +64,7 @@ Updated 2026-12-04. "Done" means implemented **and** covered by a passing test. 
 - The sample *First Class* story text, quiz wording and challenge wording.
 - The Confidence Academy sample lessons, picture games and challenge wording (also marked available in the local seed for review).
 - The Emotional Intelligence sample lessons, picture games and challenge wording (also marked available in the local seed for review).
+- The Digital Citizenship sample lessons, picture games and challenge wording (also marked available in the local seed for review). Its online-safety advice should be reviewed by someone qualified before launch.
 - The Money Masters sample lessons, quizzes, simulator items and challenge wording. The seed marks Money Masters as available so it can be reviewed locally; set it back to "coming later" in the admin center if it is not approved before launch.
 - The draft cartoon looks of the Charm Crew and the draft campus map.
 - Where to host the private preview (Vercel's free plan is non-commercial only).

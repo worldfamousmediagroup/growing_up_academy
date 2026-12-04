@@ -21,6 +21,7 @@ Nothing launches until every item is checked and the owner approves. Items marke
 - [ ] Unreleased programs show "coming later" only (Money Masters is set to available in the local seed for review)
 - [ ] Confidence Academy sample lessons, picture games and challenge wording approved or removed (marked available in the local seed for review)
 - [ ] Emotional Intelligence sample lessons, picture games and challenge wording approved or removed (marked available in the local seed for review)
+- [ ] Digital Citizenship sample lessons, picture games and challenge wording approved or removed, with the online-safety advice reviewed by someone qualified
 - [ ] Money Masters sample lessons, quizzes, simulator and challenge wording approved or removed
 - [ ] No testimonials, reviews, counts or outcome claims anywhere
 
