@@ -82,6 +82,8 @@ test("the world stays hidden for children while the academy_world flag is off", 
   await familyWithChild(page, "Wren");
   await page.getByRole("button", { name: "Open the academy for Wren" }).click();
   await expect(page).toHaveURL(/\/student$/);
-  const res = await page.goto("/student/world");
-  expect(res?.status()).toBe(404);
+  await page.goto("/student/world");
+  // The page streams, so the not-found shows as content rather than a 404 status.
+  await expect(page.getByText("This page could not be found.")).toBeVisible();
+  await expect(page.getByTestId("academy-world")).toHaveCount(0);
 });
