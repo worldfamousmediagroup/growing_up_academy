@@ -1,0 +1,673 @@
+{
+  "slug": "confidence-with-class",
+  "status_note": "SAMPLE story text written for development. Not approved by the owner. Placeholder art and computer voice.",
+  "pages": [
+    {
+      "layout": "intro",
+      "scene": "title",
+      "cast": [
+        "ms-grace",
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "title": "Confidence with Class",
+      "narration": "Charm School Kids: The Art of Growing Up. Book Four."
+    },
+    {
+      "layout": "intro",
+      "scene": "title",
+      "cast": [
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "title": "Before we begin",
+      "narration": "The Charm Crew are getting ready for Talent Day. Some of them feel brave, and some feel butterflies. Confidence, it turns out, is something we can practice."
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "ms-grace",
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "narration": "Ms. Grace pinned a poster to the wall: TALENT DAY, NEXT FRIDAY!",
+      "lines": [
+        {
+          "speaker": "cameron",
+          "text": "I'm going to do skateboard tricks!"
+        }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "maya"
+      ],
+      "narration": "Maya stared at her notebook full of stories. Her stomach felt fluttery.",
+      "lines": [
+        {
+          "speaker": "maya",
+          "text": "Maybe I'll just watch."
+        }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "ms-grace",
+        "maya"
+      ],
+      "narration": "Ms. Grace knelt beside her.",
+      "lines": [
+        {
+          "speaker": "ms-grace",
+          "text": "Nervous feelings are normal, Maya. Even brave people feel them."
+        }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "ms-grace",
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "narration": "Ms. Grace asked everyone to write five good things about themselves.",
+      "lines": [
+        {
+          "speaker": "elijah",
+          "text": "Only five? I'll try."
+        }
+      ],
+      "tip": "Confidence starts with knowing your strengths."
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "maya"
+      ],
+      "narration": "Maya wrote: kind, creative, a good listener, funny sometimes, a storyteller.",
+      "lines": [
+        {
+          "speaker": "maya",
+          "text": "Huh. That's a pretty good list."
+        }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "jordan",
+        "elijah"
+      ],
+      "narration": "Jordan finished first and read his list out loud.",
+      "lines": [
+        {
+          "speaker": "jordan",
+          "text": "Fast, smart, strong, the best at soccer, the best at everything!"
+        }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "jordan",
+        "elijah"
+      ],
+      "narration": "Elijah looked down at his short list.",
+      "decision": {
+        "prompt": "What could Jordan do?",
+        "choices": [
+          {
+            "text": "Keep saying he's the best at everything.",
+            "best": false,
+            "response": "Elijah closes his notebook. When one person brags, others can feel small."
+          },
+          {
+            "text": "Ask Elijah what's on his list and cheer him on.",
+            "best": true,
+            "response": "Elijah shares that he's a great artist. Jordan says, 'That's awesome!' and Elijah sits up taller."
+          },
+          {
+            "text": "Tell Elijah his list is too short.",
+            "best": false,
+            "response": "Elijah feels worse. Confidence grows when we lift each other up."
+          }
+        ],
+        "why": "Real confidence doesn't need to put anyone down. It can lift others up too."
+      }
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "jordan",
+        "elijah"
+      ],
+      "narration": "Jordan turned to Elijah.",
+      "lines": [
+        {
+          "speaker": "jordan",
+          "text": "What's on your list?"
+        },
+        {
+          "speaker": "elijah",
+          "text": "I'm a good artist. And I'm a good friend."
+        },
+        {
+          "speaker": "jordan",
+          "text": "Both are true!"
+        }
+      ]
+    },
+    {
+      "scene": "hallway",
+      "cast": [
+        "ms-grace",
+        "sofia",
+        "cameron"
+      ],
+      "narration": "The next morning, Ms. Grace talked about getting ready each day.",
+      "lines": [
+        {
+          "speaker": "ms-grace",
+          "text": "Washing up, brushing our teeth and wearing clean clothes is a way of respecting ourselves."
+        }
+      ],
+      "tip": "Self-care is self-respect."
+    },
+    {
+      "scene": "home",
+      "cast": [
+        "cameron"
+      ],
+      "narration": "At home, Cameron rushed out the door with messy hair and yesterday's muddy shirt.",
+      "lines": [
+        {
+          "speaker": "cameron",
+          "text": "Who cares? I'm just skateboarding!"
+        }
+      ]
+    },
+    {
+      "scene": "hallway",
+      "cast": [
+        "cameron",
+        "ms-grace"
+      ],
+      "narration": "But on Talent Day, he wanted to look his best.",
+      "lines": [
+        {
+          "speaker": "cameron",
+          "text": "Ms. Grace, should I wear my muddy shirt to perform?"
+        }
+      ]
+    },
+    {
+      "scene": "hallway",
+      "cast": [
+        "cameron",
+        "ms-grace"
+      ],
+      "narration": "Ms. Grace smiled.",
+      "decision": {
+        "prompt": "What should Cameron wear on Talent Day?",
+        "choices": [
+          {
+            "text": "The muddy shirt from yesterday.",
+            "best": false,
+            "response": "Cameron feels a bit uncomfortable on stage. Clean clothes help us feel ready."
+          },
+          {
+            "text": "Clean clothes that are right for the occasion.",
+            "best": true,
+            "response": "Cameron feels fresh and ready. He grins as he grabs his skateboard."
+          },
+          {
+            "text": "A fancy suit he can't move in.",
+            "best": false,
+            "response": "Cameron can't do his tricks! The right clothes fit the activity."
+          }
+        ],
+        "why": "Choosing clean clothes that fit the occasion helps us feel confident and shows respect."
+      }
+    },
+    {
+      "scene": "home",
+      "cast": [
+        "cameron"
+      ],
+      "narration": "Cameron picked a clean T-shirt and combed his hair.",
+      "lines": [
+        {
+          "speaker": "cameron",
+          "text": "Now I look like a real skateboarding star!"
+        }
+      ]
+    },
+    {
+      "scene": "playground",
+      "cast": [
+        "sofia",
+        "jordan"
+      ],
+      "narration": "At recess, some older kids dared Jordan to climb over the fence.",
+      "lines": [
+        {
+          "speaker": "jordan",
+          "text": "Uh..."
+        }
+      ]
+    },
+    {
+      "scene": "playground",
+      "cast": [
+        "sofia",
+        "jordan"
+      ],
+      "narration": "Jordan's heart pounded. He didn't want to, but he didn't want to look scared either.",
+      "lines": [
+        {
+          "speaker": "sofia",
+          "text": "You don't have to, Jordan."
+        }
+      ]
+    },
+    {
+      "scene": "playground",
+      "cast": [
+        "jordan",
+        "sofia"
+      ],
+      "narration": "Jordan stood tall.",
+      "lines": [
+        {
+          "speaker": "jordan",
+          "text": "No, thanks. That's not safe. I'm going to play soccer instead."
+        },
+        {
+          "speaker": "sofia",
+          "text": "I'll come too!"
+        }
+      ],
+      "tip": "Saying no to peer pressure is brave."
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "ms-grace",
+        "jordan"
+      ],
+      "narration": "Later, Jordan told Ms. Grace what happened.",
+      "lines": [
+        {
+          "speaker": "ms-grace",
+          "text": "That took real confidence, Jordan. Saying no to something unsafe is what leaders do."
+        }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "maya",
+        "sofia"
+      ],
+      "narration": "Maya practiced reading her story to Sofia. Sofia started to give ideas right away.",
+      "lines": [
+        {
+          "speaker": "sofia",
+          "text": "You should change the ending, and the dragon should be purple, and..."
+        }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "maya",
+        "sofia"
+      ],
+      "narration": "Maya felt her voice get small. Then she remembered her list.",
+      "lines": [
+        {
+          "speaker": "maya",
+          "text": "Thanks, Sofia, but I like my ending. Can you just listen first?"
+        },
+        {
+          "speaker": "sofia",
+          "text": "You're right. I'm listening."
+        }
+      ],
+      "tip": "You can share your opinion kindly."
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "maya",
+        "ms-grace"
+      ],
+      "narration": "Maya still felt butterflies.",
+      "lines": [
+        {
+          "speaker": "maya",
+          "text": "Ms. Grace, can you help me practice?"
+        },
+        {
+          "speaker": "ms-grace",
+          "text": "Of course. Asking for help is a brave thing to do."
+        }
+      ]
+    },
+    {
+      "scene": "classroom",
+      "cast": [
+        "ms-grace",
+        "maya"
+      ],
+      "narration": "Ms. Grace showed her a trick.",
+      "lines": [
+        {
+          "speaker": "ms-grace",
+          "text": "Stand tall, take three slow breaths, look at a friendly face, and begin."
+        }
+      ],
+      "tip": "Stand tall, breathe, look at a friendly face, begin."
+    },
+    {
+      "scene": "library",
+      "cast": [
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "narration": "Finally, Talent Day arrived. The hall was full of families.",
+      "lines": [
+        {
+          "speaker": "elijah",
+          "text": "So many people!"
+        }
+      ]
+    },
+    {
+      "scene": "library",
+      "cast": [
+        "cameron"
+      ],
+      "narration": "Cameron went first. He did three tricks and fell on the fourth.",
+      "lines": [
+        {
+          "speaker": "cameron",
+          "text": "Oops! Let me try that again."
+        }
+      ]
+    },
+    {
+      "scene": "library",
+      "cast": [
+        "cameron"
+      ],
+      "narration": "He tried again, and this time he landed it. Everyone cheered.",
+      "lines": [
+        {
+          "speaker": "cameron",
+          "text": "Thank you, everyone!"
+        }
+      ]
+    },
+    {
+      "scene": "library",
+      "cast": [
+        "elijah"
+      ],
+      "narration": "Elijah showed his dragon drawings, one by one.",
+      "lines": [
+        {
+          "speaker": "elijah",
+          "text": "This one is a friendly dragon who shares his treasure."
+        }
+      ]
+    },
+    {
+      "scene": "library",
+      "cast": [
+        "maya"
+      ],
+      "narration": "Then it was Maya's turn. Her knees wobbled.",
+      "decision": {
+        "prompt": "What could Maya do to feel ready?",
+        "choices": [
+          {
+            "text": "Run off the stage.",
+            "best": false,
+            "response": "Maya misses the chance to share her story. Nervous feelings pass if we give them a moment."
+          },
+          {
+            "text": "Stand tall, take three slow breaths and look at a friendly face.",
+            "best": true,
+            "response": "Maya sees Elijah smiling in the front row. She takes a breath, and begins."
+          },
+          {
+            "text": "Read super fast to get it over with.",
+            "best": false,
+            "response": "Nobody can understand the words. Slow and steady helps everyone hear."
+          }
+        ],
+        "why": "Calm breathing and a friendly face can turn butterflies into bravery."
+      }
+    },
+    {
+      "scene": "library",
+      "cast": [
+        "maya",
+        "elijah"
+      ],
+      "narration": "Maya took three slow breaths, found Elijah's smiling face, and began to read.",
+      "lines": [
+        {
+          "speaker": "maya",
+          "text": "Once upon a time, a little dragon was afraid to fly..."
+        }
+      ]
+    },
+    {
+      "scene": "library",
+      "cast": [
+        "maya",
+        "ms-grace"
+      ],
+      "narration": "When she finished, the room clapped and clapped.",
+      "lines": [
+        {
+          "speaker": "ms-grace",
+          "text": "Bravo, Maya!"
+        },
+        {
+          "speaker": "maya",
+          "text": "I did it!"
+        }
+      ]
+    },
+    {
+      "scene": "sunset",
+      "cast": [
+        "ms-grace",
+        "jordan",
+        "maya",
+        "cameron",
+        "sofia",
+        "elijah"
+      ],
+      "narration": "After the show, Ms. Grace gathered the Charm Crew.",
+      "lines": [
+        {
+          "speaker": "ms-grace",
+          "text": "Confidence isn't about being the best. It's about believing in yourself and treating others with respect."
+        }
+      ]
+    },
+    {
+      "scene": "sunset",
+      "cast": [
+        "maya",
+        "elijah"
+      ],
+      "narration": "Maya hugged her notebook.",
+      "lines": [
+        {
+          "speaker": "maya",
+          "text": "Next year, I'm going to read two stories."
+        },
+        {
+          "speaker": "elijah",
+          "text": "And I'll draw the pictures!"
+        }
+      ]
+    },
+    {
+      "layout": "challenge",
+      "scene": "title",
+      "cast": [
+        "ms-grace"
+      ],
+      "title": "Your real-world challenge",
+      "narration": "Write or say five good things about yourself. Then share one of them with your grown-up and tell them why you're proud of it!",
+      "achievement": {
+        "badge": "confidence",
+        "number": 1
+      }
+    }
+  ],
+  "quizzes": [
+    {
+      "type": "order_steps",
+      "title": "Ready to perform",
+      "prompt": "Put Ms. Grace's brave steps in order.",
+      "config": {
+        "steps": [
+          "Stand tall",
+          "Take three slow breaths",
+          "Look at a friendly face",
+          "Begin"
+        ],
+        "explanation": "That's how Maya turned butterflies into bravery."
+      }
+    },
+    {
+      "type": "choose_illustration",
+      "title": "Ready for the day",
+      "prompt": "Which choice shows self-respect?",
+      "config": {
+        "options": [
+          {
+            "icon": "👕",
+            "label": "Clean clothes that fit the occasion",
+            "correct": true
+          },
+          {
+            "icon": "🟫",
+            "label": "Yesterday's muddy shirt",
+            "correct": false
+          },
+          {
+            "icon": "🤵",
+            "label": "A suit you can't move in for skateboarding",
+            "correct": false
+          }
+        ],
+        "explanation": "Clean clothes that fit the occasion help us feel ready."
+      }
+    },
+    {
+      "type": "true_false",
+      "title": "Real confidence",
+      "prompt": "Tap True or False for each one.",
+      "config": {
+        "statements": [
+          {
+            "text": "Confident people never feel nervous.",
+            "answer": false,
+            "explanation": "Everyone feels nervous sometimes, even brave people."
+          },
+          {
+            "text": "Asking for help can be a brave thing to do.",
+            "answer": true,
+            "explanation": "Maya asked Ms. Grace to help her practice."
+          },
+          {
+            "text": "Saying no to something unsafe is a sign of confidence.",
+            "answer": true,
+            "explanation": "Jordan said no to climbing the fence."
+          }
+        ]
+      }
+    },
+    {
+      "type": "match",
+      "title": "Brave words",
+      "prompt": "Match each moment to brave, kind words.",
+      "config": {
+        "pairs": [
+          {
+            "left": "🧗 Someone dares you to do something unsafe",
+            "right": "No, thanks."
+          },
+          {
+            "left": "😟 You're stuck on something",
+            "right": "Can you help me?"
+          },
+          {
+            "left": "🗣️ A friend talks over your idea",
+            "right": "Can you listen first?"
+          },
+          {
+            "left": "🎨 A friend shares their art",
+            "right": "That's awesome!"
+          }
+        ],
+        "explanation": "Confident words are kind and clear."
+      }
+    },
+    {
+      "type": "spot_the_mistake",
+      "title": "Spot the mistake",
+      "prompt": "Which of these is NOT confidence with class?",
+      "config": {
+        "options": [
+          {
+            "icon": "💪",
+            "label": "Trying again after a fall",
+            "correct": false
+          },
+          {
+            "icon": "📣",
+            "label": "Saying you're the best at everything",
+            "correct": true
+          },
+          {
+            "icon": "👏",
+            "label": "Cheering for a friend",
+            "correct": false
+          },
+          {
+            "icon": "🙋",
+            "label": "Sharing your opinion kindly",
+            "correct": false
+          }
+        ],
+        "explanation": "Real confidence doesn't need to brag. It lifts others up too."
+      }
+    }
+  ]
+}

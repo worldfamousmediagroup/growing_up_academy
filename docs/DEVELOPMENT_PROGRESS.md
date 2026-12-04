@@ -31,10 +31,13 @@ Updated 2026-12-04. "Done" means implemented **and** covered by a passing test. 
 | Security headers and CSP | Done | Verified in the end-to-end run (pages work under the policy) |
 | Rate limiting and bot protection | Done (managed challenge not added) | Sign-in, sign-up, reset, contact, child-mode exit; honeypots on sign-up and contact. Sign-in limit E2E tested, limiter database tested |
 | Storybook reader (Phase Two) | Done | Page turns (none with reduced motion), read by myself, read to me with word highlighting, speed, text size, transcript, full screen, swipe and arrow keys, decision moments with kind retries, place saved after every page. E2E tested except narration audio (needs a device voice) |
-| *The First Class* sample story | Built, sample | 2 intro pages, 30 story pages with dialogue, 4 decision moments, challenge page. **Sample text written for development, not approved.** Placeholder art (character tokens in signature colors) |
+| All five Charm School storybooks | Built, sample | Each has 2 intro pages, 30 story pages with dialogue, 3 to 4 decision moments and a challenge page linked to a handbook challenge. **Sample text written for development, not approved.** Placeholder art (character tokens in signature colors). Source: `supabase/content/*.json` |
 | Narration | Built, placeholder | Uses the device's own voices only (no text leaves the device), slightly different pitch per character. Not tested automatically. Recorded character voices wait on decision 7 |
-| Visual quizzes (5 for Book One) | Done, sample | Pick the picture, true or false, put steps in order, match the magic words, spot the mistake. Results saved per child, retries counted, never penalized. E2E tested |
-| First 20 challenges (Manners and Respect badges) | Done, sample wording | Titles are the handbook's approved copy; instructions and reflection questions are sample text. Published in the local seed only |
+| Visual quizzes (5 per book, 25 in all) | Done, sample | Pick the picture, true or false, put steps in order, match, spot the mistake, and a tap-to-place table-setting game (Book Two). Results saved per child, retries counted, never penalized. E2E tested |
+| All 100 challenges and 10 badges | Done, sample wording | Titles are the handbook's approved copy; instructions and reflection questions are sample text. Published in the local seed only |
+| Bronze, Silver and Gold levels | Done | Awarded by the database (30, 60, then all 100 and every badge). Database tested |
+| Certificates | Done | Issued by the database with each badge and level, with a serial number; trophy room lists them; parents print them (nickname only). Database and E2E tested |
+| Virtual graduation | Done | Graduation Auditorium shows progress; at Gold the child gets a ceremony (welcome, pledge, diploma, confetti off with reduced motion) and a Charm School Diploma. E2E tested |
 | Parent view of reading and quizzes | Done | Child profile page. E2E tested |
 | Book companion page and QR (`/q/b1`) | Done | Uses the same quiz games, no account, nothing saved. E2E tested |
 | Background music, sound effects, animated characters | Planned | Need licensed or original audio and approved art |
@@ -54,4 +57,4 @@ Updated 2026-12-04. "Done" means implemented **and** covered by a passing test. 
 
 ## Next
 
-Dining and Golden Heart modules (early follow-ups the brief names), approved art and recorded voices once decisions 6 and 7 are made, and the admin storybook editor.
+Approved art and recorded voices once decisions 6 and 7 are made, the owner's review of all sample wording, the admin storybook editor, and lessons for the Dining and Golden Heart modules.

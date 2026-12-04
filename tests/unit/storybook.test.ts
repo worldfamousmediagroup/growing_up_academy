@@ -2,10 +2,12 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { pageContent, pageScript, parsePages, parseQuiz, stableShuffle } from "@/lib/storybook";
 
-const book = JSON.parse(readFileSync(new URL("../../supabase/content/the-first-class.json", import.meta.url), "utf8"));
 const CREW = ["ms-grace", "jordan", "maya", "cameron", "sofia", "elijah"];
+const SLUGS = ["the-first-class", "a-seat-at-the-table", "a-heart-of-gold", "confidence-with-class", "leaders-of-tomorrow"];
+const BADGES = ["manners", "dining", "golden-heart", "respect", "responsibility", "confidence", "integrity", "gratitude", "self-control", "leadership"];
 
-describe("The First Class (sample) content", () => {
+describe.each(SLUGS)("sample book %s", (slug) => {
+  const book = JSON.parse(readFileSync(new URL(`../../supabase/content/${slug}.json`, import.meta.url), "utf8"));
   const rows = book.pages.map((p: Record<string, unknown>, i: number) => ({ page_number: i + 1, layout: (p.layout as string) ?? "story", content: p }));
   const pages = parsePages(rows);
 
@@ -31,6 +33,14 @@ describe("The First Class (sample) content", () => {
       expect(p.content.decision!.choices.filter((c) => c.best)).toHaveLength(1);
       expect(p.content.decision!.why.length).toBeGreaterThan(10);
     }
+  });
+  it("links its challenge page to a real handbook challenge", () => {
+    const link = pages.at(-1)!.content.achievement!;
+    expect(BADGES).toContain(link.badge);
+    expect(link.number).toBeGreaterThanOrEqual(1);
+  });
+  it("is labeled as sample text", () => {
+    expect(book.status_note).toMatch(/^SAMPLE/);
   });
   it("has five visual quizzes that all parse", () => {
     const quizzes = book.quizzes.map((q: Record<string, unknown>, i: number) => parseQuiz({ id: `q${i}`, is_sample: true, ...(q as object) } as never));

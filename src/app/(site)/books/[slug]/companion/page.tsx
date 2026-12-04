@@ -14,7 +14,9 @@ export default async function CompanionPage({ params }: { params: Promise<{ slug
   const book = (await getStorybooks()).find((b) => b.slug === slug);
   if (!book) notFound();
   // The same quiz games as in the academy, from the book's approved source. No results are saved here.
-  const quizzes = (await getBook(slug))?.quizzes ?? [];
+  const full = await getBook(slug);
+  const quizzes = full?.quizzes ?? [];
+  const challenge = full?.pages.find((p) => p.layout === "challenge")?.content.narration;
   return (
     <>
       <PageHeader eyebrow={`Companion activities · Book ${book.book_number}`} title={`${book.title}: try it at home`}>
@@ -26,8 +28,8 @@ export default async function CompanionPage({ params }: { params: Promise<{ slug
         <div className="rounded-(--radius-card) bg-white p-6 shadow-card">
           <h2 className="text-2xl">Real-world challenge</h2>
           <p className="mt-2 text-ink-soft">
-            Greet someone politely today and introduce yourself: smile, say hello, say your name, and ask theirs. Talk about
-            how it felt with a grown-up afterwards.
+            {challenge ??
+              "Greet someone politely today and introduce yourself: smile, say hello, say your name, and ask theirs. Talk about how it felt with a grown-up afterwards."}
           </p>
         </div>
       </Container>

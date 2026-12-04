@@ -138,3 +138,9 @@ h1, h2, h3, .font-display {
 @media (prefers-reduced-motion: reduce) {
   .book-page-next, .book-page-back { animation: none; }
 }
+
+/* Graduation confetti. None when motion is reduced. */
+.confetti span { position: absolute; top: -10%; width: 10px; height: 16px; border-radius: 3px; animation: confetti-fall 2.4s ease-in forwards; }
+@keyframes confetti-fall { to { transform: translateY(120vh) rotate(540deg); opacity: 0.2; } }
+@media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
+[data-motion="reduced"] .confetti { display: none; }

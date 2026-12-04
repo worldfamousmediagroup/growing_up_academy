@@ -13,6 +13,11 @@ const BACKDROPS: Record<string, { sky: string; ground: string; label: string }> 
   snack: { sky: "#FDEBD9", ground: "#E8735A", label: "Snack time" },
   library: { sky: "#E9E2F4", ground: "#8B6BB5", label: "The classroom door" },
   sunset: { sky: "#F7B57A", ground: "#5B2A86", label: "Going home" },
+  dining: { sky: "#F6E7C8", ground: "#8B5E3C", label: "The dining room" },
+  restaurant: { sky: "#E9DCEB", ground: "#7A4E6E", label: "The restaurant" },
+  home: { sky: "#FDF1DC", ground: "#C9A27A", label: "At home" },
+  playground: { sky: "#BFE3F7", ground: "#E8C07A", label: "The playground" },
+  garden: { sky: "#CDEBF5", ground: "#5E9E4A", label: "The academy garden" },
 };
 
 export function Scene({
@@ -36,6 +41,8 @@ export function Scene({
         <rect y="62" width="160" height="28" fill={backdrop.ground} opacity="0.55" />
         {scene === "gate" && <path d="M40 62 V28 Q80 8 120 28 V62" fill="none" stroke="#D9A441" strokeWidth="3" />}
         {scene === "sunset" && <circle cx="125" cy="30" r="14" fill="#FFD27A" />}
+        {(scene === "dining" || scene === "restaurant") && <rect x="20" y="58" width="120" height="6" rx="2" fill="#FFFFFF" opacity="0.85" />}
+        {scene === "garden" && [18, 40, 120, 142].map((x) => <circle key={x} cx={x} cy="64" r="4" fill="#E8735A" />)}
         {scene === "title" && <text x="80" y="22" textAnchor="middle" fontSize="7" fill="#F6E7C8" fontFamily="serif">Growing Up Academy</text>}
         {people.map((p, i) => {
           const x = gap * (i + 1) * 1.6;

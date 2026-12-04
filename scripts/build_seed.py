@@ -253,24 +253,27 @@ for slug, title, cat, text in resources:
         f"values ({q(slug)}, {q(title)}, {q(text[:120])}, {q(cat)}, {q(json.dumps([{'type': 'paragraph', 'text': text}]))}::jsonb, true, 'published');"
     )
 
-# Phase Two sample: The First Class (Book One) story pages and visual quizzes.
+# Sample storybooks: story pages and visual quizzes for all five Charm School books.
 # The text is SAMPLE content written for development, pending the owner's approval.
-book = json.loads(Path(__file__).resolve().parent.parent.joinpath("supabase", "content", "the-first-class.json").read_text())
-for n, page in enumerate(book["pages"], start=1):
-    layout = page.get("layout", "story")
-    content = {k: v for k, v in page.items() if k != "layout"}
-    out.append(
-        "insert into public.storybook_pages (storybook_id, page_number, layout, content) "
-        f"select id, {n}, {q(layout)}, {q(json.dumps(content))}::jsonb from public.storybooks where slug = {q(book['slug'])};"
-    )
-for i, quiz in enumerate(book["quizzes"], start=1):
-    out.append(
-        "insert into public.activities (storybook_id, type, title, prompt, config, sort_order, status, is_sample) "
-        f"select id, {q(quiz['type'])}, {q(quiz['title'])}, {q(quiz['prompt'])}, {q(json.dumps(quiz['config']))}::jsonb, {i}, 'published', true "
-        f"from public.storybooks where slug = {q(book['slug'])};"
-    )
+content_dir = Path(__file__).resolve().parent.parent.joinpath("supabase", "content")
+books = [json.loads((content_dir / f"{slug}.json").read_text()) for slug in
+         ["the-first-class", "a-seat-at-the-table", "a-heart-of-gold", "confidence-with-class", "leaders-of-tomorrow"]]
+for book in books:
+    for n, page in enumerate(book["pages"], start=1):
+        layout = page.get("layout", "story")
+        content = {k: v for k, v in page.items() if k != "layout"}
+        out.append(
+            "insert into public.storybook_pages (storybook_id, page_number, layout, content) "
+            f"select id, {n}, {q(layout)}, {q(json.dumps(content))}::jsonb from public.storybooks where slug = {q(book['slug'])};"
+        )
+    for i, quiz in enumerate(book["quizzes"], start=1):
+        out.append(
+            "insert into public.activities (storybook_id, type, title, prompt, config, sort_order, status, is_sample) "
+            f"select id, {q(quiz['type'])}, {q(quiz['title'])}, {q(quiz['prompt'])}, {q(json.dumps(quiz['config']))}::jsonb, {i}, 'published', true "
+            f"from public.storybooks where slug = {q(book['slug'])};"
+        )
 
-# Phase Two sample: the first 20 challenges (Manners and Respect badges).
+# Sample challenge wording for all ten badges (the first 20 came in Phase Two).
 # Titles are the handbook's approved copy; the instructions and questions are SAMPLE text.
 first_twenty = {
     "manners": [
@@ -298,6 +301,105 @@ first_twenty = {
         ("Show respect to everyone around you for seven days.", "What respectful thing are you proudest of?"),
     ],
 }
+# The other 80 challenges (Phase Three sample build). Same rules: approved titles, SAMPLE wording.
+first_twenty.update({
+    "dining": [
+        ("Put the plate, fork, knife, spoon, glass and napkin where they belong for a family meal.", "What was the trickiest piece to place?"),
+        ("Unfold your napkin and lay it on your lap when you sit down to eat.", "Did anyone notice?"),
+        ("Hold your fork and spoon the way your grown-up shows you, and use a knife only with permission.", "Which utensil was easiest to use?"),
+        ("Keep your lips together while you chew, for a whole meal.", "How did you remind yourself?"),
+        ("Swallow your food before you start talking.", "What did you want to say while you waited?"),
+        ("Say \"Could you please pass the...?\" instead of reaching across the table.", "What did you ask for?"),
+        ("Put away phones, tablets and games for a whole meal and talk together instead.", "What did you talk about?"),
+        ("Tell the person who made your meal thank you, and name something you liked.", "What did you thank them for?"),
+        ("With your grown-up, practice ordering at a restaurant or at a pretend one at home: look, smile, say please and thank you.", "What did you order?"),
+        ("Use all your table manners at three different meals.", "Which manner are you proudest of?"),
+    ],
+    "golden-heart": [
+        ("Share a toy, game or treat you really enjoy with someone else.", "How did sharing feel?"),
+        ("Let a friend or family member pick the game or activity first.", "What did they choose?"),
+        ("With your grown-up's permission, choose something in good condition to give to someone who needs it.", "What did you give?"),
+        ("Help someone with a task without asking for anything in return.", "Who did you help?"),
+        ("Make a small gift by hand for someone special.", "What did you make, and for whom?"),
+        ("Invite someone who is alone to join your game or group.", "What did you invite them to do?"),
+        ("Ask a family member \"How can I help?\" and do it.", "What job did you do?"),
+        ("Cheer for someone else when they do something well.", "What did you say to them?"),
+        ("Do three kind things that nobody asked you to do.", "Which kindness was your favorite?"),
+        ("With a grown-up, take part in a supervised activity that helps your community.", "What did you help with?"),
+    ],
+    "responsibility": [
+        ("Make your bed and tidy your sleeping area every day for seven days.", "Which day was hardest?"),
+        ("Give your belongings a place and put them back there.", "What did you organize?"),
+        ("Do a chore you agreed on without being reminded.", "How did it feel to remember on your own?"),
+        ("Pack your school bag the night before.", "What did you remember to pack?"),
+        ("Put things away right after you finish using them, for a whole day.", "What did you put away?"),
+        ("Follow the same morning routine for five days.", "What is your routine?"),
+        ("Finish a task by the time you agreed with your grown-up.", "How did you plan your time?"),
+        ("Take care of one job at home that is yours, like feeding a pet or watering a plant.", "What is your job?"),
+        ("Make a simple weekly schedule with your grown-up and follow it.", "What did you put on your schedule?"),
+        ("Keep up all your agreed responsibilities for seven days.", "What are you proudest of?"),
+    ],
+    "confidence": [
+        ("Name five good things about yourself and say them out loud.", "Which one do you like best?"),
+        ("In a safe place with your grown-up nearby, introduce yourself to someone new.", "How did you feel before and after?"),
+        ("Read aloud or give a short talk to your family.", "What did you read or talk about?"),
+        ("Share your opinion kindly, even if others think differently.", "What was your opinion?"),
+        ("Try something you have never done before.", "What did you try?"),
+        ("When you are stuck, ask someone for help.", "Who did you ask?"),
+        ("Wash, brush and get ready every day for seven days.", "What is your routine?"),
+        ("Pick clean clothes that fit the occasion.", "What was the occasion?"),
+        ("Practice saying \"No, thank you\" to something you don't want to do.", "How did you say it?"),
+        ("Choose a goal with your grown-up and take a step toward it.", "What is your goal?"),
+    ],
+    "integrity": [
+        ("Tell the truth even when it would be easier not to.", "What happened?"),
+        ("Say \"That was my fault\" and help make it right.", "What did you do to fix it?"),
+        ("Make a small promise and keep it.", "What did you promise?"),
+        ("Play a game by the rules, win or lose.", "What game did you play?"),
+        ("Tell others when someone else did good work.", "Who did you give credit to?"),
+        ("Give something you found back to its owner or to a trusted adult.", "What did you find?"),
+        ("Do your own work honestly, without copying.", "What did you work on?"),
+        ("Say no when others want to do something dishonest.", "How did you say no?"),
+        ("Make up with someone after you hurt their feelings.", "What did you say or do?"),
+        ("Tell your grown-up about a time you chose to do the right thing.", "What did you choose?"),
+    ],
+    "gratitude": [
+        ("Name three things you are thankful for today.", "What were they?"),
+        ("Make a thank-you card for someone.", "Who did you make it for?"),
+        ("Thank a teacher, coach or caregiver and tell them why.", "What did you thank them for?"),
+        ("Tell someone in your home what you appreciate about them.", "What did you say?"),
+        ("Write or draw one thing you are thankful for every day for seven days.", "Which day's entry is your favorite?"),
+        ("Thank someone who helps you, like a bus driver or a cashier.", "Who did you thank?"),
+        ("Talk with your grown-up about something special that money cannot buy.", "What did you choose?"),
+        ("Notice when someone works hard and tell them.", "Whose effort did you notice?"),
+        ("When you get a gift, say thank you and something kind about it, whatever it is.", "What did you say?"),
+        ("Make a poster, card or project that shows what you are thankful for.", "What did you make?"),
+    ],
+    "self-control": [
+        ("Name five feelings and show what each one looks like on your face.", "Which feeling was hardest to show?"),
+        ("When you feel frustrated, take five slow breaths.", "Did it help?"),
+        ("Wait patiently for something you want.", "What did you wait for?"),
+        ("Use words to say how you feel: \"I feel ... because ...\".", "What did you say?"),
+        ("When you lose a game, say \"Good game\" and mean it.", "What game was it?"),
+        ("Walk away from an argument that doesn't need to happen.", "What did you do instead?"),
+        ("When a grown-up corrects you, listen and answer calmly.", "What did you learn?"),
+        ("Make your own calm-down plan with steps that help you.", "What is in your plan?"),
+        ("Solve a disagreement by talking and listening.", "How did you solve it?"),
+        ("Each evening for seven days, tell your grown-up how you felt that day.", "What did you notice about your feelings?"),
+    ],
+    "leadership": [
+        ("Lead a game or activity your grown-up says is okay.", "What did you lead?"),
+        ("Teach someone how to do something you are good at.", "What did you teach?"),
+        ("Cheer on someone who is having a hard time.", "What did you say?"),
+        ("Help a group choose fairly, like taking turns or voting.", "How did the group decide?"),
+        ("Shake hands or say \"Good game\" after playing, win or lose.", "How did the other team respond?"),
+        ("If someone is being treated badly, tell a trusted adult or speak up safely.", "What did you do?"),
+        ("Take charge of one part of a group job and finish it.", "What was your part?"),
+        ("Plan a way to make your home, school or neighborhood a little better.", "What is your plan?"),
+        ("With a grown-up, finish a project where you lead others.", "What did you learn about leading?"),
+        ("Write your own promise about the kind of person you want to be and share it.", "What is your pledge?"),
+    ],
+})
 for slug, items in first_twenty.items():
     out.append(f"update public.badges set status = 'published' where slug = {q(slug)};")
     for n, (instructions, prompt) in enumerate(items, start=1):
@@ -305,10 +407,13 @@ for slug, items in first_twenty.items():
             f"update public.achievements set status = 'published', is_sample = true, instructions = {q(instructions)}, "
             f"reflection_prompt = {q(prompt)} where number = {n} and badge_id = (select id from public.badges where slug = {q(slug)});"
         )
-out.append(
-    "update public.achievements set related_storybook_id = (select id from public.storybooks where slug = 'the-first-class') "
-    "where number = 2 and badge_id = (select id from public.badges where slug = 'manners');"
-)
+# Each book's challenge page links to one handbook challenge.
+for book in books:
+    link = book["pages"][-1]["achievement"]
+    out.append(
+        f"update public.achievements set related_storybook_id = (select id from public.storybooks where slug = {q(book['slug'])}) "
+        f"where number = {link['number']} and badge_id = (select id from public.badges where slug = {q(link['badge'])});"
+    )
 
 out.append("commit;")
 Path(__file__).resolve().parent.parent.joinpath("supabase", "seed.sql").write_text("\n".join(out) + "\n")

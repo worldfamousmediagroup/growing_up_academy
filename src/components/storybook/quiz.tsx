@@ -56,6 +56,8 @@ function QuizBody({ quiz, onResult }: { quiz: Quiz; onResult: (ok: boolean) => v
       return <OrderSteps id={quiz.id} steps={quiz.config.steps} explanation={quiz.config.explanation} onResult={onResult} />;
     case "match":
       return <Match id={quiz.id} pairs={quiz.config.pairs} explanation={quiz.config.explanation} onResult={onResult} />;
+    case "table_setting":
+      return <TableSetting config={quiz.config} onResult={onResult} />;
   }
 }
 
@@ -177,6 +179,64 @@ function Match({ id, pairs, explanation, onResult }: { id: string; pairs: { left
         Check my matches
       </button>
       {checked !== null && <Feedback ok={checked} text={explanation} />}
+    </div>
+  );
+}
+
+type TableConfig = Extract<Quiz, { type: "table_setting" }>["config"];
+
+/** Tap an item, then tap its place. Works with touch, mouse and keyboard; no dragging needed. */
+function TableSetting({ config, onResult }: { config: TableConfig; onResult: (ok: boolean) => void }) {
+  const [selected, setSelected] = useState<string | null>(null);
+  const [placed, setPlaced] = useState<Record<string, string>>({});
+  const [checked, setChecked] = useState<boolean | null>(null);
+  const itemIn = (slot: string) => config.items.find((i) => placed[i.id] === slot);
+  const place = (slot: string) => {
+    if (!selected) return;
+    const next = Object.fromEntries(Object.entries(placed).filter(([, s]) => s !== slot));
+    next[selected] = slot;
+    setPlaced(next);
+    setSelected(null);
+    setChecked(null);
+  };
+  return (
+    <div className="space-y-4">
+      <div role="group" aria-label="Items" className="flex flex-wrap gap-3">
+        {config.items.filter((i) => !placed[i.id]).map((i) => (
+          <button key={i.id} type="button" aria-pressed={selected === i.id} onClick={() => setSelected(selected === i.id ? null : i.id)} className={`flex min-h-16 items-center gap-2 rounded-2xl px-4 font-bold ring-4 ${selected === i.id ? "bg-sun/30 ring-sun" : "bg-ivory ring-transparent"}`}>
+            <span aria-hidden="true" className="text-3xl">{i.icon}</span>{i.label}
+          </button>
+        ))}
+        {config.items.every((i) => placed[i.id]) && <p className="font-bold text-royal">Everything is on the table!</p>}
+      </div>
+      <div className="rounded-3xl bg-[#8B5E3C]/15 p-4">
+        <p className="mb-3 text-center text-5xl" aria-hidden="true">🍽️</p>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {config.slots.map((slot) => {
+            const item = itemIn(slot.id);
+            return (
+              <li key={slot.id}>
+                <button type="button" onClick={() => (item && !selected ? (setPlaced(Object.fromEntries(Object.entries(placed).filter(([id]) => id !== item.id))), setChecked(null)) : place(slot.id))} className="flex min-h-16 w-full items-center gap-3 rounded-2xl border-2 border-dashed border-navy/30 bg-white px-4 text-left">
+                  <span className="text-3xl" aria-hidden="true">{item?.icon ?? "＋"}</span>
+                  <span>
+                    <span className="block text-sm text-ink-soft">{slot.label}</span>
+                    <span className="font-bold">{item ? item.label : selected ? "Put it here" : "Empty"}</span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      <button
+        type="button"
+        disabled={!config.items.every((i) => placed[i.id])}
+        onClick={() => { const ok = config.items.every((i) => placed[i.id] === i.slot); setChecked(ok); onResult(ok); }}
+        className="min-h-12 rounded-full bg-gold px-6 font-bold text-ink shadow-card disabled:opacity-40"
+      >
+        Check my table
+      </button>
+      {checked !== null && <Feedback ok={checked} text={config.explanation} />}
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { serviceClient } from "./helpers";
 
 async function familyWithChild(page: Page, nickname: string) {
   const email = `reader.${Date.now()}@example.test`;
@@ -87,4 +88,73 @@ test("the free companion page plays the same quizzes without an account", async 
   await expect(page.getByRole("heading", { name: /Spot the mistake/ })).toBeVisible();
   await page.getByRole("button", { name: /Talking while someone else is talking/ }).click();
   await expect(page.getByText("Good listeners wait their turn to talk.")).toBeVisible();
+});
+
+/** Book Two's table-setting game: tap an item, then its place. */
+test("the table-setting game checks every place", async ({ page }) => {
+  await page.goto("/books/a-seat-at-the-table/companion");
+  const game = page.locator("section", { has: page.getByRole("heading", { name: /Set the table/ }) });
+  const put = async (item: RegExp, slot: string) => {
+    await game.getByRole("button", { name: item }).click();
+    await game.getByRole("button", { name: new RegExp(slot) }).click();
+  };
+  await put(/Fork/, "Right of the plate, next to it");
+  await put(/Knife/, "Left of the plate");
+  await put(/Spoon/, "on the outside");
+  await put(/Glass/, "Above the knife");
+  await put(/Napkin/, "under or beside the fork");
+  await game.getByRole("button", { name: "Check my table" }).click();
+  await expect(game.getByText("Not quite. Have another try!")).toBeVisible();
+  // Tap a placed item to take it back, then fix fork and knife.
+  await game.getByRole("button", { name: /next to it.*Fork/ }).click();
+  await game.getByRole("button", { name: /Left of the plate.*Knife/ }).click();
+  await put(/Fork/, "Left of the plate");
+  await put(/Knife/, "Right of the plate, next to it");
+  await game.getByRole("button", { name: "Check my table" }).click();
+  await expect(game.getByText(/Yes! Fork on the left/)).toBeVisible();
+});
+
+/**
+ * Graduation: a child who has every challenge approved by their parent reaches
+ * Gold, sees the ceremony and diploma, and the parent can print certificates.
+ */
+test("a graduate sees the ceremony and the parent prints the diploma", async ({ page }) => {
+  const nickname = `Grad${Date.now().toString().slice(-5)}`.replace(/\d/g, (d) => "abcdefghij"[Number(d)]);
+  const { password } = await familyWithChild(page, nickname);
+  const db = serviceClient();
+  const { data: child } = await db.from("child_profiles").select("id, household_id").eq("nickname", nickname).single();
+  const { data: member } = await db.from("household_members").select("user_id").eq("household_id", child!.household_id).single();
+  const { data: all } = await db.from("achievements").select("id");
+  const rows = all!.map((a) => ({ household_id: child!.household_id, child_id: child!.id, achievement_id: a.id, status: "approved", reviewed_by: member!.user_id }));
+  const { error } = await db.from("achievement_submissions").insert(rows);
+  expect(error).toBeNull();
+
+  await page.goto("/parent/certificates");
+  await expect(page.getByText("Charm School Diploma", { exact: true })).toBeVisible();
+  await page.getByRole("link", { name: /Charm School Diploma/ }).click();
+  await expect(page.getByText("Charm School Graduate")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Print certificate" })).toBeVisible();
+
+  await page.goto("/parent");
+  await page.getByRole("button", { name: `Open the academy for ${nickname}` }).click();
+  await expect(page).toHaveURL(/\/student$/);
+  await page.goto("/student/place/graduation-auditorium");
+  await page.getByRole("link", { name: "Open my graduation ceremony" }).click();
+  await expect(page.getByText("Welcome, graduates, families and friends.")).toBeVisible();
+  await page.getByRole("button", { name: "Say the pledge" }).click();
+  await expect(page.getByText("I am a member of the Charm Crew.")).toBeVisible();
+  await page.getByRole("button", { name: "Receive my diploma" }).click();
+  await expect(page.getByText(nickname, { exact: true }).filter({ visible: true }).last()).toBeVisible();
+  void password;
+});
+
+test("a new child sees how far they are from graduating", async ({ page }) => {
+  await familyWithChild(page, "Nova");
+  await page.getByRole("button", { name: "Open the academy for Nova" }).click();
+  await expect(page).toHaveURL(/\/student$/);
+  await page.goto("/student/place/graduation-auditorium");
+  await expect(page.getByText("0 of 100", { exact: true })).toBeVisible();
+  await expect(page.getByText("0 of 10", { exact: true })).toBeVisible();
+  await page.goto("/student/graduation");
+  await expect(page).toHaveURL(/graduation-auditorium/);
 });

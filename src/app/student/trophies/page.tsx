@@ -5,7 +5,9 @@ export const metadata = { title: "Trophy room" };
 
 export default async function TrophiesPage() {
   const { token } = await requireChild();
-  const { data } = await createPublicClient().rpc("child_trophies", { token });
+  const db = createPublicClient();
+  const [{ data }, { data: certData }] = await Promise.all([db.rpc("child_trophies", { token }), db.rpc("child_certificates", { token })]);
+  const certificates = (certData ?? []) as { id: string; kind: string; title: string; issued_at: string }[];
   const trophies = (data ?? { badges: [], levels: [] }) as {
     badges: { name: string; signature_color: string; awarded_at: string }[];
     levels: { name: string; title: string; awarded_at: string }[];
@@ -32,6 +34,20 @@ export default async function TrophiesPage() {
             </li>
           ))}
         </ul>
+      )}
+      {certificates.length > 0 && (
+        <section aria-labelledby="certs" className="space-y-3">
+          <h2 id="certs" className="font-display text-2xl text-royal">My certificates</h2>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {certificates.map((c) => (
+              <li key={c.id} className="rounded-2xl border-4 border-double border-gold bg-white p-4 text-center shadow-card">
+                <p className="text-xs font-bold uppercase tracking-widest text-gold-deep">{c.kind === "academy" ? "Diploma" : "Certificate"}</p>
+                <p className="font-display text-xl">{c.title}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="text-ink-soft">Your grown-up can print these from the parent area.</p>
+        </section>
       )}
     </div>
   );

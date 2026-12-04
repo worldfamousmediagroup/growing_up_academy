@@ -23,18 +23,18 @@ from t, public.child_profiles c, public.achievements a
 where c.nickname = 'Cara' and a.badge_id = t.badge
   and a.number < (select max(number) from public.achievements where badge_id = t.badge);
 
-select is((select count(*)::int from public.badge_awards), 0, 'no badge before every required achievement is approved');
+select is((select count(*)::int from public.badge_awards w join public.child_profiles c on c.id = w.child_id where c.household_id = (select house from t)), 0, 'no badge before every required achievement is approved');
 
 insert into public.achievement_submissions (household_id, child_id, achievement_id, status, reviewed_by)
 select t.house, c.id, a.id, 'ready_for_review', null
 from t, public.child_profiles c, public.achievements a
 where c.nickname = 'Cara' and a.badge_id = t.badge
   and a.number = (select max(number) from public.achievements where badge_id = t.badge);
-select is((select count(*)::int from public.badge_awards), 0, 'a submission waiting for review does not award');
+select is((select count(*)::int from public.badge_awards w join public.child_profiles c on c.id = w.child_id where c.household_id = (select house from t)), 0, 'a submission waiting for review does not award');
 
 update public.achievement_submissions set status = 'approved', reviewed_by = '44444444-4444-4444-4444-444444444444'
 where status = 'ready_for_review';
-select is((select count(*)::int from public.badge_awards), 1, 'the parent''s final approval awards the badge');
+select is((select count(*)::int from public.badge_awards w join public.child_profiles c on c.id = w.child_id where c.household_id = (select house from t)), 1, 'the parent''s final approval awards the badge');
 
 select * from finish();
 rollback;
