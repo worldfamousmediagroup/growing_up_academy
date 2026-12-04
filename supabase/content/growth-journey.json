@@ -2770,6 +2770,48 @@
      "goal-setting"
     ],
     "courses": {}
+   },
+   "my-everyday-life": {
+    "themes": [
+     "cooking",
+     "helping-others"
+    ],
+    "objectives": [
+     "routines",
+     "getting-ready",
+     "hygiene",
+     "household-tasks",
+     "time-and-transitions",
+     "everyday-decisions"
+    ],
+    "courses": {}
+   },
+   "social-stars": {
+    "themes": [
+     "friends",
+     "storytelling"
+    ],
+    "objectives": [
+     "making-friends",
+     "including-others",
+     "sharing-turns",
+     "greetings",
+     "resolving-disagreements"
+    ],
+    "courses": {}
+   },
+   "understanding-my-feelings": {
+    "themes": [
+     "art",
+     "music"
+    ],
+    "objectives": [
+     "naming-feelings",
+     "managing-frustration",
+     "calming-strategies",
+     "asking-for-help"
+    ],
+    "courses": {}
    }
   },
   "storybooks": {

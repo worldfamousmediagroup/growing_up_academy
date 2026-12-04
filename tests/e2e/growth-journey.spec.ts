@@ -86,7 +86,20 @@ test("a parent completes My Growth Journey, resumes, reviews and approves the pl
   await expect(page.getByText("Super Sharer", { exact: true }).filter({ visible: true }).first()).toBeVisible();
   await expect(page.getByText("Table Star", { exact: true }).filter({ visible: true }).first()).toBeVisible();
   await page.goto("/parent");
-  await expect(page.getByRole("link", { name: "Learning plan" })).toBeVisible();
+
+  // The parent's Growth Journey tab: weekly calendar, schedule and adding a course.
+  await page.getByRole("link", { name: "Growth Journey", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Maya's Growth Journey" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "This week" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Thursday" })).toBeVisible();
+  await page.getByLabel("How often").selectOption("2");
+  await page.getByRole("button", { name: "Save schedule" }).click();
+  await expect(page.getByText("Schedule saved.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Tuesday" }).filter({ visible: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Monday" }).filter({ visible: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "Add to plan" }).click();
+  await expect(page.getByText("Course added to the plan.")).toBeVisible();
+  await page.goto("/parent");
 
   // The child sees My Adventure and a welcome they can take.
   await page.getByRole("button", { name: "Open the academy for Maya" }).click();

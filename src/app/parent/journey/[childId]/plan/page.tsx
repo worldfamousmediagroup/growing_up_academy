@@ -7,7 +7,7 @@ import { requireParent } from "@/lib/auth";
 import { readAvatar } from "@/lib/avatars";
 import { loadQuestionnaire } from "@/lib/journey/server";
 import { createClient } from "@/lib/supabase/server";
-import { approvePlan, retakeJourney, setPlanItemStatus } from "../../actions";
+import { addProgramToPlan, approvePlan, retakeJourney, setPlanItemStatus } from "../../actions";
 
 export const metadata = { title: "Your child's Growth Journey" };
 
@@ -31,7 +31,7 @@ export default async function PlanPage({ params, searchParams }: { params: Promi
 
   const { data: plans } = await supabase
     .from("learning_plans")
-    .select("id, status, session_id, created_at, approved_at")
+    .select("id, status, session_id, created_at, approved_at, suggestions")
     .eq("child_id", child.id)
     .in("status", ["draft", "approved"])
     .order("created_at", { ascending: false });
@@ -63,6 +63,8 @@ export default async function PlanPage({ params, searchParams }: { params: Promi
   const strengths = (profile?.strengths ?? []).map((s: string) => label("strengths", s));
   const goals = answer("goals").map((g) => label("goals", g));
   const comfort = answer("comfort").map((c) => label("comfort", c));
+  const planned = new Set((items ?? []).filter((i) => i.kind === "program" && i.status !== "removed").map((i) => i.program_slug));
+  const suggestionList = ((plan.suggestions ?? []) as { program: string; name: string; reason: string; premium: boolean }[]).filter((s) => !planned.has(s.program));
   const firstChallenge = activities.find((i) => i.kind === "achievement" && i.horizon === 7 && i.status !== "removed");
   const division = (child.division as unknown as { name: string } | null)?.name;
 
@@ -180,6 +182,28 @@ export default async function PlanPage({ params, searchParams }: { params: Promi
           </Card>
         )}
       </div>
+
+      {suggestionList.length > 0 && (
+        <Card className="space-y-3">
+          <h2 className="text-2xl">You might also like</h2>
+          <p className="text-ink-soft">Optional Every Ability courses that match your goals. They are only added to the plan if you choose.</p>
+          <ul className="grid gap-3 md:grid-cols-2">
+            {suggestionList.map((s) => (
+              <li key={s.program} className="space-y-2 rounded-2xl bg-sky/10 p-4">
+                <p className="text-lg font-bold">{s.name}{s.premium && <span className="ml-2 rounded-full bg-gold-light px-2 py-0.5 text-xs">Included with Premium</span>}</p>
+                <p className="text-ink-soft">{s.reason}</p>
+                <form action={addProgramToPlan}>
+                  <input type="hidden" name="childId" value={child.id} />
+                  <input type="hidden" name="planId" value={plan.id} />
+                  <input type="hidden" name="program" value={s.program} />
+                  <input type="hidden" name="back" value="plan" />
+                  <Button variant="secondary">Add {s.name}</Button>
+                </form>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
 
       <div className="sticky bottom-0 flex flex-wrap gap-3 rounded-2xl bg-ivory/95 py-4 backdrop-blur">
         {plan.status === "draft" && (

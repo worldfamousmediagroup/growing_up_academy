@@ -25,13 +25,17 @@ export default async function ParentDashboard({ searchParams }: { searchParams: 
   // My Growth Journey: start, continue, review the draft, or open the plan.
   const journeyLabel = (id: string) => {
     if ((journeys ?? []).some((j) => j.child_id === id)) return "Continue My Growth Journey";
-    const plan = (plans ?? []).find((p) => p.child_id === id);
+    const plan = (plans ?? []).find((p) => p.child_id === id && p.status === "approved") ?? (plans ?? []).find((p) => p.child_id === id);
     if (plan?.status === "draft") return "Review the learning plan";
-    if (plan) return "Learning plan";
+    if (plan) return "Growth Journey";
     return "Start My Growth Journey";
   };
-  const journeyHref = (id: string) =>
-    !(journeys ?? []).some((j) => j.child_id === id) && (plans ?? []).some((p) => p.child_id === id) ? `/parent/journey/${id}/plan` : `/parent/journey/${id}`;
+  const journeyHref = (id: string) => {
+    if ((journeys ?? []).some((j) => j.child_id === id)) return `/parent/journey/${id}`;
+    const plan = (plans ?? []).find((p) => p.child_id === id && p.status === "approved") ?? (plans ?? []).find((p) => p.child_id === id);
+    if (plan?.status === "approved") return `/parent/children/${id}/journey`;
+    return plan ? `/parent/journey/${id}/plan` : `/parent/journey/${id}`;
+  };
   const hasConsent = (consent ?? []).length > 0;
   const count = <T extends { child_id: string }>(rows: T[] | null, id: string, filter: (r: T) => boolean = () => true) =>
     (rows ?? []).filter((r) => r.child_id === id && filter(r)).length;
