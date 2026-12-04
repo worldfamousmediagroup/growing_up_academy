@@ -1,0 +1,549 @@
+{
+  "status_note": "SAMPLE lesson, quiz and challenge text written for development. Not approved by the owner.",
+  "program": "leadership-academy",
+  "courses": [
+    {
+      "slug": "lead-yourself",
+      "title": "Lead Yourself",
+      "summary": "Owning your mistakes, telling the truth and keeping your promises.",
+      "lessons": [
+        {
+          "slug": "owning-mistakes",
+          "title": "Owning Your Mistakes",
+          "summary": "Leaders say \"That was me\" and help fix it.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. A ball smashes a flowerpot. Everyone looks around. Jordan steps forward: \"That was me. I'm sorry. Can I help clean it up?\""
+            },
+            {
+              "type": "paragraph",
+              "text": "Accountability means owning what you do, the good and the not-so-good. Saying \"That was me\" takes courage, and it makes people trust you."
+            },
+            {
+              "type": "tip",
+              "text": "Own it, say sorry, help fix it."
+            },
+            {
+              "type": "question",
+              "text": "Why do people trust someone who owns their mistakes?"
+            }
+          ],
+          "quiz": {
+            "type": "order_steps",
+            "title": "Owning a mistake",
+            "prompt": "Put Jordan's steps in order.",
+            "config": {
+              "steps": [
+                "Say \"That was me\"",
+                "Say sorry",
+                "Offer to help fix it",
+                "Learn for next time"
+              ],
+              "explanation": "Own it, apologize, fix it, learn."
+            }
+          }
+        },
+        {
+          "slug": "telling-the-truth",
+          "title": "Telling the Truth",
+          "summary": "Honesty builds trust, even when the truth is hard to say.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Maya's mom asks if she finished her homework. Maya wants to say yes so she can play. Instead she says, \"Not yet. I'll finish it now.\""
+            },
+            {
+              "type": "paragraph",
+              "text": "Honesty means telling the truth even when it's hard. Every true word builds trust, and trust is what makes people want to follow a leader."
+            },
+            {
+              "type": "tip",
+              "text": "The truth might be hard for a minute. A lie stays hard for a long time."
+            },
+            {
+              "type": "question",
+              "text": "When was it hard for you to tell the truth?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Honest answer",
+            "prompt": "Maya hasn't finished her homework. What's the honest answer?",
+            "config": {
+              "options": [
+                {
+                  "icon": "✅",
+                  "label": "\"Not yet. I'll finish it now.\"",
+                  "correct": true
+                },
+                {
+                  "icon": "🤥",
+                  "label": "\"Yes, all done!\"",
+                  "correct": false
+                },
+                {
+                  "icon": "🤷",
+                  "label": "\"The dog ate it.\"",
+                  "correct": false
+                }
+              ],
+              "explanation": "Honesty builds trust."
+            }
+          }
+        },
+        {
+          "slug": "keeping-promises",
+          "title": "Keeping Your Promises",
+          "summary": "Only promise what you can do, then do it.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Elijah promised to help Sofia with her science poster on Saturday. On Saturday, his friends invite him to the park. Elijah says, \"I made a promise. Can we go to the park after?\""
+            },
+            {
+              "type": "paragraph",
+              "text": "A promise is a trust you hold for someone. Leaders only promise what they can do, and then they do it. If something really changes, they tell the person early."
+            },
+            {
+              "type": "tip",
+              "text": "Think before you promise. Then keep it."
+            },
+            {
+              "type": "question",
+              "text": "What promise have you kept this week?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Keep the promise",
+            "prompt": "Elijah promised to help Sofia. What should he do?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🤝",
+                  "label": "Help Sofia, then go to the park",
+                  "correct": true
+                },
+                {
+                  "icon": "🏃",
+                  "label": "Go to the park and forget",
+                  "correct": false
+                },
+                {
+                  "icon": "🙈",
+                  "label": "Hide so Sofia can't find him",
+                  "correct": false
+                }
+              ],
+              "explanation": "Keeping promises makes you someone people can count on."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "lead-by-example",
+      "title": "Lead by Example",
+      "summary": "Showing the way, helping without being asked, and making fair choices.",
+      "lessons": [
+        {
+          "slug": "be-the-example",
+          "title": "Be the Example",
+          "summary": "Leaders do the right thing first, so others can follow.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. At the end of art class, the floor is covered in paper scraps. Nobody wants to clean. Sofia starts picking them up, and soon everyone is helping."
+            },
+            {
+              "type": "paragraph",
+              "text": "Leading by example means doing the right thing yourself, even when nobody tells you to. Others see it and want to join in."
+            },
+            {
+              "type": "tip",
+              "text": "Don't wait to be asked. Be the first to do the right thing."
+            },
+            {
+              "type": "question",
+              "text": "How could you lead by example at home?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Leading by example",
+            "prompt": "The art room is messy. What shows leadership?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🧹",
+                  "label": "Start cleaning up so others join in",
+                  "correct": true
+                },
+                {
+                  "icon": "📣",
+                  "label": "Shout at everyone to clean",
+                  "correct": false
+                },
+                {
+                  "icon": "🚪",
+                  "label": "Leave before anyone notices",
+                  "correct": false
+                }
+              ],
+              "explanation": "Leaders show the way by doing it first."
+            }
+          }
+        },
+        {
+          "slug": "helping-without-being-asked",
+          "title": "Helping Without Being Asked",
+          "summary": "Notice what needs doing, and do it.",
+          "minutes": 5,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Cameron sees his grandpa carrying heavy grocery bags. Without being asked, he grabs a bag and carries it inside."
+            },
+            {
+              "type": "paragraph",
+              "text": "Taking initiative means noticing what needs to be done and doing it. It's one of the most powerful things a leader can do."
+            },
+            {
+              "type": "tip",
+              "text": "Look around: What needs doing? Can I help?"
+            },
+            {
+              "type": "question",
+              "text": "What could you do to help without being asked?"
+            }
+          ],
+          "quiz": {
+            "type": "true_false",
+            "title": "Initiative",
+            "prompt": "Tap True or False for each one.",
+            "config": {
+              "statements": [
+                {
+                  "text": "Leaders wait to be told what to do every time.",
+                  "answer": false,
+                  "explanation": "Leaders notice what needs doing and help."
+                },
+                {
+                  "text": "Carrying a bag for someone is taking initiative.",
+                  "answer": true,
+                  "explanation": "Seeing a need and helping is initiative."
+                },
+                {
+                  "text": "Small helpful things count.",
+                  "answer": true,
+                  "explanation": "Small acts of help make a big difference."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "fair-choices",
+          "title": "Making Fair Choices",
+          "summary": "A fair leader thinks about everyone, not just friends.",
+          "minutes": 7,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Jordan is team captain and gets to pick players. He wants to pick only his best friends. Then he notices a new kid who hasn't been picked. He chooses her next."
+            },
+            {
+              "type": "paragraph",
+              "text": "Fair choices mean thinking about everyone, following the rules, and not leaving people out. Fair leaders make everyone feel they belong."
+            },
+            {
+              "type": "tip",
+              "text": "Ask: Is this fair to everyone?"
+            },
+            {
+              "type": "question",
+              "text": "What does fair mean to you?"
+            }
+          ],
+          "quiz": {
+            "type": "spot_the_mistake",
+            "title": "Fair or unfair?",
+            "prompt": "Which choice is NOT fair?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🔄",
+                  "label": "Taking turns choosing the game",
+                  "correct": false
+                },
+                {
+                  "icon": "🙋",
+                  "label": "Picking the kid nobody chose yet",
+                  "correct": false
+                },
+                {
+                  "icon": "🙅",
+                  "label": "Only letting your best friends play",
+                  "correct": true
+                }
+              ],
+              "explanation": "Fair leaders include everyone."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "lead-together",
+      "title": "Lead Together",
+      "summary": "Teamwork, listening to every voice, solving team problems and encouraging others.",
+      "lessons": [
+        {
+          "slug": "teamwork",
+          "title": "Teamwork",
+          "summary": "Every team member has a job, and every job matters.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. The Crew is building a cardboard castle. Maya draws the plan, Cameron cuts, Elijah tapes, Sofia paints and Jordan holds the pieces steady. Together it's finished in an hour."
+            },
+            {
+              "type": "paragraph",
+              "text": "Teamwork means everyone does their part and helps each other. A good leader makes sure every person has a job that fits them."
+            },
+            {
+              "type": "tip",
+              "text": "Together, everyone achieves more."
+            },
+            {
+              "type": "question",
+              "text": "What job do you like best on a team?"
+            }
+          ],
+          "quiz": {
+            "type": "match",
+            "title": "Team jobs",
+            "prompt": "Who did which job?",
+            "config": {
+              "pairs": [
+                {
+                  "left": "✏️ Maya",
+                  "right": "Drew the plan"
+                },
+                {
+                  "left": "✂️ Cameron",
+                  "right": "Cut the cardboard"
+                },
+                {
+                  "left": "🎨 Sofia",
+                  "right": "Painted the castle"
+                }
+              ],
+              "explanation": "Every job mattered!"
+            }
+          }
+        },
+        {
+          "slug": "every-voice-counts",
+          "title": "Every Voice Counts",
+          "summary": "Good leaders listen to everyone's ideas.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. The class is choosing a name for their fish. Elijah is quiet and hasn't said anything. Sofia, the group leader, asks, \"Elijah, what do you think?\" His idea, Bubbles, wins!"
+            },
+            {
+              "type": "paragraph",
+              "text": "Leaders don't just talk. They listen, and they make sure quiet voices get a turn too. The best ideas sometimes come from the quietest people."
+            },
+            {
+              "type": "tip",
+              "text": "Ask the quiet ones: \"What do you think?\""
+            },
+            {
+              "type": "question",
+              "text": "How can you make sure everyone gets a turn to speak?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Listening leader",
+            "prompt": "Elijah hasn't said anything. What should the leader do?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🗨️",
+                  "label": "Ask Elijah what he thinks",
+                  "correct": true
+                },
+                {
+                  "icon": "⏩",
+                  "label": "Skip him and decide",
+                  "correct": false
+                },
+                {
+                  "icon": "🔊",
+                  "label": "Talk louder so he can't speak",
+                  "correct": false
+                }
+              ],
+              "explanation": "Leaders invite every voice."
+            }
+          }
+        },
+        {
+          "slug": "solving-team-problems",
+          "title": "Solving Team Problems",
+          "summary": "When a team disagrees, listen, find what everyone wants, and decide together.",
+          "minutes": 7,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Two team members both want to be goalie. They start arguing. Jordan says, \"Let's each say why, then take turns: one plays the first half, one the second.\""
+            },
+            {
+              "type": "paragraph",
+              "text": "Conflict happens on every team. A leader helps everyone calm down, listens to both sides, and helps find a fair solution."
+            },
+            {
+              "type": "tip",
+              "text": "Calm, listen to both sides, find a fair solution."
+            },
+            {
+              "type": "question",
+              "text": "How have you solved a disagreement on a team?"
+            }
+          ],
+          "quiz": {
+            "type": "order_steps",
+            "title": "Solving a team problem",
+            "prompt": "Put the steps in order.",
+            "config": {
+              "steps": [
+                "Help everyone calm down",
+                "Listen to both sides",
+                "Share ideas for a solution",
+                "Agree on what's fair"
+              ],
+              "explanation": "Calm, listen, ideas, agree."
+            }
+          }
+        },
+        {
+          "slug": "encouraging-others",
+          "title": "Encouraging Others",
+          "summary": "Leaders cheer others on and celebrate their success.",
+          "minutes": 5,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Maya is nervous before her first swim race. Cameron gives her a thumbs up: \"You've practised so much. You've got this!\" After the race, he cheers loudest."
+            },
+            {
+              "type": "paragraph",
+              "text": "Leaders lift people up. Encouraging words help people try their best, and celebrating others' success makes the whole team stronger."
+            },
+            {
+              "type": "tip",
+              "text": "\"You've got this!\" and \"Great job!\" are leader words."
+            },
+            {
+              "type": "question",
+              "text": "Who could you encourage this week?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Encouraging words",
+            "prompt": "Maya is nervous before her race. What should Cameron say?",
+            "config": {
+              "options": [
+                {
+                  "icon": "👍",
+                  "label": "\"You've practised so much. You've got this!\"",
+                  "correct": true
+                },
+                {
+                  "icon": "😏",
+                  "label": "\"You'll probably lose.\"",
+                  "correct": false
+                },
+                {
+                  "icon": "🥱",
+                  "label": "\"Whatever.\"",
+                  "correct": false
+                }
+              ],
+              "explanation": "Encouragement helps people be brave."
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "badge": {
+    "slug": "leadership-academy",
+    "name": "The Leadership Academy Badge",
+    "color": "#1F2A4D",
+    "program_name": "Leadership Academy Challenges",
+    "challenges": [
+      [
+        "Own a mistake out loud.",
+        "When you make a mistake, say \"That was me,\" say sorry, and help fix it.",
+        "How did people react?"
+      ],
+      [
+        "Tell the truth when it's hard.",
+        "Tell a grown-up about a time this week you told the truth even though it was hard.",
+        "How did you feel afterward?"
+      ],
+      [
+        "Make a promise and keep it.",
+        "Make a small promise to someone in your family and keep it.",
+        "What did you promise?"
+      ],
+      [
+        "Lead by example for a day.",
+        "Do the right thing first, without being asked, at least three times in one day.",
+        "Did anyone follow your example?"
+      ],
+      [
+        "Help without being asked.",
+        "Notice something that needs doing at home and do it without being asked.",
+        "What did you notice?"
+      ],
+      [
+        "Make a fair choice for a group.",
+        "When choosing a game or turns with others, make sure everyone gets a fair chance.",
+        "How did you make it fair?"
+      ],
+      [
+        "Lead a family team project.",
+        "Plan a small project with your family, like a meal or a tidy-up, and give everyone a job.",
+        "What job did each person do?"
+      ],
+      [
+        "Ask the quiet person.",
+        "In a group, ask someone who hasn't spoken, \"What do you think?\"",
+        "What was their idea?"
+      ],
+      [
+        "Help solve a disagreement.",
+        "Help two people (or yourself and someone else) find a fair solution.",
+        "What solution did you find?"
+      ],
+      [
+        "Encourage three people.",
+        "Say an encouraging word to three different people this week.",
+        "What did you say?"
+      ]
+    ]
+  }
+}
