@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChildForm, DeleteChildForm } from "@/components/parent-forms";
 import { Card, Container } from "@/components/ui";
@@ -27,6 +28,13 @@ export default async function EditChildPage({ params }: { params: Promise<{ id: 
   return (
     <Container className="max-w-4xl space-y-6 py-10">
       <h1 className="text-4xl">{child.nickname}&apos;s profile</h1>
+      <Card className="flex flex-wrap items-center justify-between gap-4 bg-sky/10">
+        <div>
+          <h2 className="text-2xl">How {child.nickname} learns best</h2>
+          <p className="text-ink-soft">Reading, sound, comfort and support settings, plus personal goals. Free on every plan.</p>
+        </div>
+        <Link href={`/parent/children/${child.id}/learning`} className="rounded-full bg-royal px-5 py-3 font-bold text-white">Learning settings</Link>
+      </Card>
       <Card className="space-y-3">
         <h2 className="text-2xl">Reading and quiz games</h2>
         {(reading ?? []).length === 0 ? (

@@ -5,11 +5,12 @@ import { ContentBlocks } from "@/components/content-blocks";
 import { LessonEditor } from "@/components/lesson-editor";
 import { hasRole, requireStaff } from "@/lib/auth";
 import { CONTENT_STATUSES, contentBody, toEditorText } from "@/lib/content";
-import { rollbackLesson } from "../../actions";
+import { recordContentReview, rollbackLesson, saveLessonVariant } from "../../actions";
+import { AccessibleVersions, ReviewSignOffs } from "@/components/every-ability-admin";
 
-export default async function LessonAdmin({ params }: { params: Promise<{ id: string }> }) {
+export default async function LessonAdmin({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ variant?: string; review?: string }> }) {
   const { supabase, roles } = await requireStaff(["content_editor", "content_reviewer"]);
-  const { id } = await params;
+  const [{ id }, notes] = await Promise.all([params, searchParams]);
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const { data: lesson } = await supabase
     .from("lessons")
@@ -24,6 +25,10 @@ export default async function LessonAdmin({ params }: { params: Promise<{ id: st
     .eq("entity_id", id)
     .order("version", { ascending: false })
     .limit(20);
+  const [{ data: variants }, { data: reviews }] = await Promise.all([
+    supabase.from("lesson_variants").select("level, body, reading_level, is_sample, status").eq("lesson_id", id),
+    supabase.from("content_reviews").select("id, review_kind, outcome, reviewer_name, reviewer_role, notes, reviewed_on, content_version").eq("entity_type", "lesson").eq("entity_id", id).order("created_at", { ascending: false }),
+  ]);
   const blocks = contentBody.safeParse(lesson.body);
   const programSlug = (lesson.course as unknown as { program: { slug: string } | null } | null)?.program?.slug;
   return (
@@ -57,6 +62,23 @@ export default async function LessonAdmin({ params }: { params: Promise<{ id: st
           </section>
         </div>
       </div>
+      <AccessibleVersions
+        lessonId={lesson.id}
+        variants={(variants ?? []).map((v) => ({ ...v, text: toEditorText(contentBody.safeParse(v.body).data ?? []) }))}
+        canPublish={hasRole(roles, "content_reviewer")}
+        note={notes.variant}
+        save={saveLessonVariant}
+      />
+      <ReviewSignOffs
+        entityType="lesson"
+        entityId={lesson.id}
+        version={lesson.current_version}
+        back={`/admin/lessons/${lesson.id}`}
+        reviews={reviews ?? []}
+        canRecord={hasRole(roles, "content_reviewer")}
+        note={notes.review}
+        record={recordContentReview}
+      />
     </>
   );
 }

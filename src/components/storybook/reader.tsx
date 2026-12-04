@@ -18,6 +18,9 @@ type Props = {
   exitHref: string;
   /** Saves the reading position. Called after each page turn. */
   save: (page: number, total: number, finished: boolean) => Promise<unknown>;
+  /** From the child's learning profile: start in read-to-me mode, at this narration speed. */
+  readToMeFirst?: boolean;
+  narrationRate?: number;
 };
 
 const SPEEDS = [
@@ -32,12 +35,15 @@ const SIZES = ["text-lg", "text-xl", "text-2xl", "text-3xl"];
  * request, read-to-me or read-by-myself, highlighted words while narrating,
  * decision moments with kind retries, and the place saved after every page.
  */
-export function StoryReader({ title, isSample, pages, characters, startPage, quizHref, challengeHref, exitHref, save }: Props) {
+export function StoryReader({ title, isSample, pages, characters, startPage, quizHref, challengeHref, exitHref, save, readToMeFirst = false, narrationRate }: Props) {
   const total = pages.length;
   const [index, setIndex] = useState(() => Math.min(Math.max(startPage, 1), total) - 1);
   const [direction, setDirection] = useState<"next" | "back">("next");
-  const [readToMe, setReadToMe] = useState(false);
-  const [speed, setSpeed] = useState(1);
+  const [readToMe, setReadToMe] = useState(readToMeFirst);
+  // The saved narration speed picks the closest of the reader's speeds.
+  const [speed, setSpeed] = useState(() =>
+    narrationRate === undefined ? 1 : SPEEDS.reduce((best, s, i) => (Math.abs(s.rate - narrationRate) < Math.abs(SPEEDS[best].rate - narrationRate) ? i : best), 0),
+  );
   const [size, setSize] = useState(1);
   const [showTranscript, setShowTranscript] = useState(false);
   const [choices, setChoices] = useState<Record<number, number[]>>({});

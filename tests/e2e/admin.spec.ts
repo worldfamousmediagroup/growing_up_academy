@@ -31,7 +31,7 @@ test("content editor: MFA, lesson edit with version, no publishing", async ({ pa
   await db.from("lessons").update({ status: "published" }).eq("id", lesson!.id);
   await page.goto("/admin/programs/charm-school");
   await page.getByRole("link", { name: "The Magic Words" }).click();
-  await page.getByRole("button", { name: "Save" }).click();
+  await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByText("Live lessons are changed by a reviewer")).toBeVisible();
 
   // Editing a draft keeps a version of the previous text.
@@ -39,16 +39,25 @@ test("content editor: MFA, lesson edit with version, no publishing", async ({ pa
   await page.reload();
   const note = `e2e edit ${Date.now()}`;
   await page.getByLabel("Change note").fill(note);
-  await page.getByRole("button", { name: "Save" }).click();
+  await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByText("Saved.", { exact: true })).toBeVisible();
   await page.reload();
   await expect(page.getByText(note)).toBeVisible();
 
   // An editor may not publish (reviewers publish).
-  await page.getByLabel("Status").selectOption("published");
-  await page.getByRole("button", { name: "Save" }).click();
+  await page.getByRole("combobox", { name: /^Status/ }).selectOption("published");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByText("A reviewer publishes content")).toBeVisible();
   await db.from("lessons").update({ status: "published" }).eq("id", lesson!.id);
+
+  // Every Ability: an editor writes a simplified version (as a draft) and cannot record a review.
+  await page.getByLabel("simplified lesson text").fill("Say please.\n\nSay thank you.");
+  await page.getByRole("button", { name: "Save simplified version" }).click();
+  await expect(page.getByText("Version saved.")).toBeVisible();
+  await expect(page.getByText("Only content reviewers can record sign-offs.")).toBeVisible();
+  const { data: variant } = await db.from("lesson_variants").select("status").eq("lesson_id", lesson!.id).eq("level", "simplified").single();
+  expect(variant!.status).toBe("draft");
+  await db.from("lesson_variants").delete().eq("lesson_id", lesson!.id);
 
   // Owner-only pages send an editor back to the overview.
   await page.goto("/admin/plans");

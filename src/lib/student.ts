@@ -24,3 +24,21 @@ export async function getCampus(premium: boolean) {
     return { ...p, program, state };
   });
 }
+
+export type ChildLearning = {
+  profile: import("@/lib/learning-profile").LearningProfile;
+  support: Record<string, import("@/lib/learning-profile").SupportLevel>;
+  goals: { id: string; title: string }[];
+};
+
+/** The child's learning profile, support levels and active goals, read with the child session token. */
+export async function getChildLearning(token: string): Promise<ChildLearning> {
+  const { readProfile, SUPPORT_LEVELS } = await import("@/lib/learning-profile");
+  const { data } = await createPublicClient().rpc("child_learning_profile", { token });
+  const raw = (data ?? {}) as { profile?: unknown; support?: Record<string, string>; goals?: { id: string; title: string }[] };
+  const support: ChildLearning["support"] = {};
+  for (const [slug, level] of Object.entries(raw.support ?? {})) {
+    if ((SUPPORT_LEVELS as readonly string[]).includes(level)) support[slug] = level as ChildLearning["support"][string];
+  }
+  return { profile: readProfile(raw.profile), support, goals: Array.isArray(raw.goals) ? raw.goals.slice(0, 20) : [] };
+}

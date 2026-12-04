@@ -101,6 +101,43 @@ h1, h2, h3, .font-display {
 /* User-chosen larger text (saved per device). */
 [data-text-size="large"] { --text-scale: 1.2; }
 [data-text-size="larger"] { --text-scale: 1.35; }
+[data-text-size="largest"] { --text-scale: 1.5; }
+/* A child's saved text size scales the whole page (every rem), not only lesson text. */
+:root:has([data-student-root][data-text-size="large"]) { --text-scale: 1.2; }
+:root:has([data-student-root][data-text-size="larger"]) { --text-scale: 1.35; }
+:root:has([data-student-root][data-text-size="largest"]) { --text-scale: 1.5; }
+/* Inside, the page is already scaled, so lesson text is not scaled a second time. */
+[data-student-root][data-text-size] { --text-scale: 1.05; }
+
+/*
+ * Adaptive learning engine (Every Ability, Phase One). The student area's root
+ * carries these attributes from the child's learning profile.
+ */
+[data-spacing="wide"] { letter-spacing: 0.03em; word-spacing: 0.08em; }
+[data-spacing="wide"] p, [data-spacing="wide"] li { line-height: 1.9; }
+[data-spacing="wider"] { letter-spacing: 0.06em; word-spacing: 0.16em; }
+[data-spacing="wider"] p, [data-spacing="wider"] li { line-height: 2.1; }
+/* Readable font: one plain, highly legible typeface everywhere, no italics. */
+[data-font="readable"], [data-font="readable"] h1, [data-font="readable"] h2, [data-font="readable"] h3,
+[data-font="readable"] .font-display, [data-font="readable"] .kid-font {
+  font-family: var(--font-sans) !important;
+  font-style: normal !important;
+}
+/* High contrast: dark text on plain white, strong outlines, no faded text. */
+[data-contrast="high"] { --stage-bg: #ffffff; --stage-ink: #000000; }
+[data-contrast="high"].kid-sky, [data-contrast="high"] .kid-sky { background: #ffffff !important; }
+[data-contrast="high"] p, [data-contrast="high"] li, [data-contrast="high"] h1, [data-contrast="high"] h2, [data-contrast="high"] h3, [data-contrast="high"] label { color: #000000 !important; }
+[data-contrast="high"] a, [data-contrast="high"] button { outline: 2px solid #000000; outline-offset: 1px; }
+[data-contrast="high"] [class*="opacity-"] { opacity: 1 !important; }
+/* Simple backgrounds: no sky, clouds or patterns behind the content. */
+[data-backgrounds="simple"].kid-sky, [data-backgrounds="simple"] .kid-sky { background: #f6fbff !important; }
+[data-backgrounds="simple"] .decor { display: none !important; }
+/* Large touch targets: at least 56 by 56 CSS pixels. */
+[data-targets="large"] a, [data-targets="large"] button, [data-targets="large"] [role="button"], [data-targets="large"] select, [data-targets="large"] input[type="checkbox"] {
+  min-height: 56px;
+  min-width: 56px;
+}
+[data-celebrations="off"] .confetti, [data-celebrations="off"] .celebration-motion { display: none !important; }
 
 /* Reduced motion: honoured from the OS and from the in-app setting. */
 @media (prefers-reduced-motion: reduce) {
@@ -221,3 +258,9 @@ h1, h2, h3, .font-display {
 [data-motion="reduced"] .crew-head,
 [data-motion="reduced"] .crew-eye,
 [data-motion="reduced"] .crew-wave { animation: none; }
+
+/* Calm Corner breathing circle. Still (no motion) when reduced motion is on; the words still guide. */
+.calm-breath { transition: transform 4s ease-in-out; }
+.calm-in { transform: scale(1.25); }
+.calm-out { transform: scale(0.9); }
+[data-motion="reduced"] .calm-breath { transition: none; transform: none; }

@@ -3,12 +3,17 @@ import { Suspense } from "react";
 import { Avatar } from "@/components/avatar";
 import { requireChild } from "@/lib/auth";
 import { readAvatar } from "@/lib/avatars";
+import { ComfortBar } from "@/components/comfort-bar";
+import { profileAttributes } from "@/lib/learning-profile";
+import { getChildLearning } from "@/lib/student";
 
 async function StudentShell({ children }: { children: React.ReactNode }) {
-  const { child } = await requireChild();
+  const { token, child } = await requireChild();
   const division = child.division as unknown as { slug: string; name: string } | null;
+  // The child's comfort and reading settings change every page below at once.
+  const { profile } = await getChildLearning(token);
   return (
-    <div data-division={division?.slug ?? "junior"} className="kid-zone kid-sky min-h-dvh">
+    <div data-student-root data-division={division?.slug ?? "junior"} {...profileAttributes(profile)} className="kid-zone kid-sky min-h-dvh">
       <header className="px-3 pt-3">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 rounded-[2rem] border-4 border-white bg-white/90 px-3 py-2 shadow-card backdrop-blur">
           <Link href="/student" className="kid-font flex min-h-11 items-center gap-3 rounded-full pr-4 text-2xl font-semibold text-royal">
@@ -27,6 +32,9 @@ async function StudentShell({ children }: { children: React.ReactNode }) {
             ))}
             <Link href="/student/grown-up" className="flex min-h-12 items-center rounded-full px-4 text-sm font-bold text-ink-soft hover:bg-navy/5">Grown-ups</Link>
           </nav>
+        </div>
+        <div className="mx-auto mt-2 flex max-w-6xl justify-end">
+          <ComfortBar mutedByProfile={profile.mute_all} stillByProfile={profile.reduced_motion} breakReminderMinutes={profile.break_reminder_minutes} />
         </div>
       </header>
       <main id="main" className="mx-auto max-w-6xl px-4 py-6">{children}</main>
