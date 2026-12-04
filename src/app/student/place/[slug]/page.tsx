@@ -1,11 +1,25 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { SpeechBubble, type CrewSlug } from "@/components/crew";
 import { ButtonLink, SampleLabel } from "@/components/ui";
 import { requireChild } from "@/lib/auth";
 import { BRAND } from "@/lib/brand";
 import { getCampus } from "@/lib/student";
 import { isFlagOn } from "@/lib/catalog";
 import { createPublicClient } from "@/lib/supabase/server";
+
+// Who greets the child in each building, and what they say (draft wording).
+const GUIDES: Record<string, [CrewSlug, string]> = {
+  "welcome-hall": ["ms-grace", "Welcome to Growing Up Academy! Every great day starts with our pledge."],
+  "charm-school": ["ms-grace", "Come on in! Here we practise manners, kindness and respect."],
+  "dining-etiquette-hall": ["sofia", "Pull up a chair! Let's learn the best table manners."],
+  "storybook-library": ["maya", "I love this place! Pick a book and we'll read it together."],
+  "achievement-hall": ["jordan", "Real-world challenges live here. Ready to earn a badge?"],
+  "trophy-room": ["sofia", "Look at everything you've earned! Shiny!"],
+  "money-lab": ["cameron", "Coins, jars and big goals! Let's learn how money works."],
+  "confidence-center": ["elijah", "I used to feel shy too. Let's be brave together!"],
+  "graduation-auditorium": ["ms-grace", "One day you'll walk across this stage. I can't wait!"],
+};
 
 export default async function PlacePage({ params }: { params: Promise<{ slug: string }> }) {
   const { token, child } = await requireChild();
@@ -14,11 +28,16 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
   if (!place) notFound();
   const supabase = createPublicClient();
 
+  const [guide, line] = GUIDES[place.slug] ?? ["jordan", `Welcome to the ${place.name}!`];
   const header = (
-    <div>
-      <Link href="/student" className="font-bold text-royal">← Back to campus</Link>
-      <h1 className="mt-2 font-display text-4xl text-royal">{place.name}</h1>
-      <p className="mt-1 text-lg text-ink-soft">{place.description}</p>
+    <div className="space-y-3">
+      <Link href="/student" className="kid-btn kid-btn-sky min-h-11 text-base">← Back to campus</Link>
+      <h1 className="text-4xl text-royal sm:text-5xl">{place.name}</h1>
+      {place.state === "open" ? (
+        <SpeechBubble slug={guide} size={120}>{line}</SpeechBubble>
+      ) : (
+        <p className="text-lg text-ink-soft">{place.description}</p>
+      )}
     </div>
   );
 

@@ -1,3 +1,4 @@
+import { SpeechBubble } from "@/components/crew";
 import { requireChild } from "@/lib/auth";
 import { createPublicClient } from "@/lib/supabase/server";
 
@@ -18,7 +19,7 @@ export default async function TrophiesPage() {
     <div className="space-y-6">
       <h1 className="font-display text-4xl text-royal">My trophy room</h1>
       {earned.length === 0 && levels.length === 0 ? (
-        <p className="rounded-3xl bg-white p-8 text-center text-xl shadow-card">Your first badge will shine here. Finish challenges with your grown-up to earn it!</p>
+        <SpeechBubble slug="sofia" size={140}>Your first badge will shine here. Finish challenges with your grown-up to earn it!</SpeechBubble>
       ) : (
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {earned.map((b) => (

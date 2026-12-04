@@ -51,6 +51,8 @@ Updated 2026-12-04. "Done" means implemented **and** covered by a passing test. 
 | Email notifications (approvals, weekly report, reminders) | Planned | Preferences stored; no email provider connected |
 | Localization | Planned | Table exists; English only |
 | Institutions | Planned | Tables exist behind a flag |
+| Kid-friendly look: cartoon Charm Crew, playful campus map, rounded buttons and Fredoka headings in the child area and public site | Done (draft art) | Characters are placeholders until approved art arrives; parent and admin areas keep the calmer style |
+| Private preview password gate | Done, tested locally | Set `PREVIEW_PASSWORD` on the host. Not yet deployed anywhere |
 
 ## Needs the owner's approval
 
@@ -60,6 +62,8 @@ Updated 2026-12-04. "Done" means implemented **and** covered by a passing test. 
 - The sample *First Class* story text, quiz wording and challenge wording.
 - The Confidence Academy sample lessons, picture games and challenge wording (also marked available in the local seed for review).
 - The Money Masters sample lessons, quizzes, simulator items and challenge wording. The seed marks Money Masters as available so it can be reviewed locally; set it back to "coming later" in the admin center if it is not approved before launch.
+- The draft cartoon looks of the Charm Crew and the draft campus map.
+- Where to host the private preview (Vercel's free plan is non-commercial only).
 - Paid services, public deployment and live billing.
 
 ## Next

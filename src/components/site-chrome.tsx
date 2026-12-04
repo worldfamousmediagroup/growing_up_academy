@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
-import { ButtonLink, Container } from "@/components/ui";
+import { Container } from "@/components/ui";
 import { BRAND } from "@/lib/brand";
 
 const nav = [
@@ -14,7 +14,7 @@ const nav = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 bg-midnight/95 text-white backdrop-blur supports-[backdrop-filter]:bg-midnight/85">
+    <header className="sticky top-0 z-40 border-b-4 border-[#FFC83D] bg-white/95 text-navy backdrop-blur">
       <Container className="flex items-center justify-between gap-4 py-2">
         <Link href="/" className="shrink-0 rounded-md" aria-label="Growing Up Academy home">
           <Logo width={108} priority />
@@ -23,7 +23,7 @@ export function SiteHeader() {
           <ul className="flex items-center gap-1">
             {nav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="whitespace-nowrap rounded-full px-3 py-2 text-[0.95rem] text-platinum hover:bg-white/10 hover:text-white">
+                <Link href={item.href} className="kid-font whitespace-nowrap rounded-full px-3 py-2 text-base font-semibold text-navy hover:bg-sky/15">
                   {item.label}
                 </Link>
               </li>
@@ -31,14 +31,14 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
-          <Link href="/sign-in" className="hidden whitespace-nowrap rounded-full px-4 py-2 font-bold text-platinum hover:text-white sm:inline-flex">
+          <Link href="/sign-in" className="kid-font hidden whitespace-nowrap rounded-full px-4 py-2 font-semibold text-royal hover:bg-royal/10 sm:inline-flex">
             Sign In
           </Link>
-          <ButtonLink href="/get-started" variant="gold" className="hidden whitespace-nowrap sm:inline-flex">
+          <Link href="/get-started" className="kid-btn kid-btn-sun hidden min-h-11 whitespace-nowrap text-base sm:inline-flex">
             Start Learning
-          </ButtonLink>
+          </Link>
           <details className="relative xl:hidden">
-            <summary className="flex min-h-11 cursor-pointer list-none items-center rounded-full px-4 font-bold ring-1 ring-white/25 [&::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center rounded-full px-4 font-bold ring-2 ring-navy/20 [&::-webkit-details-marker]:hidden">
               Menu
             </summary>
             <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-white p-2 text-ink shadow-lift">

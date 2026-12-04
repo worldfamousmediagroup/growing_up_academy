@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Avatar } from "@/components/avatar";
+import { CrewCharacter } from "@/components/crew";
 import { Button, ButtonLink, Card, Container, Notice } from "@/components/ui";
 import { requireParent } from "@/lib/auth";
 import { readAvatar } from "@/lib/avatars";
@@ -25,12 +26,18 @@ export default async function ParentDashboard({ searchParams }: { searchParams: 
 
   return (
     <Container className="space-y-8 py-10">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="font-bold text-gold-deep">Welcome, {adult.displayName}</p>
-          <h1 className="text-4xl">Your family&apos;s academy</h1>
+      <div className="flex flex-wrap items-end justify-between gap-4 overflow-hidden rounded-[2rem] bg-[linear-gradient(120deg,#e9f6ff,#fff7df)] px-6 pt-5 ring-1 ring-navy/5">
+        <div className="flex items-end gap-4">
+          <CrewCharacter slug="ms-grace" size={120} wave className="hidden sm:block" />
+          <div className="pb-5">
+            <p className="font-bold text-gold-deep">Welcome, {adult.displayName}</p>
+            <h1 className="text-4xl">Your family&apos;s academy</h1>
+            <p className="mt-1 text-ink-soft">Approve challenges, follow progress and hand the tablet over when it&apos;s learning time.</p>
+          </div>
         </div>
+        <div className="pb-5">
         {hasConsent && <ButtonLink href="/parent/children/new" variant="secondary">Add a child</ButtonLink>}
+        </div>
       </div>
 
       {added && <Notice tone="success">Your child&apos;s profile is ready. Tap &quot;Open the academy&quot; to hand over the tablet.</Notice>}

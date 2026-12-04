@@ -22,6 +22,16 @@ Every setting is listed in `.env.example`. Never commit real values.
 | `CHILD_MODE_SECRET` | Vercel (server only) | 32+ random characters; signs the child-mode cookie. Rotating it ends child mode on every device |
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Vercel (server only) | Test keys (`sk_test_`) until live billing is authorized |
 | `ALLOW_LIVE_BILLING` | Vercel | Leave unset. Set to `yes` only with the owner's written authorization |
+| `PREVIEW_PASSWORD` | Host (server only) | Turns on the private preview gate: every page asks for this password first. Leave unset locally and in tests |
+
+## Private preview (approved 2026-12-04)
+
+The owner approved a password-protected private preview on free plans. Public launch still needs separate approval.
+
+- **The gate** is built into the app (`src/proxy.ts`, `src/lib/preview-gate.ts`), so it works on any host and needs no paid "deployment protection". With `PREVIEW_PASSWORD` set, every page and API route sends visitors to `/preview-access` until they enter the password. The browser keeps a signed cookie for 30 days, never the password. Wrong guesses are rate limited (10 per 15 minutes per address). Only the Stripe webhook and static files skip the gate. Changing the password signs everyone out of the preview.
+- **Hosting:** Vercel's free Hobby plan is for non-commercial personal use only (see vercel.com/docs/plans/hobby), so a preview of this business may need Vercel Pro (a paid plan, which needs the owner's approval) or a free host that allows commercial use, such as Netlify. The app has not yet been tried on either host.
+- **Supabase free plan:** fine for a preview. Free projects pause after a week without activity and have no backups, so use test data only.
+- **Steps:** create the Supabase project and apply migrations (steps 1 and 2 below), import the GitHub repository on the chosen host, set the variables above plus `PREVIEW_PASSWORD`, and keep Stripe on test keys or unset.
 
 ## Steps (once authorized)
 

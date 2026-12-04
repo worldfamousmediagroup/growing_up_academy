@@ -8,18 +8,24 @@ async function StudentShell({ children }: { children: React.ReactNode }) {
   const { child } = await requireChild();
   const division = child.division as unknown as { slug: string; name: string } | null;
   return (
-    <div data-division={division?.slug ?? "junior"} className="min-h-dvh bg-[var(--stage-bg,#FBF6EA)]">
-      <header className="bg-white/80 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2">
-          <Link href="/student" className="flex min-h-11 items-center gap-3 rounded-full pr-4 font-display text-xl font-bold text-royal">
-            <Avatar avatar={readAvatar(child.avatar)} size={48} label="Your avatar" />
+    <div data-division={division?.slug ?? "junior"} className="kid-zone kid-sky min-h-dvh">
+      <header className="px-3 pt-3">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 rounded-[2rem] border-4 border-white bg-white/90 px-3 py-2 shadow-card backdrop-blur">
+          <Link href="/student" className="kid-font flex min-h-11 items-center gap-3 rounded-full pr-4 text-2xl font-semibold text-royal">
+            <span className="rounded-full bg-sun/40 p-1"><Avatar avatar={readAvatar(child.avatar)} size={52} label="Your avatar" /></span>
             Hi, {child.nickname}!
           </Link>
-          <nav aria-label="Student" className="flex gap-1">
-            <Link href="/student" className="min-h-11 rounded-full px-4 py-2.5 font-bold text-navy hover:bg-royal/10">Campus</Link>
-            <Link href="/student/achievements" className="min-h-11 rounded-full px-4 py-2.5 font-bold text-navy hover:bg-royal/10">Challenges</Link>
-            <Link href="/student/trophies" className="min-h-11 rounded-full px-4 py-2.5 font-bold text-navy hover:bg-royal/10">Trophies</Link>
-            <Link href="/student/grown-up" className="min-h-11 rounded-full px-4 py-2.5 text-sm text-ink-soft hover:bg-navy/5">Grown-ups</Link>
+          <nav aria-label="Student" className="flex flex-wrap gap-2">
+            {[
+              ["/student", "🗺️", "Campus", "bg-sky/20 hover:bg-sky/35"],
+              ["/student/achievements", "🎯", "Challenges", "bg-coral/20 hover:bg-coral/35"],
+              ["/student/trophies", "🏆", "Trophies", "bg-sun/30 hover:bg-sun/50"],
+            ].map(([href, icon, label, tone]) => (
+              <Link key={href} href={href} className={`kid-font flex min-h-12 items-center gap-2 rounded-full px-4 text-lg font-semibold text-navy transition hover:-translate-y-0.5 ${tone}`}>
+                <span aria-hidden="true" className="text-2xl">{icon}</span>{label}
+              </Link>
+            ))}
+            <Link href="/student/grown-up" className="flex min-h-12 items-center rounded-full px-4 text-sm font-bold text-ink-soft hover:bg-navy/5">Grown-ups</Link>
           </nav>
         </div>
       </header>

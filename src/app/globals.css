@@ -25,6 +25,7 @@
   --color-sun: #f2b33d;
 
   --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-kid: "Fredoka Variable", "Atkinson Hyperlegible", system-ui, sans-serif;
   --font-sans: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --radius-card: 1.25rem;
@@ -144,3 +145,51 @@ h1, h2, h3, .font-display {
 @keyframes confetti-fall { to { transform: translateY(120vh) rotate(540deg); opacity: 0.2; } }
 @media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
 [data-motion="reduced"] .confetti { display: none; }
+
+/* ------------------------------------------------------------------------
+ * Kid zone: the children's academy and the playful parts of the public site.
+ * Rounded type, bright colors, chunky "press me" buttons and gentle motion.
+ * The grown-up areas keep the calmer academy look.
+ * ---------------------------------------------------------------------- */
+.kid-font { font-family: var(--font-kid); letter-spacing: 0; }
+.kid-zone h1, .kid-zone h2, .kid-zone h3, .kid-zone .font-display {
+  font-family: var(--font-kid);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.kid-zone .shadow-card { box-shadow: 0 4px 0 rgb(20 49 90 / 0.08), 0 10px 26px rgb(20 49 90 / 0.12); }
+.kid-zone button, .kid-zone a.rounded-full { font-family: var(--font-kid); font-weight: 600; }
+
+/* Chunky button: a solid "lip" underneath that squashes when pressed. */
+.kid-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 3.25rem; padding: 0 1.5rem; border-radius: 999px;
+  font-family: var(--font-kid); font-weight: 600; font-size: 1.15rem;
+  color: #fff; background: var(--kid-btn, #7b4fd1);
+  box-shadow: 0 5px 0 var(--kid-btn-lip, #4b2a7b), 0 10px 20px rgb(20 49 90 / 0.18);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.kid-btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--kid-btn-lip, #4b2a7b), 0 14px 24px rgb(20 49 90 / 0.2); }
+.kid-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--kid-btn-lip, #4b2a7b); }
+.kid-btn-sun { --kid-btn: #ffc83d; --kid-btn-lip: #d99a00; color: #3a2a00; }
+.kid-btn-coral { --kid-btn: #ff7a59; --kid-btn-lip: #c94f33; }
+.kid-btn-teal { --kid-btn: #1fb5a6; --kid-btn-lip: #12786e; }
+.kid-btn-sky { --kid-btn: #3fa9f5; --kid-btn-lip: #1f74b8; }
+
+/* The children's sky: soft clouds drifting over a bright day. */
+.kid-sky {
+  background:
+    radial-gradient(60px 26px at 12% 9%, #fff 98%, transparent) ,
+    radial-gradient(44px 22px at 16% 7%, #fff 98%, transparent),
+    radial-gradient(70px 28px at 82% 14%, #fff 98%, transparent),
+    radial-gradient(50px 24px at 87% 11%, #fff 98%, transparent),
+    linear-gradient(180deg, #8fd3ff 0%, #c8ecff 38%, #f3fbff 70%, #fff7df 100%);
+  background-attachment: fixed;
+}
+
+@keyframes crew-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+.crew-bob { animation: crew-bob 3.2s ease-in-out infinite; }
+@keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+.hover-wiggle:hover { animation: wiggle 0.5s ease-in-out; }
+@media (prefers-reduced-motion: reduce) { .crew-bob, .hover-wiggle:hover { animation: none; } }
+[data-motion="reduced"] .crew-bob { animation: none; }

@@ -19,5 +19,6 @@ Ms. Grace's signature line: *"True charm isn't about how you look, what you wear
 - Characters model behavior; they never lecture or shame.
 - Appearance (skin tone, hair, clothing, proportions, expressions, voice) is versioned in `character_versions`. A version is used in artwork only after the owner approves it in the admin center (Characters page, owner only).
 - Character art is produced by a human illustrator from approved sheets (recommendation pending the owner's decision 6). AI tools may be used for drafts only, never as final art without approval.
+- **Draft cartoon art (2026-12-04):** the site uses simple drawn-in-code cartoon versions of the Crew (`src/components/crew.tsx`) so children see friendly characters now. They are placeholders, labeled "Draft character art" wherever they appear, and will be replaced by the illustrator's approved sheets. Looks follow the descriptions above and each character's signature color.
 - Narration voices are chosen and approved per character (decision 7).
 - Each character's educational role and program mentorship can be recorded (`educational_role`, `program_id`, `relationships`).
