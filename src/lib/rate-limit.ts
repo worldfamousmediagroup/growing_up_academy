@@ -16,6 +16,7 @@ export const LIMITS = {
   resetEmail: { max: 3, windowSeconds: 60 * 60 },
   contactIp: { max: 5, windowSeconds: 60 * 60 },
   childExitDevice: { max: 5, windowSeconds: 15 * 60 },
+  previewAccessIp: { max: 10, windowSeconds: 15 * 60 },
 } as const;
 
 export type LimitName = keyof typeof LIMITS;

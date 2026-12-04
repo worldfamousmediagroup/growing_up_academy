@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CrewCharacter, CrewLineup, type CrewSlug } from "@/components/crew";
 import { Logo } from "@/components/logo";
 import { TrueCharmDemo, DEMO_QUESTIONS } from "@/components/true-charm-demo";
 import { ButtonLink, Card, Container, Eyebrow } from "@/components/ui";
@@ -12,47 +13,54 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-midnight text-white">
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(201,162,39,0.22),transparent_60%)]" />
-        <Container className="relative grid items-center gap-10 py-14 md:grid-cols-[1.05fr_1fr] md:py-20">
-          <div className="order-2 md:order-1">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl">
-              <span className="text-metallic-gold">{BRAND.headline}</span>
-            </h1>
-            <p className="mt-5 max-w-xl text-lg text-platinum sm:text-xl">{BRAND.supporting}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/get-started" variant="gold">
-                Start Learning
-              </ButtonLink>
-              <ButtonLink href="/how-it-works" variant="onDark">
-                Explore the Academy
-              </ButtonLink>
+      {/* Hero: a bright day on campus with the Charm Crew */}
+      <section className="kid-zone relative overflow-hidden bg-[linear-gradient(180deg,#7fcbff_0%,#bfe8ff_55%,#e9f8ff_100%)]">
+        <svg viewBox="0 0 1600 600" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-48 w-full sm:h-64" aria-hidden="true">
+          <path d="M0 300 Q 400 180 800 280 T 1600 240 V600 H0 Z" fill="#A8DF7A" />
+          <path d="M0 420 Q 500 330 1000 420 T 1600 400 V600 H0 Z" fill="#7CC653" />
+        </svg>
+        <div aria-hidden="true" className="absolute right-[8%] top-10 size-24 rounded-full bg-[radial-gradient(circle_at_35%_35%,#FFF3A8,#FFD54A_60%,#FFC21F)] shadow-[0_0_0_18px_rgba(255,213,74,0.25)]" />
+        {[["left-[6%] top-12 w-40"], ["left-[40%] top-6 w-28"], ["right-[24%] top-28 w-36"]].map(([c]) => (
+          <div key={c} aria-hidden="true" className={`absolute h-10 rounded-full bg-white/90 ${c}`} />
+        ))}
+        <Container className="relative grid items-center gap-6 pt-10 md:grid-cols-[1fr_1.05fr] md:pt-12">
+          <div className="pb-10 md:pb-28">
+            <Logo width={200} priority card />
+            <h1 className="mt-6 text-5xl leading-[1.02] text-navy sm:text-6xl md:text-5xl lg:text-6xl xl:text-7xl">{BRAND.headline}</h1>
+            <p className="mt-5 max-w-xl text-lg font-semibold text-navy/80 sm:text-xl">{BRAND.supporting}</p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link href="/get-started" className="kid-btn kid-btn-sun">Start Learning</Link>
+              <Link href="/how-it-works" className="kid-btn kid-btn-sky">Explore the Academy</Link>
             </div>
-            <p className="mt-6 text-sm text-silver">{BRAND.mission}</p>
+            <p className="mt-6 text-sm font-semibold text-navy/70">{BRAND.mission}</p>
           </div>
-          <div className="order-1 flex justify-center md:order-2">
-            <Logo width={520} priority className="max-w-full drop-shadow-[0_20px_60px_rgba(201,162,39,0.25)]" />
+          <div className="relative flex justify-center pb-6 md:pb-20">
+            <div className="absolute -top-2 left-1/2 -translate-x-1/2 rounded-3xl bg-white px-4 py-2 text-center text-base font-semibold text-royal shadow-card kid-font">
+              Hi! We&apos;re the Charm Crew. Come learn with us!
+            </div>
+            <CrewLineup size={190} className="mt-16 max-w-full" />
           </div>
         </Container>
+        <p className="absolute bottom-2 right-3 rounded-full bg-white/80 px-2.5 py-0.5 text-xs font-bold text-ink-soft">Draft character art</p>
       </section>
 
       {/* How it works */}
-      <section className="py-16 sm:py-20">
+      <section className="kid-zone bg-[#FFF7DF] py-16 sm:py-20">
         <Container>
           <Eyebrow>How it works</Eyebrow>
-          <h2 className="mt-2 max-w-2xl text-3xl sm:text-4xl">Learn it on screen. Live it at home. Celebrate it together.</h2>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {[
-              ["1", "Learn", "Children explore illustrated lessons, stories and games with the Charm Crew, at their own age level."],
-              ["2", "Do", "Each lesson leads to a real-world challenge, like setting the dinner table or sharing something they enjoy."],
-              ["3", "Celebrate", "A parent confirms the challenge was done. Children earn collectible badges for real growth, not screen time."],
-            ].map(([n, title, text]) => (
-              <Card key={n} className="relative">
-                <span className="bg-metallic-gold inline-flex size-10 items-center justify-center rounded-full font-bold text-midnight">{n}</span>
-                <h3 className="mt-4 text-2xl">{title}</h3>
+          <h2 className="mt-2 max-w-2xl text-4xl text-navy sm:text-5xl">Learn it on screen. Live it at home. Celebrate it together.</h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {([
+              ["1", "Learn", "Children explore illustrated lessons, stories and games with the Charm Crew, at their own age level.", "maya", "#E8735A"],
+              ["2", "Do", "Each lesson leads to a real-world challenge, like setting the dinner table or sharing something they enjoy.", "cameron", "#2E9C93"],
+              ["3", "Celebrate", "A parent confirms the challenge was done. Children earn collectible badges for real growth, not screen time.", "sofia", "#D9A441"],
+            ] as [string, string, string, CrewSlug, string][]).map(([n, title, text, who, color]) => (
+              <div key={n} className="relative overflow-hidden rounded-[2rem] border-4 bg-white p-6 pr-28 shadow-card" style={{ borderColor: `${color}55` }}>
+                <span className="kid-font inline-flex size-12 items-center justify-center rounded-full text-2xl font-bold text-white" style={{ background: color }}>{n}</span>
+                <h3 className="mt-4 text-3xl" style={{ color }}>{title}</h3>
                 <p className="mt-2 text-ink-soft">{text}</p>
-              </Card>
+                <div className="absolute -bottom-3 right-2" aria-hidden="true"><CrewCharacter slug={who} size={150} mood={n === "3" ? "cheer" : "happy"} wave={n === "1"} /></div>
+              </div>
             ))}
           </div>
         </Container>
@@ -77,7 +85,7 @@ export default async function HomePage() {
       </section>
 
       {/* Programs */}
-      <section className="py-16 sm:py-20">
+      <section className="kid-zone py-16 sm:py-20">
         <Container>
           <Eyebrow>Educational programs</Eyebrow>
           <h2 className="mt-2 max-w-3xl text-3xl sm:text-4xl">One academy, a lifetime of lessons.</h2>
@@ -87,10 +95,10 @@ export default async function HomePage() {
           </p>
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {available.map((p) => (
-              <Link key={p.slug} href={`/programs/${p.slug}`} className="group rounded-(--radius-card) bg-midnight p-6 text-white shadow-lift">
-                <span className="rounded-full bg-leaf px-3 py-1 text-xs font-bold text-midnight">Open now</span>
-                <h3 className="mt-4 text-2xl group-hover:underline">{p.name}</h3>
-                <p className="mt-2 text-platinum">{p.summary}</p>
+              <Link key={p.slug} href={`/programs/${p.slug}`} className="group rounded-[2rem] p-6 text-white shadow-card transition hover:-translate-y-1" style={{ background: p.accent_color }}>
+                <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-ink">Open now</span>
+                <h3 className="mt-4 text-3xl group-hover:underline">{p.name}</h3>
+                <p className="mt-2 font-semibold text-white/90">{p.summary}</p>
               </Link>
             ))}
             {coming.slice(0, 5).map((p) => (
@@ -109,13 +117,13 @@ export default async function HomePage() {
       </section>
 
       {/* Divisions */}
-      <section className="bg-navy py-16 text-white sm:py-20">
+      <section className="kid-zone bg-[linear-gradient(135deg,#5B2A86,#3b6fd8)] py-16 text-white sm:py-20">
         <Container>
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-gold-light">Grows with your child</p>
           <h2 className="mt-2 text-3xl sm:text-4xl">Three age divisions, one academy.</h2>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {divisions.map((d) => (
-              <div key={d.slug} className="rounded-(--radius-card) bg-white/5 p-6 ring-1 ring-white/10">
+              <div key={d.slug} className="rounded-[2rem] bg-white/12 p-6 ring-2 ring-white/25">
                 <p className="text-sm text-gold-light">
                   Ages {d.min_age} to {d.max_age}
                   {!d.is_launched && " · Coming later"}
@@ -203,8 +211,9 @@ export default async function HomePage() {
       </section>
 
       {/* Pledge */}
-      <section className="bg-midnight py-16 text-white sm:py-20">
+      <section className="kid-zone bg-midnight py-16 text-white sm:py-20">
         <Container className="text-center">
+          <div className="mb-6 flex justify-center" aria-hidden="true"><CrewCharacter slug="ms-grace" size={170} wave /></div>
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-gold-light">The Charm Crew Pledge</p>
           <blockquote className="mx-auto mt-5 max-w-3xl font-display text-2xl leading-snug sm:text-3xl">
             {BRAND.pledge.map((line) => (
@@ -213,9 +222,7 @@ export default async function HomePage() {
               </p>
             ))}
           </blockquote>
-          <ButtonLink href="/get-started" variant="gold" className="mt-10">
-            Start Learning
-          </ButtonLink>
+          <Link href="/get-started" className="kid-btn kid-btn-sun mt-10">Start Learning</Link>
         </Container>
       </section>
     </>

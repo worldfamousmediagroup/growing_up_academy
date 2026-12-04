@@ -1,3 +1,4 @@
+import { SpeechBubble } from "@/components/crew";
 import { Button, SampleLabel } from "@/components/ui";
 import { requireChild } from "@/lib/auth";
 import { createPublicClient } from "@/lib/supabase/server";
@@ -38,7 +39,7 @@ export default async function ChallengesPage() {
   return (
     <div className="space-y-6">
       <h1 className="font-display text-4xl text-royal">My challenges</h1>
-      <p className="text-lg text-ink-soft">Try these in real life. When you are done, tell your grown-up and send it for their approval.</p>
+      <SpeechBubble slug="cameron" size={120}>Try these in real life! When you&apos;re done, tell your grown-up and send it for their approval.</SpeechBubble>
       {achievements.length === 0 && (
         <p className="rounded-3xl bg-white p-8 text-center text-xl shadow-card">New challenges are being prepared. Check back soon!</p>
       )}
