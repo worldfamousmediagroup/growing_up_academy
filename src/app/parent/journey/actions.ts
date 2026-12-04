@@ -8,6 +8,8 @@ import { createClient } from "@/lib/supabase/server";
 import { approximateAge } from "@/lib/divisions";
 import { recommend } from "@/lib/journey/engine";
 import { isAskable, validGoals } from "@/lib/journey/questions";
+import { goalsFromOnboarding, profileFromOnboarding } from "@/lib/journey/every-ability";
+import { readProfile } from "@/lib/learning-profile";
 import { childFromAnswers, loadCatalog, loadCompleted, loadQuestionnaire, type Answers } from "@/lib/journey/server";
 
 const uuid = z.string().uuid();
@@ -240,9 +242,52 @@ export async function finishJourney(childId: string): Promise<SaveResult> {
       })),
     );
   }
+  await shareWithEveryAbility(supabase, child.id, adult.householdId, answers, questionnaire.options.goals ?? []);
   await supabase.from("onboarding_sessions").update({ status: "completed", completed_at: new Date().toISOString(), current_step: "done" }).eq("id", session.id);
   revalidatePath("/parent");
   return { ok: true };
+}
+
+/**
+ * Copies comfort, communication and environment answers into the child's
+ * Every Ability learning profile (only ever turning settings on), and the
+ * chosen goals into the child's goals list, so nothing is asked twice.
+ */
+async function shareWithEveryAbility(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  childId: string,
+  householdId: string,
+  answers: Answers,
+  goalOptions: { value: string; label: string; child_name?: string }[],
+) {
+  const list = (key: string) => {
+    const v = answers[key]?.value;
+    return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
+  };
+  const [{ data: row }, { data: goals }] = await Promise.all([
+    supabase.from("learning_profiles").select("*").eq("child_id", childId).maybeSingle(),
+    supabase.from("learning_goals").select("id, title, source, status").eq("child_id", childId),
+  ]);
+  const { profile, changed } = profileFromOnboarding(readProfile(row), {
+    comfort: list("comfort"),
+    communication: list("communication"),
+    environment: list("environment"),
+  });
+  if (changed.length) {
+    const { error } = await supabase.from("learning_profiles").upsert({ child_id: childId, household_id: householdId, ...profile });
+    if (!error) {
+      await supabase.rpc("log_audit", { p_action: "learning_profile.onboarding", p_target_type: "child", p_target_id: childId, p_details: { changed } });
+    }
+  }
+  const { replace, add } = goalsFromOnboarding(list("goals"), goalOptions, goals ?? []);
+  if (replace.length) await supabase.from("learning_goals").delete().in("id", replace).eq("child_id", childId);
+  // One at a time: the 20-active-goal limit stops the rest, never the whole list.
+  for (const goal of add) {
+    const { error } = await supabase
+      .from("learning_goals")
+      .insert({ child_id: childId, household_id: householdId, title: goal.title, rank: goal.rank, source: "onboarding" });
+    if (error) break;
+  }
 }
 
 export async function approvePlan(form: FormData) {

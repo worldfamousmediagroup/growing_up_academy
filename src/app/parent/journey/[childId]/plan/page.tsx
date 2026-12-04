@@ -126,6 +126,12 @@ export default async function PlanPage({ params, searchParams }: { params: Promi
         <Card className="space-y-2">
           <h2 className="text-2xl">Learning settings</h2>
           {comfort.length ? <p>{comfort.join(" · ")}</p> : <p className="text-ink-soft">Standard settings. Change them any time.</p>}
+          <p className="text-ink-soft">
+            Your answers were added to {child.nickname}&apos;s Learning settings and goals. Settings you chose before stay as they were.{" "}
+            <Link href={`/parent/children/${child.id}/learning`} className="font-bold text-royal underline">
+              Change learning settings and goals
+            </Link>
+          </p>
         </Card>
         <Card className="space-y-2">
           <h2 className="text-2xl">Weekly schedule</h2>
