@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CrewCharacter, SpeechBubble } from "@/components/crew";
 import { requireChild } from "@/lib/auth";
-import { getCampus, type PlaceState } from "@/lib/student";
+import { getCampus, getChildLearning, type PlaceState } from "@/lib/student";
 
 export const metadata = { title: "Campus" };
 
@@ -100,8 +100,48 @@ function Scenery() {
 
 /** The interactive campus. Draft illustration until the approved campus art is ready. */
 export default async function CampusPage() {
-  const { child } = await requireChild();
-  const places = await getCampus(child.premium);
+  const { token, child } = await requireChild();
+  const [places, { profile, goals }] = await Promise.all([getCampus(child.premium), getChildLearning(token)]);
+  const show = (section: string) => !profile.hidden_sections.includes(section as never);
+  const goalsCard = show("goals") && goals.length > 0 && (
+    <section aria-labelledby="goals-heading" className="rounded-[2rem] border-4 border-white bg-white p-5 shadow-card">
+      <h2 id="goals-heading" className="text-2xl text-navy">My goals</h2>
+      <ul className="mt-2 space-y-2">
+        {goals.map((g) => (
+          <li key={g.id} className="flex items-center gap-3 text-lg"><span aria-hidden="true" className="text-2xl">⭐</span>{g.title}</li>
+        ))}
+      </ul>
+    </section>
+  );
+
+  // The simplified home screen: only the most important things, as very large buttons.
+  if (profile.simplified_dashboard) {
+    const big = "kid-font flex min-h-36 flex-col items-center justify-center gap-2 rounded-[2rem] border-4 border-white p-6 text-center text-3xl font-semibold shadow-card transition hover:-translate-y-1";
+    return (
+      <div className="space-y-6">
+        <h1 className="font-display text-4xl text-navy">Hello, {child.nickname}!</h1>
+        <ul className="grid gap-5 sm:grid-cols-3" aria-label="What would you like to do?">
+          <li><Link href="#places-heading" className={`${big} bg-sky/20 text-navy`}><span aria-hidden="true" className="text-6xl">📚</span>Keep learning</Link></li>
+          {show("challenges") && <li><Link href="/student/achievements" className={`${big} bg-coral/20 text-navy`}><span aria-hidden="true" className="text-6xl">🎯</span>My challenges</Link></li>}
+          {show("calm") && <li><Link href="/student/calm?from=%2Fstudent" className={`${big} bg-leaf/25 text-navy`}><span aria-hidden="true" className="text-6xl">🌿</span>Calm Corner</Link></li>}
+        </ul>
+        {goalsCard}
+        <section aria-labelledby="places-heading">
+          <h2 id="places-heading" className="text-3xl text-navy">My places</h2>
+          <ul className="mt-3 grid gap-4 sm:grid-cols-2">
+            {places.filter((p) => p.state === "open").map((p) => (
+              <li key={p.slug}>
+                <Link href={`/student/place/${p.slug}`} className="flex min-h-20 items-center gap-4 rounded-[1.75rem] bg-white p-4 text-2xl font-semibold text-navy shadow-card">
+                  <span aria-hidden="true" className="text-4xl">{ICONS[p.icon] ?? "🏫"}</span>{p.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -111,7 +151,9 @@ export default async function CampusPage() {
         <h1 className="sr-only">Campus</h1>
       </div>
 
-      <div className="relative hidden aspect-[16/10] overflow-hidden rounded-[2.5rem] border-[6px] border-white shadow-card md:block">
+      {goalsCard}
+
+      <div className="decor relative hidden aspect-[16/10] overflow-hidden rounded-[2.5rem] border-[6px] border-white shadow-card md:block">
         <Scenery />
         <p className="absolute left-4 top-3 rounded-full bg-white/85 px-3 py-1 text-xs font-bold text-ink-soft">Draft campus art</p>
         <div className="absolute bottom-[3%] left-[3%] hidden lg:block" aria-hidden="true"><CrewCharacter slug="cameron" size={120} mood="cheer" /></div>

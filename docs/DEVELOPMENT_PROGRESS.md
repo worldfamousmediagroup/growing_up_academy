@@ -2,6 +2,22 @@
 
 Updated 2026-12-04. "Done" means implemented **and** covered by a passing test. "Built, not yet tested" means the code exists and builds but has no automated test yet. Nothing is deployed.
 
+## Every Ability, Phase One: inclusive foundation (2026-12-04)
+
+| Area | Status | Notes |
+| --- | --- | --- |
+| Approved palette (baby blue, white, sunshine yellow) | Done | PR #22 |
+| Learning profiles, presets, support levels, goals | Done | Database (27 assertions), unit and E2E tested |
+| Platform-wide display settings (text size, spacing, readable font, contrast, motion, backgrounds, large targets) | Done | E2E tested for text size, contrast, motion; others by unit test of the attributes |
+| Comfort controls on every student page, break reminder | Done | E2E tested (sound off, stop moving, take a break); reminder built, not yet tested |
+| Calm Corner | Done | E2E tested |
+| Simple home screen, My goals | Done | E2E tested |
+| Lesson versions and one-step-at-a-time lessons | Done | E2E tested (child and editor) |
+| Review sign-offs | Done | Database tested; reviewer form built, not yet E2E tested |
+| Automated accessibility checks (axe, WCAG 2.2 A/AA rules) | Done for the new pages | No serious or critical issues on parent settings, simple home, campus, Calm Corner, adapted lesson. Manual screen reader testing still required |
+
+See `docs/EVERY_ABILITY.md`.
+
 ## Phase One: platform foundation
 
 | Area | Status | Notes |

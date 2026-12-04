@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ContentBlocks } from "@/components/content-blocks";
+import { LessonView } from "@/components/lesson-view";
 import { QuizList } from "@/components/storybook/quiz";
 import { Button, SampleLabel } from "@/components/ui";
 import { requireChild } from "@/lib/auth";
 import { contentBody } from "@/lib/content";
 import { parseQuiz, type Quiz } from "@/lib/storybook";
+import { chooseLessonBody, stepByStep } from "@/lib/learning-profile";
+import { getChildLearning } from "@/lib/student";
 import { createPublicClient } from "@/lib/supabase/server";
 import { completeLesson, recordActivity } from "../../actions";
 
@@ -20,13 +22,20 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
   // the family has it; then records that it was started (never downgrading a finished one).
   const { data: allowed } = await supabase.rpc("child_mark_lesson", { token, lesson: lesson.id, finished: false });
   if (!allowed) notFound();
-  const body = contentBody.safeParse(lesson.body);
   const programId = (lesson.course as unknown as { program_id: string } | null)?.program_id ?? "";
-  const [{ data: place }, { data: activities }, { data: results }] = await Promise.all([
+  const [{ data: place }, { data: activities }, { data: results }, { data: variants }, { data: program }, learning] = await Promise.all([
     supabase.from("campus_locations").select("slug").eq("program_id", programId).limit(1).maybeSingle(),
     supabase.from("activities").select("id, type, title, prompt, config, is_sample").eq("lesson_id", lesson.id).order("sort_order"),
     supabase.rpc("child_activity_results", { token }),
+    supabase.from("lesson_variants").select("level, body").eq("lesson_id", lesson.id),
+    supabase.from("programs").select("slug").eq("id", programId).maybeSingle(),
+    getChildLearning(token),
   ]);
+  // The simplified or detailed version when the child's profile asks for it and one exists.
+  const { profile, support } = learning;
+  const chosen = chooseLessonBody(lesson.body, variants ?? [], profile.instruction_level);
+  const body = contentBody.safeParse(chosen.body);
+  const steps = stepByStep(profile, program ? support[program.slug] : undefined);
   const back = `/student/place/${place?.slug ?? "charm-school"}`;
   const quizzes = (activities ?? []).map(parseQuiz).filter((q): q is Quiz => q !== null);
   const solved = ((results ?? []) as { activity_id: string; solved: boolean }[]).filter((r) => r.solved).map((r) => r.activity_id);
@@ -36,7 +45,7 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
       {lesson.is_sample && <SampleLabel />}
       <h1 className="font-display text-4xl text-royal">{lesson.title}</h1>
       <div className="rounded-3xl bg-white p-6 shadow-card sm:p-8">
-        <ContentBlocks blocks={body.success ? body.data : []} large />
+        <LessonView blocks={body.success ? body.data : []} stepByStep={steps} readAloud={profile.read_aloud && !profile.mute_all} narrationRate={profile.narration_rate} />
       </div>
       {quizzes.length > 0 && (
         <section aria-label="Quiz" className="space-y-3">
@@ -46,6 +55,7 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
       )}
       {done ? (
         <div className="rounded-3xl bg-leaf/15 p-6 text-center">
+          {profile.celebrations && <p aria-hidden="true" className="celebration-motion text-5xl">🎉</p>}
           <p className="font-display text-3xl text-green-900">Well done, {child.nickname}!</p>
           <p className="mt-2 text-lg">You finished this lesson.</p>
           <Link href={back} className="mt-4 inline-block font-bold text-royal underline">Choose another lesson</Link>
