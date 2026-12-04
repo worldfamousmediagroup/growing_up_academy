@@ -87,6 +87,28 @@ test("a parent completes My Growth Journey, resumes, reviews and approves the pl
   await expect(page.getByText("Table Star", { exact: true }).filter({ visible: true }).first()).toBeVisible();
   await page.goto("/parent");
   await expect(page.getByRole("link", { name: "Learning plan" })).toBeVisible();
+
+  // The child sees My Adventure and a welcome they can take.
+  await page.getByRole("button", { name: "Open the academy for Maya" }).click();
+  await expect(page).toHaveURL(/\/student$/);
+  await expect(page.getByRole("heading", { name: "My Adventure" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Today's adventure" })).toBeVisible();
+  await expect(page.getByText("Super Sharer").first()).toBeVisible();
+  // Nothing from the parent's answers or the plan's reasons reaches the child.
+  await expect(page.getByText(/because you selected/)).toHaveCount(0);
+  await page.getByRole("link", { name: /Your adventure is ready/ }).click();
+  await expect(page.getByRole("heading", { name: "Hello, Maya!" })).toBeVisible();
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect(page.getByRole("heading", { name: "Meet the Charm Crew" })).toBeVisible();
+  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: "Cooking" }).click();
+  await expect(page.getByRole("button", { name: "✓ Cooking" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Skip" }).click();
+  await expect(page.getByRole("heading", { name: "Start your adventure" })).toBeVisible();
+  await page.getByRole("button", { name: "Explore the campus" }).click();
+  await expect(page).toHaveURL(/\/student$/);
+  await expect(page.getByRole("heading", { name: "My Adventure" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Your adventure is ready/ })).toHaveCount(0);
 });
 
 test("the welcome screen can be done later and works with the keyboard", async ({ page }) => {

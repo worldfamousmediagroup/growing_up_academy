@@ -56,7 +56,7 @@ export default async function ChallengesPage() {
             {[...b.achievements].sort((x, y) => x.number - y.number).map((a) => {
               const s = byAchievement.get(a.id);
               return (
-                <li key={a.id} className="space-y-3 rounded-3xl bg-white p-6 shadow-card">
+                <li key={a.id} id={`challenge-${a.id}`} className="scroll-mt-4 space-y-3 rounded-3xl bg-white p-6 shadow-card">
                   <p className="flex flex-wrap items-center gap-2 text-sm font-bold text-gold-deep">Challenge {a.number}{a.is_sample && <SampleLabel>Sample wording</SampleLabel>}</p>
                   <h3 className="font-display text-2xl">{a.title}</h3>
                   <p>{a.instructions || a.objective}</p>
