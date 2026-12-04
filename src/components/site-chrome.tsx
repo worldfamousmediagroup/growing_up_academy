@@ -101,7 +101,7 @@ export function SiteFooter() {
     <footer className="bg-midnight text-platinum">
       <Container className="grid gap-10 py-14 md:grid-cols-[1.2fr_repeat(4,1fr)]">
         <div>
-          <Logo width={180} card />
+          <Logo width={180} />
           <p className="mt-4 max-w-xs text-sm">{BRAND.mission}</p>
         </div>
         {footerGroups.map((group) => (
