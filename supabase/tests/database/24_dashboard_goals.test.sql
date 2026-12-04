@@ -9,6 +9,10 @@ insert into auth.users (id, email, raw_user_meta_data, aud, role) values
 insert into public.consent_records (household_id, given_by, notice_version, method, signer_name)
 select id, 'e1e1e1e1-e1e1-e1e1-e1e1-e1e1e1e1e1e1'::uuid, 'test', 'email_plus'::public.consent_method, 'Parent Dash'
 from public.households where created_by = 'e1e1e1e1-e1e1-e1e1-e1e1-e1e1e1e1e1e1';
+-- Two children need a paid plan (the free plan allows one child profile).
+insert into public.subscriptions (household_id, plan_id, status)
+select id, (select id from public.plans where slug = 'family'), 'active'
+from public.households where created_by = 'e1e1e1e1-e1e1-e1e1-e1e1-e1e1e1e1e1e1';
 insert into public.child_profiles (household_id, nickname, birth_year, division_id)
 select h.id, n, 2016, (select id from public.divisions where slug = 'junior')
 from public.households h, unnest(array['Dee', 'Eli']) n
