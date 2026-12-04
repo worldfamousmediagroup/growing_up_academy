@@ -44,7 +44,7 @@ programs = [
      ["Internet safety", "Protecting personal information", "Cyberbullying", "Digital footprints", "Screen-time balance", "Responsible use of AI"]),
     ("everyday-independence", "Everyday Independence", "Practical life skills for home and school.", "The Independence Workshop", "#D9A441", "available", True, ["junior", "intermediate"],
      ["Cleaning and organization", "Laundry", "Making a bed", "Time management", "Routines", "Simple meals with supervision"]),
-    ("leadership-academy", "Leadership Academy", "Responsibility, integrity, teamwork and positive leadership.", "The Leadership Hall", "#1F2A4D", "coming_later", True, ["intermediate"],
+    ("leadership-academy", "Leadership Academy", "Responsibility, integrity, teamwork and positive leadership.", "The Leadership Hall", "#1F2A4D", "available", True, ["intermediate"],
      ["Accountability", "Honesty", "Keeping promises", "Leading by example", "Teamwork", "Fair decisions", "Conflict resolution"]),
     ("young-entrepreneurs", "Young Entrepreneurs", "Business basics, creativity and ownership.", "The Entrepreneur Center", "#E8735A", "coming_later", True, ["intermediate"],
      ["Business ideas", "Problems and solutions", "Revenue, expenses and profit", "Customer service", "A simple business plan"]),
@@ -416,10 +416,10 @@ for book in books:
         f"where number = {link['number']} and badge_id = (select id from public.badges where slug = {q(link['badge'])});"
     )
 
-# Premium program sample builds (Money Masters, Confidence Academy, Emotional Intelligence, Digital Citizenship, Everyday Independence): courses,
+# Premium program sample builds (Money Masters, Confidence Academy, Emotional Intelligence, Digital Citizenship, Everyday Independence, Leadership Academy): courses,
 # lessons with one quiz each, and a challenge badge. All SAMPLE text. The Money
 # Lab simulator's catalog lives in money-masters.json too and is read by the app.
-for program_file in ["money-masters", "confidence-academy", "emotional-intelligence", "digital-citizenship", "everyday-independence"]:
+for program_file in ["money-masters", "confidence-academy", "emotional-intelligence", "digital-citizenship", "everyday-independence", "leadership-academy"]:
     prog = json.loads((content_dir / f"{program_file}.json").read_text())
     for ci, course in enumerate(prog["courses"]):
         out.append(
