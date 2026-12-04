@@ -1,0 +1,553 @@
+{
+  "status_note": "SAMPLE lesson, quiz and challenge text written for development. Not approved by the owner.",
+  "program": "community-and-compassion",
+  "courses": [
+    {
+      "slug": "caring-for-others",
+      "title": "Caring for Others",
+      "summary": "Noticing how others feel, helping out, and sharing what you have.",
+      "lessons": [
+        {
+          "slug": "walking-in-their-shoes",
+          "title": "Walking in Their Shoes",
+          "summary": "Imagining how someone else feels helps you know how to help.",
+          "minutes": 5,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. A new girl at school sits alone at lunch. Maya imagines how it would feel to be new and not know anyone. She walks over and asks, \"Do you want to sit with us?\""
+            },
+            {
+              "type": "paragraph",
+              "text": "Compassion means noticing how someone else feels and wanting to help. Imagine you are in their shoes: how would you feel, and what would help?"
+            },
+            {
+              "type": "tip",
+              "text": "Notice, imagine, help."
+            },
+            {
+              "type": "question",
+              "text": "When did someone notice how you felt and help you?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Showing compassion",
+            "prompt": "Jordan's friend dropped his lunch tray. What shows compassion?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🤲",
+                  "label": "Helping him pick it up",
+                  "correct": true
+                },
+                {
+                  "icon": "😂",
+                  "label": "Laughing at him",
+                  "correct": false
+                },
+                {
+                  "icon": "🚶",
+                  "label": "Walking away",
+                  "correct": false
+                }
+              ],
+              "explanation": "Helping shows you care how he feels."
+            }
+          }
+        },
+        {
+          "slug": "helping-at-home-and-school",
+          "title": "Little Helpers",
+          "summary": "Small helpful acts make a big difference.",
+          "minutes": 5,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Cameron sees his teacher carrying a big stack of books. He holds the door open for her. She smiles and says, \"Thank you, Cameron!\""
+            },
+            {
+              "type": "paragraph",
+              "text": "Helping doesn't have to be big. Holding a door, picking up litter or helping a younger child are all ways to help your community."
+            },
+            {
+              "type": "tip",
+              "text": "Look for a way to help every day."
+            },
+            {
+              "type": "question",
+              "text": "How could you help someone today?"
+            }
+          ],
+          "quiz": {
+            "type": "spot_the_mistake",
+            "title": "Helpful or not?",
+            "prompt": "Which one is NOT helpful?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🚪",
+                  "label": "Holding the door for someone",
+                  "correct": false
+                },
+                {
+                  "icon": "🧹",
+                  "label": "Helping tidy the classroom",
+                  "correct": false
+                },
+                {
+                  "icon": "🗑️",
+                  "label": "Dropping your wrapper on the ground",
+                  "correct": true
+                }
+              ],
+              "explanation": "Litter makes more work for others. Put it in the bin."
+            }
+          }
+        },
+        {
+          "slug": "giving-and-sharing",
+          "title": "The Joy of Giving",
+          "summary": "Giving your time, toys or kind words can make others happy, and you too.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Sofia has toys she doesn't play with any more. With her mom, she picks some to donate so other kids can enjoy them."
+            },
+            {
+              "type": "paragraph",
+              "text": "Generosity means giving to others without expecting anything back. You can give things, your time, your help, or kind words. Always ask a grown-up before giving away anything."
+            },
+            {
+              "type": "tip",
+              "text": "Giving feels good for everyone."
+            },
+            {
+              "type": "question",
+              "text": "What could you give that doesn't cost any money?"
+            }
+          ],
+          "quiz": {
+            "type": "true_false",
+            "title": "Giving",
+            "prompt": "Tap True or False for each one.",
+            "config": {
+              "statements": [
+                {
+                  "text": "You can give your time and help, not just things.",
+                  "answer": true,
+                  "explanation": "Time and kind words are great gifts."
+                },
+                {
+                  "text": "You should give away things without asking a grown-up.",
+                  "answer": false,
+                  "explanation": "Always ask a grown-up first."
+                },
+                {
+                  "text": "Giving can make you feel happy too.",
+                  "answer": true,
+                  "explanation": "Giving feels good for everyone."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "my-community",
+      "title": "My Community",
+      "summary": "Community helpers, volunteering, and celebrating differences.",
+      "lessons": [
+        {
+          "slug": "community-helpers",
+          "title": "Community Helpers",
+          "summary": "Lots of people help our neighborhood every day.",
+          "minutes": 5,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Jordan's class makes thank-you cards for the people who help their neighborhood: the mail carrier, the librarian, the crossing guard and the firefighters."
+            },
+            {
+              "type": "paragraph",
+              "text": "A community is the people and places around you. Many people work to keep it safe, clean and running. Saying thank you shows you notice their work."
+            },
+            {
+              "type": "tip",
+              "text": "Thank a helper."
+            },
+            {
+              "type": "question",
+              "text": "Who helps in your community?"
+            }
+          ],
+          "quiz": {
+            "type": "match",
+            "title": "Who helps?",
+            "prompt": "Match each helper to their job.",
+            "config": {
+              "pairs": [
+                {
+                  "left": "📬 Mail carrier",
+                  "right": "Brings letters"
+                },
+                {
+                  "left": "📚 Librarian",
+                  "right": "Helps you find books"
+                },
+                {
+                  "left": "🚒 Firefighter",
+                  "right": "Puts out fires"
+                },
+                {
+                  "left": "🧑‍🌾 Farmer",
+                  "right": "Grows food"
+                }
+              ],
+              "explanation": "Every helper makes our community better."
+            }
+          }
+        },
+        {
+          "slug": "volunteering-together",
+          "title": "Volunteering Together",
+          "summary": "Volunteers give their time to help, without being paid.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Elijah and his family spend a Saturday morning at a park clean-up. They pick up litter and plant flowers with their neighbors."
+            },
+            {
+              "type": "paragraph",
+              "text": "Volunteering means helping your community for free. Kids can volunteer with a grown-up: at a clean-up, a food drive, or by helping a neighbor."
+            },
+            {
+              "type": "tip",
+              "text": "Volunteer with a grown-up."
+            },
+            {
+              "type": "question",
+              "text": "Where could your family volunteer together?"
+            }
+          ],
+          "quiz": {
+            "type": "order_steps",
+            "title": "Park clean-up",
+            "prompt": "Put the clean-up in order.",
+            "config": {
+              "steps": [
+                "Plan the clean-up with a grown-up",
+                "Put on gloves",
+                "Pick up litter into bags",
+                "Wash your hands when you're done"
+              ],
+              "explanation": "Plan, prepare, help, and clean up yourself too."
+            }
+          }
+        },
+        {
+          "slug": "different-and-together",
+          "title": "Different and Together",
+          "summary": "People have different families, foods, languages and traditions, and that makes the world interesting.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. At the school culture day, Maya tries a dumpling from Cameron's family, and Cameron learns a dance from Sofia's grandma."
+            },
+            {
+              "type": "paragraph",
+              "text": "People around the world speak different languages, eat different foods and celebrate different holidays. Being curious and respectful about differences helps everyone feel welcome."
+            },
+            {
+              "type": "tip",
+              "text": "Be curious and kind about differences."
+            },
+            {
+              "type": "question",
+              "text": "What tradition does your family have?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Being curious",
+            "prompt": "Sofia hears a classmate speak another language. What's a kind thing to do?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🙂",
+                  "label": "Ask how to say hello in that language",
+                  "correct": true
+                },
+                {
+                  "icon": "🙄",
+                  "label": "Say it sounds weird",
+                  "correct": false
+                },
+                {
+                  "icon": "🤐",
+                  "label": "Tell others to ignore them",
+                  "correct": false
+                }
+              ],
+              "explanation": "Curious, kind questions help everyone feel welcome."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "caring-for-our-world",
+      "title": "Caring for Our World",
+      "summary": "Taking care of the planet, animals, and being thankful.",
+      "lessons": [
+        {
+          "slug": "reduce-reuse-recycle",
+          "title": "Reduce, Reuse, Recycle",
+          "summary": "Using less, using again, and recycling help the planet.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Sofia turns an old jar into a pencil holder. Cameron puts his empty bottle in the recycling bin instead of the trash."
+            },
+            {
+              "type": "paragraph",
+              "text": "Reduce means using less. Reuse means using things again. Recycle means turning old things into new things. All three help keep the planet clean."
+            },
+            {
+              "type": "tip",
+              "text": "Reduce, reuse, recycle."
+            },
+            {
+              "type": "question",
+              "text": "What can you reuse at home?"
+            }
+          ],
+          "quiz": {
+            "type": "match",
+            "title": "Which one?",
+            "prompt": "Match each action to what it is.",
+            "config": {
+              "pairs": [
+                {
+                  "left": "💡 Turning off the lights",
+                  "right": "Reduce"
+                },
+                {
+                  "left": "🫙 Making a jar into a pencil holder",
+                  "right": "Reuse"
+                },
+                {
+                  "left": "♻️ Putting a can in the recycling bin",
+                  "right": "Recycle"
+                },
+                {
+                  "left": "🚰 Turning off the tap while brushing",
+                  "right": "Reduce"
+                }
+              ],
+              "explanation": "Every little action helps the planet."
+            }
+          }
+        },
+        {
+          "slug": "kind-to-animals-and-nature",
+          "title": "Kind to Animals and Nature",
+          "summary": "Treat animals gently and take care of plants and parks.",
+          "minutes": 5,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Elijah sees a bird's nest in a tree. He looks quietly from far away so he won't scare the birds."
+            },
+            {
+              "type": "paragraph",
+              "text": "Animals and plants are part of our world. Be gentle, give wild animals space, never touch a wild animal, and leave parks cleaner than you found them. Ask a grown-up before touching any pet."
+            },
+            {
+              "type": "tip",
+              "text": "Look gently, leave it better."
+            },
+            {
+              "type": "question",
+              "text": "How can you take care of nature?"
+            }
+          ],
+          "quiz": {
+            "type": "spot_the_mistake",
+            "title": "Kind to nature?",
+            "prompt": "Which one is NOT kind to nature?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🐦",
+                  "label": "Watching birds quietly from far away",
+                  "correct": false
+                },
+                {
+                  "icon": "🌱",
+                  "label": "Watering a plant",
+                  "correct": false
+                },
+                {
+                  "icon": "🌸",
+                  "label": "Picking all the flowers in the park",
+                  "correct": true
+                }
+              ],
+              "explanation": "Leave flowers for everyone, including bees, to enjoy."
+            }
+          }
+        },
+        {
+          "slug": "thank-you-every-day",
+          "title": "Thank You Every Day",
+          "summary": "Gratitude means noticing the good things and the people who help you.",
+          "minutes": 5,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Every night at dinner, Jordan's family shares one thing they're thankful for. Tonight Jordan says, \"I'm thankful Grandma taught me to bake.\""
+            },
+            {
+              "type": "paragraph",
+              "text": "Gratitude means noticing good things and saying thank you. Being thankful helps you feel happier and makes others feel appreciated."
+            },
+            {
+              "type": "tip",
+              "text": "Notice one good thing every day."
+            },
+            {
+              "type": "question",
+              "text": "What are you thankful for today?"
+            }
+          ],
+          "quiz": {
+            "type": "true_false",
+            "title": "Gratitude",
+            "prompt": "Tap True or False for each one.",
+            "config": {
+              "statements": [
+                {
+                  "text": "Gratitude means noticing good things.",
+                  "answer": true,
+                  "explanation": "Even small good things count."
+                },
+                {
+                  "text": "You only say thank you for big presents.",
+                  "answer": false,
+                  "explanation": "Thank people for small kindnesses too."
+                },
+                {
+                  "text": "Sharing what you're thankful for can make you happier.",
+                  "answer": true,
+                  "explanation": "Gratitude helps you feel good."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "making-a-difference",
+          "title": "I Can Make a Difference",
+          "summary": "Even one kid can make the world a little better.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Maya notices the food bank needs cans. With her parents' help, she asks her class to bring one can each. Together they fill three boxes."
+            },
+            {
+              "type": "paragraph",
+              "text": "You don't have to be grown up to make a difference. Start small, ask a grown-up to help you plan, and invite others to join."
+            },
+            {
+              "type": "tip",
+              "text": "Start small, start today."
+            },
+            {
+              "type": "question",
+              "text": "What small thing could you do to help your community?"
+            }
+          ],
+          "quiz": {
+            "type": "order_steps",
+            "title": "Making a difference",
+            "prompt": "Put Maya's project in order.",
+            "config": {
+              "steps": [
+                "Notice something that needs help",
+                "Make a plan with a grown-up",
+                "Invite others to join",
+                "Celebrate what you did together"
+              ],
+              "explanation": "Notice, plan, invite, celebrate."
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "badge": {
+    "slug": "community-and-compassion",
+    "name": "The Kind Heart Badge",
+    "color": "#7DB462",
+    "program_name": "Community and Compassion Challenges",
+    "challenges": [
+      [
+        "Thank a community helper.",
+        "Make a thank-you card or say thank you to someone who helps your community.",
+        "Who did you thank?"
+      ],
+      [
+        "Do a secret kind act.",
+        "Do something kind for someone in your family without being asked.",
+        "What did you do?"
+      ],
+      [
+        "Volunteer with your grown-up.",
+        "Help out with your grown-up at a clean-up, food drive, or by helping a neighbor.",
+        "How did you help?"
+      ],
+      [
+        "Give something away.",
+        "With your grown-up, choose a toy or book you've outgrown to donate.",
+        "What did you give, and why?"
+      ],
+      [
+        "Learn a hello.",
+        "Learn how to say hello in a new language.",
+        "Which language did you learn?"
+      ],
+      [
+        "Reuse something.",
+        "Turn something you would throw away into something useful or fun.",
+        "What did you make?"
+      ],
+      [
+        "Be a recycling helper.",
+        "For one week, help sort the recycling at home.",
+        "What did you recycle most?"
+      ],
+      [
+        "Care for a plant.",
+        "Water and look after a plant for two weeks.",
+        "How did your plant change?"
+      ],
+      [
+        "Gratitude jar.",
+        "Each day for a week, write or draw one thing you're thankful for and put it in a jar.",
+        "What was your favorite one?"
+      ],
+      [
+        "Plan a little difference.",
+        "With your grown-up, plan one small project to help your community.",
+        "What is your project?"
+      ]
+    ]
+  }
+}
