@@ -1,0 +1,181 @@
+{
+ "slug": "every-ability-handbook",
+ "name": "Every Ability Handbook",
+ "description": "Real-world challenges for Every Ability. Every way of doing a challenge counts the same: on your own, with pictures, with words, with a device or with help. Draft wording.",
+ "badges": [
+  {
+   "slug": "everyday-champion",
+   "name": "Everyday Champion Badge",
+   "color": "#2BA3E8",
+   "program": "my-everyday-life",
+   "challenges": [
+    [
+     "Wash my hands.",
+     "Wash your hands using the picture steps, all of them or the ones you are working on.",
+     "Which step went best?"
+    ],
+    [
+     "Brush my teeth.",
+     "Brush your teeth in the morning or at night, in your own way and with the help you need.",
+     "What helped you?"
+    ],
+    [
+     "Choose my clothes.",
+     "Choose clothes for the weather, from two or three choices or from your drawer.",
+     "What did you choose?"
+    ],
+    [
+     "Get dressed.",
+     "Put on some or all of your clothes yourself. Ask for help with the tricky parts.",
+     "Which part did you do?"
+    ],
+    [
+     "Follow part of my morning routine.",
+     "Follow your morning routine card for part or all of a morning.",
+     "How many steps did you tick?"
+    ],
+    [
+     "Follow my bedtime routine.",
+     "Follow your bedtime routine card for one evening.",
+     "What was your favorite step?"
+    ],
+    [
+     "Make my bed.",
+     "Pull up your covers and put your pillow in place, or help a grown-up do it.",
+     "How does your bed look?"
+    ],
+    [
+     "Put my things away.",
+     "Put your toys, clothes or school things back in their place.",
+     "What did you put away?"
+    ],
+    [
+     "Help at home.",
+     "Choose a household job with your grown-up and do it, like feeding a pet or setting a place.",
+     "What job did you choose?"
+    ],
+    [
+     "Read a story before a visit.",
+     "Read a social story with your grown-up before going somewhere new, like the dentist.",
+     "Where did you go?"
+    ]
+   ]
+  },
+  {
+   "slug": "social-star",
+   "name": "Social Star Badge",
+   "color": "#E0A800",
+   "program": "social-stars",
+   "challenges": [
+    [
+     "Say hello my way.",
+     "Greet someone using your favorite way: words, a wave, a sign, a card or your talker.",
+     "Who did you greet?"
+    ],
+    [
+     "Tell someone my name.",
+     "Share your name with someone new, in any way.",
+     "Who did you meet?"
+    ],
+    [
+     "Take turns in a game.",
+     "Play a game where you take turns, with a grown-up or a friend.",
+     "What game did you play?"
+    ],
+    [
+     "Wait for my turn.",
+     "Wait for your turn using something that helps, like counting or a turn card.",
+     "What helped you wait?"
+    ],
+    [
+     "Ask before I borrow.",
+     "Ask before you use something that belongs to someone else.",
+     "What did you ask for?"
+    ],
+    [
+     "Accept a no.",
+     "When someone says no, say or show \"okay\" and choose something else.",
+     "What did you choose instead?"
+    ],
+    [
+     "Ask someone to play.",
+     "Ask someone to play with you, in your own way.",
+     "What did you play?"
+    ],
+    [
+     "Share something.",
+     "Share a toy, snack or turn with someone.",
+     "What did you share?"
+    ],
+    [
+     "Be part of a group activity.",
+     "Join a group activity in the way that feels right, even by watching first.",
+     "What was the activity?"
+    ],
+    [
+     "Read a social story before something new.",
+     "Read a social story about a new place or event before it happens.",
+     "Which story did you read?"
+    ]
+   ]
+  },
+  {
+   "slug": "emotional-explorer",
+   "name": "Emotional Explorer Badge",
+   "color": "#5BB872",
+   "program": "understanding-my-feelings",
+   "challenges": [
+    [
+     "Name a feeling.",
+     "Tell someone how you feel using words, a feelings card, a sign or your talker.",
+     "What feeling did you share?"
+    ],
+    [
+     "Use my feelings scale.",
+     "Show a grown-up your number on the 1 to 5 feelings scale.",
+     "What number were you?"
+    ],
+    [
+     "Find a calm idea that helps me.",
+     "Try a calm idea from the Calm Corner and see if it helps you.",
+     "Which idea did you try?"
+    ],
+    [
+     "Ask for a break.",
+     "Ask for a break when you need one, in any way.",
+     "How did you ask?"
+    ],
+    [
+     "Tell someone something feels uncomfortable.",
+     "Tell a grown-up when a sound, light or feeling is uncomfortable.",
+     "What did you tell them?"
+    ],
+    [
+     "Handle a change in plans.",
+     "When a plan changes, use something that helps, like a new picture plan or slow breaths.",
+     "What changed, and what helped?"
+    ],
+    [
+     "Check on someone's feelings.",
+     "Ask a friend or family member how they feel.",
+     "What did they say?"
+    ],
+    [
+     "Make my calm kit.",
+     "With your grown-up, gather things that help you feel calm, like headphones or a soft toy.",
+     "What is in your kit?"
+    ],
+    [
+     "Ask a trusted adult for help.",
+     "Ask a trusted grown-up for help with a big feeling.",
+     "Who did you ask?"
+    ],
+    [
+     "Notice a happy moment.",
+     "Tell someone about something that made you feel good today.",
+     "What was it?"
+    ]
+   ]
+  }
+ ]
+}

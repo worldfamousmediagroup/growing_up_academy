@@ -31,6 +31,27 @@ Every Ability is the inclusive education and adaptive learning part of Growing U
 | Parent settings page | `/parent/children/[id]/learning` |
 | Every Ability collection marker and feature flag | `programs.collection`, flag `every_ability` |
 
+## Phase Two (built)
+
+All lesson, story and challenge wording is DRAFT, labeled in the app, until a named reviewer signs off (`content_reviews`).
+
+| Piece | Where |
+| --- | --- |
+| Three courses in the `every_ability` collection: My Everyday Life, Social Stars, Understanding My Feelings. 2 courses × 3 lessons each, every lesson with a simplified version and one quiz | `supabase/content/my-everyday-life.json`, `social-stars.json`, `understanding-my-feelings.json`, loop in `scripts/build_seed.py` |
+| First lesson of each course free on every plan; the rest follow Premium | `lessons.free_preview`, `lesson_blocked_for()`, `child_mark_lesson`, `child_record_activity` |
+| Picture steps (visual demonstrations, social stories) | content block `{ "type": "picture", "icon", "text" }`; editor syntax `Picture: 🪥 Brush your teeth` |
+| Many-good-answers questions (no single "right" way to act) | quiz type `scenario` (`options[].good`) |
+| Social stories (6), library for the child, parent picks for upcoming events | `lessons.kind = 'story'`, `story_picks`, `/student/stories`, admin lesson editor "Kind: Social story" is the story builder |
+| Visual routine builder with templates (morning, evening, household), reorder by buttons, optional read-aloud and gentle time guide, printable schedule | `routines`, `/parent/children/[id]/routines`, `src/components/routine-editor.tsx`, `.../[routineId]/print` |
+| First–Then boards (exactly two steps; never used to withhold needs) | `routines.kind = 'first_then'` |
+| Child ticks steps for the device's own day | `routine_checks`, `child_routines(token, day)`, `child_check_routine_step`, `/student/routines` |
+| Every Ability Handbook: Everyday Champion, Social Star, Emotional Explorer badges, 10 challenges each, separate from the 100 Charm School challenges | `supabase/content/every-ability-handbook.json` |
+| How a challenge was done (independently, visual, verbal, assistive technology, grown-up help, other). Same badge either way | `achievement_submissions.how_done`, parent approvals page |
+| Every Ability Center on campus (courses, routines, stories, Calm Corner) | campus feature `every_ability`, `/student/place/every-ability-center` |
+| Dashboard sections `routines` and `stories` a parent can hide | `learning_profiles.hidden_sections` |
+
+Choices to confirm with Jay: Every Ability Handbook challenges are open on every plan (like the Charm School handbook); picture cards use emoji until a licensed symbol set is approved.
+
 ## Next phases
 
-Phase Two: My Everyday Life, Social Stars and Understanding My Feelings; visual routines with First–Then boards; social stories; first 30 challenges in a separate Every Ability Handbook; how-it-was-done on approvals. Phase Three: the other seven courses, all 100 challenges, talk boards, goal milestones, printables, inclusive Charm Crew drafts. Phase Four (behind flags): parent-granted professional access. Phase Five: physical products.
+Phase Three: the other seven courses, all 100 challenges, talk boards, goal milestones, printables, inclusive Charm Crew drafts. Phase Four (behind flags): parent-granted professional access. Phase Five: physical products.

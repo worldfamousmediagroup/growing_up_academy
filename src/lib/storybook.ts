@@ -77,6 +77,12 @@ export const quizConfig = {
       explanation: z.string().max(300),
     })
     .refine((c) => c.items.every((i) => c.slots.some((s) => s.id === i.slot)), "Every item needs a real place"),
+  // Many good answers: any option marked good is right (social and feelings scenarios).
+  scenario: z.object({
+    options: z.array(z.object({ icon: z.string().min(1).max(16), label: z.string().min(1).max(160), good: z.boolean() })).min(2).max(6)
+      .refine((o) => o.some((x) => x.good), "At least one good answer"),
+    explanation: z.string().max(300),
+  }),
   match: z.object({
     pairs: z.array(z.object({ left: z.string().min(1).max(120), right: z.string().min(1).max(60) })).min(2).max(6),
     explanation: z.string().max(300),
@@ -90,6 +96,7 @@ export type Quiz =
   | { id: string; title: string; prompt: string; isSample: boolean; type: "spot_the_mistake"; config: z.infer<typeof quizConfig.spot_the_mistake> }
   | { id: string; title: string; prompt: string; isSample: boolean; type: "true_false"; config: z.infer<typeof quizConfig.true_false> }
   | { id: string; title: string; prompt: string; isSample: boolean; type: "order_steps"; config: z.infer<typeof quizConfig.order_steps> }
+  | { id: string; title: string; prompt: string; isSample: boolean; type: "scenario"; config: z.infer<typeof quizConfig.scenario> }
   | { id: string; title: string; prompt: string; isSample: boolean; type: "match"; config: z.infer<typeof quizConfig.match> }
   | { id: string; title: string; prompt: string; isSample: boolean; type: "table_setting"; config: z.infer<typeof quizConfig.table_setting> };
 

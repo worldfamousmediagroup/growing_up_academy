@@ -1,0 +1,596 @@
+{
+ "status_note": "DRAFT Every Ability content written for development. Not yet reviewed by an educator, accessibility reviewer or people with lived experience. Not approved by the owner.",
+ "program": "understanding-my-feelings",
+ "courses": [
+  {
+   "slug": "naming-my-feelings",
+   "title": "Naming My Feelings",
+   "summary": "Emotion cards, a feelings scale and noticing how others feel.",
+   "lessons": [
+    {
+     "slug": "naming-feelings-with-cards",
+     "title": "Feelings Have Names",
+     "summary": "Happy, sad, angry, worried, calm: every feeling is okay.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Everybody has feelings. All feelings are okay to have."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: the names of some feelings, using emotion cards."
+      },
+      {
+       "type": "picture",
+       "icon": "😊",
+       "text": "Happy. I might smile, jump or flap my hands."
+      },
+      {
+       "type": "picture",
+       "icon": "😢",
+       "text": "Sad. I might cry or want to be alone."
+      },
+      {
+       "type": "picture",
+       "icon": "😠",
+       "text": "Angry. My body might feel hot or tight."
+      },
+      {
+       "type": "picture",
+       "icon": "😟",
+       "text": "Worried. My tummy might feel funny."
+      },
+      {
+       "type": "picture",
+       "icon": "😌",
+       "text": "Calm. My body feels relaxed."
+      },
+      {
+       "type": "tip",
+       "text": "People show feelings in different ways. Your way is okay. You can point to a card to tell someone how you feel."
+      },
+      {
+       "type": "question",
+       "text": "Which card shows how you feel right now?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Feelings."
+      },
+      {
+       "type": "picture",
+       "icon": "😊",
+       "text": "Happy."
+      },
+      {
+       "type": "picture",
+       "icon": "😢",
+       "text": "Sad."
+      },
+      {
+       "type": "picture",
+       "icon": "😠",
+       "text": "Angry."
+      },
+      {
+       "type": "picture",
+       "icon": "😌",
+       "text": "Calm."
+      }
+     ],
+     "quiz": {
+      "type": "choose_illustration",
+      "title": "Name that feeling",
+      "prompt": "Sofia's ice cream fell on the ground. How might she feel?",
+      "config": {
+       "options": [
+        {
+         "icon": "😢",
+         "label": "Sad",
+         "correct": true
+        },
+        {
+         "icon": "😊",
+         "label": "Happy",
+         "correct": false
+        },
+        {
+         "icon": "😴",
+         "label": "Sleepy",
+         "correct": false
+        }
+       ],
+       "explanation": "She might feel sad. Feeling sad is okay."
+      }
+     }
+    },
+    {
+     "slug": "my-feelings-scale",
+     "title": "My Feelings Scale",
+     "summary": "A 1 to 5 scale shows how big a feeling is.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Feelings can be small or big. A scale helps us show how big."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: to use a 1 to 5 feelings scale."
+      },
+      {
+       "type": "picture",
+       "icon": "1️⃣",
+       "text": "1. Calm and ready."
+      },
+      {
+       "type": "picture",
+       "icon": "2️⃣",
+       "text": "2. A little bit bothered."
+      },
+      {
+       "type": "picture",
+       "icon": "3️⃣",
+       "text": "3. Getting upset. Time to use a calm idea."
+      },
+      {
+       "type": "picture",
+       "icon": "4️⃣",
+       "text": "4. Very upset. I need help or a break."
+      },
+      {
+       "type": "picture",
+       "icon": "5️⃣",
+       "text": "5. Too big. I need a safe, quiet place and a grown-up."
+      },
+      {
+       "type": "tip",
+       "text": "Big feelings are not bad. Showing your number helps grown-ups know how to help."
+      },
+      {
+       "type": "question",
+       "text": "What number are you at right now?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. How big is my feeling?"
+      },
+      {
+       "type": "picture",
+       "icon": "1️⃣",
+       "text": "1 calm."
+      },
+      {
+       "type": "picture",
+       "icon": "3️⃣",
+       "text": "3 upset."
+      },
+      {
+       "type": "picture",
+       "icon": "5️⃣",
+       "text": "5 too big. I need help."
+      }
+     ],
+     "quiz": {
+      "type": "choose_illustration",
+      "title": "Using the scale",
+      "prompt": "Your feeling is a 4. What could help?",
+      "config": {
+       "options": [
+        {
+         "icon": "🌿",
+         "label": "Ask for a break",
+         "correct": true
+        },
+        {
+         "icon": "🤐",
+         "label": "Keep it all inside",
+         "correct": false
+        },
+        {
+         "icon": "🏃",
+         "label": "Run away alone",
+         "correct": false
+        }
+       ],
+       "explanation": "At a 4, a break or a grown-up's help is a great idea."
+      }
+     }
+    },
+    {
+     "slug": "how-others-feel",
+     "title": "How Others Feel",
+     "summary": "Clues that show how someone else might feel, and asking them.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Other people have feelings too."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: to look for clues and to ask."
+      },
+      {
+       "type": "picture",
+       "icon": "🔍",
+       "text": "Clues can be a face, a voice, or what is happening."
+      },
+      {
+       "type": "picture",
+       "icon": "🧩",
+       "text": "But clues are not always right. Some people show feelings differently."
+      },
+      {
+       "type": "picture",
+       "icon": "🙋",
+       "text": "The best way to know is to ask: \"Are you okay?\" or \"How do you feel?\""
+      },
+      {
+       "type": "picture",
+       "icon": "🤝",
+       "text": "Then we listen to their answer."
+      },
+      {
+       "type": "question",
+       "text": "How could you ask a friend how they feel?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Others have feelings."
+      },
+      {
+       "type": "picture",
+       "icon": "🔍",
+       "text": "Look for clues."
+      },
+      {
+       "type": "picture",
+       "icon": "🙋",
+       "text": "Ask: are you okay?"
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "Checking in",
+      "prompt": "Elijah is sitting alone and looks upset. What could you do? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "🙋",
+         "label": "Ask if he is okay",
+         "good": true
+        },
+        {
+         "icon": "🪑",
+         "label": "Sit nearby quietly",
+         "good": true
+        },
+        {
+         "icon": "🧑‍🏫",
+         "label": "Tell a grown-up",
+         "good": true
+        },
+        {
+         "icon": "😂",
+         "label": "Laugh at him",
+         "good": false
+        }
+       ],
+       "explanation": "Asking, being nearby and getting a grown-up are all kind choices."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "when-things-feel-big",
+   "title": "When Things Feel Big",
+   "summary": "Asking for a break, and stories about changes and big feelings.",
+   "lessons": [
+    {
+     "slug": "asking-for-a-break",
+     "title": "Asking for a Break",
+     "summary": "A break is a good way to look after yourself.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Sometimes we need a break. Asking for one is a smart and brave thing to do."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: different ways to ask for a break."
+      },
+      {
+       "type": "picture",
+       "icon": "🗣️",
+       "text": "Say \"I need a break, please.\""
+      },
+      {
+       "type": "picture",
+       "icon": "🃏",
+       "text": "Show a break card."
+      },
+      {
+       "type": "picture",
+       "icon": "📱",
+       "text": "Press break on your talker."
+      },
+      {
+       "type": "picture",
+       "icon": "✋",
+       "text": "Use a signal you and your grown-up agreed on."
+      },
+      {
+       "type": "picture",
+       "icon": "🌿",
+       "text": "In the app, you can always tap Take a break or visit the Calm Corner."
+      },
+      {
+       "type": "tip",
+       "text": "Taking a break is never a punishment. When you feel ready, you come back."
+      },
+      {
+       "type": "question",
+       "text": "What is your favorite way to ask for a break?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. I can ask for a break."
+      },
+      {
+       "type": "picture",
+       "icon": "🗣️",
+       "text": "Say it."
+      },
+      {
+       "type": "picture",
+       "icon": "🃏",
+       "text": "Show a card."
+      },
+      {
+       "type": "picture",
+       "icon": "🌿",
+       "text": "Calm Corner."
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "Break time",
+      "prompt": "Which are good ways to ask for a break? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "🗣️",
+         "label": "Saying \"I need a break\"",
+         "good": true
+        },
+        {
+         "icon": "🃏",
+         "label": "Showing a break card",
+         "good": true
+        },
+        {
+         "icon": "📱",
+         "label": "Using a talker",
+         "good": true
+        },
+        {
+         "icon": "🤐",
+         "label": "Never asking",
+         "good": false
+        }
+       ],
+       "explanation": "Every way you ask is a good way."
+      }
+     }
+    },
+    {
+     "slug": "when-plans-change",
+     "title": "When Plans Change",
+     "summary": "A social story about surprises and changes.",
+     "kind": "story",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT SOCIAL STORY. Sometimes plans change. We were going to the park, but it starts to rain."
+      },
+      {
+       "type": "picture",
+       "icon": "🌧️",
+       "text": "When plans change, I might feel surprised, sad or cross. That is okay."
+      },
+      {
+       "type": "picture",
+       "icon": "😮‍💨",
+       "text": "I can take some slow breaths."
+      },
+      {
+       "type": "picture",
+       "icon": "🗣️",
+       "text": "I can tell my grown-up how I feel, in my way."
+      },
+      {
+       "type": "picture",
+       "icon": "📋",
+       "text": "My grown-up can show me the new plan with pictures."
+      },
+      {
+       "type": "picture",
+       "icon": "🧩",
+       "text": "We might do something different, like a puzzle inside."
+      },
+      {
+       "type": "picture",
+       "icon": "📅",
+       "text": "The park can happen another day."
+      },
+      {
+       "type": "question",
+       "text": "What helps you when plans change?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT STORY. Plans change."
+      },
+      {
+       "type": "picture",
+       "icon": "🌧️",
+       "text": "It rains. No park."
+      },
+      {
+       "type": "picture",
+       "icon": "😮‍💨",
+       "text": "I breathe slowly."
+      },
+      {
+       "type": "picture",
+       "icon": "📋",
+       "text": "We make a new plan."
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "A new plan",
+      "prompt": "Your swimming lesson is cancelled. What could help? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "📋",
+         "label": "Look at the new plan",
+         "good": true
+        },
+        {
+         "icon": "😮‍💨",
+         "label": "Take slow breaths",
+         "good": true
+        },
+        {
+         "icon": "🗣️",
+         "label": "Tell someone how you feel",
+         "good": true
+        },
+        {
+         "icon": "🙅",
+         "label": "Pretend you feel fine when you don't",
+         "good": false
+        }
+       ],
+       "explanation": "It's okay to feel upset about a change. These ideas can help."
+      }
+     }
+    },
+    {
+     "slug": "when-i-feel-overwhelmed",
+     "title": "When I Feel Overwhelmed",
+     "summary": "A social story about too much noise, light or busy-ness.",
+     "kind": "story",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT SOCIAL STORY. Sometimes there is too much: too loud, too bright, too busy. I might feel overwhelmed."
+      },
+      {
+       "type": "picture",
+       "icon": "🔊",
+       "text": "My body might feel tight, hot or shaky. I might want to cover my ears."
+      },
+      {
+       "type": "picture",
+       "icon": "🌿",
+       "text": "I can go to a quieter place, with my grown-up if I need them."
+      },
+      {
+       "type": "picture",
+       "icon": "🎧",
+       "text": "I can use things that help, like headphones, sunglasses or a soft toy."
+      },
+      {
+       "type": "picture",
+       "icon": "😮‍💨",
+       "text": "I can rock, squeeze, breathe or do whatever helps my body feel calm."
+      },
+      {
+       "type": "picture",
+       "icon": "🤝",
+       "text": "When I feel ready, I can come back. There is no rush."
+      },
+      {
+       "type": "question",
+       "text": "What helps your body feel calm?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT STORY. Too much."
+      },
+      {
+       "type": "picture",
+       "icon": "🔊",
+       "text": "Too loud or too bright."
+      },
+      {
+       "type": "picture",
+       "icon": "🌿",
+       "text": "I find a quiet place."
+      },
+      {
+       "type": "picture",
+       "icon": "🎧",
+       "text": "I use what helps."
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "Too much",
+      "prompt": "The shop is very loud and bright. What could help? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "🎧",
+         "label": "Headphones",
+         "good": true
+        },
+        {
+         "icon": "🕶️",
+         "label": "Sunglasses",
+         "good": true
+        },
+        {
+         "icon": "🌿",
+         "label": "A quiet spot with your grown-up",
+         "good": true
+        },
+        {
+         "icon": "🙈",
+         "label": "Being told to ignore it",
+         "good": false
+        }
+       ],
+       "explanation": "What helps is different for everyone. These are all good ideas."
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,628 @@
+{
+ "status_note": "DRAFT Every Ability content written for development. Not yet reviewed by an educator, accessibility reviewer or people with lived experience. Not approved by the owner.",
+ "program": "my-everyday-life",
+ "courses": [
+  {
+   "slug": "taking-care-of-me",
+   "title": "Taking Care of Me",
+   "summary": "Washing hands, brushing teeth and getting dressed, one step at a time.",
+   "lessons": [
+    {
+     "slug": "washing-my-hands",
+     "title": "Washing My Hands",
+     "summary": "Clean hands in six small steps.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Today we learn to wash our hands. Clean hands help keep germs away."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: the six steps of handwashing."
+      },
+      {
+       "type": "picture",
+       "icon": "🚰",
+       "text": "Step 1. Turn on the water."
+      },
+      {
+       "type": "picture",
+       "icon": "🧼",
+       "text": "Step 2. Put soap on your hands."
+      },
+      {
+       "type": "picture",
+       "icon": "👐",
+       "text": "Step 3. Rub your hands together. Fronts, backs and between your fingers."
+      },
+      {
+       "type": "picture",
+       "icon": "🎵",
+       "text": "Step 4. Keep rubbing while you sing a short song, or count to twenty."
+      },
+      {
+       "type": "picture",
+       "icon": "💧",
+       "text": "Step 5. Rinse the soap away."
+      },
+      {
+       "type": "picture",
+       "icon": "🧻",
+       "text": "Step 6. Dry your hands with a towel."
+      },
+      {
+       "type": "tip",
+       "text": "You can use a picture card by the sink to remember the steps. Some people like a grown-up to do it with them at first. That is fine."
+      },
+      {
+       "type": "question",
+       "text": "When do you wash your hands? Before eating? After the bathroom?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Let's wash hands."
+      },
+      {
+       "type": "picture",
+       "icon": "🚰",
+       "text": "Water on."
+      },
+      {
+       "type": "picture",
+       "icon": "🧼",
+       "text": "Soap."
+      },
+      {
+       "type": "picture",
+       "icon": "👐",
+       "text": "Rub, rub, rub."
+      },
+      {
+       "type": "picture",
+       "icon": "💧",
+       "text": "Rinse."
+      },
+      {
+       "type": "picture",
+       "icon": "🧻",
+       "text": "Dry."
+      }
+     ],
+     "quiz": {
+      "type": "order_steps",
+      "title": "Handwashing steps",
+      "prompt": "Put the steps in order.",
+      "config": {
+       "steps": [
+        "Turn on the water",
+        "Put soap on your hands",
+        "Rub your hands together",
+        "Rinse the soap away",
+        "Dry your hands"
+       ],
+       "explanation": "Water, soap, rub, rinse, dry. You did it!"
+      }
+     }
+    },
+    {
+     "slug": "brushing-my-teeth",
+     "title": "Brushing My Teeth",
+     "summary": "Brushing teeth gently, morning and night.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Brushing your teeth keeps them strong and your mouth feeling fresh."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: how to brush, step by step."
+      },
+      {
+       "type": "picture",
+       "icon": "🪥",
+       "text": "Step 1. Wet your toothbrush."
+      },
+      {
+       "type": "picture",
+       "icon": "🫧",
+       "text": "Step 2. Put on a small dot of toothpaste, about the size of a pea."
+      },
+      {
+       "type": "picture",
+       "icon": "😁",
+       "text": "Step 3. Brush the front teeth with small circles."
+      },
+      {
+       "type": "picture",
+       "icon": "👄",
+       "text": "Step 4. Brush the back teeth, top and bottom."
+      },
+      {
+       "type": "picture",
+       "icon": "💦",
+       "text": "Step 5. Spit out the toothpaste."
+      },
+      {
+       "type": "picture",
+       "icon": "✨",
+       "text": "Step 6. Rinse your toothbrush and put it away."
+      },
+      {
+       "type": "tip",
+       "text": "If the toothbrush or the taste feels uncomfortable, tell a grown-up. There are softer brushes and milder toothpastes. Your grown-up can help, and helping is part of learning."
+      },
+      {
+       "type": "question",
+       "text": "Which step do you want to practice?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Let's brush teeth."
+      },
+      {
+       "type": "picture",
+       "icon": "🪥",
+       "text": "Toothpaste on."
+      },
+      {
+       "type": "picture",
+       "icon": "😁",
+       "text": "Brush front."
+      },
+      {
+       "type": "picture",
+       "icon": "👄",
+       "text": "Brush back."
+      },
+      {
+       "type": "picture",
+       "icon": "💦",
+       "text": "Spit."
+      }
+     ],
+     "quiz": {
+      "type": "choose_illustration",
+      "title": "A good amount",
+      "prompt": "How much toothpaste do we use?",
+      "config": {
+       "options": [
+        {
+         "icon": "🫛",
+         "label": "A small dot, like a pea",
+         "correct": true
+        },
+        {
+         "icon": "🧴",
+         "label": "The whole tube",
+         "correct": false
+        },
+        {
+         "icon": "🚫",
+         "label": "None at all, ever",
+         "correct": false
+        }
+       ],
+       "explanation": "A small dot is just right."
+      }
+     }
+    },
+    {
+     "slug": "getting-dressed",
+     "title": "Getting Dressed",
+     "summary": "Choosing clothes for the weather and putting them on in order.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Getting dressed is easier with a plan."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: how to choose clothes for the day and the weather."
+      },
+      {
+       "type": "picture",
+       "icon": "🌦️",
+       "text": "First, look at the weather. Is it hot, cold or rainy?"
+      },
+      {
+       "type": "picture",
+       "icon": "👕",
+       "text": "Pick a top and bottoms. Underwear and socks go on first."
+      },
+      {
+       "type": "picture",
+       "icon": "👖",
+       "text": "Put on one thing at a time. Sitting down can help."
+      },
+      {
+       "type": "picture",
+       "icon": "🧥",
+       "text": "Cold or rainy? Add a coat or a sweater."
+      },
+      {
+       "type": "tip",
+       "text": "Clothes that feel comfortable on your skin are a good choice. You can tell your grown-up if a tag or fabric bothers you."
+      },
+      {
+       "type": "question",
+       "text": "What would you wear on a rainy day?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Let's get dressed."
+      },
+      {
+       "type": "picture",
+       "icon": "🌦️",
+       "text": "Look at the weather."
+      },
+      {
+       "type": "picture",
+       "icon": "👕",
+       "text": "Pick clothes."
+      },
+      {
+       "type": "picture",
+       "icon": "👖",
+       "text": "One thing at a time."
+      }
+     ],
+     "quiz": {
+      "type": "choose_illustration",
+      "title": "Dressing for the weather",
+      "prompt": "It is cold and snowy outside. What helps?",
+      "config": {
+       "options": [
+        {
+         "icon": "🧥",
+         "label": "A warm coat",
+         "correct": true
+        },
+        {
+         "icon": "🩳",
+         "label": "Shorts only",
+         "correct": false
+        },
+        {
+         "icon": "🩴",
+         "label": "Flip-flops",
+         "correct": false
+        }
+       ],
+       "explanation": "A warm coat keeps you cozy in the snow."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "my-day-my-way",
+   "title": "My Day, My Way",
+   "summary": "Morning and bedtime routines, and a story about the dentist.",
+   "lessons": [
+    {
+     "slug": "my-morning-routine",
+     "title": "My Morning Routine",
+     "summary": "A picture plan makes mornings calmer.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. A routine is the same steps in the same order. It helps you know what comes next."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: the steps of a morning routine. Your grown-up can make your own in the app."
+      },
+      {
+       "type": "picture",
+       "icon": "⏰",
+       "text": "Wake up."
+      },
+      {
+       "type": "picture",
+       "icon": "🚽",
+       "text": "Use the bathroom and wash your hands."
+      },
+      {
+       "type": "picture",
+       "icon": "🪥",
+       "text": "Brush your teeth."
+      },
+      {
+       "type": "picture",
+       "icon": "👕",
+       "text": "Get dressed."
+      },
+      {
+       "type": "picture",
+       "icon": "🥣",
+       "text": "Eat breakfast."
+      },
+      {
+       "type": "picture",
+       "icon": "🎒",
+       "text": "Get your bag ready."
+      },
+      {
+       "type": "tip",
+       "text": "You can tick each step on your routine card. If you need help with a step, that still counts."
+      },
+      {
+       "type": "question",
+       "text": "What is the first thing you do in the morning?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Morning steps."
+      },
+      {
+       "type": "picture",
+       "icon": "⏰",
+       "text": "Wake up."
+      },
+      {
+       "type": "picture",
+       "icon": "🪥",
+       "text": "Brush teeth."
+      },
+      {
+       "type": "picture",
+       "icon": "👕",
+       "text": "Get dressed."
+      },
+      {
+       "type": "picture",
+       "icon": "🥣",
+       "text": "Breakfast."
+      }
+     ],
+     "quiz": {
+      "type": "order_steps",
+      "title": "Morning order",
+      "prompt": "Put this morning routine in order.",
+      "config": {
+       "steps": [
+        "Wake up",
+        "Brush your teeth",
+        "Get dressed",
+        "Eat breakfast",
+        "Get your bag ready"
+       ],
+       "explanation": "That's a great morning plan!"
+      }
+     }
+    },
+    {
+     "slug": "my-bedtime-routine",
+     "title": "My Bedtime Routine",
+     "summary": "Winding down for a good night's sleep.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. A bedtime routine helps your body know it is time to rest."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: calm steps for the end of the day."
+      },
+      {
+       "type": "picture",
+       "icon": "🧸",
+       "text": "Put your things away."
+      },
+      {
+       "type": "picture",
+       "icon": "🛁",
+       "text": "Wash or take a bath."
+      },
+      {
+       "type": "picture",
+       "icon": "🪥",
+       "text": "Brush your teeth."
+      },
+      {
+       "type": "picture",
+       "icon": "👕",
+       "text": "Put on pajamas."
+      },
+      {
+       "type": "picture",
+       "icon": "📖",
+       "text": "Read a story or have quiet time."
+      },
+      {
+       "type": "picture",
+       "icon": "😴",
+       "text": "Lights down and rest."
+      },
+      {
+       "type": "tip",
+       "text": "Some people like a night light, a soft blanket or quiet sounds. Tell your grown-up what helps you rest."
+      },
+      {
+       "type": "question",
+       "text": "What helps you feel calm at bedtime?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Bedtime steps."
+      },
+      {
+       "type": "picture",
+       "icon": "🛁",
+       "text": "Wash."
+      },
+      {
+       "type": "picture",
+       "icon": "🪥",
+       "text": "Brush teeth."
+      },
+      {
+       "type": "picture",
+       "icon": "👕",
+       "text": "Pajamas."
+      },
+      {
+       "type": "picture",
+       "icon": "😴",
+       "text": "Rest."
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "Calm at bedtime",
+      "prompt": "Which of these can help you get ready for sleep? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "📖",
+         "label": "Reading a quiet story",
+         "good": true
+        },
+        {
+         "icon": "🛁",
+         "label": "A warm bath",
+         "good": true
+        },
+        {
+         "icon": "🧸",
+         "label": "Cuddling a soft toy",
+         "good": true
+        },
+        {
+         "icon": "🎮",
+         "label": "A loud, exciting game",
+         "good": false
+        }
+       ],
+       "explanation": "Quiet, calm things help your body get ready to rest. You know best which ones work for you."
+      }
+     }
+    },
+    {
+     "slug": "visiting-the-dentist",
+     "title": "Visiting the Dentist",
+     "summary": "A social story: what happens at a dentist visit.",
+     "kind": "story",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT SOCIAL STORY. Sometimes I go to the dentist. The dentist helps keep my teeth healthy."
+      },
+      {
+       "type": "picture",
+       "icon": "🏥",
+       "text": "First, I go into the waiting room with my grown-up. I can bring something that helps me feel calm."
+      },
+      {
+       "type": "picture",
+       "icon": "🪑",
+       "text": "Then I sit in a big chair. The chair might move up or lean back. That is okay."
+      },
+      {
+       "type": "picture",
+       "icon": "💡",
+       "text": "There is a bright light so the dentist can see. I can wear sunglasses if the light is too bright."
+      },
+      {
+       "type": "picture",
+       "icon": "🪥",
+       "text": "The dentist counts and cleans my teeth. Some tools make buzzing sounds."
+      },
+      {
+       "type": "picture",
+       "icon": "✋",
+       "text": "If I need a break, I can raise my hand. The dentist will stop and wait."
+      },
+      {
+       "type": "picture",
+       "icon": "🌟",
+       "text": "When it is finished, I can say goodbye. My teeth feel clean!"
+      },
+      {
+       "type": "question",
+       "text": "What could you bring to help you feel calm at the dentist?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT STORY. I go to the dentist."
+      },
+      {
+       "type": "picture",
+       "icon": "🪑",
+       "text": "I sit in the chair."
+      },
+      {
+       "type": "picture",
+       "icon": "🪥",
+       "text": "The dentist cleans my teeth."
+      },
+      {
+       "type": "picture",
+       "icon": "✋",
+       "text": "I can raise my hand for a break."
+      },
+      {
+       "type": "picture",
+       "icon": "🌟",
+       "text": "All done!"
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "At the dentist",
+      "prompt": "If you need a break at the dentist, what can you do? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "✋",
+         "label": "Raise your hand",
+         "good": true
+        },
+        {
+         "icon": "🗣️",
+         "label": "Say or sign \"stop, please\"",
+         "good": true
+        },
+        {
+         "icon": "🃏",
+         "label": "Show a break card",
+         "good": true
+        },
+        {
+         "icon": "🏃",
+         "label": "Run out of the room alone",
+         "good": false
+        }
+       ],
+       "explanation": "Every way of asking for a break is a good way. The dentist will stop and wait."
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

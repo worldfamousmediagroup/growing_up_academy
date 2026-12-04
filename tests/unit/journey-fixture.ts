@@ -44,7 +44,7 @@ export function catalog(): { programs: Program[]; items: Item[] } {
     const content = JSON.parse(fs.readFileSync(file, "utf8")) as { courses: { slug: string; lessons: { slug: string; title: string; minutes: number }[] }[] };
     for (const c of content.courses)
       for (const l of c.lessons)
-        items.push({ kind: "lesson", key: `${slug}/${l.slug}`, title: l.title, program: slug, objectives: p.courses[c.slug] ?? [], divisions: DIVISIONS[slug], published: true, premium: slug !== "charm-school", minutes: l.minutes, sort: sort++ });
+        items.push({ kind: "lesson", key: `${slug}/${l.slug}`, title: l.title, program: slug, objectives: p.courses[c.slug] ?? [], divisions: DIVISIONS[slug] ?? ["junior", "intermediate", "senior"], published: true, premium: slug !== "charm-school", minutes: l.minutes, sort: sort++ });
   }
   for (const [slug, objectives] of Object.entries(bank.catalog.storybooks))
     items.push({ kind: "storybook", key: `book/${slug}`, title: slug, program: "charm-school", objectives, divisions: DIVISIONS["charm-school"], published: true, premium: false, sort: sort++ });

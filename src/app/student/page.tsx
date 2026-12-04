@@ -7,9 +7,9 @@ import { getAdventure, getCampus, getChildLearning, type PlaceState } from "@/li
 
 export const metadata = { title: "Campus" };
 
-const ICONS: Record<string, string> = { hall: "🏛️", school: "🎓", dining: "🍽️", library: "📚", trophy: "🏅", star: "⭐", coin: "🪙", spark: "✨", heart: "💛", leaf: "🌿", garden: "🌻", shield: "🛡️", rocket: "🚀", flag: "🚩", cap: "🎓", building: "🏫", tools: "🛠️", apple: "🍎", friends: "🤝", traffic: "🚦", mountain: "⛰️" };
+const ICONS: Record<string, string> = { hall: "🏛️", school: "🎓", dining: "🍽️", library: "📚", trophy: "🏅", star: "⭐", coin: "🪙", spark: "✨", heart: "💛", leaf: "🌿", garden: "🌻", shield: "🛡️", rocket: "🚀", flag: "🚩", cap: "🎓", rainbow: "🌈", building: "🏫", tools: "🛠️", apple: "🍎", friends: "🤝", traffic: "🚦", mountain: "⛰️" };
 // Roof colors for places that are not programs.
-const FEATURE_COLOR: Record<string, string> = { welcome: "#1F8FE5", library: "#3FA9F5", achievements: "#FF7A59", trophies: "#FFC83D", graduation: "#1F2A4D" };
+const FEATURE_COLOR: Record<string, string> = { welcome: "#1F8FE5", library: "#3FA9F5", achievements: "#FF7A59", trophies: "#FFC83D", graduation: "#1F2A4D", every_ability: "#36B0F5" };
 
 const STATE_TEXT: Record<PlaceState, string> = { open: "Open!", coming_later: "Being built", locked: "Ask your grown-up" };
 
@@ -134,6 +134,8 @@ export default async function CampusPage() {
         {welcomeCard}
         <ul className="grid gap-5 sm:grid-cols-3" aria-label="What would you like to do?">
           <li><Link href="#places-heading" className={`${big} bg-sky/20 text-navy`}><span aria-hidden="true" className="text-6xl">📚</span>Keep learning</Link></li>
+          {show("routines") && <li><Link href="/student/routines" className={`${big} bg-sun/25 text-navy`}><span aria-hidden="true" className="text-6xl">🗓️</span>My routines</Link></li>}
+          {show("stories") && <li><Link href="/student/stories" className={`${big} bg-baby/50 text-navy`}><span aria-hidden="true" className="text-6xl">📖</span>My stories</Link></li>}
           {show("challenges") && <li><Link href="/student/achievements" className={`${big} bg-coral/20 text-navy`}><span aria-hidden="true" className="text-6xl">🎯</span>My challenges</Link></li>}
           {show("calm") && <li><Link href="/student/calm?from=%2Fstudent" className={`${big} bg-leaf/25 text-navy`}><span aria-hidden="true" className="text-6xl">🌿</span>Calm Corner</Link></li>}
         </ul>
@@ -165,6 +167,13 @@ export default async function CampusPage() {
 
       {welcomeCard}
       {adventurePanel || goalsCard}
+
+      {(show("routines") || show("stories")) && (
+        <ul className="flex flex-wrap gap-3" aria-label="My tools">
+          {show("routines") && <li><Link href="/student/routines" className="kid-btn kid-btn-sky min-h-12 text-lg"><span aria-hidden="true">🗓️</span> My routines</Link></li>}
+          {show("stories") && <li><Link href="/student/stories" className="kid-btn kid-btn-sky min-h-12 text-lg"><span aria-hidden="true">📖</span> My social stories</Link></li>}
+        </ul>
+      )}
 
       <div className="decor relative hidden aspect-[16/10] overflow-hidden rounded-[2.5rem] border-[6px] border-white shadow-card md:block">
         <Scenery />

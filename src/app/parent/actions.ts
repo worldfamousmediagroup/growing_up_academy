@@ -1,5 +1,6 @@
 "use server";
 
+import { readHowDone } from "@/lib/learning-profile";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
@@ -211,6 +212,7 @@ export async function reviewSubmission(form: FormData) {
       reviewed_by: adult.id,
       parent_feedback: feedback || null,
       completed_on: decision === "approved" ? new Date().toISOString().slice(0, 10) : null,
+      how_done: decision === "approved" ? readHowDone(form.getAll("how_done")) : [],
     })
     .eq("id", String(form.get("id")))
     .eq("household_id", adult.householdId)

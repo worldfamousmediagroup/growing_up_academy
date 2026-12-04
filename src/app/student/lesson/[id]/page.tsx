@@ -28,7 +28,7 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
     supabase.from("activities").select("id, type, title, prompt, config, is_sample").eq("lesson_id", lesson.id).order("sort_order"),
     supabase.rpc("child_activity_results", { token }),
     supabase.from("lesson_variants").select("level, body").eq("lesson_id", lesson.id),
-    supabase.from("programs").select("slug").eq("id", programId).maybeSingle(),
+    supabase.from("programs").select("slug, collection").eq("id", programId).maybeSingle(),
     getChildLearning(token),
   ]);
   // The simplified or detailed version when the child's profile asks for it and one exists.
@@ -36,7 +36,7 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
   const chosen = chooseLessonBody(lesson.body, variants ?? [], profile.instruction_level);
   const body = contentBody.safeParse(chosen.body);
   const steps = stepByStep(profile, program ? support[program.slug] : undefined);
-  const back = `/student/place/${place?.slug ?? "charm-school"}`;
+  const back = `/student/place/${place?.slug ?? (program?.collection === "every_ability" ? "every-ability-center" : "charm-school")}`;
   const quizzes = (activities ?? []).map(parseQuiz).filter((q): q is Quiz => q !== null);
   const solved = ((results ?? []) as { activity_id: string; solved: boolean }[]).filter((r) => r.solved).map((r) => r.activity_id);
   return (

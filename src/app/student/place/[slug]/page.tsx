@@ -4,7 +4,7 @@ import { SpeechBubble, type CrewSlug } from "@/components/crew";
 import { ButtonLink, SampleLabel } from "@/components/ui";
 import { requireChild } from "@/lib/auth";
 import { BRAND } from "@/lib/brand";
-import { getCampus } from "@/lib/student";
+import { getCampus, getEveryAbility } from "@/lib/student";
 import { isFlagOn } from "@/lib/catalog";
 import { createPublicClient } from "@/lib/supabase/server";
 
@@ -28,6 +28,7 @@ const GUIDES: Record<string, [CrewSlug, string]> = {
   "entrepreneur-center": ["cameron", "Got a big idea? Let's turn it into a business!"],
   "leadership-hall": ["jordan", "Leaders help others shine. Let's lead together!"],
   "digital-safety-center": ["jordan", "Screens are fun when we're safe and kind. Let's learn how!"],
+  "every-ability-center": ["elijah", "Everyone learns in their own way. Come in and learn yours!"],
   "graduation-auditorium": ["ms-grace", "One day you'll walk across this stage. I can't wait!"],
 };
 
@@ -128,6 +129,64 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
             <ButtonLink href="/student/achievements" variant="gold">Keep going with my challenges</ButtonLink>
           </div>
         )}
+      </div>
+    );
+  }
+
+  if (place.feature === "every_ability") {
+    const [programs, on] = await Promise.all([getEveryAbility(child.premium), isFlagOn("every_ability")]);
+    if (!on) return <div className="space-y-6">{header}<p className="rounded-3xl bg-white p-8 text-center text-xl shadow-card">This building is still being built. Come back soon!</p></div>;
+    const { data: progress } = await supabase.rpc("child_progress", { token });
+    const done = new Set(((progress ?? []) as { lesson_id: string; status: string }[]).filter((p) => p.status === "completed").map((p) => p.lesson_id));
+    const tools: [string, string, string][] = [["/student/routines", "🗓️", "My routines"], ["/student/stories", "📖", "My social stories"], ["/student/calm?from=%2Fstudent%2Fplace%2Fevery-ability-center", "🌿", "Calm Corner"]];
+    return (
+      <div className="space-y-6">
+        {header}
+        <p className="font-display text-xl text-navy">Different Abilities. Endless Possibilities.</p>
+        <ul className="grid gap-4 sm:grid-cols-3" aria-label="My tools">
+          {tools.map(([href, icon, label]) => (
+            <li key={href}>
+              <Link href={href} className="kid-font flex min-h-28 flex-col items-center justify-center gap-1 rounded-[1.75rem] bg-white p-4 text-center text-xl font-semibold text-navy shadow-card hover:-translate-y-1">
+                <span aria-hidden="true" className="text-5xl">{icon}</span>{label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <SampleLabel>Draft lessons, waiting for educational review</SampleLabel>
+        {programs.map((p) => (
+          <section key={p.slug} aria-labelledby={`ea-${p.slug}`} className="space-y-4 rounded-3xl bg-white p-6 shadow-card" style={{ borderTop: `8px solid ${p.accent}` }}>
+            <div>
+              <h2 id={`ea-${p.slug}`} className="font-display text-3xl text-navy">{p.name}</h2>
+              <p className="text-ink-soft">{p.summary}</p>
+            </div>
+            {p.courses.map((c) => (
+              <div key={c.id}>
+                <h3 className="text-xl font-bold">{c.title}</h3>
+                <ol className="mt-2 space-y-3">
+                  {c.lessons.map((l, i) => (
+                    <li key={l.id}>
+                      {l.open ? (
+                        <Link href={`/student/lesson/${l.id}`} className="flex min-h-16 items-center gap-4 rounded-2xl bg-ivory p-4 ring-2 ring-transparent hover:ring-royal/40">
+                          <span className={`grid size-11 shrink-0 place-items-center rounded-full font-bold ${done.has(l.id) ? "bg-leaf text-white" : "bg-royal/10 text-royal"}`}>{done.has(l.id) ? "✓" : i + 1}</span>
+                          <span className="flex-1">
+                            <span className="block text-lg font-bold">{l.kind === "story" && <span aria-hidden="true">📖 </span>}{l.title}</span>
+                            <span className="text-sm text-ink-soft">{l.kind === "story" ? "Social story" : `${l.minutes} minutes`}{done.has(l.id) ? " · Finished!" : ""}</span>
+                          </span>
+                        </Link>
+                      ) : (
+                        <div className="flex min-h-16 items-center gap-4 rounded-2xl bg-ivory/60 p-4 text-ink-soft">
+                          <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full bg-white">🔒</span>
+                          <span className="flex-1"><span className="block text-lg font-bold">{l.title}</span><span className="text-sm">Ask your grown-up</span></span>
+                        </div>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </section>
+        ))}
+        <ButtonLink href="/student/achievements#badge-everyday-champion" variant="gold">See my Every Ability challenges</ButtonLink>
       </div>
     );
   }
