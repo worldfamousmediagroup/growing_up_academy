@@ -77,6 +77,14 @@ test("a parent completes My Growth Journey, resumes, reviews and approves the pl
   await expect(page.getByRole("button", { name: /^Put back / }).first()).toBeVisible();
   await page.getByRole("button", { name: "Approve plan" }).click();
   await expect(page.getByText("Plan approved.")).toBeVisible();
+
+  // The comfort answer and goals were carried into Every Ability learning settings.
+  await page.getByRole("link", { name: "Change learning settings and goals" }).click();
+  await expect(page.getByRole("checkbox", { name: "No timers" })).toBeChecked();
+  await expect(page.getByRole("checkbox", { name: "Tap instead of drag" })).not.toBeChecked();
+  await expect(page.getByRole("heading", { name: "Maya's goals" })).toBeVisible();
+  await expect(page.getByText("Super Sharer", { exact: true }).filter({ visible: true }).first()).toBeVisible();
+  await expect(page.getByText("Table Star", { exact: true }).filter({ visible: true }).first()).toBeVisible();
   await page.goto("/parent");
   await expect(page.getByRole("link", { name: "Learning plan" })).toBeVisible();
 });
