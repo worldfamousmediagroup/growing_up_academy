@@ -1,0 +1,12 @@
+{
+  "name": "Growing Up Academy",
+  "short_name": "Growing Up",
+  "description": "Teaching children the lessons of life, not just the lessons of school.",
+  "start_url": "/student",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbf7ee",
+  "theme_color": "#0d1530",
+  "icons": []
+}

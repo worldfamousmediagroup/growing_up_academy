@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+/*
+ * Growing Up Academy design tokens (revised brief, section 4).
+ * Proposed values: change them here and the whole site follows.
+ */
+@theme {
+  --color-midnight: #0d1530;
+  --color-navy: #1b2550;
+  --color-navy-soft: #2b3768;
+  --color-royal: #4b2a7b;
+  --color-royal-soft: #6b46a3;
+  --color-gold: #c9a227;
+  --color-gold-light: #ecd27a;
+  --color-gold-deep: #8a6d12;
+  --color-platinum: #e3e6eb;
+  --color-silver: #a9b0ba;
+  --color-ivory: #fbf7ee;
+  --color-ink: #141a33;
+  --color-ink-soft: #4a5170;
+  --color-coral: #e8735a;
+  --color-teal: #2e9c93;
+  --color-sky: #4fa3e0;
+  --color-leaf: #6dae4f;
+  --color-sun: #f2b33d;
+
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 2px rgb(13 21 48 / 0.06), 0 8px 24px rgb(13 21 48 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(13 21 48 / 0.08), 0 16px 40px rgb(13 21 48 / 0.14);
+}
+
+:root {
+  --text-scale: 1;
+  color-scheme: light;
+}
+
+html {
+  font-size: calc(100% * var(--text-scale));
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+/* Metallic gold, used sparingly for headings on dark backgrounds and badges. */
+.text-metallic-gold {
+  background: linear-gradient(180deg, #f6e3a1 0%, #d8b24a 45%, #a8831c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.bg-metallic-gold {
+  background: linear-gradient(180deg, #f2db8b 0%, #d4ad3f 50%, #b18b23 100%);
+}
+
+/* Visible focus for keyboard users everywhere. */
+:focus-visible {
+  outline: 3px solid var(--color-sky);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Division themes for the student area. Same brand, different age feel. */
+[data-division="junior"] {
+  --stage-bg: linear-gradient(180deg, #bfe3ff 0%, #e8f6ff 55%, #fff5d6 100%);
+  --stage-ink: #14315a;
+  --stage-accent: #f2b33d;
+  --text-scale: 1.15;
+}
+[data-division="intermediate"] {
+  --stage-bg: linear-gradient(180deg, #d9ccf2 0%, #eef0fb 55%, #fbf7ee 100%);
+  --stage-ink: #1b2550;
+  --stage-accent: #2e9c93;
+  --text-scale: 1.05;
+}
+[data-division="senior"] {
+  --stage-bg: linear-gradient(180deg, #1b2550 0%, #2b3768 100%);
+  --stage-ink: #f4f5f8;
+  --stage-accent: #c9a227;
+  --text-scale: 1;
+}
+
+/* User-chosen larger text (saved per device). */
+[data-text-size="large"] { --text-scale: 1.2; }
+[data-text-size="larger"] { --text-scale: 1.35; }
+
+/* Reduced motion: honoured from the OS and from the in-app setting. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+[data-motion="reduced"] *, [data-motion="reduced"] *::before, [data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.animate-float { animation: float-gentle 5s ease-in-out infinite; }
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-rise { animation: rise-in 0.5s ease-out both; }

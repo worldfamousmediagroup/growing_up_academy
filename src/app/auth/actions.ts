@@ -1,0 +1,96 @@
+"use server";
+
+import { cookies, headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import { createClient } from "@/lib/supabase/server";
+import { publicEnv } from "@/lib/env";
+import { CHILD_COOKIE } from "@/lib/child-session";
+
+export type FormState = { ok?: boolean; message: string; errors?: Record<string, string>; values?: Record<string, string> };
+
+function fieldErrors(error: z.ZodError) {
+  const errors: Record<string, string> = {};
+  for (const issue of error.issues) errors[String(issue.path[0])] ??= issue.message;
+  return errors;
+}
+
+/** Only same-site relative paths, so a sign-in link cannot send a parent elsewhere. */
+function safeNext(raw: FormDataEntryValue | null, fallback: string) {
+  const next = typeof raw === "string" ? raw : "";
+  return next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? next : fallback;
+}
+
+const signUpSchema = z.object({
+  displayName: z.string().trim().min(1, "Please tell us your name.").max(80),
+  email: z.string().trim().toLowerCase().email("Please enter a valid email address."),
+  password: z.string().min(10, "Use at least 10 characters.").max(128),
+  adult: z.literal("on", { message: "Accounts are for parents and guardians 18 or older." }),
+});
+
+export async function signUp(_prev: FormState, form: FormData): Promise<FormState> {
+  const parsed = signUpSchema.safeParse({
+    displayName: form.get("displayName"),
+    email: form.get("email"),
+    password: form.get("password"),
+    adult: form.get("adult"),
+  });
+  const values = { displayName: String(form.get("displayName") ?? ""), email: String(form.get("email") ?? "") };
+  if (!parsed.success) return { message: "Please check the highlighted fields.", errors: fieldErrors(parsed.error), values };
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signUp({
+    email: parsed.data.email,
+    password: parsed.data.password,
+    options: {
+      data: { display_name: parsed.data.displayName },
+      emailRedirectTo: `${publicEnv.siteUrl}/auth/confirm?next=/parent/consent`,
+    },
+  });
+  if (error) {
+    return { message: error.code === "weak_password" ? "Please choose a stronger password." : "We could not create your account. If you already have one, sign in instead.", values };
+  }
+  if (!data.session) {
+    return { ok: true, message: "Almost there. We sent you an email: open the link inside to confirm your address and continue." };
+  }
+  redirect("/parent/consent");
+}
+
+const signInSchema = z.object({
+  email: z.string().trim().toLowerCase().email("Please enter a valid email address."),
+  password: z.string().min(1, "Please enter your password."),
+});
+
+export async function signIn(_prev: FormState, form: FormData): Promise<FormState> {
+  const parsed = signInSchema.safeParse({ email: form.get("email"), password: form.get("password") });
+  const values = { email: String(form.get("email") ?? "") };
+  if (!parsed.success) return { message: "Please check the highlighted fields.", errors: fieldErrors(parsed.error), values };
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signInWithPassword(parsed.data);
+  if (error) return { message: "That email and password do not match. Please try again.", values };
+  // A new sign-in always starts in the parent area, never in a child's profile.
+  (await cookies()).delete(CHILD_COOKIE);
+  // The hidden field fills in after hydration; the page address is the fallback.
+  let next = form.get("next");
+  if (!next) {
+    try {
+      next = new URL((await headers()).get("referer") ?? "").searchParams.get("next");
+    } catch {}
+  }
+  redirect(safeNext(next, "/parent"));
+}
+
+export async function signOut() {
+  const supabase = await createClient();
+  await supabase.auth.signOut();
+  (await cookies()).delete(CHILD_COOKIE);
+  redirect("/");
+}
+
+export async function requestPasswordReset(_prev: FormState, form: FormData): Promise<FormState> {
+  const email = z.string().trim().toLowerCase().email().safeParse(form.get("email"));
+  if (!email.success) return { message: "Please enter a valid email address.", errors: { email: "Please enter a valid email address." } };
+  const supabase = await createClient();
+  await supabase.auth.resetPasswordForEmail(email.data, { redirectTo: `${publicEnv.siteUrl}/auth/confirm?next=/parent/settings` });
+  // Same answer whether or not the account exists.
+  return { ok: true, message: "If an account uses that email, a reset link is on its way." };
+}
