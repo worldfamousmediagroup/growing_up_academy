@@ -1,0 +1,30 @@
+import Link from "next/link";
+import { Suspense } from "react";
+import { ResetForm, SignInForm } from "@/components/auth-forms";
+import { Card, Container, Notice } from "@/components/ui";
+
+export const metadata = { title: "Sign in" };
+
+async function LinkError({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+  const { error } = await searchParams;
+  return error === "link" ? <Notice tone="error">That link has expired or was already used. Please sign in or request a new one.</Notice> : null;
+}
+
+export default function SignInPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+  return (
+    <Container className="max-w-lg py-14">
+      <h1 className="text-4xl">Welcome back</h1>
+      <p className="mt-2 text-ink-soft">Parents and guardians sign in here. Children open the academy from a parent&apos;s account.</p>
+      <Card className="mt-6 space-y-5">
+        <Suspense fallback={null}>
+          <LinkError searchParams={searchParams} />
+        </Suspense>
+        <SignInForm />
+      </Card>
+      <div className="mt-6"><ResetForm /></div>
+      <p className="mt-6 text-ink-soft">
+        New here? <Link href="/get-started" className="font-bold text-royal underline">Create a parent account</Link>
+      </p>
+    </Container>
+  );
+}
