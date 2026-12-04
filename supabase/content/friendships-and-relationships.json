@@ -1,0 +1,553 @@
+{
+  "status_note": "SAMPLE lesson, quiz and challenge text written for development. Not approved by the owner. Body-safety wording should be reviewed by a qualified child-safety professional before launch.",
+  "program": "friendships-and-relationships",
+  "courses": [
+    {
+      "slug": "making-friends",
+      "title": "Making Friends",
+      "summary": "Starting a friendship, being a good friend and including others.",
+      "lessons": [
+        {
+          "slug": "how-to-make-a-friend",
+          "title": "How to Make a Friend",
+          "summary": "Say hi, ask a question, find something you both like.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Elijah sees a boy building a sandcastle alone. He walks over: \"Hi, I'm Elijah. Cool castle! Can I help with the tower?\" Soon they're laughing together."
+            },
+            {
+              "type": "paragraph",
+              "text": "Making a friend often starts small: a hello, a question, and finding something you both enjoy. Not every hello becomes a friendship, and that's okay. Keep trying."
+            },
+            {
+              "type": "tip",
+              "text": "Say hi, ask a question, find something in common."
+            },
+            {
+              "type": "question",
+              "text": "How did you meet your best friend?"
+            }
+          ],
+          "quiz": {
+            "type": "order_steps",
+            "title": "Making a friend",
+            "prompt": "Put the steps in order.",
+            "config": {
+              "steps": [
+                "Smile and say hi",
+                "Say your name",
+                "Ask a question",
+                "Find something you both like",
+                "Play or talk together"
+              ],
+              "explanation": "Small steps start big friendships."
+            }
+          }
+        },
+        {
+          "slug": "being-a-good-friend",
+          "title": "Being a Good Friend",
+          "summary": "Good friends listen, share, and cheer each other on.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Sofia's friend Maya is sad because her drawing got ruined. Sofia sits with her, listens, and says, \"Want to make a new one together?\""
+            },
+            {
+              "type": "paragraph",
+              "text": "Good friends listen, take turns, share, keep kind secrets (but never unsafe ones), and celebrate each other. Being a good friend is how you keep good friends."
+            },
+            {
+              "type": "tip",
+              "text": "Listen, share, cheer, care."
+            },
+            {
+              "type": "question",
+              "text": "What makes you a good friend?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Good friend moves",
+            "prompt": "Maya is sad. What would a good friend do?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🤗",
+                  "label": "Sit with her and listen",
+                  "correct": true
+                },
+                {
+                  "icon": "😂",
+                  "label": "Laugh at her drawing",
+                  "correct": false
+                },
+                {
+                  "icon": "🏃",
+                  "label": "Run off to play with someone else",
+                  "correct": false
+                }
+              ],
+              "explanation": "Good friends show up when things are hard."
+            }
+          }
+        },
+        {
+          "slug": "including-others",
+          "title": "Including Others",
+          "summary": "Notice who's left out and invite them in.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. The Crew is playing tag. Jordan notices a girl watching from the bench. He runs over: \"Want to play? You can be on our team!\""
+            },
+            {
+              "type": "paragraph",
+              "text": "Everyone knows how it feels to be left out. Including others means noticing who's alone and inviting them to join. It makes the whole group stronger."
+            },
+            {
+              "type": "tip",
+              "text": "Look for the person on the edge and invite them in."
+            },
+            {
+              "type": "question",
+              "text": "How could you include someone new this week?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Include them",
+            "prompt": "A girl is watching the game alone. What should Jordan do?",
+            "config": {
+              "options": [
+                {
+                  "icon": "👋",
+                  "label": "Invite her to play",
+                  "correct": true
+                },
+                {
+                  "icon": "🙈",
+                  "label": "Pretend not to see her",
+                  "correct": false
+                },
+                {
+                  "icon": "🚫",
+                  "label": "Say \"This game is full\"",
+                  "correct": false
+                }
+              ],
+              "explanation": "Inviting someone in can make their whole day."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "healthy-friendships",
+      "title": "Healthy Friendships",
+      "summary": "Kind friends, saying no to pressure, and respecting boundaries.",
+      "lessons": [
+        {
+          "slug": "kind-friend-or-not",
+          "title": "Is This a Kind Friendship?",
+          "summary": "Good friends make you feel safe and happy, not scared or small.",
+          "minutes": 7,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. A girl tells Maya, \"I'll only be your friend if you stop playing with Sofia.\" Maya feels confused and sad. She talks to her mom, who helps her see that real friends don't make rules like that."
+            },
+            {
+              "type": "paragraph",
+              "text": "In a kind friendship, you feel safe, respected and like yourself. If a friend often makes you feel bad, scared or small, or tells you to leave other friends out, talk to a trusted grown-up."
+            },
+            {
+              "type": "tip",
+              "text": "Real friends want you to have other friends too."
+            },
+            {
+              "type": "question",
+              "text": "How do you feel when you're with a good friend?"
+            }
+          ],
+          "quiz": {
+            "type": "true_false",
+            "title": "Kind friendships",
+            "prompt": "Tap True or False for each one.",
+            "config": {
+              "statements": [
+                {
+                  "text": "A real friend can tell you not to play with anyone else.",
+                  "answer": false,
+                  "explanation": "Real friends want you to have other friends too."
+                },
+                {
+                  "text": "Good friends make you feel safe and respected.",
+                  "answer": true,
+                  "explanation": "That's what kind friendships feel like."
+                },
+                {
+                  "text": "You can talk to a trusted grown-up if a friendship feels bad.",
+                  "answer": true,
+                  "explanation": "Grown-ups can help."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "slug": "saying-no-to-pressure",
+          "title": "Saying No to Pressure",
+          "summary": "You can say no, even to friends.",
+          "minutes": 7,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Some kids dare Cameron to throw a rock at a window. \"Everyone's doing it!\" they say. Cameron's tummy feels funny. He says, \"No way. I'm going home,\" and tells his dad."
+            },
+            {
+              "type": "paragraph",
+              "text": "Peer pressure is when others push you to do something you don't want to do or know is wrong. You can always say no, walk away, and tell a trusted grown-up. Real friends respect your no."
+            },
+            {
+              "type": "tip",
+              "text": "Say no clearly, walk away, tell a grown-up."
+            },
+            {
+              "type": "question",
+              "text": "What could you say if friends pushed you to do something wrong?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Handling pressure",
+            "prompt": "Kids dare Cameron to throw a rock. What should he do?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🙅",
+                  "label": "Say no, walk away and tell a grown-up",
+                  "correct": true
+                },
+                {
+                  "icon": "🪨",
+                  "label": "Throw it so they like him",
+                  "correct": false
+                },
+                {
+                  "icon": "🤐",
+                  "label": "Do it and keep it secret",
+                  "correct": false
+                }
+              ],
+              "explanation": "Saying no to something wrong is brave."
+            }
+          }
+        },
+        {
+          "slug": "my-boundaries",
+          "title": "My Boundaries",
+          "summary": "Your body and your space belong to you. You can say no to hugs and touches.",
+          "minutes": 7,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. At a party, a relative asks Sofia for a hug. Sofia doesn't feel like hugging. Her mom reminds her, \"You can give a high five or a wave instead.\" Sofia gives a big wave."
+            },
+            {
+              "type": "paragraph",
+              "text": "A boundary is a line that helps you feel safe and comfortable. Your body belongs to you. You can say no to hugs, tickles or touches you don't want, even from people you know. If anyone touches you in a way that feels wrong, or asks you to keep it secret, tell a trusted grown-up right away. It is never your fault."
+            },
+            {
+              "type": "tip",
+              "text": "\"No thank you\" or a high five are always okay."
+            },
+            {
+              "type": "question",
+              "text": "Which trusted grown-ups could you tell if something felt wrong?"
+            }
+          ],
+          "quiz": {
+            "type": "spot_the_mistake",
+            "title": "My body, my choice",
+            "prompt": "Which one is NOT true?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🖐️",
+                  "label": "You can choose a high five instead of a hug",
+                  "correct": false
+                },
+                {
+                  "icon": "🗣️",
+                  "label": "You can tell a trusted grown-up if a touch feels wrong",
+                  "correct": false
+                },
+                {
+                  "icon": "🤫",
+                  "label": "You must keep secrets about touches a grown-up asks you to hide",
+                  "correct": true
+                }
+              ],
+              "explanation": "Never keep secrets about touches. Always tell a trusted grown-up."
+            }
+          }
+        },
+        {
+          "slug": "respecting-others",
+          "title": "Respecting Others' Boundaries",
+          "summary": "Ask first, and listen when someone says no.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Jordan loves to give bear hugs. Elijah steps back when Jordan runs at him. Jordan remembers to ask: \"Hug or high five?\" Elijah picks high five."
+            },
+            {
+              "type": "paragraph",
+              "text": "Just like you have boundaries, so does everyone else. Ask before hugging or borrowing, and when someone says no or stop, listen right away."
+            },
+            {
+              "type": "tip",
+              "text": "Ask first. Stop means stop."
+            },
+            {
+              "type": "question",
+              "text": "How can you tell if someone wants space?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Ask first",
+            "prompt": "Jordan wants to hug Elijah. What should he do?",
+            "config": {
+              "options": [
+                {
+                  "icon": "❓",
+                  "label": "Ask \"Hug or high five?\"",
+                  "correct": true
+                },
+                {
+                  "icon": "🐻",
+                  "label": "Grab him in a bear hug",
+                  "correct": false
+                },
+                {
+                  "icon": "😤",
+                  "label": "Get upset if Elijah says no",
+                  "correct": false
+                }
+              ],
+              "explanation": "Asking first shows respect."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "friendship-troubles",
+      "title": "Friendship Troubles",
+      "summary": "Making up after arguments, when friendships hurt, and getting help.",
+      "lessons": [
+        {
+          "slug": "making-up",
+          "title": "Making Up After an Argument",
+          "summary": "Cool down, talk it through, say sorry and move on.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Maya and Sofia argue about whose turn it is to choose the game. They both stomp off. Later they cool down, talk, both say sorry, and decide to take turns choosing."
+            },
+            {
+              "type": "paragraph",
+              "text": "Even best friends argue sometimes. What matters is how you make up: calm down, listen to each other, say sorry for your part, and find a way forward."
+            },
+            {
+              "type": "tip",
+              "text": "Cool down, talk, sorry, move on."
+            },
+            {
+              "type": "question",
+              "text": "How do you make up with a friend?"
+            }
+          ],
+          "quiz": {
+            "type": "order_steps",
+            "title": "Making up",
+            "prompt": "Put the steps in order.",
+            "config": {
+              "steps": [
+                "Cool down",
+                "Talk about what happened",
+                "Listen to each other",
+                "Say sorry for your part",
+                "Play again"
+              ],
+              "explanation": "Arguments can end in stronger friendships."
+            }
+          }
+        },
+        {
+          "slug": "unkind-behavior",
+          "title": "When Someone Is Unkind Again and Again",
+          "summary": "If someone keeps being unkind, it's not your fault. Tell a grown-up.",
+          "minutes": 7,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Every day, an older boy calls Elijah names on the bus. Elijah feels scared and doesn't want to go to school. He tells his teacher and his mom, and they help make it stop."
+            },
+            {
+              "type": "paragraph",
+              "text": "When someone is unkind to you again and again on purpose, that's bullying. It is never your fault. Tell a trusted grown-up, and keep telling until someone helps. If you see it happening to someone else, tell a grown-up for them too."
+            },
+            {
+              "type": "tip",
+              "text": "It's not tattling to tell about bullying. It's getting help."
+            },
+            {
+              "type": "question",
+              "text": "Who could you tell if someone kept being unkind to you?"
+            }
+          ],
+          "quiz": {
+            "type": "choose_illustration",
+            "title": "Getting help",
+            "prompt": "Someone calls Elijah names every day. What should he do?",
+            "config": {
+              "options": [
+                {
+                  "icon": "🧑‍🏫",
+                  "label": "Tell his teacher and his mom",
+                  "correct": true
+                },
+                {
+                  "icon": "😶",
+                  "label": "Keep it to himself forever",
+                  "correct": false
+                },
+                {
+                  "icon": "👊",
+                  "label": "Hit back",
+                  "correct": false
+                }
+              ],
+              "explanation": "Telling a trusted grown-up is the right thing to do."
+            }
+          }
+        },
+        {
+          "slug": "my-trusted-grown-ups",
+          "title": "My Trusted Grown-Ups",
+          "summary": "Know at least three grown-ups you can always talk to.",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "paragraph",
+              "text": "SAMPLE LESSON. Ms. Grace asks the Crew to trace their hands and write a trusted grown-up on each finger. Cameron writes: Mom, Grandpa, Ms. Grace, Coach Lee, and Aunt Rosa."
+            },
+            {
+              "type": "paragraph",
+              "text": "Trusted grown-ups are adults who keep you safe, listen to you and help you. It's good to have several, at home and at school, so there's always someone to tell."
+            },
+            {
+              "type": "tip",
+              "text": "Make a helping hand: one trusted grown-up on each finger."
+            },
+            {
+              "type": "question",
+              "text": "Who are the trusted grown-ups on your helping hand?"
+            }
+          ],
+          "quiz": {
+            "type": "true_false",
+            "title": "Trusted grown-ups",
+            "prompt": "Tap True or False for each one.",
+            "config": {
+              "statements": [
+                {
+                  "text": "It's good to have more than one trusted grown-up.",
+                  "answer": true,
+                  "explanation": "Then there's always someone to tell."
+                },
+                {
+                  "text": "If one grown-up doesn't help, you should give up.",
+                  "answer": false,
+                  "explanation": "Keep telling until someone helps."
+                },
+                {
+                  "text": "A teacher can be a trusted grown-up.",
+                  "answer": true,
+                  "explanation": "Teachers, family and coaches can all be trusted grown-ups."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "badge": {
+    "slug": "friendships-and-relationships",
+    "name": "The Friendship Badge",
+    "color": "#6FB7E8",
+    "program_name": "Friendships and Relationships Challenges",
+    "challenges": [
+      [
+        "Say hi to someone new.",
+        "With your grown-up nearby, say hi to a child you don't know yet and ask their name.",
+        "What did you find out about them?"
+      ],
+      [
+        "Find something in common.",
+        "Ask a friend three questions and find something you both like.",
+        "What do you have in common?"
+      ],
+      [
+        "Include someone who is left out.",
+        "Notice someone playing alone and invite them to join you.",
+        "How did they react?"
+      ],
+      [
+        "Be a good listener for a friend.",
+        "When a friend shares something, listen without interrupting and ask a kind question.",
+        "What did your friend share?"
+      ],
+      [
+        "Practise saying no.",
+        "Role-play with your grown-up: someone pressures you, and you say no and walk away.",
+        "What words felt strongest?"
+      ],
+      [
+        "Ask before a hug.",
+        "For a week, ask \"Hug or high five?\" before hugging friends or family.",
+        "What did people choose?"
+      ],
+      [
+        "Make up after an argument.",
+        "Next time you argue with someone, cool down, talk, and both say sorry.",
+        "How did you fix it?"
+      ],
+      [
+        "Make your helping hand.",
+        "Trace your hand and write a trusted grown-up on each finger. Hang it somewhere you can see it.",
+        "Who is on your hand?"
+      ],
+      [
+        "Celebrate a friend.",
+        "Tell a friend something you like about them or cheer for something they did.",
+        "How did your friend feel?"
+      ],
+      [
+        "Do something kind for a friend.",
+        "Make a card, share a snack, or help a friend with something.",
+        "What did you do?"
+      ]
+    ]
+  }
+}
