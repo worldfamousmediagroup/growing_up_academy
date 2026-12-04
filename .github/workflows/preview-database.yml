@@ -43,9 +43,25 @@ jobs:
           for v in SUPABASE_ACCESS_TOKEN PROJECT_REF; do
             [ -n "${!v}" ] || { echo "Missing secret for $v"; exit 1; }
           done
+      # GitHub runners have no IPv6, so connect through Supabase's IPv4
+      # connection pooler with a short-lived login role made from the token.
+      - name: Connect through the IPv4 pooler
+        run: |
+          api=https://api.supabase.com/v1/projects/$PROJECT_REF
+          auth="Authorization: Bearer $SUPABASE_ACCESS_TOKEN"
+          login=$(curl -sSf -X POST -H "$auth" -H "Content-Type: application/json" -d '{"read_only":false}' "$api/cli/login-role")
+          role=$(jq -r .role <<<"$login")
+          password=$(jq -r .password <<<"$login")
+          echo "::add-mask::$password"
+          host=$(curl -sSf -H "$auth" "$api/config/database/pooler" | jq -r '[.[] | select(.database_type == "PRIMARY")][0].db_host')
+          encoded=$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$password")
+          url="postgresql://$role.$PROJECT_REF:$encoded@$host:5432/postgres"
+          echo "::add-mask::$url"
+          echo "DB_URL=$url" >> "$GITHUB_ENV"
+          echo "Pooler host: $host, role: $role"
       - name: Show what will change
-        run: npx supabase db push --remote="$PROJECT_REF" --dry-run --yes --debug
+        run: npx supabase db push --remote="$DB_URL" --dry-run --yes
       - name: Apply migrations
         run: |
           if [ "${{ inputs.include_seed }}" = "true" ]; then SEED=--include-seed; else SEED=; fi
-          npx supabase db push --remote="$PROJECT_REF" $SEED --yes
+          npx supabase db push --remote="$DB_URL" $SEED --yes
