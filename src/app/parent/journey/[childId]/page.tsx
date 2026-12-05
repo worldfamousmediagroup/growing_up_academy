@@ -60,16 +60,22 @@ export default async function JourneyPage({ params, searchParams }: { params: Pr
             </li>
           ))}
         </ul>
-        <p className="text-ink-soft">About 6 minutes for {child.nickname}. Every answer saves as you go.</p>
+        <p className="text-ink-soft">Five quick steps, about 4 minutes for {child.nickname}. Every answer saves as you go.</p>
         <div className="flex flex-wrap items-center gap-3">
           <form action={startJourney}>
             <input type="hidden" name="childId" value={child.id} />
-            <Button type="submit" className="min-h-14 px-7 text-lg">Let&apos;s Get to Know Your Child</Button>
+            <input type="hidden" name="mode" value="quick" />
+            <Button type="submit" variant="gold" className="min-h-14 px-7 text-lg">Start the 5-step setup</Button>
+          </form>
+          <form action={startJourney}>
+            <input type="hidden" name="childId" value={child.id} />
+            <Button type="submit" variant="secondary" className="min-h-14 px-6">Let&apos;s Get to Know Your Child</Button>
           </form>
           <Link href={`/parent?added=${child.id}`} className="min-h-11 rounded-full px-5 py-3 font-bold text-navy hover:bg-navy/5">
             Complete This Later
           </Link>
         </div>
+        <p className="text-sm text-gua-academy-soft">&quot;Let&apos;s Get to Know Your Child&quot; is the detailed assessment (about 10 minutes). You can also do it any time later.</p>
       </Container>
     );
   }
