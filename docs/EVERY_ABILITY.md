@@ -72,4 +72,4 @@ Choices to confirm with Jay: Every Ability Handbook challenges are open on every
 
 ## Next phases
 
-Phase Three, part 3: inclusive Charm Crew drafts (need Jay's approval). Phase Four (behind flags): parent-granted professional access. Phase Five: physical products.
+Phase Three, part 3: six DRAFT inclusive Crew characters (Leo, Amara, Kai, Rosa, Noah, Zara) are drawn in `src/components/crew.tsx` (`EA_CREW`) with sheets in `design/documentation/EVERY_ABILITY_CREW.md`; staff preview at `/admin/characters/every-ability`. They stay out of child and public pages until Jay approves them. Phase Four (behind flags): parent-granted professional access. Phase Five: physical products.

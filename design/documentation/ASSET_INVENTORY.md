@@ -48,6 +48,10 @@ Status on 4 December 2026. The approved logo is the only finished artwork. Every
 - Six Every Ability characters on sheets, shown with dignity: a wheelchair user, a child with a hearing aid, a child with sound-reducing headphones, a child using a communication tablet, a child with glasses and a cane, a child with Down syndrome.
 - Routine cards (12), Calm Corner activities (5), 20 badge designs (512 x 512), certificate frame.
 
+## Every Ability Crew (6 draft characters)
+
+Character sheets and painting notes: [EVERY_ABILITY_CREW.md](EVERY_ABILITY_CREW.md). Code-drawn drafts in `src/components/crew.tsx` (`EA_CREW`); staff preview at `/admin/characters/every-ability`. Paint them together with the original Crew once the owner approves the sheets.
+
 ## Delivery
 
 Originals go in `design/characters/` and `design/environments/`; optimized WebP or PNG copies in `public/art/` with responsive sizes. Each piece is labeled draft until the owner approves it.

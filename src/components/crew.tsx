@@ -10,6 +10,16 @@
 
 export type CrewSlug = "jordan" | "maya" | "cameron" | "sofia" | "elijah" | "ms-grace";
 
+/**
+ * DRAFT Every Ability Crew (Phase Three). Not shown to children or on public
+ * pages until the owner approves them: only the staff preview at
+ * /admin/characters/every-ability uses these slugs. Character sheets are in
+ * design/documentation/EVERY_ABILITY_CREW.md.
+ */
+export type EaCrewSlug = "leo" | "amara" | "kai" | "rosa" | "noah" | "zara";
+export type AnyCrewSlug = CrewSlug | EaCrewSlug;
+export type AssistiveDevice = "wheelchair" | "hearing-aids" | "aac-tablet" | "white-cane" | "ear-defenders" | "forearm-crutches";
+
 type Look = {
   name: string;
   skin: string;
@@ -24,6 +34,9 @@ type Look = {
   freckles?: boolean;
   lashes?: boolean;
   adult?: boolean;
+  device?: AssistiveDevice;
+  /** Accent color for the assistive device. */
+  deviceColor?: string;
 };
 
 export const CREW: Record<CrewSlug, Look> = {
@@ -34,6 +47,19 @@ export const CREW: Record<CrewSlug, Look> = {
   elijah: { name: "Elijah", skin: "#5E3B26", hair: "#140D09", eyes: "#4A2E1C", outfit: "#6FB7E8", trim: "#FFFFFF", pants: "#3B4A6B", shoes: "#F2C14E", style: "curly", glasses: true },
   "ms-grace": { name: "Ms. Grace", skin: "#A8693F", hair: "#2A1A12", eyes: "#5A3A22", outfit: "#1F2A4D", trim: "#D9A441", pants: "#1F2A4D", shoes: "#D9A441", style: "bun", adult: true, lashes: true },
 };
+
+export const EA_CREW: Record<EaCrewSlug, Look> = {
+  leo: { name: "Leo", skin: "#B57A52", hair: "#2A1A12", eyes: "#5A3A22", outfit: "#38BDF8", trim: "#FFD629", pants: "#102D80", shoes: "#FFD629", style: "flattop", device: "wheelchair", deviceColor: "#102D80" },
+  amara: { name: "Amara", skin: "#6B4430", hair: "#1A110C", eyes: "#4A2E1C", outfit: "#FFD629", trim: "#38BDF8", pants: "#3A5A9F", shoes: "#38BDF8", style: "curly", lashes: true, device: "hearing-aids", deviceColor: "#A33162" },
+  kai: { name: "Kai", skin: "#E6B48C", hair: "#1E1410", eyes: "#3A2A1E", outfit: "#22A447", trim: "#FFFFFF", pants: "#102D80", shoes: "#FFD629", style: "spiky", device: "aac-tablet", deviceColor: "#102D80" },
+  rosa: { name: "Rosa", skin: "#D59A6E", hair: "#3A2218", eyes: "#6B4226", outfit: "#C9B8F5", trim: "#5B3FA8", pants: "#102D80", shoes: "#5B3FA8", style: "ponytail", lashes: true, device: "white-cane", deviceColor: "#FFFFFF" },
+  noah: { name: "Noah", skin: "#F3CBA5", hair: "#8A5A2B", eyes: "#3E6E9E", outfit: "#87D7FA", trim: "#102D80", pants: "#3A5A9F", shoes: "#22A447", style: "wavy", freckles: true, device: "ear-defenders", deviceColor: "#22A447" },
+  zara: { name: "Zara", skin: "#8D5A3B", hair: "#22160F", eyes: "#5A3A22", outfit: "#FFC7DD", trim: "#A33162", pants: "#102D80", shoes: "#F5B700", style: "bun", lashes: true, device: "forearm-crutches", deviceColor: "#3A5A9F" },
+};
+
+function lookFor(slug: AnyCrewSlug): Look {
+  return (CREW as Record<string, Look>)[slug] ?? EA_CREW[slug as EaCrewSlug];
+}
 
 /** Lightens (amt > 0) or darkens (amt < 0) a hex color. */
 function tone(hex: string, amt: number): string {
@@ -221,11 +247,123 @@ function HairFront({ look, cx, cy, r, fill }: { look: Look; cx: number; cy: numb
   }
 }
 
+/* ---- Assistive devices for the draft Every Ability Crew. Drawn plainly and accurately, never as a joke or a "superpower". ---- */
+
+/** A manual wheelchair seen from the side: big rear wheel with push rim, seat and back, front caster. Drawn behind the body. */
+function WheelchairBack({ color }: { color: string }) {
+  return (
+    <g>
+      <circle cx="50" cy="172" r="30" fill="none" stroke={LINE} strokeWidth="7" />
+      <circle cx="50" cy="172" r="30" fill="none" stroke="#3A3F4A" strokeWidth="4.5" />
+      <circle cx="50" cy="172" r="24" fill="none" stroke="#C9CED6" strokeWidth="2" />
+      {[0, 45, 90, 135].map((a) => (
+        <path key={a} d={`M${50 + 23 * Math.cos((a * Math.PI) / 180)} ${172 + 23 * Math.sin((a * Math.PI) / 180)} L${50 - 23 * Math.cos((a * Math.PI) / 180)} ${172 - 23 * Math.sin((a * Math.PI) / 180)}`} stroke="#C9CED6" strokeWidth="1.2" />
+      ))}
+      <circle cx="50" cy="172" r="4" fill={color} {...outline} />
+      {/* seat back and frame */}
+      <path d="M34 112 L36 158 H84" stroke={color} strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M84 158 L90 194" stroke={color} strokeWidth="4" strokeLinecap="round" />
+      <circle cx="91" cy="200" r="5" fill="#3A3F4A" {...outline} />
+    </g>
+  );
+}
+
+/** Seated legs on the footrest of a wheelchair. */
+function SeatedLegs({ pants, shoes, color }: { pants: string; shoes: string; color: string }) {
+  return (
+    <g>
+      <path d="M40 146 h44 q6 0 6 7 v6 h-50 z" fill={pants} {...outline} />
+      <path d="M78 152 h13 l2 34 h-13 z" fill={pants} {...outline} />
+      <path d="M77 194 q0 -8 7 -8 h7 q8 0 8 8 z" fill={shoes} {...outline} />
+      <path d="M74 196 h28" stroke={color} strokeWidth="3.5" strokeLinecap="round" />
+    </g>
+  );
+}
+
+/** Behind-the-ear hearing aids on both ears. */
+function HearingAids({ cx, cy, r, color }: { cx: number; cy: number; r: number; color: string }) {
+  return (
+    <g>
+      {[-1, 1].map((sd) => (
+        <g key={sd}>
+          <path d={`M${cx + sd * r * 1.02} ${cy - r * 0.05} q${sd * r * 0.2} ${r * 0.1} ${sd * r * 0.12} ${r * 0.34}`} stroke={color} strokeWidth={r * 0.14} strokeLinecap="round" fill="none" />
+          <path d={`M${cx + sd * r * 1.08} ${cy + r * 0.29} q${-sd * r * 0.05} ${r * 0.05} ${-sd * r * 0.12} ${r * 0.0}`} stroke="#F2F4F7" strokeWidth={r * 0.04} fill="none" strokeLinecap="round" />
+        </g>
+      ))}
+    </g>
+  );
+}
+
+/** Ear defenders (sensory headphones) over both ears. */
+function EarDefenders({ cx, cy, r, color }: { cx: number; cy: number; r: number; color: string }) {
+  return (
+    <g>
+      <path d={`M${cx - r * 1.0} ${cy + r * 0.05} q0 -${r * 1.25} ${r * 1.0} -${r * 1.25} q${r * 1.0} 0 ${r * 1.0} ${r * 1.25}`} stroke={LINE} strokeWidth={r * 0.2} fill="none" strokeLinecap="round" />
+      <path d={`M${cx - r * 1.0} ${cy + r * 0.05} q0 -${r * 1.25} ${r * 1.0} -${r * 1.25} q${r * 1.0} 0 ${r * 1.0} ${r * 1.25}`} stroke={color} strokeWidth={r * 0.13} fill="none" strokeLinecap="round" />
+      {[-1, 1].map((sd) => (
+        <g key={sd}>
+          <rect x={cx + sd * r * 1.0 - r * 0.2} y={cy - r * 0.18} width={r * 0.4} height={r * 0.62} rx={r * 0.18} fill={color} {...outline} />
+          <rect x={cx + sd * r * 1.0 - r * 0.1} y={cy - r * 0.08} width={r * 0.2} height={r * 0.42} rx={r * 0.1} fill="#FFFFFF" opacity="0.35" />
+        </g>
+      ))}
+    </g>
+  );
+}
+
+/** A communication tablet (AAC) held in front, with a grid of picture buttons. */
+function AacTablet({ x, y, color }: { x: number; y: number; color: string }) {
+  const cells = ["#FFD629", "#38BDF8", "#22A447", "#FFC7DD", "#C9B8F5", "#F5B700"];
+  return (
+    <g>
+      <rect x={x} y={y} width="32" height="24" rx="4" fill={color} {...outline} />
+      <rect x={x + 3} y={y + 3} width="26" height="18" rx="2" fill="#FFFFFF" />
+      {cells.map((c, i) => (
+        <rect key={i} x={x + 5 + (i % 3) * 8} y={y + 5 + Math.floor(i / 3) * 8} width="6" height="6" rx="1.2" fill={c} />
+      ))}
+      <path d={`M${x + 4} ${y + 25} h24`} stroke="#000" strokeOpacity="0.15" strokeWidth="2" strokeLinecap="round" />
+    </g>
+  );
+}
+
+/** A white cane held in the front hand, tip on the ground. */
+function WhiteCane({ hand }: { hand: [number, number] }) {
+  const [hx, hy] = hand;
+  return (
+    <g>
+      <path d={`M${hx} ${hy - 4} L${hx + 16} 202`} stroke={LINE} strokeWidth="5" strokeLinecap="round" />
+      <path d={`M${hx} ${hy - 4} L${hx + 16} 202`} stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" />
+      <path d={`M${hx + 13.8} 175 L${hx + 16} 202`} stroke="#D7263D" strokeWidth="3" strokeLinecap="round" />
+      <path d={`M${hx - 1} ${hy - 4} l3 -6`} stroke="#3A3F4A" strokeWidth="4" strokeLinecap="round" />
+    </g>
+  );
+}
+
+/** A forearm crutch: cuff at the forearm, grip at the hand, down to the ground. */
+function ForearmCrutch({ elbow, hand, color }: { elbow: [number, number]; hand: [number, number]; color: string }) {
+  const [ex, ey] = elbow;
+  const [hx, hy] = hand;
+  const footX = hx + (hx > 60 ? 6 : -6);
+  return (
+    <g>
+      <path d={`M${ex} ${ey + 2} L${hx} ${hy} L${footX} 202`} stroke={LINE} strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <path d={`M${ex} ${ey + 2} L${hx} ${hy} L${footX} 202`} stroke={color} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <path d={`M${ex - 4} ${ey + 1} q4 6 8 0`} stroke={color} strokeWidth="3" fill="none" strokeLinecap="round" />
+      <circle cx={footX} cy="202" r="2.5" fill="#3A3F4A" />
+    </g>
+  );
+}
+
 type HandKind = "rest" | "open" | "fist" | "thumb";
 type Arm = { elbow: [number, number]; hand: [number, number]; kind: HandKind; wave?: boolean };
 
 /** Each character's usual pose, so the Crew stand like people, not mannequins. */
-const POSE: Record<CrewSlug, { front: "relaxed" | "hip" | "thumb"; back: "relaxed" | "hip" }> = {
+const POSE: Record<AnyCrewSlug, { front: "relaxed" | "hip" | "thumb"; back: "relaxed" | "hip" }> = {
+  leo: { front: "thumb", back: "relaxed" },
+  amara: { front: "relaxed", back: "hip" },
+  kai: { front: "relaxed", back: "relaxed" },
+  rosa: { front: "relaxed", back: "relaxed" },
+  noah: { front: "relaxed", back: "relaxed" },
+  zara: { front: "relaxed", back: "relaxed" },
   jordan: { front: "thumb", back: "relaxed" },
   maya: { front: "hip", back: "hip" },
   cameron: { front: "relaxed", back: "relaxed" },
@@ -235,7 +373,7 @@ const POSE: Record<CrewSlug, { front: "relaxed" | "hip" | "thumb"; back: "relaxe
 };
 
 /** Offsets so a row of characters never breathes or blinks in step. */
-const OFFSET: Record<CrewSlug, number> = { jordan: 0, maya: 1.3, cameron: 2.1, sofia: 0.7, elijah: 2.8, "ms-grace": 1.8 };
+const OFFSET: Record<AnyCrewSlug, number> = { jordan: 0, maya: 1.3, cameron: 2.1, sofia: 0.7, elijah: 2.8, "ms-grace": 1.8, leo: 0.4, amara: 1.6, kai: 2.4, rosa: 1.1, noah: 0.2, zara: 2.6 };
 
 /** A hand: resting, open and waving, a fist, or a thumbs-up. Outlined like the logo kids. */
 function Hand({ x, y, kind, fill, dir }: { x: number; y: number; kind: HandKind; fill: string; dir: 1 | -1 }) {
@@ -295,15 +433,17 @@ export function CrewCharacter({
   label,
   className = "",
 }: {
-  slug: CrewSlug;
+  slug: AnyCrewSlug;
   size?: number;
   mood?: "happy" | "cheer" | "think";
   wave?: boolean;
   label?: string;
   className?: string;
 }) {
-  const look = CREW[slug];
+  const look = lookFor(slug);
   const id = `crew-${slug}`;
+  const device = look.device;
+  const dc = look.deviceColor ?? "#102D80";
   const adult = !!look.adult;
   const cx = 60;
   const cy = adult ? 46 : 54;
@@ -380,8 +520,11 @@ export function CrewCharacter({
     >
       <Shading id={id} look={look} />
       <ellipse cx="60" cy="203" rx="36" ry="6" fill="#1B2A4A" opacity="0.16" />
+      {device === "wheelchair" && <WheelchairBack color={dc} />}
       {/* legs and sneakers, weight on one leg for a relaxed stance */}
-      {adult ? (
+      {device === "wheelchair" ? (
+        <SeatedLegs pants={`url(#${id}-pants)`} shoes={`url(#${id}-shoes)`} color={dc} />
+      ) : adult ? (
         <g>
           <rect x="47" y="170" width="10" height="27" rx="5" fill={skin} {...outline} />
           <rect x="63" y="170" width="10" height="27" rx="5" fill={skin} {...outline} transform="rotate(-4 68 170)" />
@@ -393,7 +536,7 @@ export function CrewCharacter({
           <path d="M45 150 v40" stroke="#FFFFFF" strokeOpacity="0.18" strokeWidth="2.5" strokeLinecap="round" />
         </g>
       )}
-      {[49, 74].map((x, i) => (
+      {device !== "wheelchair" && [49, 74].map((x, i) => (
         <g key={x} transform={i ? `rotate(-6 ${x} 200)` : undefined}>
           <path d={`M${x - 12} 200 q0 -9 ${i ? 9 : 7} -9 h${i ? 7 : 9} q8 0 8 9 z`} fill={`url(#${id}-shoes)`} {...outline} />
           <path d={`M${x - 12} 200 h24`} stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" />
@@ -425,6 +568,14 @@ export function CrewCharacter({
         {slug === "ms-grace" && <path d={`M48 ${bodyTop + 2} q12 12 24 0`} stroke={look.trim} strokeWidth="2.5" fill="none" />}
         {slug === "ms-grace" && <circle cx="60" cy={bodyTop + 11} r="3.5" fill={look.trim} stroke="#FFF3C4" strokeWidth="1" />}
         {!raised && drawArm(front, frontArm, 1)}
+        {device === "aac-tablet" && <AacTablet x={44} y={bodyTop + 16} color={dc} />}
+        {device === "white-cane" && !raised && <WhiteCane hand={frontArm.hand} />}
+        {device === "forearm-crutches" && (
+          <g>
+            <ForearmCrutch elbow={backArm.elbow} hand={backArm.hand} color={dc} />
+            {!raised && <ForearmCrutch elbow={frontArm.elbow} hand={frontArm.hand} color={dc} />}
+          </g>
+        )}
         {/* neck with a shadow under the chin */}
         <rect x="53" y={cy + r - 8} width="14" height="14" rx="5" fill={skin} />
         <ellipse cx="60" cy={cy + r - 1} rx="8" ry="3.5" fill={tone(look.skin, -0.35)} opacity="0.45" />
@@ -444,6 +595,8 @@ export function CrewCharacter({
           )}
           <path d={`M${cx - r} ${cy - r * 0.05} q0 -${r * 0.95} ${r} -${r * 0.95} q${r} 0 ${r} ${r * 0.95} q0 ${r * 0.62} -${r * 0.42} ${r * 0.88} q-${r * 0.58} ${r * 0.24} -${r * 1.16} 0 q-${r * 0.42} -${r * 0.26} -${r * 0.42} -${r * 0.88} z`} fill={skin} {...outline} />
           <HairFront look={look} cx={cx} cy={cy} r={r} fill={hair} />
+          {device === "hearing-aids" && <HearingAids cx={cx} cy={cy} r={r} color={dc} />}
+          {device === "ear-defenders" && <EarDefenders cx={cx} cy={cy} r={r} color={dc} />}
           <Face cx={cx} cy={cy} r={r} look={look} mood={mood} id={id} blinkDelay={delay * 1.7} />
         </g>
         {/* a raised arm (waving or cheering) is in front of the head */}

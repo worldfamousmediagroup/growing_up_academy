@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AdminTitle, smallButton, smallInput } from "@/components/admin-ui";
 import { StatusPill } from "@/components/ui";
 import { hasRole, requireStaff } from "@/lib/auth";
@@ -11,6 +12,7 @@ export default async function CharactersAdmin() {
   return (
     <>
       <AdminTitle title="Character bible">The Charm Crew. A character&apos;s appearance is used in artwork only after the owner approves it.</AdminTitle>
+      <p className="mb-4"><Link href="/admin/characters/every-ability" className="font-bold text-royal">See the six draft Every Ability Crew characters →</Link></p>
       <ul className="grid gap-3 md:grid-cols-2">
         {(data ?? []).map((c) => (
           <li key={c.id} className="rounded-xl bg-white p-4 shadow-card">
