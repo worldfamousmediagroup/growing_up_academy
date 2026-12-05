@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SpeechBubble, type CrewSlug } from "@/components/crew";
+import { SpeechBubble, type AnyCrewSlug } from "@/components/crew";
+import { EA_CENTER_GUIDE, EA_PROGRAM_HOSTS } from "@/lib/every-ability-crew";
 import { ButtonLink, SampleLabel } from "@/components/ui";
 import { Icon, type IconName } from "@/components/gua/icons";
 import { requireChild } from "@/lib/auth";
@@ -11,7 +12,7 @@ import { isFlagOn } from "@/lib/catalog";
 import { createPublicClient } from "@/lib/supabase/server";
 
 // Who greets the child in each building, and what they say (draft wording).
-const GUIDES: Record<string, [CrewSlug, string]> = {
+const GUIDES: Record<string, [AnyCrewSlug, string]> = {
   "welcome-hall": ["ms-grace", "Welcome to Growing Up Academy! Every great day starts with our pledge."],
   "charm-school": ["ms-grace", "Come on in! Here we practise manners, kindness and respect."],
   "dining-etiquette-hall": ["sofia", "Pull up a chair! Let's learn the best table manners."],
@@ -30,7 +31,7 @@ const GUIDES: Record<string, [CrewSlug, string]> = {
   "entrepreneur-center": ["cameron", "Got a big idea? Let's turn it into a business!"],
   "leadership-hall": ["jordan", "Leaders help others shine. Let's lead together!"],
   "digital-safety-center": ["jordan", "Screens are fun when we're safe and kind. Let's learn how!"],
-  "every-ability-center": ["elijah", "Everyone learns in their own way. Come in and learn yours!"],
+  "every-ability-center": EA_CENTER_GUIDE,
   "graduation-auditorium": ["ms-grace", "One day you'll walk across this stage. I can't wait!"],
 };
 
@@ -162,6 +163,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
               <h2 id={`ea-${p.slug}`} className="font-display text-3xl text-navy">{p.name}</h2>
               <p className="text-ink-soft">{p.summary}</p>
             </div>
+            {EA_PROGRAM_HOSTS[p.slug] && <SpeechBubble slug={EA_PROGRAM_HOSTS[p.slug][0]} size={96}>{EA_PROGRAM_HOSTS[p.slug][1]}</SpeechBubble>}
             {p.courses.map((c) => (
               <div key={c.id}>
                 <h3 className="text-xl font-bold">{c.title}</h3>

@@ -88,6 +88,9 @@ test("the Every Ability Center opens the first lesson of each course on the free
   ]) {
     await expect(page.getByRole("heading", { name })).toBeVisible();
   }
+  // The Every Ability Crew welcome the child: Zara at the door, a friend in each program.
+  await expect(page.getByText("Everyone learns in their own way. Come in and learn yours!")).toBeVisible();
+  await expect(page.getByText("Talking, signing, pointing or tapping. Every way of talking counts!")).toBeVisible();
   await expect(page.getByRole("link", { name: /Washing My Hands/ })).toBeVisible();
   await expect(page.getByText("Brushing My Teeth")).toBeVisible();
   await expect(page.getByRole("link", { name: /Brushing My Teeth/ })).toHaveCount(0);

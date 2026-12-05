@@ -79,3 +79,13 @@ test("a parent builds a talk board and goal steps; the child taps a message and 
   await expect(page.getByText("1 of 2 small steps reached. Keep going at your own pace.")).toBeVisible();
   await expectNoSeriousViolations(page, "my goals with steps");
 });
+
+test("the Charm Crew page introduces the Every Ability Crew as draft art", async ({ page }) => {
+  await page.goto("/charm-crew");
+  await expect(page.getByRole("heading", { name: "Meet the Every Ability Crew" })).toBeVisible();
+  for (const name of ["Leo", "Amara", "Kai", "Rosa", "Noah", "Zara"]) {
+    await expect(page.getByRole("heading", { name: new RegExp(`^${name} · age`) })).toBeVisible();
+  }
+  await expect(page.getByText("Draft character art: painted versions come later")).toBeVisible();
+  await expectNoSeriousViolations(page, "Charm Crew page");
+});

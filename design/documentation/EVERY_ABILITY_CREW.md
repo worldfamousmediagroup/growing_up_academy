@@ -80,6 +80,8 @@ The current drawings are code-drawn SVG in `src/components/crew.tsx` (`EA_CREW`)
 
 ## After approval
 
-1. Add the six to the `characters` table (role `student`, appearance `proposed` until the painted art is approved), so they show in the admin character bible.
-2. Add them to stories, Every Ability lessons and the Charm Crew page.
+Jay approved the six drafts on 2026-12-05 (PR 45).
+
+1. Done: the six are in the `characters` table (role `student`, educational role "Every Ability Crew student", appearance `proposed` until the painted art is approved).
+2. Done: Zara greets children at the Every Ability Center door and one friend welcomes them to each Every Ability program (`EA_PROGRAM_HOSTS` in `src/lib/every-ability-crew.ts`). The Charm Crew page has a "Meet the Every Ability Crew" section. Still to do: stories.
 3. Paint them together with the original Crew from these sheets.

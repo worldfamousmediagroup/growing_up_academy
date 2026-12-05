@@ -265,6 +265,22 @@ for i, (slug, name, title, req, allb) in enumerate(levels):
 
 out.append("update public.characters set educational_role = 'Charm Crew student' where role = 'student';")
 out.append("update public.characters set educational_role = 'Mentor, Charm School', program_id = (select id from public.programs where slug = 'charm-school') where slug = 'ms-grace';")
+
+# The Every Ability Crew (approved as drafts by Jay 2026-12-05, PR 45). Appearance stays
+# 'proposed' until painted art is approved. Sheets: design/documentation/EVERY_ABILITY_CREW.md.
+ea_crew = [
+    ("leo", "Leo", 10, ["Quick-witted", "Competitive", "A natural team captain"], "Asking before helping, and planning places so everyone can get in", "#38BDF8", "Ask me first. Then let's go!"),
+    ("amara", "Amara", 11, ["Bright", "Expressive", "A careful observer"], "Many ways to communicate, facing people when you talk, and patience", "#FFD629", "My hands can say a lot!"),
+    ("kai", "Kai", 9, ["Funny", "Curious", "The joke-teller of the group"], "Waiting for someone to finish, and that every way of talking is real talking", "#22A447", "Wait for it... the punchline is worth it!"),
+    ("rosa", "Rosa", 12, ["Calm", "Confident", "A great storyteller"], "Describing things out loud, offering an arm only when asked, and keeping paths clear", "#C9B8F5", "Tell me what you see, and I'll tell you what I hear."),
+    ("noah", "Noah", 10, ["Thoughtful", "Honest", "An expert in everything about trains"], "Knowing what helps your body feel okay, and asking for a break", "#87D7FA", "It's okay to need a quieter space."),
+    ("zara", "Zara", 11, ["Determined", "Warm", "The friend who checks everyone is included"], "Going at your own pace, and making games everyone can play", "#FFC7DD", "We'll all get there. Let's go together."),
+]
+for i, (slug, name, age, pers, growth, color, quote) in enumerate(ea_crew):
+    out.append(
+        "insert into public.characters (slug, name, age, role, personality, growth_area, signature_color, signature_quote, educational_role, sort_order) "
+        f"values ({q(slug)}, {q(name)}, {age}, 'student', {arr(pers)}, {q(growth)}, {q(color)}, {q(quote)}, 'Every Ability Crew student', {10 + i});"
+    )
 out.append(
     "insert into public.brand_assets (kind, title, path, approval, notes, approved_at) values "
     "('primary_logo', 'Growing Up Academy primary logo', '/brand/growing-up-academy-logo-primary.png', 'approved', "
