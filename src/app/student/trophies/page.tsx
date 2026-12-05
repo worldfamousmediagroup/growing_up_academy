@@ -1,6 +1,7 @@
 import { SpeechBubble } from "@/components/crew";
 import { requireChild } from "@/lib/auth";
 import { createPublicClient } from "@/lib/supabase/server";
+import { PageTitle } from "@/components/gua/ui";
 
 export const metadata = { title: "Trophy room" };
 
@@ -17,7 +18,7 @@ export default async function TrophiesPage() {
   const levels = trophies.levels;
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-4xl text-royal">My trophy room</h1>
+      <PageTitle icon="trophy" title="My trophy room" />
       {earned.length === 0 && levels.length === 0 ? (
         <SpeechBubble slug="sofia" size={140}>Your first badge will shine here. Finish challenges with your grown-up to earn it!</SpeechBubble>
       ) : (

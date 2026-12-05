@@ -5,6 +5,7 @@ import { requireChild } from "@/lib/auth";
 import { getBook, isFlagOn } from "@/lib/catalog";
 import { createPublicClient } from "@/lib/supabase/server";
 import { recordActivity } from "../../../actions";
+import { PageTitle } from "@/components/gua/ui";
 
 export const metadata = { title: "Quiz games" };
 
@@ -18,8 +19,8 @@ export default async function BookQuizPage({ params }: { params: Promise<{ slug:
   const solved = ((data ?? []) as { activity_id: string; solved: boolean }[]).filter((r) => r.solved).map((r) => r.activity_id);
   return (
     <div className="mx-auto max-w-4xl space-y-6">
-      <Link href={`/student/book/${book.slug}`} className="font-bold text-royal">← Back to the book</Link>
-      <h1 className="font-display text-4xl text-royal">{book.title}: quiz games</h1>
+      <Link href={`/student/book/${book.slug}`} className="gua-btn gua-btn-white gua-btn-sm">← Back to the book</Link>
+      <PageTitle icon="controller" title={`${book.title}: quiz games`} />
       <QuizList quizzes={book.quizzes} record={recordActivity} solvedIds={solved} />
       {book.challenge && (
         <div className="rounded-3xl bg-midnight p-6 text-white shadow-card">

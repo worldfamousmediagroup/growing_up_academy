@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SpeechBubble, type CrewSlug } from "@/components/crew";
 import { ButtonLink, SampleLabel } from "@/components/ui";
+import { Icon, type IconName } from "@/components/gua/icons";
 import { requireChild } from "@/lib/auth";
 import { BRAND } from "@/lib/brand";
 import { ClosedBuilding } from "@/components/closed-building";
@@ -44,8 +45,8 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
   const [guide, line] = GUIDES[place.slug] ?? ["jordan", `Welcome to the ${place.name}!`];
   const header = (
     <div className="space-y-3">
-      <Link href="/student" className="kid-btn kid-btn-sky min-h-11 text-base">← Back to campus</Link>
-      <h1 className="text-4xl text-royal sm:text-5xl">{place.name}</h1>
+      <Link href="/student/learning" className="gua-btn gua-btn-white gua-btn-sm">← Back to My Learning</Link>
+      <h1 className="text-[2.4rem] tab:text-[3rem]">{place.name}</h1>
       {place.state === "open" ? (
         <SpeechBubble slug={guide} size={120}>{line}</SpeechBubble>
       ) : (
@@ -140,7 +141,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
     if (!on) return <div className="space-y-6">{header}<p className="rounded-3xl bg-white p-8 text-center text-xl shadow-card">This building is still being built. Come back soon!</p></div>;
     const { data: progress } = await supabase.rpc("child_progress", { token });
     const done = new Set(((progress ?? []) as { lesson_id: string; status: string }[]).filter((p) => p.status === "completed").map((p) => p.lesson_id));
-    const tools: [string, string, string][] = [["/student/routines", "🗓️", "My routines"], ["/student/stories", "📖", "My social stories"], ["/student/calm?from=%2Fstudent%2Fplace%2Fevery-ability-center", "🌿", "Calm Corner"]];
+    const tools: [string, IconName, string][] = [["/student/routines", "check", "My routines"], ["/student/stories", "storybook", "My social stories"], ["/student/calm?from=%2Fstudent%2Fplace%2Fevery-ability-center", "lotus", "Calm Corner"]];
     return (
       <div className="space-y-6">
         {header}
@@ -148,8 +149,8 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
         <ul className="grid gap-4 sm:grid-cols-3" aria-label="My tools">
           {tools.map(([href, icon, label]) => (
             <li key={href}>
-              <Link href={href} className="kid-font flex min-h-28 flex-col items-center justify-center gap-1 rounded-[1.75rem] bg-white p-4 text-center text-xl font-semibold text-navy shadow-card hover:-translate-y-1">
-                <span aria-hidden="true" className="text-5xl">{icon}</span>{label}
+              <Link href={href} className="gua-tile min-h-32 gap-2 p-4 text-center font-[family-name:var(--font-gua-display)] text-xl font-bold">
+                <Icon name={icon} size={64} />{label}
               </Link>
             </li>
           ))}
@@ -168,8 +169,8 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
                   {c.lessons.map((l, i) => (
                     <li key={l.id}>
                       {l.open ? (
-                        <Link href={`/student/lesson/${l.id}`} className="flex min-h-16 items-center gap-4 rounded-2xl bg-ivory p-4 ring-2 ring-transparent hover:ring-royal/40">
-                          <span className={`grid size-11 shrink-0 place-items-center rounded-full font-bold ${done.has(l.id) ? "bg-leaf text-white" : "bg-royal/10 text-royal"}`}>{done.has(l.id) ? "✓" : i + 1}</span>
+                        <Link href={`/student/lesson/${l.id}`} className="flex min-h-16 items-center gap-4 rounded-[1.25rem] bg-gua-soft-blue/60 p-4 ring-[3px] ring-transparent transition hover:-translate-y-0.5 hover:ring-gua-baby">
+                          <span className={`grid size-11 shrink-0 place-items-center rounded-full font-bold ${done.has(l.id) ? "bg-gua-success text-white" : "bg-gua-soft-blue text-gua-academy"}`}>{done.has(l.id) ? "✓" : i + 1}</span>
                           <span className="flex-1">
                             <span className="block text-lg font-bold">{l.kind === "story" && <span aria-hidden="true">📖 </span>}{l.title}</span>
                             <span className="text-sm text-ink-soft">{l.kind === "story" ? "Social story" : `${l.minutes} minutes`}{done.has(l.id) ? " · Finished!" : ""}</span>
@@ -230,8 +231,8 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
           <ol className="mt-4 space-y-3">
             {(c.lessons ?? []).sort((a, b) => a.sort_order - b.sort_order).map((l, i) => (
               <li key={l.id}>
-                <Link href={`/student/lesson/${l.id}`} className="flex min-h-16 items-center gap-4 rounded-2xl bg-ivory p-4 ring-2 ring-transparent hover:ring-royal/40">
-                  <span className={`grid size-11 shrink-0 place-items-center rounded-full font-bold ${done.has(l.id) ? "bg-leaf text-white" : "bg-royal/10 text-royal"}`}>
+                <Link href={`/student/lesson/${l.id}`} className="flex min-h-16 items-center gap-4 rounded-[1.25rem] bg-gua-soft-blue/60 p-4 ring-[3px] ring-transparent transition hover:-translate-y-0.5 hover:ring-gua-baby">
+                  <span className={`grid size-11 shrink-0 place-items-center rounded-full font-bold ${done.has(l.id) ? "bg-gua-success text-white" : "bg-gua-soft-blue text-gua-academy"}`}>
                     {done.has(l.id) ? "✓" : i + 1}
                   </span>
                   <span className="flex-1">

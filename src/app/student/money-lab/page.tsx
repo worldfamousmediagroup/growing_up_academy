@@ -7,6 +7,7 @@ import { parseSimState } from "@/lib/money-sim";
 import { getCampus } from "@/lib/student";
 import { createPublicClient } from "@/lib/supabase/server";
 import { saveMoney } from "../actions";
+import { PageTitle } from "@/components/gua/ui";
 
 export const metadata = { title: "Money Lab simulator" };
 
@@ -17,9 +18,9 @@ export default async function MoneyLabPage() {
   const { data } = await createPublicClient().rpc("child_money_state", { token });
   return (
     <div className="mx-auto max-w-5xl space-y-6">
-      <Link href={`/student/place/${place.slug}`} className="font-bold text-royal">← Back to the {place.name}</Link>
+      <Link href={`/student/place/${place.slug}`} className="gua-btn gua-btn-white gua-btn-sm">← Back to the {place.name}</Link>
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="font-display text-4xl text-royal">Coin Jar Challenge</h1>
+        <PageTitle icon="star" title="Coin Jar Challenge" />
         <SampleLabel>Sample activity</SampleLabel>
       </div>
       <p className="text-lg text-ink-soft">Everything here uses <b>pretend coins</b>. No real money, ever.</p>
