@@ -43,6 +43,17 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  // Child mode means no grown-up is signed in on this device. A page load in
+  // the child area clears any Supabase sign-in cookie left behind (for example
+  // one re-set by a request that was still in flight when the parent handed
+  // over the device). Server actions (POST) are left alone: the grown-up exit
+  // signs a parent in from /student/grown-up.
+  if (child && request.method === "GET" && (pathname === "/student" || pathname.startsWith("/student/"))) {
+    const cleared = NextResponse.next({ request });
+    for (const { name } of request.cookies.getAll()) if (name.startsWith("sb-")) cleared.cookies.delete(name);
+    return cleared;
+  }
+
   let response = NextResponse.next({ request });
   const supabase = createServerClient(publicEnv.supabaseUrl, publicEnv.supabaseKey, {
     cookies: {

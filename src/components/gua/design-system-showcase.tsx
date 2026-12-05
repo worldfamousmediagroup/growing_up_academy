@@ -24,7 +24,7 @@ const ICONS: IconName[] = ["home", "learning", "star", "trophy", "family", "sett
  */
 export function DesignSystemShowcase() {
   return (
-    <div className="gua space-y-8 rounded-[2rem] bg-gradient-to-b from-[#a8e1fd] to-[#eaf8ff] p-6">
+    <div className="gua space-y-8 overflow-hidden rounded-[2rem] bg-gradient-to-b from-[#a8e1fd] to-[#eaf8ff] p-6">
       <header>
         <h1 className="text-[2.6rem]">Growing Up Academy design system</h1>
         <p className="mt-1 text-lg text-gua-academy-soft">Every page builds from these pieces. Rules: GROWING_UP_ACADEMY_DESIGN_SYSTEM.md in the repository.</p>
