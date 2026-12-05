@@ -30,7 +30,7 @@ export function RoutineBoard({ load, check, readAloud, narrationRate, celebratio
 
   if (routines === null) return <p className="text-lg" role="status">Getting your routines…</p>;
   if (routines.length === 0) {
-    return <p className="rounded-3xl bg-white p-8 text-center text-xl shadow-card">No routines yet. Your grown-up can make one for you.</p>;
+    return <p className="gua-card p-8 text-center text-xl">No routines yet. Your grown-up can make one for you.</p>;
   }
 
   const toggle = (r: ChildRoutine, step: number) => {
@@ -49,10 +49,10 @@ export function RoutineBoard({ load, check, readAloud, narrationRate, celebratio
         const allDone = r.done.length >= total;
         const speak = (text: string) => narration.speak([{ speaker: null, speakerSlug: null, text }]);
         return (
-          <section key={r.id} aria-labelledby={`r-${r.id}`} className="space-y-4 rounded-[2rem] border-4 border-white bg-white p-5 shadow-card">
+          <section key={r.id} aria-labelledby={`r-${r.id}`} className="gua-card space-y-4 p-5 tab:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 id={`r-${r.id}`} className="text-3xl text-navy">{r.title}</h2>
-              <p className="text-lg font-bold text-green-900" role="status">{progressLine(r.done.length, total)}</p>
+              <h2 id={`r-${r.id}`} className="text-[1.9rem] tab:text-[2.2rem]">{r.title}</h2>
+              <p className="rounded-full bg-gua-soft-blue px-4 py-1 text-lg font-extrabold text-gua-academy" role="status">{progressLine(r.done.length, total)}</p>
             </div>
             {r.minutes_per_step && <p className="text-ink-soft">About {r.minutes_per_step} minutes for each step. Take the time you need.</p>}
             <ol className={r.kind === "first_then" ? "grid gap-4 sm:grid-cols-2" : "space-y-3"}>
@@ -60,7 +60,7 @@ export function RoutineBoard({ load, check, readAloud, narrationRate, celebratio
                 const on = r.done.includes(i);
                 const label = r.kind === "first_then" ? `${i === 0 ? "First" : "Then"}: ${s.label}` : s.label;
                 return (
-                  <li key={i} className={`flex items-center gap-3 rounded-3xl p-3 ring-4 ${on ? "bg-leaf/15 ring-leaf" : "bg-ivory ring-transparent"} ${r.kind === "first_then" ? "flex-col text-center" : ""}`}>
+                  <li key={i} className={`flex items-center gap-3 rounded-[1.5rem] p-3 ring-4 transition ${on ? "bg-[#e3f7e8] ring-gua-success" : "bg-gua-soft-blue/60 ring-transparent"} ${r.kind === "first_then" ? "flex-col text-center" : ""}`}>
                     {r.kind === "first_then" && <p className="text-2xl font-bold text-navy">{i === 0 ? "First" : "Then"}</p>}
                     <span aria-hidden="true" className={r.kind === "first_then" ? "text-8xl" : "text-5xl"}>{s.icon}</span>
                     <span className="flex-1">
@@ -69,13 +69,13 @@ export function RoutineBoard({ load, check, readAloud, narrationRate, celebratio
                     </span>
                     <div className="flex gap-2">
                       {readAloud && r.read_aloud && narration.available && (
-                        <button type="button" onClick={() => speak(`${label}. ${s.note ?? ""}`)} className="min-h-14 min-w-14 rounded-full bg-sky/15 text-2xl" aria-label={`Read ${s.label} to me`}>🔈</button>
+                        <button type="button" onClick={() => speak(`${label}. ${s.note ?? ""}`)} className="min-h-14 min-w-14 rounded-full bg-white text-2xl shadow-[inset_0_0_0_3px_rgb(135_215_250/0.8)]" aria-label={`Read ${s.label} to me`}>🔈</button>
                       )}
                       <button
                         type="button"
                         aria-pressed={on}
                         onClick={() => toggle(r, i)}
-                        className={`min-h-14 rounded-full px-5 text-xl font-bold ${on ? "bg-green-800 text-white" : "bg-white text-navy ring-2 ring-navy/20"}`}
+                        className={`min-h-14 rounded-full px-5 font-[family-name:var(--font-gua-display)] text-xl font-semibold ${on ? "bg-gua-success-ink text-white shadow-[0_4px_0_#0d4a1f]" : "bg-white text-gua-academy shadow-[inset_0_0_0_3px_rgb(135_215_250/0.9),0_4px_0_rgb(135_215_250/0.9)]"}`}
                       >
                         {on ? "✓ Done" : "Done?"}<span className="sr-only"> {s.label}</span>
                       </button>
@@ -85,7 +85,7 @@ export function RoutineBoard({ load, check, readAloud, narrationRate, celebratio
               })}
             </ol>
             {allDone && (
-              <p className="rounded-2xl bg-leaf/15 p-4 text-center text-2xl font-bold text-green-900">
+              <p className="rounded-[1.5rem] bg-gua-pale-yellow p-4 text-center font-[family-name:var(--font-gua-display)] text-2xl font-bold text-gua-academy">
                 {celebrations && <span aria-hidden="true" className="celebration-motion mr-2 inline-block">🌟</span>}All done! Well done.
               </p>
             )}
