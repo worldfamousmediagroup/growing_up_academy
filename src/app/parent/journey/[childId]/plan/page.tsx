@@ -16,10 +16,10 @@ type Item = { id: string; kind: string; title: string; horizon: number; reason: 
 const KIND_LABEL: Record<string, string> = { welcome: "Welcome", lesson: "Lesson", storybook: "Storybook", game: "Game", achievement: "Real-world challenge" };
 const DAY_LABEL: Record<string, string> = { "2": "2 days a week", "3": "3 days a week", "4": "4 days a week", "5": "5 days a week", flexible: "A flexible schedule" };
 
-export default async function PlanPage({ params, searchParams }: { params: Promise<{ childId: string }>; searchParams: Promise<{ approved?: string }> }) {
+export default async function PlanPage({ params, searchParams }: { params: Promise<{ childId: string }>; searchParams: Promise<{ approved?: string; from?: string }> }) {
   const adult = await requireParent();
   const { childId } = await params;
-  const { approved } = await searchParams;
+  const { approved, from } = await searchParams;
   const supabase = await createClient();
   const { data: child } = await supabase
     .from("child_profiles")
@@ -92,6 +92,7 @@ export default async function PlanPage({ params, searchParams }: { params: Promi
 
   return (
     <Container className="max-w-5xl space-y-8 py-10">
+      {from === "check-in" && <Notice tone="info">Here is a new plan built from your check-in. Each suggestion shows its reason. Your current plan stays until you approve this one.</Notice>}
       {approved && <Notice tone="success">Plan approved. {child.nickname} will see it the next time they open the academy.</Notice>}
       <header className="flex flex-wrap items-center gap-6">
         <Avatar avatar={readAvatar(child.avatar)} size={110} label={`${child.nickname}'s avatar`} />

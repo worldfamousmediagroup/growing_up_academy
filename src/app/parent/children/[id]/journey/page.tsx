@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button, ButtonLink, Card, Container, Notice } from "@/components/ui";
 import { requireParent } from "@/lib/auth";
+import { nextCheckIn } from "@/lib/journey/checkin";
 import { weekPlan } from "@/lib/journey/schedule";
 import { loadCompleted, loadQuestionnaire } from "@/lib/journey/server";
 import { createClient } from "@/lib/supabase/server";
@@ -64,6 +65,8 @@ export default async function GrowthJourneyTab({ params, searchParams }: { param
     supabase.from("programs").select("slug, name, requires_premium, release_state, program_divisions(divisions(slug))").eq("release_state", "available").order("sort_order"),
     loadQuestionnaire(supabase),
   ]);
+  const { data: lastCheckIn } = await supabase.from("parent_checkins").select("id, created_at").eq("child_id", child.id).order("created_at", { ascending: false }).limit(1).maybeSingle();
+  const checkIn = plan.status === "approved" ? nextCheckIn(plan.approved_at, lastCheckIn?.created_at ?? null) : null;
 
   const done = new Set(completed);
   const all = (items ?? []).filter((i) => i.status !== "removed");
@@ -105,6 +108,26 @@ export default async function GrowthJourneyTab({ params, searchParams }: { param
       {note.saved === "schedule" && <Notice tone="success">Schedule saved. This week&apos;s calendar is updated.</Notice>}
       {note.added && <Notice tone="success">Course added to the plan.</Notice>}
       {note.error && <Notice tone="error">That change could not be saved. Please try again.</Notice>}
+
+      {checkIn && (
+        <div className="grid gap-4 md:grid-cols-2">
+          <Card className={`space-y-2 ${checkIn.isDue ? "ring-2 ring-gold" : ""}`}>
+            <h2 className="text-2xl">Monthly check-in</h2>
+            <p className="text-ink-soft">
+              {checkIn.isDue ? `Time for a two-minute check-in on how ${child.nickname} is doing.` : `Next check-in in ${checkIn.days} day${checkIn.days === 1 ? "" : "s"}. You can do it early any time.`}
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <ButtonLink href={`/parent/children/${child.id}/journey/check-in`} variant={checkIn.isDue ? "gold" : "secondary"}>Start the check-in</ButtonLink>
+              {lastCheckIn && <Link href={`/parent/children/${child.id}/journey/check-in/${lastCheckIn.id}`} className="self-center font-bold text-royal underline">Last check-in</Link>}
+            </div>
+          </Card>
+          <Card className="space-y-2">
+            <h2 className="text-2xl">Weekly report</h2>
+            <p className="text-ink-soft">What {child.nickname} finished this week, what&apos;s coming up and something to talk about together.</p>
+            <ButtonLink href={`/parent/children/${child.id}/journey/report`} variant="secondary">See this week&apos;s report</ButtonLink>
+          </Card>
+        </div>
+      )}
 
       <Card className="space-y-4" id="week">
         <h2 className="text-2xl">This week</h2>
