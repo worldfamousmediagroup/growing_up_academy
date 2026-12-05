@@ -7,13 +7,15 @@ export type WorldInput = {
   move: { x: number; y: number };
   /** Where tap-to-move or "Go there" is walking to, in world meters. */
   target: [number, number] | null;
+  /** "Go there" from the map: jump straight to this spot (x, z) and face this way. */
+  teleport: { to: [number, number]; facing: number } | null;
   /** Camera turn around the player, in radians. */
   cameraYaw: number;
   keys: Set<string>;
 };
 
 export function createInput(): WorldInput {
-  return { move: { x: 0, y: 0 }, target: null, cameraYaw: 0, keys: new Set() };
+  return { move: { x: 0, y: 0 }, target: null, teleport: null, cameraYaw: 0, keys: new Set() };
 }
 
 const KEYMAP: Record<string, [number, number]> = {

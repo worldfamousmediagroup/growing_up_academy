@@ -6,8 +6,9 @@ import { requireDesignFixtures } from "@/lib/design-fixtures";
 export const metadata = { title: "Design fixture: student dashboard", robots: { index: false } };
 
 /** Sample data for screenshots only (DESIGN_FIXTURES=on). Not real children or progress. */
-export default function StudentDashboardFixture() {
+export default async function StudentDashboardFixture({ searchParams }: { searchParams: Promise<{ world?: string }> }) {
   requireDesignFixtures();
+  const { world } = await searchParams;
   return (
     <StudentShellView
       rootAttributes={{ "data-division": "intermediate" }}
@@ -31,6 +32,8 @@ export default function StudentDashboardFixture() {
           bar: { label: "Build good habits", done: 6, total: 10, level: "Charm Crew Member" },
           welcomeWaiting: false,
           storybooksHref: "#",
+          // ?world=1 shows the Academy World card (only there when the flag is on and 3D is allowed).
+          worldHref: world ? "#" : undefined,
         }}
       />
     </StudentShellView>

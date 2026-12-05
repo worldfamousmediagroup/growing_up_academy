@@ -142,6 +142,29 @@ test.describe("Academy World fixture", () => {
     expect(errors).toEqual([]);
   });
 
+  test("My Map travels to every campus building; open doors lead inside, closed ones say why", async ({ page }) => {
+    await page.goto("/design-fixtures/world");
+    await expect(page.getByTestId("academy-world")).toBeVisible({ timeout: 60_000 });
+    await page.getByRole("button", { name: /My Map/ }).click();
+    const map = page.getByRole("dialog", { name: "My Map" });
+    await expect(map.getByRole("button", { name: /^Go to / })).toHaveCount(17);
+    await map.getByRole("button", { name: "Go to Storybook Library" }).click();
+    await page.getByRole("button", { name: "Visit Storybook Library" }).click({ timeout: 30_000 });
+    const door = page.getByRole("dialog", { name: "Storybook Library" });
+    await expect(door.getByRole("link", { name: /Go inside/ })).toHaveAttribute("href", "/student/place/storybook-library");
+    await door.getByRole("button", { name: "Not now" }).click();
+
+    await page.getByRole("button", { name: /My Map/ }).click();
+    const closed = page.getByRole("dialog", { name: "My Map" }).getByRole("listitem").filter({ hasText: "closed for now" }).first();
+    const name = (await closed.getByRole("button").getAttribute("aria-label"))!.replace(/^Go to /, "");
+    await closed.getByRole("button").click();
+    await page.getByRole("button", { name: `Visit ${name}` }).click({ timeout: 30_000 });
+    const locked = page.getByRole("dialog", { name });
+    await expect(locked).toContainText("opens when you finish a Charm School course");
+    await expect(locked.getByRole("link", { name: /Go inside/ })).toHaveCount(0);
+    await expect(locked.getByRole("link", { name: "Go to Charm School" })).toHaveAttribute("href", "/student/place/charm-school");
+  });
+
   test("a device without WebGL gets Classic Learning instead", async ({ page }) => {
     await page.addInitScript(() => {
       const original = HTMLCanvasElement.prototype.getContext;
@@ -179,6 +202,7 @@ test.describe.serial("Academy World with a real child", () => {
     await familyWithChild(page, "Wren");
     await page.getByRole("button", { name: "Open the academy for Wren" }).click();
     await expect(page).toHaveURL(/\/student$/);
+    await expect(page.getByRole("link", { name: /Explore in 3D/ })).toHaveCount(0);
     for (const path of ["/student/world", "/student/world/cards/a-seat-at-the-table"]) {
       await page.goto(path);
       // The page streams, so the not-found shows as content rather than a 404 status.
@@ -193,6 +217,8 @@ test.describe.serial("Academy World with a real child", () => {
     await familyWithChild(page, "Ivy");
     await page.getByRole("button", { name: "Open the academy for Ivy" }).click();
     await expect(page).toHaveURL(/\/student$/);
+    // The dashboard offers the world once the owner turns it on.
+    await expect(page.getByRole("link", { name: /Explore in 3D/ })).toHaveAttribute("href", "/student/world");
     await page.goto("/student/world/cards/a-seat-at-the-table");
     await expect(page.getByTestId("classic-mission")).toBeVisible();
     await playMission(page, "set-table");
@@ -205,11 +231,22 @@ test.describe.serial("Academy World with a real child", () => {
     await expect(page.getByTestId("mission-finished")).toContainText("You earned the Seat at the Table stamp!");
     await expect.poll(async () => (await db.from("world_mission_progress").select("times_completed").eq("child_id", kid!.id).single()).data?.times_completed).toBe(1);
 
+    // The 3D campus uses the same door rules as the 2D campus: nothing but the
+    // always-open buildings opens before a Charm School course is finished.
+    await page.goto("/student/world");
+    await expect(page.getByTestId("academy-world")).toBeVisible({ timeout: 60_000 });
+    await page.getByRole("button", { name: /My Map/ }).click();
+    const map = page.getByRole("dialog", { name: "My Map" });
+    await expect(map.getByRole("listitem").filter({ hasText: "Money Lab" })).toContainText("closed for now");
+    await expect(map.getByRole("listitem").filter({ hasText: "Storybook Library" })).not.toContainText("closed for now");
+
     // A grown-up turns 3D off for this child: the world rests, picture cards still work.
     const { data: c } = await db.from("child_profiles").select("household_id").eq("id", kid!.id).single();
     await db.from("world_preferences").upsert({ child_id: kid!.id, household_id: c!.household_id, enabled: false });
     await page.goto("/student/world");
     await expect(page.getByRole("heading", { name: "3D Academy World is resting today" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Play with picture cards" })).toHaveAttribute("href", "/student/world/cards/a-seat-at-the-table");
+    await page.goto("/student");
+    await expect(page.getByRole("link", { name: /Explore in 3D/ })).toHaveCount(0);
   });
 });

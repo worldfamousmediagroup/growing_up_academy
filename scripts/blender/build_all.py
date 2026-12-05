@@ -28,8 +28,9 @@ import gua_lib as g  # noqa: E402
 ASSETS = {
     "courtyard": {
         "module": "build_courtyard",
-        "thumb_cam": ((26, -30, 22), (0, 4, 2)),
+        "thumb_cam": ((46, -56, 46), (0, 4, 2)),
         "preview_cam": ((10, -46, 11), (0, 8, 4)),
+        "overview_cam": ((0, -78, 70), (0, 0, 0)),
     },
     "restaurant": {
         "module": "build_restaurant",
@@ -63,6 +64,9 @@ def main() -> None:
         if preview:
             cam = g.camera("GUA_Cam_Preview", *cfg["preview_cam"], lens=cfg.get("lens", 28))
             g.render(os.path.join(ROOT, "assets/3d/build/previews", f"{asset_id}.png"), cam, 1600, 900, samples=64)
+            if "overview_cam" in cfg:
+                top = g.camera("GUA_Cam_Overview", *cfg["overview_cam"], lens=24)
+                g.render(os.path.join(ROOT, "assets/3d/build/previews", f"{asset_id}_overview.png"), top, 1600, 1000, samples=32)
         g.write_json(
             os.path.join(ROOT, "assets/3d/build", f"{asset_id}.stats.json"),
             {"id": asset_id, "triangles": tris, "blender": bpy.app.version_string},

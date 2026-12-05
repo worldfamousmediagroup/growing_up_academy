@@ -4,7 +4,7 @@ import { CheckRow, GlassCard, TabHeader } from "@/components/gua/ui";
 import { StudentDashboardView } from "@/components/gua/student-dashboard";
 import { requireChild } from "@/lib/auth";
 import { dashboardGoals } from "@/lib/dashboard";
-import { getAdventure, getChildLearning, getDashboard } from "@/lib/student";
+import { getAdventure, getChildLearning, getDashboard, getWorldState } from "@/lib/student";
 
 export const metadata = { title: "Home" };
 
@@ -14,10 +14,12 @@ export const metadata = { title: "Home" };
  */
 export default async function StudentHomePage() {
   const { token, child } = await requireChild();
-  const [{ profile, goals, achievedGoals }, adventure] = await Promise.all([getChildLearning(token), getAdventure(token)]);
+  const [{ profile, goals, achievedGoals }, adventure, world] = await Promise.all([getChildLearning(token), getAdventure(token), getWorldState(token)]);
   const dash = await getDashboard(token, child.premium, adventure);
   const show = (section: string) => !profile.hidden_sections.includes(section as never);
   const welcomeWaiting = !!adventure && !adventure.welcome_done;
+  // Academy World shows only when the owner turned it on and the grown-up allows 3D.
+  const worldHref = world.open && world.three_d ? "/student/world" : undefined;
 
   // The extra-simple home screen a grown-up can choose: three very large buttons only.
   if (profile.simplified_dashboard) {
@@ -58,6 +60,13 @@ export default async function StudentHomePage() {
               </Link>
             </li>
           )}
+          {worldHref && (
+            <li>
+              <Link href={worldHref} className={`${big} gua-tile-blue`}>
+                <Icon name="mountain" size={88} />Academy World
+              </Link>
+            </li>
+          )}
           {show("calm") && (
             <li>
               <Link href="/student/calm?from=%2Fstudent" className={`${big} bg-gua-lavender-soft`}>
@@ -86,6 +95,7 @@ export default async function StudentHomePage() {
         bar: dash.bar,
         welcomeWaiting,
         storybooksHref: "/student/place/storybook-library",
+        worldHref,
         tools: [
           ...(show("routines") ? [{ href: "/student/routines", label: "My routines", icon: "check" as const }] : []),
           ...(show("stories") ? [{ href: "/student/stories", label: "My social stories", icon: "storybook" as const }] : []),
