@@ -19,8 +19,13 @@ export const PARENT_NAV: { href: string; label: string; icon: IconName; match: (
   { href: "/parent/settings", label: "Settings", icon: "settings", match: (p) => p.startsWith("/parent/settings") || p.startsWith("/parent/consent") },
 ];
 
+/** The nav with the current page marked. Wrap in Suspense: it reads the URL. */
 export function ParentNav() {
-  const path = usePathname();
+  return <ParentNavList path={usePathname()} />;
+}
+
+/** The same nav with nothing marked: the Suspense fallback while the URL is read. */
+export function ParentNavList({ path = "" }: { path?: string }) {
   return (
     <nav aria-label="Parent" className="w-full overflow-x-auto">
       <ul className="flex gap-1.5 pb-1">

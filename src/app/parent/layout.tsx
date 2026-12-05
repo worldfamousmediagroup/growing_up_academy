@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Logo } from "@/components/logo";
 import { Container } from "@/components/ui";
-import { ParentNav } from "@/components/gua/parent-nav";
+import { ParentNav, ParentNavList } from "@/components/gua/parent-nav";
 import { signOut } from "@/app/auth/actions";
 
 /**
@@ -21,7 +21,9 @@ export default function ParentLayout({ children }: { children: React.ReactNode }
             <button className="gua-btn gua-btn-white gua-btn-sm">Sign out</button>
           </form>
           <div className="w-full">
-            <ParentNav />
+            <Suspense fallback={<ParentNavList />}>
+              <ParentNav />
+            </Suspense>
           </div>
         </Container>
       </header>
