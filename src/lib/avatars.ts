@@ -4,9 +4,10 @@ import { z } from "zod";
  * Children build an avatar from preset parts. Nothing is uploaded: no photos.
  * Placeholder art until the approved character style is ready.
  *
- * `look` picks the boy or girl style set, which decides the hair styles and
- * accessories on offer. It is part of the avatar's look only: it is not stored
- * as a separate fact about the child and is not used for anything else.
+ * `look` picks the boy or girl body style and which hair styles and
+ * accessories are shown first. Every hair style and accessory is open to every
+ * child (Jay's decision, 2026-12-04). The look is part of the avatar only: it is
+ * not stored as a separate fact about the child and is not used for anything else.
  */
 export const LOOKS = ["boy", "girl"] as const;
 export type Look = (typeof LOOKS)[number];
@@ -32,6 +33,27 @@ export const AVATAR_OPTIONS = {
   outfit: ["#4B2A7B", "#2E9C93", "#E8735A", "#3D7DD8", "#5FA84D", "#D9A441"],
   accessory: ALL_ACCESSORIES,
 } as const;
+
+/** Friendly names for the color swatches, read out by screen readers. */
+export const COLOR_LABELS: Record<string, string> = {
+  "#F6D7C3": "Skin tone 1",
+  "#EDB98A": "Skin tone 2",
+  "#D08B5B": "Skin tone 3",
+  "#AE5D29": "Skin tone 4",
+  "#7A4321": "Skin tone 5",
+  "#4A2A16": "Skin tone 6",
+  "#2B1B12": "Black",
+  "#5A3720": "Dark brown",
+  "#A0652A": "Light brown",
+  "#D9A441": "Golden",
+  "#B8442B": "Red",
+  "#1F2A44": "Blue-black",
+  "#4B2A7B": "Purple",
+  "#2E9C93": "Teal",
+  "#E8735A": "Coral",
+  "#3D7DD8": "Blue",
+  "#5FA84D": "Green",
+};
 
 /** Friendly names for the buttons. */
 export const OPTION_LABELS: Record<string, string> = {
@@ -61,17 +83,14 @@ export const OPTION_LABELS: Record<string, string> = {
   headband: "Headband",
 };
 
-export const avatarSchema = z
-  .object({
-    look: z.enum(LOOKS),
-    skin: z.enum(AVATAR_OPTIONS.skin),
-    hair: z.enum(ALL_HAIR),
-    hairColor: z.enum(AVATAR_OPTIONS.hairColor),
-    outfit: z.enum(AVATAR_OPTIONS.outfit),
-    accessory: z.enum(ALL_ACCESSORIES),
-  })
-  .refine((a) => (HAIR_BY_LOOK[a.look] as readonly string[]).includes(a.hair), { path: ["hair"], message: "Choose a hair style from the list." })
-  .refine((a) => (ACCESSORY_BY_LOOK[a.look] as readonly string[]).includes(a.accessory), { path: ["accessory"], message: "Choose an accessory from the list." });
+export const avatarSchema = z.object({
+  look: z.enum(LOOKS),
+  skin: z.enum(AVATAR_OPTIONS.skin),
+  hair: z.enum(ALL_HAIR),
+  hairColor: z.enum(AVATAR_OPTIONS.hairColor),
+  outfit: z.enum(AVATAR_OPTIONS.outfit),
+  accessory: z.enum(ALL_ACCESSORIES),
+});
 export type AvatarChoice = z.infer<typeof avatarSchema>;
 
 export const DEFAULT_AVATAR: AvatarChoice = {
@@ -88,11 +107,21 @@ export function startingParts(look: Look): Pick<AvatarChoice, "hair" | "accessor
   return { hair: HAIR_BY_LOOK[look][0], accessory: "none" };
 }
 
-/** Switches the look, keeping hair and accessory when the new look offers them. */
+/** Switches the look. Hair and accessory stay: every style is open to every child. */
 export function switchLook(avatar: AvatarChoice, look: Look): AvatarChoice {
-  const hair = (HAIR_BY_LOOK[look] as readonly string[]).includes(avatar.hair) ? avatar.hair : startingParts(look).hair;
-  const accessory = (ACCESSORY_BY_LOOK[look] as readonly string[]).includes(avatar.accessory) ? avatar.accessory : "none";
-  return { ...avatar, look, hair, accessory };
+  return { ...avatar, look };
+}
+
+/** Every hair style, with this look's styles first. */
+export function hairFor(look: Look): string[] {
+  const first = HAIR_BY_LOOK[look] as readonly string[];
+  return [...first, ...ALL_HAIR.filter((h) => !first.includes(h))];
+}
+
+/** Every accessory, with this look's first. */
+export function accessoriesFor(look: Look): string[] {
+  const first = ACCESSORY_BY_LOOK[look] as readonly string[];
+  return [...first, ...ALL_ACCESSORIES.filter((a) => !first.includes(a))];
 }
 
 /**

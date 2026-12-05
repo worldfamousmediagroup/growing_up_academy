@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Avatar } from "@/components/avatar";
+import { AvatarStudio } from "@/components/avatar-studio";
 import { GlassCard, PageTitle, TabHeader } from "@/components/gua/ui";
 import { requireChild } from "@/lib/auth";
 import { readAvatar } from "@/lib/avatars";
@@ -13,10 +13,9 @@ export default async function StudentSettingsPage() {
     <div className="space-y-6">
       <PageTitle icon="settings" title="Settings">Make the academy feel just right for you.</PageTitle>
       <div className="grid gap-6 desk:grid-cols-2">
-        <GlassCard aria-labelledby="avatar-heading" className="flex flex-col items-center gap-3 px-5 pb-6 pt-4 text-center">
-          <div className="self-start"><TabHeader icon="family" id="avatar-heading">My avatar</TabHeader></div>
-          <Avatar avatar={readAvatar(child.avatar)} size={180} label={`${child.nickname}'s avatar`} />
-          <p className="text-lg">Want a new look? Ask your grown-up to open the avatar builder in the parent area.</p>
+        <GlassCard aria-labelledby="avatar-heading" className="flex flex-col items-center gap-3 px-5 pb-6 pt-4 desk:col-span-2">
+          <div className="self-start"><TabHeader icon="family" id="avatar-heading">Avatar Studio</TabHeader></div>
+          <AvatarStudio initial={readAvatar(child.avatar)} nickname={child.nickname} />
         </GlassCard>
         <GlassCard aria-labelledby="comfort-heading" className="px-5 pb-6 pt-4">
           <TabHeader icon="lotus" id="comfort-heading">Comfort</TabHeader>

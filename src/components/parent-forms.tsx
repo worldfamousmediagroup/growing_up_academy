@@ -14,7 +14,7 @@ import {
 } from "@/app/parent/actions";
 import { Avatar } from "@/components/avatar";
 import { Button, Field, Notice, inputClass } from "@/components/ui";
-import { ACCESSORY_BY_LOOK, AVATAR_OPTIONS, DEFAULT_AVATAR, HAIR_BY_LOOK, INTERESTS, OPTION_LABELS, switchLook, type AvatarChoice, type Look } from "@/lib/avatars";
+import { accessoriesFor, AVATAR_OPTIONS, DEFAULT_AVATAR, hairFor, INTERESTS, OPTION_LABELS, switchLook, type AvatarChoice, type Look } from "@/lib/avatars";
 
 const initial: ActionState = { message: "" };
 
@@ -105,10 +105,10 @@ export function ChildForm({ child, years }: { child?: ChildInitial; years: numbe
         <div className="space-y-4">
           <Swatches name="look" label="Boy or girl" values={AVATAR_OPTIONS.look} value={avatar.look} onChange={(v) => setAvatar((a) => switchLook(a, v as Look))} />
           <Swatches name="skin" label="Skin" values={AVATAR_OPTIONS.skin} value={avatar.skin} onChange={set("skin")} />
-          <Swatches name="hair" label="Hair" values={HAIR_BY_LOOK[avatar.look]} value={avatar.hair} onChange={set("hair")} />
+          <Swatches name="hair" label="Hair" values={hairFor(avatar.look)} value={avatar.hair} onChange={set("hair")} />
           <Swatches name="hairColor" label="Hair color" values={AVATAR_OPTIONS.hairColor} value={avatar.hairColor} onChange={set("hairColor")} />
           <Swatches name="outfit" label="Outfit" values={AVATAR_OPTIONS.outfit} value={avatar.outfit} onChange={set("outfit")} />
-          <Swatches name="accessory" label="Accessory" values={ACCESSORY_BY_LOOK[avatar.look]} value={avatar.accessory} onChange={set("accessory")} />
+          <Swatches name="accessory" label="Accessory" values={accessoriesFor(avatar.look)} value={avatar.accessory} onChange={set("accessory")} />
         </div>
       </div>
       <fieldset>

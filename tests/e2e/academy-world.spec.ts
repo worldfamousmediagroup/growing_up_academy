@@ -169,6 +169,26 @@ test.describe("Academy World fixture", () => {
     await expect(locked.getByRole("link", { name: "Go to Charm School" })).toHaveAttribute("href", "/student/place/charm-school");
   });
 
+  test("the Avatar Studio changes the 3D look right away, with every style open", async ({ page }) => {
+    await page.goto("/design-fixtures/world");
+    await expect(page.getByTestId("academy-world")).toBeVisible({ timeout: 60_000 });
+    await page.getByRole("button", { name: /My Avatar/ }).click();
+    const studio = page.getByRole("dialog", { name: "Avatar Studio" });
+    await studio.getByRole("button", { name: "Boy", exact: true }).click();
+    // A boy's styles come first, and the others are there too.
+    await expect(studio.getByRole("group", { name: "Hair style" }).getByRole("button").first()).toHaveText("Short");
+    await studio.getByRole("button", { name: "Ponytail", exact: true }).click();
+    await studio.getByRole("button", { name: "Bow", exact: true }).click();
+    await studio.getByRole("button", { name: "Skin tone 6" }).click();
+    await expect(studio.getByRole("button", { name: "Ponytail", exact: true })).toHaveAttribute("aria-pressed", "true");
+    const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+    expect(axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id)).toEqual([]);
+    await studio.getByRole("button", { name: "Save my look" }).click();
+    await expect(studio.getByRole("status")).toHaveText("Saved! Looking great.");
+    await studio.getByRole("button", { name: "Close" }).click();
+    await expect(studio).toHaveCount(0);
+  });
+
   test("a device without WebGL gets Classic Learning instead", async ({ page }) => {
     await page.addInitScript(() => {
       const original = HTMLCanvasElement.prototype.getContext;
@@ -252,5 +272,15 @@ test.describe.serial("Academy World with a real child", () => {
     await expect(page.getByRole("link", { name: "Play with picture cards" })).toHaveAttribute("href", "/student/world/cards/a-seat-at-the-table");
     await page.goto("/student");
     await expect(page.getByRole("link", { name: /Explore in 3D/ })).toHaveCount(0);
+
+    // The Avatar Studio on My Settings saves the same avatar the grown-up sees.
+    await page.goto("/student/settings");
+    const studio = page.getByRole("region", { name: "Avatar Studio" });
+    await studio.getByRole("button", { name: "Afro", exact: true }).click();
+    await studio.getByRole("button", { name: "Headphones", exact: true }).click();
+    await studio.getByRole("button", { name: "Save my look" }).click();
+    await expect(studio.getByRole("status")).toHaveText("Saved! Looking great.");
+    const { data: saved } = await db.from("child_profiles").select("avatar").eq("id", kid!.id).single();
+    expect(saved!.avatar).toMatchObject({ hair: "afro", accessory: "headphones" });
   });
 });

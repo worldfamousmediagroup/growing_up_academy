@@ -6,7 +6,9 @@ import { Physics } from "@react-three/rapier";
 import Link from "next/link";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Vector3 } from "three";
+import { saveMyAvatar } from "@/app/student/avatar-actions";
 import { restartMission, saveMissionStep } from "@/app/student/world/actions";
+import { AvatarControls } from "@/components/avatar-studio";
 import type { AvatarChoice } from "@/lib/avatars";
 import { CAMERA_DISTANCES, loadComfort, saveComfort, type WorldComfort } from "../accessibility/comfort";
 import { chooseQuality, lowerQuality, QUALITY_LEVELS, QUALITY_SETTINGS, readDeviceHints, type Quality } from "../engine/graphics";
@@ -105,6 +107,10 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
   const [gesture, setGesture] = useState<{ name: "wave" | "nod"; n: number } | null>(null);
   const [nextStep, setNextStep] = useState(progress.nextStep);
   const [finishedCount, setFinishedCount] = useState(progress.timesCompleted);
+  // Avatar Studio: the look being tried on, and the one last saved.
+  const [look, setLook] = useState(avatar);
+  const [savedLook, setSavedLook] = useState(avatar);
+  const [lookStatus, setLookStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const drag = useRef<{ id: number; x: number } | null>(null);
 
   // Device check and this device's saved comfort choices, once, in the browser.
@@ -145,6 +151,13 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
     setPanel(null);
     setScene(to);
   }, []);
+
+  const saveLook = useCallback(async () => {
+    setLookStatus("saving");
+    const ok = demo ? true : await saveMyAvatar(look).catch(() => false);
+    setLookStatus(ok ? "saved" : "error");
+    if (ok) setSavedLook(look);
+  }, [demo, look]);
 
   /** "Go there" for a campus building: straight to its door, facing it. */
   const travel = useCallback(
@@ -258,6 +271,7 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
   const settings = QUALITY_SETTINGS[quality];
   const talk = panel?.kind === "talk" ? lines[panel.spot.id] : null;
   const missionOpen = panel?.kind === "mission";
+  const studioOpen = panel?.kind === "avatar";
 
   return (
     <div className="fixed inset-0 z-50 select-none bg-[#8FCBFF]" data-testid="academy-world" data-quality={quality} data-scene={scene}>
@@ -302,7 +316,8 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
               {scene === "courtyard" && <BuildingSigns list={SIGNS} names={signNames} />}
               <SceneColliders scene={scene} />
               <Player
-                avatar={avatar}
+                avatar={look}
+                faceCamera={studioOpen}
                 input={input}
                 comfort={comfort}
                 paused={!!panel}
@@ -313,7 +328,7 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
                 position={position}
                 onNearest={setNearest}
               />
-              <CameraRig comfort={comfort} input={input} target={position} view={missionOpen ? TABLE_VIEW : null} />
+              <CameraRig comfort={comfort} input={input} target={position} view={missionOpen ? TABLE_VIEW : null} closeUp={studioOpen} />
             </Physics>
             {scene === "restaurant" && graceAt && <MsGrace position={graceAt} player={position} gesture={gesture} reducedMotion={comfort.reducedMotion} />}
             {scene === "restaurant" && <PlaceSetting scene={SCENES.restaurant.data} placements={placements} />}
@@ -328,7 +343,7 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
       </Suspense>
 
       {/* Top bar and right column: always there, always in the same place. */}
-      {!missionOpen && (
+      {!missionOpen && !studioOpen && (
         <nav aria-label="Academy World" className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-3">
           <div className="flex flex-wrap gap-2">
             <Link href={homeHref} className={`${btn} kid-btn-sky`}><span aria-hidden="true">🏠</span>Home</Link>
@@ -345,8 +360,8 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
         </nav>
       )}
 
-      <p className={`pointer-events-none absolute rounded-full bg-white/85 px-3 py-1 text-sm font-bold text-navy shadow ${missionOpen ? "left-3 top-3" : "bottom-3 right-3"}`}>Draft 3D art</p>
-      {tooSlow && !missionOpen && (
+      <p className={`pointer-events-none absolute rounded-full bg-white/85 px-3 py-1 text-sm font-bold text-navy shadow ${missionOpen || studioOpen ? "left-3 top-3" : "bottom-3 right-3"}`}>Draft 3D art</p>
+      {tooSlow && !missionOpen && !studioOpen && (
         <p role="status" className="absolute left-1/2 top-24 -translate-x-1/2 rounded-2xl bg-white px-5 py-3 text-lg text-navy shadow-card">
           The world is running slowly here. <Link className="font-bold underline" href={classicHref}>Picture cards</Link> work everywhere.
         </p>
@@ -403,7 +418,37 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
         </div>
       )}
 
-      {panel && !missionOpen && (
+      {studioOpen && (
+        // The Avatar Studio sits to the side so the 3D avatar stays in view and changes as you tap.
+        <div className="absolute inset-x-0 bottom-0 z-20 flex justify-end p-3 landscape:inset-y-0 landscape:left-auto landscape:right-0 landscape:items-center">
+          <section role="dialog" aria-modal="true" aria-labelledby="world-panel-title" className="max-h-[52vh] w-full overflow-y-auto rounded-[2rem] border-4 border-white bg-white/95 p-5 shadow-card landscape:max-h-[92vh] landscape:w-[25rem]">
+            <h2 id="world-panel-title" className="kid-font text-2xl font-semibold text-navy">Avatar Studio</h2>
+            <p className="mt-1 text-base text-ink-soft">Tap to try a new look. Your 3D self changes right away.</p>
+            <div className="mt-4">
+              <AvatarControls value={look} onChange={(a) => { setLook(a); setLookStatus("idle"); }} big={big} />
+            </div>
+            <p role="status" className="mt-3 min-h-6 font-bold text-navy">{lookStatus === "saved" ? "Saved! Looking great." : lookStatus === "error" ? "That didn't save. Please try again." : ""}</p>
+            <div className="mt-2 flex flex-wrap gap-3">
+              <button type="button" className={`${btn} kid-btn-sun`} disabled={lookStatus === "saving"} onClick={saveLook}>
+                {lookStatus === "saving" ? "Saving…" : "Save my look"}
+              </button>
+              <button
+                type="button"
+                className={`${btn} kid-btn-sky`}
+                onClick={() => {
+                  setLook(savedLook);
+                  setLookStatus("idle");
+                  setPanel(null);
+                }}
+              >
+                {JSON.stringify(look) === JSON.stringify(savedLook) ? "Close" : "Cancel"}
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
+
+      {panel && !missionOpen && !studioOpen && (
         <div className="absolute inset-0 z-20 grid place-items-end justify-center bg-navy/20 p-4 sm:place-items-center" onClick={() => setPanel(null)}>
           <section
             role="dialog"
@@ -500,13 +545,6 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
                   </button>
                   <Link href={classicHref} className={`${btn} kid-btn-sky`}>Play with picture cards</Link>
                 </div>
-              </>
-            )}
-            {panel.kind === "avatar" && (
-              <>
-                <h2 id="world-panel-title" className="kid-font text-2xl font-semibold text-navy">My Avatar</h2>
-                <p className="mt-3 text-xl text-ink">You&apos;re wearing your academy look. The Avatar Studio, where you can try new clothes in 3D, is coming soon. Ask your grown-up if you want to change your look today.</p>
-                <button type="button" autoFocus className={`${btn} kid-btn-sky mt-5`} onClick={() => setPanel(null)}>Close</button>
               </>
             )}
             {panel.kind === "settings" && (
