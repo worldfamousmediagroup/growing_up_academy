@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Avatar } from "@/components/avatar";
 import { CrewCharacter } from "@/components/crew";
+import { Icon, type IconName } from "@/components/gua/icons";
 import { Button, ButtonLink, Card, Container, Notice } from "@/components/ui";
 import { requireParent } from "@/lib/auth";
 import { readAvatar } from "@/lib/avatars";
@@ -42,25 +43,48 @@ export default async function ParentDashboard({ searchParams }: { searchParams: 
   const count = <T extends { child_id: string }>(rows: T[] | null, id: string, filter: (r: T) => boolean = () => true) =>
     (rows ?? []).filter((r) => r.child_id === id && filter(r)).length;
 
+  const kids = children ?? [];
+  const only = kids.length === 1 ? kids[0] : null;
+  const waitingTotal = (pending ?? []).length;
+  // The four main jobs for a busy parent. With one child they open that child's pages directly.
+  const shortcuts: { href: string; title: string; text: string; icon: IconName }[] = [
+    { href: only ? journeyHref(only.id) : "#children", title: "Learning plan", text: "Goals, courses and the weekly plan.", icon: "mountain" },
+    { href: "/parent/calendar", title: "Schedule", text: "Learning days and family challenges.", icon: "check" },
+    { href: "/parent/achievements", title: "Approve achievements", text: waitingTotal > 0 ? `${waitingTotal} waiting for you` : "Nothing waiting right now.", icon: "trophy" },
+    { href: only ? `/parent/children/${only.id}/journey/report` : "#children", title: "Progress reports", text: "What your child practised this week.", icon: "star" },
+  ];
+
   return (
-    <Container className="space-y-8 py-10">
-      <div className="flex flex-wrap items-end justify-between gap-4 overflow-hidden rounded-[2rem] bg-[linear-gradient(120deg,#e9f6ff,#fff7df)] px-6 pt-5 ring-1 ring-navy/5">
+    <Container className="space-y-8 py-8 tab:py-10">
+      <section className="gua-card relative flex flex-wrap items-end justify-between gap-4 overflow-hidden bg-[linear-gradient(120deg,#ffffff_0%,#eaf8ff_55%,#fff4c5_100%)] px-6 pt-5">
         <div className="flex items-end gap-4">
           <CrewCharacter slug="ms-grace" size={120} wave className="hidden sm:block" />
           <div className="pb-5">
-            <p className="font-bold text-gold-deep">Welcome, {adult.displayName}</p>
-            <h1 className="text-4xl">Your family&apos;s academy</h1>
-            <p className="mt-1 text-ink-soft">Approve challenges, follow progress and hand the tablet over when it&apos;s learning time.</p>
+            <p className="font-extrabold text-gua-gold-ink">Welcome, {adult.displayName}</p>
+            <h1>Your family&apos;s academy</h1>
+            <p className="mt-1 text-gua-academy-soft">Approve challenges, follow progress and hand the tablet over when it&apos;s learning time.</p>
           </div>
         </div>
         <div className="pb-5">
         {hasConsent && <ButtonLink href="/parent/children/new" variant="secondary">Add a child</ButtonLink>}
         </div>
-      </div>
+      </section>
 
       {added && <Notice tone="success">Your child&apos;s profile is ready. Tap &quot;Open the academy&quot; to hand over the tablet.</Notice>}
       {deleted && <Notice tone="success">The profile and all of its progress were deleted.</Notice>}
       {childMode === "failed" && <Notice tone="error">We could not open the academy for that profile. Please check that consent is still on, then try again.</Notice>}
+
+      {hasConsent && kids.length > 0 && (
+        <nav aria-label="Shortcuts" className="grid grid-cols-2 gap-4 desk:grid-cols-4">
+          {shortcuts.map((s) => (
+            <Link key={s.title} href={s.href} className="gua-tile min-h-36 items-start justify-start gap-2 bg-white p-5 text-left">
+              <Icon name={s.icon} size={52} />
+              <span className="font-[family-name:var(--font-gua-display)] text-xl font-bold">{s.title}</span>
+              <span className="text-[0.95rem] font-semibold text-gua-academy-soft">{s.text}</span>
+            </Link>
+          ))}
+        </nav>
+      )}
 
       {helpingCount > 0 && (
         <Card className="flex flex-wrap items-center justify-between gap-3">
@@ -71,27 +95,27 @@ export default async function ParentDashboard({ searchParams }: { searchParams: 
 
       {!hasConsent && helpingCount > 0 ? null : !hasConsent ? (
         <Card className="space-y-3">
-          <h2 className="text-2xl">First, a quick step for your child&apos;s privacy</h2>
-          <p className="text-ink-soft">Before you add a child, please read how we handle children&apos;s information and give your consent.</p>
+          <h2>First, a quick step for your child&apos;s privacy</h2>
+          <p className="text-gua-academy-soft">Before you add a child, please read how we handle children&apos;s information and give your consent.</p>
           <ButtonLink href="/parent/consent" variant="gold">Read the notice and give consent</ButtonLink>
         </Card>
-      ) : (children ?? []).length === 0 ? (
+      ) : kids.length === 0 ? (
         <Card className="space-y-3">
-          <h2 className="text-2xl">Add your first child</h2>
-          <p className="text-ink-soft">Choose a nickname, birth year and avatar. It takes about a minute.</p>
+          <h2>Add your first child</h2>
+          <p className="text-gua-academy-soft">Choose a nickname, birth year and avatar. It takes about a minute.</p>
           <ButtonLink href="/parent/children/new" variant="gold">Add a child</ButtonLink>
         </Card>
       ) : (
-        <div className="grid gap-5 md:grid-cols-2">
-          {(children ?? []).map((child) => {
+        <section id="children" aria-label="My children" className="grid gap-5 desk:grid-cols-2">
+          {kids.map((child) => {
             const waiting = count(pending, child.id);
             return (
               <Card key={child.id} className="space-y-4">
                 <div className="flex items-center gap-4">
-                  <Avatar avatar={readAvatar(child.avatar)} size={80} label={`${child.nickname}'s avatar`} />
+                  <span className="rounded-full bg-gua-soft-blue p-1.5"><Avatar avatar={readAvatar(child.avatar)} size={80} label={`${child.nickname}'s avatar`} /></span>
                   <div>
-                    <h2 className="text-2xl">{child.nickname}</h2>
-                    <p className="text-ink-soft">{(child.division as unknown as { name: string } | null)?.name}</p>
+                    <h2>{child.nickname}</h2>
+                    <p className="text-gua-academy-soft">{(child.division as unknown as { name: string } | null)?.name}</p>
                   </div>
                 </div>
                 <dl className="grid grid-cols-3 gap-2 text-center">
@@ -100,9 +124,9 @@ export default async function ParentDashboard({ searchParams }: { searchParams: 
                     ["Badges", count(badges, child.id)],
                     ["To approve", waiting],
                   ].map(([label, value]) => (
-                    <div key={label as string} className="rounded-xl bg-ivory p-3">
-                      <dt className="text-sm text-ink-soft">{label}</dt>
-                      <dd className="text-2xl font-bold text-royal">{value}</dd>
+                    <div key={label as string} className={`rounded-[1.1rem] p-3 ${label === "To approve" && waiting > 0 ? "bg-gua-pale-yellow" : "bg-gua-soft-blue/70"}`}>
+                      <dt className="text-sm font-bold text-gua-academy-soft">{label}</dt>
+                      <dd className="font-[family-name:var(--font-gua-display)] text-3xl font-bold text-gua-academy">{value}</dd>
                     </div>
                   ))}
                 </dl>
@@ -118,21 +142,24 @@ export default async function ParentDashboard({ searchParams }: { searchParams: 
               </Card>
             );
           })}
-        </div>
+        </section>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-3">
-        {[
-          ["/parent/calendar", "Family calendar", "Plan real-world challenges together."],
-          ["/parent/resources", "Parent resources", "Conversation starters and guides."],
-          ["/parent/checklists", "Printable checklists", "Badge checklists for the fridge."],
-        ].map(([href, title, text]) => (
-          <Link key={href} href={href} className="rounded-2xl bg-white p-5 shadow-card ring-1 ring-navy/5 hover:ring-royal/40">
-            <h3 className="text-lg">{title}</h3>
-            <p className="text-ink-soft">{text}</p>
-          </Link>
-        ))}
-      </div>
+      <section aria-labelledby="more-heading" className="space-y-3">
+        <h2 id="more-heading" className="!text-xl">More for your family</h2>
+        <div className="grid gap-4 sm:grid-cols-3">
+          {[
+            ["/parent/calendar", "Family calendar", "Plan real-world challenges together."],
+            ["/parent/resources", "Parent resources", "Conversation starters and guides."],
+            ["/parent/checklists", "Printable checklists", "Badge checklists for the fridge."],
+          ].map(([href, title, text]) => (
+            <Link key={href} href={href} className="gua-card block p-5 transition hover:-translate-y-0.5">
+              <h3 className="text-lg">{title}</h3>
+              <p className="text-gua-academy-soft">{text}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
     </Container>
   );
 }
