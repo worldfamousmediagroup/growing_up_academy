@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Avatar } from "@/components/avatar";
 import { Logo } from "@/components/logo";
-import { Meadow } from "@/components/gua/scenery";
+import { PaintedMeadow } from "@/components/gua/scenery";
 import { CalmCornerButton, PhoneNav, SidebarNav, TabletNav } from "@/components/gua/student-nav";
 import { StarBalance } from "@/components/gua/ui";
 import type { AvatarChoice } from "@/lib/avatars";
@@ -35,7 +35,7 @@ export function StudentShellView({
 }) {
   return (
     <div data-student-root {...rootAttributes} className="gua gua-sky relative min-h-dvh overflow-x-clip">
-      <Meadow className="fixed inset-x-0 bottom-0 z-0 h-28 w-full tab:h-40" />
+      <PaintedMeadow className="fixed inset-x-0 bottom-0 z-0 h-24 w-full tab:h-32" />
       <div className="relative z-10 mx-auto max-w-[1680px] desk:grid desk:grid-cols-[290px_minmax(0,1fr)] desk:gap-6 desk:px-5">
         <aside className="hidden desk:flex desk:flex-col desk:gap-5 desk:pb-10 desk:pt-3" aria-label="Academy menu">
           <Link href="/student" className="block rounded-3xl" aria-label="Growing Up Academy home">

@@ -171,3 +171,49 @@ export function DiningScene({ children }: { children?: React.ReactNode }) {
     </div>
   );
 }
+
+/** Soft fade on the left and top edges so the painting melts into the page sky. */
+const SKY_FADE: React.CSSProperties = {
+  maskImage: "linear-gradient(to right, transparent 0%, black 30%), linear-gradient(to bottom, transparent 0%, black 22%)",
+  maskComposite: "intersect",
+  WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 30%), linear-gradient(to bottom, transparent 0%, black 22%)",
+  WebkitMaskComposite: "source-in",
+};
+
+/** Painted academy on its hill (approved art, December 2026). Anchored bottom right and faded in from the left so it sits on any sky. */
+export function PaintedAcademySky({ className = "" }: { className?: string }) {
+  return (
+    <div className={`gua-scenery pointer-events-none overflow-hidden ${className}`} aria-hidden="true">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/art/scenes/sky-academy.webp"
+        alt=""
+        decoding="async"
+        className="absolute bottom-0 right-0 h-full w-auto max-w-none select-none"
+        style={SKY_FADE}
+      />
+    </div>
+  );
+}
+
+/** Painted grass and flowers along the bottom of the student world. */
+export function PaintedMeadow({ className = "" }: { className?: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/art/scenes/meadow.webp"
+      alt=""
+      aria-hidden="true"
+      decoding="async"
+      className={`gua-scenery pointer-events-none select-none object-cover object-bottom ${className}`}
+    />
+  );
+}
+
+/** Painted dining room with Jordan at the set table: the Charm School lesson picture. */
+export function PaintedDiningScene() {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src="/art/scenes/jordan-dinner-table.webp" alt="" aria-hidden="true" decoding="async" className="size-full object-cover object-[60%_35%]" />
+  );
+}

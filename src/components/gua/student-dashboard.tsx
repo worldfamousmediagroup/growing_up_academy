@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CrewCharacter, type CrewSlug } from "@/components/crew";
 import { Icon, type IconName } from "@/components/gua/icons";
-import { AcademySky, DiningScene } from "@/components/gua/scenery";
+import { PaintedAcademySky, PaintedDiningScene } from "@/components/gua/scenery";
 import { AcademyButton, CheckRow, GlassCard, ProgressBar, ShortcutTile, TabHeader } from "@/components/gua/ui";
 import type { JourneyBar } from "@/lib/dashboard";
 
@@ -38,7 +38,7 @@ function LessonPicture({ programSlug }: { programSlug: string }) {
       <CrewCharacter slug={host} size={190} mood="cheer" />
     </div>
   );
-  if (programSlug === "charm-school") return <DiningScene>{figure}</DiningScene>;
+  if (programSlug === "charm-school") return <PaintedDiningScene />;
   return (
     <div className="relative size-full bg-gradient-to-b from-[#bfe9ff] to-[#fff4c5]">
       <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-[#a5e870] to-[#6cc04a]" />
@@ -57,7 +57,7 @@ export function StudentDashboardView({ data }: { data: DashboardViewData }) {
     <div className="space-y-5">
       {/* Greeting over the academy sky. */}
       <section aria-labelledby="welcome-heading" className="relative -mx-4 min-h-0 tab:-mx-6 tab:min-h-[220px] desk:mx-0 desk:min-h-[222px]">
-        <AcademySky className="absolute inset-y-0 right-0 hidden h-full w-full tab:block tab:w-[62%] desk:w-full" />
+        <PaintedAcademySky className="absolute inset-y-0 right-0 hidden h-full w-full tab:block tab:w-[62%] desk:w-full" />
         <div className="relative px-4 pt-2 tab:px-6 desk:px-1 desk:pt-[96px]">
           <h1 id="welcome-heading" className="text-[2.3rem] leading-none tab:text-[3rem] desk:text-[3.6rem]">
             Welcome, {data.nickname}! <span className="gua-wave align-[-0.1em]"><Icon name="wave" size={56} className="inline h-[1em] w-[1em]" /></span>

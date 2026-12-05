@@ -1,0 +1,34 @@
+name: Generate draft art
+# Runs when a branch named art/... is pushed. Uses the OPENAI_API_KEY
+# repository secret, makes the batch's images inside a spending cap and
+# commits them back to the same branch for review. Nothing goes live from here.
+on:
+  push:
+    branches: ["art/**"]
+    paths: ["design/art/*.json", "scripts/art/**", ".github/workflows/generate-art.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: art-${{ github.ref }}
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate images
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ART_CAP_USD: "10"
+        run: |
+          for f in design/art/*.json; do node scripts/art/generate.mjs "$f"; done
+      - name: Commit images to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add design/art/drafts
+          git diff --cached --quiet || git commit -m "Draft art from OpenAI image API (not approved)"
+          git push

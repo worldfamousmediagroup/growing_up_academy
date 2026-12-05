@@ -464,6 +464,12 @@ const ART: Record<IconName, ReactNode> = {
   ),
 };
 
+/** Icons with approved painted art (public/art/icons, made from the approved Crew style). The rest stay drawn. */
+const PAINTED: Partial<Record<IconName, true>> = {
+  home: true, learning: true, star: true, trophy: true, family: true, settings: true,
+  lotus: true, books: true, storybook: true, controller: true, target: true,
+};
+
 export function Icon({
   name,
   size = 40,
@@ -473,6 +479,22 @@ export function Icon({
   size?: number;
   className?: string;
 }) {
+  if (PAINTED[name]) {
+    return (
+      // Decorative: every icon sits next to words that say the same thing.
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={`/art/icons/${name}.webp`}
+        width={size}
+        height={size}
+        alt=""
+        aria-hidden="true"
+        draggable={false}
+        decoding="async"
+        className={`shrink-0 select-none object-contain drop-shadow-[0_3px_2px_rgba(16,45,128,0.18)] ${className}`}
+      />
+    );
+  }
   return (
     <svg
       viewBox="0 0 64 64"
