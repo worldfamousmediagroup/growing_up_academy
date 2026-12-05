@@ -32,16 +32,34 @@ for (const item of batch.items) {
     console.log(`stopping: run cap of $${CAP_USD} reached`);
     break;
   }
-  const res = await fetch("https://api.openai.com/v1/images/generations", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ model: batch.model, prompt: `${batch.style} ${item.prompt}`, size: batch.size, quality: batch.quality, n: 1 }),
-  });
+  // Per-item overrides: size, background ("transparent" for icons) and
+  // reference (an approved character sheet, sent to the edits endpoint so the
+  // character stays on model).
+  const prompt = `${batch.style} ${item.prompt}`;
+  const size = item.size ?? batch.size;
+  const quality = item.quality ?? batch.quality;
+  let res;
+  if (item.reference) {
+    const form = new FormData();
+    form.append("model", batch.model);
+    form.append("prompt", prompt);
+    form.append("size", size);
+    form.append("quality", quality);
+    if (item.background) form.append("background", item.background);
+    form.append("image[]", new Blob([readFileSync(item.reference)], { type: "image/png" }), "reference.png");
+    res = await fetch("https://api.openai.com/v1/images/edits", { method: "POST", headers: { Authorization: `Bearer ${key}` }, body: form });
+  } else {
+    res = await fetch("https://api.openai.com/v1/images/generations", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ model: batch.model, prompt, size, quality, n: 1, ...(item.background ? { background: item.background } : {}) }),
+    });
+  }
   const body = await res.json();
   if (!res.ok) {
     console.log(`error for ${item.slug}: ${res.status} ${body?.error?.message ?? "unknown"}`);
     log.push({ slug: item.slug, error: res.status });
-    break;
+    continue;
   }
   writeFileSync(file, Buffer.from(body.data[0].b64_json, "base64"));
   const u = body.usage ?? {};
