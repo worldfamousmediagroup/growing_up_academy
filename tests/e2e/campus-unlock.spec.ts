@@ -15,7 +15,9 @@ test("other buildings open after the child finishes a Charm School course", asyn
   await page.getByRole("button", { name: `Open the academy for ${nickname}` }).click();
   await expect(page).toHaveURL(/\/student$/);
 
-  // The list of places names the course to finish.
+  // The list of places (on My Learning) names the course to finish.
+  await page.getByRole("link", { name: /^(My Learning|Learn)$/ }).first().click();
+  await expect(page).toHaveURL(/\/student\/learning$/);
   const places = page.getByRole("region", { name: "Places on campus" });
   await expect(places.getByRole("link", { name: /Charm School\s*Open!/ })).toBeVisible();
   await expect(places.getByRole("link", { name: /Storybook Library\s*Open!/ })).toBeVisible();
