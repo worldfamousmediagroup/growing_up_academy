@@ -62,10 +62,12 @@ export function assetUrl(id: string): string {
 export type Spot = {
   id: string;
   label: string;
-  kind: "look" | "door" | "map" | "talk";
+  kind: "look" | "door" | "map" | "talk" | "place";
   position: [number, number, number];
   /** For doors: the scene on the other side. */
   destination?: SceneId;
+  /** For campus buildings: the campus place slug (as on the 2D campus map). */
+  place?: string;
 };
 
 /** The things a child can visit in a scene, in a fixed order for the list and keyboard. */
@@ -75,9 +77,29 @@ export function spots(scene: SceneData): Spot[] {
     .map(([name, m]): Spot => ({
       id: name.slice(4),
       label: typeof m.label === "string" ? m.label : name.slice(4),
-      kind: m.kind === "door" || m.kind === "map" || m.kind === "talk" ? m.kind : "look",
+      kind: m.kind === "door" || m.kind === "map" || m.kind === "talk" || m.kind === "place" ? m.kind : "look",
       position: m.position,
       destination: isSceneId(m.destination) ? m.destination : undefined,
+      place: typeof m.place === "string" ? m.place : undefined,
     }))
     .sort((a, b) => a.id.localeCompare(b.id));
+}
+
+/** A building's name board: where it is and which way it faces (radians around "up"). */
+export type SignSpot = { place: string; position: [number, number, number]; width: number; height: number; yaw: number };
+
+export function signs(scene: SceneData): SignSpot[] {
+  return Object.entries(scene.markers)
+    .filter(([name]) => name.startsWith("SIGN_"))
+    .map(([name, m]) => ({ place: name.slice(5), position: m.position, width: Number(m.width ?? 5), height: Number(m.height ?? 1), yaw: Number(m.yaw ?? 0) }));
+}
+
+/** Where to stand in front of a campus building, facing its door. */
+export function frontOf(spot: Spot): { to: [number, number]; facing: number } {
+  const [x, , z] = spot.position;
+  // Doors face the plaza, so the building is further from the centre: face
+  // outward, standing a couple of steps back so the whole front is in view.
+  const r = Math.hypot(x, z) || 1;
+  const back = Math.max(0, r - 2) / r;
+  return { to: [x * back, z * back], facing: Math.atan2(-x, -z) };
 }

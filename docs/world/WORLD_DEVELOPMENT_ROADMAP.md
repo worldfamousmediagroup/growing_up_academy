@@ -17,7 +17,8 @@ Each phase is one or more PRs that Jay approves. Estimates are Claude build time
 ## Status
 
 - Phase One merged (PR #32).
-- Phase Two built: restaurant, draft Ms. Grace, "A Seat at the Table" in 3D and picture cards, saving, stamp, parent page with the 3D switch, `world_preferences`. Still to do: the dashboard entry, after redesign PR #30 merges.
+- Phase Two merged (PR #34): restaurant, draft Ms. Grace, "A Seat at the Table" in 3D and picture cards, saving, stamp, parent page with the 3D switch, `world_preferences`.
+- Phase Three, in three PRs: (1) the campus: every campus place from `campus_locations` stands around a ring road (`scripts/blender/campus_districts.py`), with a name board, a door that follows the 2D campus rules (`src/lib/campus-unlock.ts`, same words) and "Go there" on My Map; plus the dashboard entry (a card on the regular dashboard and a tile on the simplified one, only when the flag is on and 3D is allowed). (2) Avatar Studio. (3) Draft 3D Crew.
 
 ## Approved decisions (2026-12-04)
 

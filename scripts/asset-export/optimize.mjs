@@ -88,7 +88,7 @@ function extractSceneData(doc) {
       const turn = typeof extras.yaw === "number" ? round(extras.yaw) : yaw(node.getRotation());
       colliders.push({ name: name.slice(4), shape: extras.collider === "cylinder" ? "cylinder" : "box", center, size, yaw: turn });
       node.dispose();
-    } else if (/^(SPAWN|LOGO_SLOT|ROOM)$/.test(name) || /^(HOT|NPC|SLOT)_/.test(name)) {
+    } else if (/^(SPAWN|LOGO_SLOT|ROOM)$/.test(name) || /^(HOT|NPC|SLOT|SIGN)_/.test(name)) {
       markers[name] = { position: node.getTranslation().map(round), ...extras };
       node.dispose();
     }

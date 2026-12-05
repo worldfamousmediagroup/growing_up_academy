@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { DEFAULT_AVATAR } from "@/lib/avatars";
 import { comfortFromProfile } from "@/world/accessibility/comfort";
+import { demoCampus } from "@/world/campus";
 import { WorldLoader } from "@/world/components/WorldLoader";
 import { ClassicMission } from "../../student/world/cards/[slug]/classic-mission";
 
@@ -37,6 +38,7 @@ async function Fixture({ searchParams }: { searchParams: Promise<Search> }) {
       classicHref="/design-fixtures/world?cards=1"
       mission={{ slug: "a-seat-at-the-table", nextStep, timesCompleted: done ? 1 : 0 }}
       startScene={scene === "restaurant" ? "restaurant" : "courtyard"}
+      campus={demoCampus()}
       demo
     />
   );

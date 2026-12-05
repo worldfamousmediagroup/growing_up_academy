@@ -16,6 +16,8 @@ export type DashboardViewData = {
   storybooksHref: string;
   /** Every Ability tools a grown-up turned on, such as routines and social stories. */
   tools?: { href: string; label: string; icon: IconName }[];
+  /** Academy World (3D), only when the owner turned it on and the grown-up allows 3D. */
+  worldHref?: string;
 };
 
 /** Which Charm Crew member hosts each program's lesson picture. */
@@ -117,6 +119,19 @@ export function StudentDashboardView({ data }: { data: DashboardViewData }) {
           </p>
         </GlassCard>
       </div>
+
+      {data.worldHref && (
+        <GlassCard aria-labelledby="world-heading" className="flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4 tab:flex-nowrap tab:px-7">
+          <Icon name="mountain" size={72} />
+          <div className="flex-1">
+            <h2 id="world-heading" className="text-[1.5rem] tab:text-[1.95rem]">Academy World</h2>
+            <p className="text-lg font-bold text-gua-academy-soft">Walk around the 3D campus and practice with Ms. Grace.</p>
+          </div>
+          <AcademyButton href={data.worldHref} tone="blue" icon="play" className="min-h-[60px] w-full tab:w-auto">
+            Explore in 3D
+          </AcademyButton>
+        </GlassCard>
+      )}
 
       {data.tools && data.tools.length > 0 && (
         <ul className="flex flex-wrap gap-3" aria-label="My tools">
