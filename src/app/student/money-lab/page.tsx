@@ -12,7 +12,7 @@ export const metadata = { title: "Money Lab simulator" };
 
 export default async function MoneyLabPage() {
   const { token, child } = await requireChild();
-  const place = (await getCampus(child.premium)).find((p) => p.program?.slug === "money-masters");
+  const place = (await getCampus({ premium: child.premium, token })).places.find((p) => p.program?.slug === "money-masters");
   if (!place || place.state !== "open") notFound();
   const { data } = await createPublicClient().rpc("child_money_state", { token });
   return (

@@ -3,6 +3,7 @@ import { CrewCharacter, SpeechBubble } from "@/components/crew";
 import { requireChild } from "@/lib/auth";
 import { AdventurePanel } from "@/components/journey/adventure-panel";
 import { visibleItems } from "@/lib/journey/adventure";
+import { lockLabel } from "@/lib/campus-unlock";
 import { getAdventure, getCampus, getChildLearning, type PlaceState } from "@/lib/student";
 
 export const metadata = { title: "Campus" };
@@ -11,7 +12,7 @@ const ICONS: Record<string, string> = { hall: "🏛️", school: "🎓", dining:
 // Roof colors for places that are not programs.
 const FEATURE_COLOR: Record<string, string> = { welcome: "#1F8FE5", library: "#3FA9F5", achievements: "#FF7A59", trophies: "#FFC83D", graduation: "#1F2A4D", every_ability: "#36B0F5" };
 
-const STATE_TEXT: Record<PlaceState, string> = { open: "Open!", coming_later: "Being built", locked: "Ask your grown-up" };
+const STATE_TEXT: Record<Exclude<PlaceState, "locked">, string> = { open: "Open!", coming_later: "Being built" };
 
 /** A cartoon building with light and shade: a glossy roof, a shaded side wall, shining windows and a sign. */
 function Building({ color, icon, state }: { color: string; icon: string; state: PlaceState }) {
@@ -103,7 +104,7 @@ function Scenery() {
 /** The interactive campus. Draft illustration until the approved campus art is ready. */
 export default async function CampusPage() {
   const { token, child } = await requireChild();
-  const [places, { profile, goals }, adventure] = await Promise.all([getCampus(child.premium), getChildLearning(token), getAdventure(token)]);
+  const [{ places, charm }, { profile, goals }, adventure] = await Promise.all([getCampus({ premium: child.premium, token }), getChildLearning(token), getAdventure(token)]);
   const show = (section: string) => !profile.hidden_sections.includes(section as never);
   const items = adventure ? visibleItems(adventure, child.premium) : [];
   // After the grown-up approves the plan, the child is invited to a short welcome (never forced).
@@ -213,7 +214,7 @@ export default async function CampusPage() {
                   <span aria-hidden="true" className="grid size-16 shrink-0 place-items-center rounded-2xl text-4xl" style={{ background: p.state === "open" ? `${color}22` : "#F1F5F9" }}>{ICONS[p.icon] ?? "🏫"}</span>
                   <span>
                     <span className="kid-font block text-xl font-semibold">{p.name}</span>
-                    <span className={`text-sm font-bold ${p.state === "open" ? "text-green-800" : "text-ink-soft"}`}>{STATE_TEXT[p.state]}</span>
+                    <span className={`text-sm font-bold ${p.state === "open" ? "text-green-800" : "text-ink-soft"}`}>{p.state === "locked" ? `🔒 ${lockLabel(p.needs, charm)}` : STATE_TEXT[p.state]}</span>
                   </span>
                 </Link>
               </li>

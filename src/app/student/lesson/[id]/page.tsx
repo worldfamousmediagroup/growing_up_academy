@@ -7,7 +7,9 @@ import { requireChild } from "@/lib/auth";
 import { contentBody } from "@/lib/content";
 import { parseQuiz, type Quiz } from "@/lib/storybook";
 import { chooseLessonBody, stepByStep } from "@/lib/learning-profile";
-import { getChildLearning } from "@/lib/student";
+import { getCharmProgress, getChildLearning } from "@/lib/student";
+import { CHARM_PROGRAM } from "@/lib/campus-unlock";
+import { ClosedBuilding } from "@/components/closed-building";
 import { createPublicClient } from "@/lib/supabase/server";
 import { completeLesson, recordActivity } from "../../actions";
 
@@ -16,8 +18,22 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
   const [{ id }, { done }] = await Promise.all([params, searchParams]);
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const supabase = createPublicClient();
-  const { data: lesson } = await supabase.from("lessons").select("id, title, summary, body, is_sample, course:courses(program_id)").eq("id", id).maybeSingle();
+  const { data: lesson } = await supabase.from("lessons").select("id, title, summary, body, is_sample, course:courses(program_id, program:programs(slug, collection))").eq("id", id).maybeSingle();
   if (!lesson) notFound();
+  // Lessons outside Charm School and Every Ability wait until a Charm School course is finished.
+  const courseProgram = (lesson.course as unknown as { program: { slug: string; collection: string } | null } | null)?.program;
+  if (courseProgram && courseProgram.slug !== CHARM_PROGRAM && courseProgram.collection !== "every_ability") {
+    const charm = await getCharmProgress(token);
+    if (!charm.done) {
+      return (
+        <div className="mx-auto max-w-3xl space-y-6">
+          <Link href="/student" className="kid-btn kid-btn-sky min-h-11 text-base">← Back to campus</Link>
+          <h1 className="font-display text-4xl text-royal">{lesson.title}</h1>
+          <ClosedBuilding needs={["charm"]} charm={charm} thing="lesson" />
+        </div>
+      );
+    }
+  }
   // The database checks that the lesson is live and, for a premium program, that
   // the family has it; then records that it was started (never downgrading a finished one).
   const { data: allowed } = await supabase.rpc("child_mark_lesson", { token, lesson: lesson.id, finished: false });

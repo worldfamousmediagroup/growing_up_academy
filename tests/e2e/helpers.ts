@@ -62,3 +62,18 @@ export async function familyWithChild(page: Page, nickname: string) {
   await expect(page).toHaveURL(/\/parent\?added=/);
   return { email, password };
 }
+
+/**
+ * Marks every lesson of Charm School's first course finished for this child,
+ * so the other campus buildings open ("Finish Charm School first").
+ */
+export async function finishCharmSchool(nickname: string) {
+  const db = serviceClient();
+  const { data: child } = await db.from("child_profiles").select("id, household_id").eq("nickname", nickname).single();
+  const { data: course } = await db.from("courses").select("lessons(id), programs!inner(slug)").eq("programs.slug", "charm-school").order("sort_order").limit(1).single();
+  const rows = ((course?.lessons ?? []) as { id: string }[]).map((l) => ({
+    child_id: child!.id, lesson_id: l.id, household_id: child!.household_id, status: "completed", completed_at: new Date().toISOString(),
+  }));
+  expect(rows.length).toBeGreaterThan(0);
+  expect((await db.from("lesson_progress").upsert(rows)).error).toBeNull();
+}
