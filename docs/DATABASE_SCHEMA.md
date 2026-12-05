@@ -94,6 +94,12 @@ Postgres on Supabase. Every table in `public` has row-level security enabled. Mi
 - `child_routines(token, day)`, `child_check_routine_step(token, routine, day, step, done)` (day within one day of now), `child_story_picks(token)`.
 - Campus feature `every_ability`; dashboard sections `routines` and `stories`.
 
+## Every Ability, Phase Three part 2 (`…20261205000300`)
+
+- `talk_boards`: picture boards per child (1 to 24 cells, 2 to 6 columns, at most 12 per child), household adults only. `child_talk_boards(token)` reads the active ones. What a child taps is never stored.
+- `goal_milestones`: up to 10 small steps per `learning_goals` row, same child enforced; `reached_at` and `how_done` set only by household adults. `child_goal_milestones(token)` reads steps of active goals and goals reached in the last 30 days.
+- Dashboard section `talk`.
+
 ## Policy summary
 
 | Data | Who can read | Who can write |

@@ -53,6 +53,13 @@ export default async function StudentHomePage() {
               </Link>
             </li>
           )}
+          {show("talk") && (
+            <li>
+              <Link href="/student/talk" className={`${big} gua-tile-yellow`}>
+                <Icon name="wave" size={88} />My Talk Board
+              </Link>
+            </li>
+          )}
           {show("challenges") && (
             <li>
               <Link href="/student/achievements" className={`${big} gua-tile-blue`}>
@@ -99,6 +106,7 @@ export default async function StudentHomePage() {
         tools: [
           ...(show("routines") ? [{ href: "/student/routines", label: "My routines", icon: "check" as const }] : []),
           ...(show("stories") ? [{ href: "/student/stories", label: "My social stories", icon: "storybook" as const }] : []),
+          ...(show("talk") ? [{ href: "/student/talk", label: "My Talk Board", icon: "wave" as const }] : []),
         ],
       }}
     />
