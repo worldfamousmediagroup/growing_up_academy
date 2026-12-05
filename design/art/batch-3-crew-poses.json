@@ -1,0 +1,15 @@
+{
+  "batch": "crew-poses-v1",
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "medium",
+  "style": "Premium 3D animated children's film style, soft rounded shapes, bright natural light, warm friendly expression, clean detailed rendering, soft shading, full color, no text, no letters, no logos.",
+  "items": [
+    { "slug": "jordan-wave", "reference": "design/art/drafts/crew-sheets-v1/jordan.png", "background": "transparent", "prompt": "The exact same character as the reference sheet (Jordan), same face, hair, skin tone and outfit. One single full-body front view, standing, smiling and waving hello with one hand. Isolated character only: no other people, no props, no floor, no shadow shapes, fully transparent background." },
+    { "slug": "maya-wave", "reference": "design/art/drafts/crew-sheets-v1/maya.png", "background": "transparent", "prompt": "The exact same character as the reference sheet (Maya), same face, hair, skin tone and outfit. One single full-body front view, standing, smiling with a cheerful wave. Isolated character only: no other people, no props, no floor, no shadow shapes, fully transparent background." },
+    { "slug": "cameron-wave", "reference": "design/art/drafts/crew-sheets-v1/cameron.png", "background": "transparent", "prompt": "The exact same character as the reference sheet (Cameron), same face, hair, cap, skin tone and outfit. One single full-body front view, standing, big grin, giving a thumbs-up. Isolated character only: no other people, no props, no floor, no shadow shapes, fully transparent background." },
+    { "slug": "sofia-wave", "reference": "design/art/drafts/crew-sheets-v1/sofia.png", "background": "transparent", "prompt": "The exact same character as the reference sheet (Sofia), same face, ponytail, skin tone and outfit. One single full-body front view, standing, smiling with hands on hips, confident. Isolated character only: no other people, no props, no floor, no shadow shapes, fully transparent background." },
+    { "slug": "elijah-wave", "reference": "design/art/drafts/crew-sheets-v1/elijah.png", "background": "transparent", "prompt": "The exact same character as the reference sheet (Elijah), same face, glasses, skin tone and sweater. One single full-body front view, standing, shy friendly smile, holding two books against his chest. Isolated character only: no other people, no floor, no shadow shapes, fully transparent background." },
+    { "slug": "ms-grace-wave", "reference": "design/art/drafts/crew-sheets-v1/ms-grace.png", "background": "transparent", "prompt": "The exact same character as the reference sheet (Ms. Grace), same face, bun, skin tone, navy blazer and gold brooch. One single full-body front view, standing, warm welcoming smile, one hand raised in a gentle wave. Isolated character only: no other people, no props, no floor, no shadow shapes, fully transparent background." }
+  ]
+}
