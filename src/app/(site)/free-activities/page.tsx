@@ -29,7 +29,7 @@ export default function FreeActivitiesPage() {
             ))}
           </ul>
         </section>
-        <ButtonLink href="/get-started" variant="gold">Start Learning for free</ButtonLink>
+        <ButtonLink href="/get-started" variant="gold">Get Started Free</ButtonLink>
       </Container>
     </>
   );

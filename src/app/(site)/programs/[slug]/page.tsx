@@ -57,7 +57,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
           </dl>
           {open && (
             <ButtonLink href="/get-started" variant="gold" className="mt-6 w-full">
-              Start Learning
+              Get Started Free
             </ButtonLink>
           )}
         </Card>

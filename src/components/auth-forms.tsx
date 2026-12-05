@@ -75,7 +75,7 @@ export function SignInForm() {
       <Field label="Password" error={state.errors?.password}>
         <input name="password" type="password" required autoComplete="current-password" className={inputClass} />
       </Field>
-      <Button type="submit" disabled={pending} className="w-full">
+      <Button type="submit" variant="gold" disabled={pending} className="w-full">
         {pending ? "Signing in…" : "Sign in"}
       </Button>
     </form>
