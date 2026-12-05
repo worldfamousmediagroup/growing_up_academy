@@ -84,7 +84,7 @@ def academy_building() -> None:
     join("GUA_bldg_main_academy", parts)
     collider("main_academy", (19, 8, 8), (0, y, 4))
     collider("main_academy_tower", (5.6, 5.6, 8), (0, y - 1.5, 4), shape="cylinder")
-    marker("HOT_academy_door", (0, y - 6.0, 0), label="Main Academy", kind="door", destination="charm-school")
+    marker("HOT_academy_door", (0, y - 6.0, 0), label="Main Academy", kind="door", destination="restaurant")
 
 
 def welcome_arch() -> None:

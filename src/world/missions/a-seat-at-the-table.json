@@ -1,0 +1,145 @@
+{
+  "slug": "a-seat-at-the-table",
+  "version": 1,
+  "title": "A Seat at the Table",
+  "status_note": "DRAFT WORDING for Jay's review. Based on the SAMPLE storybook text. Needs educator review before children use it.",
+  "program": "charm-school",
+  "storybook": "a-seat-at-the-table",
+  "scene": "restaurant",
+  "characters": ["ms-grace"],
+  "age_band": "6-11",
+  "minutes": 8,
+  "is_premium": false,
+  "objective": "Practice being a kind, polite dinner guest: greet the host, set a place, use a napkin, order politely, wait for everyone and thank the cook.",
+  "assessment": "Each step checks one choice. A wrong choice gets a kind explanation and another try. Finishing shows practice, not mastery: the parent-verified Dining challenges do that.",
+  "accessibility": "Every step also works as picture cards in Classic Mode, with no 3D, no timers and no reading speed. Lines can be read aloud, repeated or skipped.",
+  "parent_follow_up": "Ask your child to set one place at your table tonight, and to say one thank-you to whoever cooked.",
+  "reward": { "stamp": "seat-at-the-table", "title": "Seat at the Table stamp", "icon": "🍽️" },
+  "follow_up": {
+    "title": "Try it at home",
+    "text": "Set the table for dinner tonight, just like you did here. Ask a grown-up to check it with you.",
+    "badge": "dining",
+    "number": 1
+  },
+  "steps": [
+    {
+      "id": "welcome",
+      "type": "talk",
+      "animation": "wave",
+      "lines": [
+        "Good evening, and welcome to the Charm School Restaurant!",
+        "Tonight you are my special guest. A good guest is kind, calm and polite.",
+        "Let's practice together. There are no wrong turns here, only another try."
+      ]
+    },
+    {
+      "id": "greeting",
+      "type": "choose",
+      "prompt": "Ms. Grace smiles and says hello. What do you say?",
+      "choices": [
+        { "id": "thanks", "icon": "😊", "text": "\"Good evening, Ms. Grace! Thank you for having me.\"", "best": true, "response": "What a lovely greeting! A host feels happy when a guest says thank you." },
+        { "id": "food", "icon": "🍝", "text": "\"Where's the food?\"", "best": false, "response": "You might be hungry, and that's okay! First we greet our host, then we eat." },
+        { "id": "nothing", "icon": "🤐", "text": "Look away and say nothing.", "best": false, "response": "Saying hello can feel shy. A small smile and \"good evening\" is plenty. Want to try again?" }
+      ],
+      "hint": "Which answer says hello and thank you?"
+    },
+    {
+      "id": "set-table",
+      "type": "place",
+      "animation": "nod",
+      "prompt": "Your place is waiting. Tap a piece, then tap where it goes.",
+      "slots": [
+        { "id": "left", "label": "Left of the plate" },
+        { "id": "napkin", "label": "Far left, beside the fork" },
+        { "id": "right-inner", "label": "Right of the plate, next to it" },
+        { "id": "right-outer", "label": "Right, on the outside" },
+        { "id": "top-right", "label": "Above the knife" }
+      ],
+      "items": [
+        { "id": "fork", "icon": "🍴", "label": "Fork", "slot": "left" },
+        { "id": "knife", "icon": "🔪", "label": "Knife, blade facing the plate", "slot": "right-inner" },
+        { "id": "spoon", "icon": "🥄", "label": "Spoon", "slot": "right-outer" },
+        { "id": "glass", "icon": "🥛", "label": "Glass", "slot": "top-right" },
+        { "id": "napkin", "icon": "🧻", "label": "Napkin", "slot": "napkin" }
+      ],
+      "hint": "Fork and left both have four letters. Knife and right both have five!",
+      "explanation": "Fork on the left, knife and spoon on the right, glass above the knife. Beautiful!"
+    },
+    {
+      "id": "napkin",
+      "type": "choose",
+      "prompt": "You sit down at your table. Where does your napkin go?",
+      "choices": [
+        { "id": "lap", "icon": "🧻", "text": "On my lap.", "best": true, "response": "Yes! A napkin on your lap catches crumbs and keeps you tidy." },
+        { "id": "collar", "icon": "🦸", "text": "Tucked in my collar like a cape.", "best": false, "response": "Very heroic! But at the table, heroes keep their capes on their laps." },
+        { "id": "table", "icon": "🍽️", "text": "Left on the table.", "best": false, "response": "Close! We use it once we sit down. Where would it catch the crumbs?" }
+      ],
+      "hint": "Think about where crumbs fall when you eat."
+    },
+    {
+      "id": "order",
+      "type": "choose",
+      "prompt": "The server asks what you would like. How do you ask?",
+      "choices": [
+        { "id": "please", "icon": "🙏", "text": "\"May I please have the pasta? Thank you.\"", "best": true, "response": "Perfect manners! Please and thank you make every meal nicer." },
+        { "id": "now", "icon": "😤", "text": "\"Pasta. Now.\"", "best": false, "response": "You said what you want, which is good! Adding please and thank you makes it kind." },
+        { "id": "point", "icon": "👉", "text": "Point at the menu and say nothing.", "best": false, "response": "Pointing can help, and using words helps even more. Can you ask with please?" }
+      ],
+      "hint": "Which one has the two magic words?"
+    },
+    {
+      "id": "wait",
+      "type": "pause",
+      "lines": [
+        "Your food is here, but your friends' plates are still coming.",
+        "Waiting can be hard. Let's take one slow breath together while everyone gets their food."
+      ],
+      "button": "Everyone has their food"
+    },
+    {
+      "id": "manners",
+      "type": "sequence",
+      "prompt": "Put the dinner in order. Tap them from first to last.",
+      "items": [
+        { "id": "sit", "icon": "🪑", "text": "Sit down and put my napkin on my lap" },
+        { "id": "wait", "icon": "⏳", "text": "Wait until everyone has their food" },
+        { "id": "eat", "icon": "🍝", "text": "Take small bites and chew with my mouth closed" },
+        { "id": "thank", "icon": "💛", "text": "Say thank you to the cook" }
+      ],
+      "hint": "What happens before anyone eats? And what happens at the very end?",
+      "explanation": "Sit, wait, eat nicely, say thank you. That's a wonderful dinner guest!"
+    },
+    {
+      "id": "salt",
+      "type": "choose",
+      "prompt": "You would like the salt, but it's at the other end of the table.",
+      "choices": [
+        { "id": "ask", "icon": "🧂", "text": "\"Could you please pass the salt?\"", "best": true, "response": "Exactly right. Asking someone to pass it keeps everyone's plates safe." },
+        { "id": "reach", "icon": "🙋", "text": "Stretch across everyone's plates to grab it.", "best": false, "response": "Oops, reaching across can knock things over. What could you ask instead?" },
+        { "id": "without", "icon": "🤷", "text": "Just eat without it.", "best": false, "response": "That's okay too! But it's fine to ask for things you need, kindly." }
+      ],
+      "hint": "What could you ask someone to do?"
+    },
+    {
+      "id": "reflect",
+      "type": "reflect",
+      "prompt": "Who would you like to thank after your next meal at home?",
+      "choices": [
+        { "id": "cook", "icon": "👩‍🍳", "text": "Whoever cooked" },
+        { "id": "grownup", "icon": "🧑‍🍼", "text": "My grown-up" },
+        { "id": "family", "icon": "👨‍👩‍👧", "text": "Everyone at the table" }
+      ],
+      "response": "That's a kind plan. A thank-you makes people feel seen."
+    },
+    {
+      "id": "goodbye",
+      "type": "talk",
+      "animation": "nod",
+      "lines": [
+        "You were a wonderful dinner guest tonight!",
+        "You greeted your host, set your place, used your napkin, asked politely, waited for everyone and said thank you.",
+        "Here is your Seat at the Table stamp. Now try it at home tonight!"
+      ]
+    }
+  ]
+}
