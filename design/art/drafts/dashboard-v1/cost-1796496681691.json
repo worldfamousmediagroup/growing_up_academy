@@ -1,0 +1,62 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "spent_usd": 0.5947,
+  "items": [
+    {
+      "slug": "sky-academy",
+      "cost_usd": 0.0346
+    },
+    {
+      "slug": "meadow-strip",
+      "cost_usd": 0.0345
+    },
+    {
+      "slug": "jordan-dinner-table",
+      "cost_usd": 0.0428
+    },
+    {
+      "slug": "icon-home",
+      "cost_usd": 0.0439
+    },
+    {
+      "slug": "icon-learning",
+      "cost_usd": 0.0439
+    },
+    {
+      "slug": "icon-star",
+      "cost_usd": 0.0439
+    },
+    {
+      "slug": "icon-trophy",
+      "cost_usd": 0.0439
+    },
+    {
+      "slug": "icon-family",
+      "cost_usd": 0.0439
+    },
+    {
+      "slug": "icon-settings",
+      "cost_usd": 0.0439
+    },
+    {
+      "slug": "icon-lotus",
+      "cost_usd": 0.0439
+    },
+    {
+      "slug": "icon-books",
+      "cost_usd": 0.0439
+    },
+    {
+      "slug": "icon-storybook",
+      "cost_usd": 0.0439
+    },
+    {
+      "slug": "icon-controller",
+      "cost_usd": 0.0439
+    },
+    {
+      "slug": "icon-target",
+      "cost_usd": 0.0439
+    }
+  ]
+}

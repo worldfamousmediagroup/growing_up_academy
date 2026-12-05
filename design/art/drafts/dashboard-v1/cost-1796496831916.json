@@ -1,0 +1,34 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "spent_usd": 0.2987,
+  "items": [
+    {
+      "slug": "meadow-strip",
+      "cost_usd": 0.0345
+    },
+    {
+      "slug": "icon-home",
+      "cost_usd": 0.044
+    },
+    {
+      "slug": "icon-learning",
+      "cost_usd": 0.044
+    },
+    {
+      "slug": "icon-star",
+      "cost_usd": 0.044
+    },
+    {
+      "slug": "icon-trophy",
+      "cost_usd": 0.044
+    },
+    {
+      "slug": "icon-family",
+      "cost_usd": 0.0441
+    },
+    {
+      "slug": "icon-lotus",
+      "cost_usd": 0.044
+    }
+  ]
+}

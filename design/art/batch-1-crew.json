@@ -1,0 +1,15 @@
+{
+  "batch": "crew-sheets-v1",
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1024",
+  "quality": "medium",
+  "style": "Premium 3D animated children's film style, soft rounded shapes, bright natural sunlight, sunshine yellow and baby blue color accents, warm friendly expressions, clean detailed rendering, soft shadows, no text, no logos, original characters.",
+  "items": [
+    { "slug": "jordan", "prompt": "Character turnaround sheet of Jordan, a confident 12-year-old Black boy with short curly dark hair, warm brown skin, blue hoodie with a small yellow star, jeans, white sneakers; front, three-quarter, side and back views, full body, plain white background." },
+    { "slug": "maya", "prompt": "Character turnaround sheet of Maya, a creative 11-year-old girl with light brown skin, big curly dark hair with a yellow bow, coral top, purple leggings; front, three-quarter, side and back views, full body, plain white background." },
+    { "slug": "cameron", "prompt": "Character turnaround sheet of Cameron, an energetic 10-year-old boy with fair skin, freckles, spiky ginger hair, blue cap, teal T-shirt; front, three-quarter, side and back views, full body, plain white background." },
+    { "slug": "sofia", "prompt": "Character turnaround sheet of Sofia, an expressive 12-year-old Latina girl with tan skin, long dark ponytail, golden yellow top, navy skirt; front, three-quarter, side and back views, full body, plain white background." },
+    { "slug": "elijah", "prompt": "Character turnaround sheet of Elijah, a kind, shy 9-year-old Black boy with deep brown skin, round glasses, sky blue sweater, holding books; front, three-quarter, side and back views, full body, plain white background." },
+    { "slug": "ms-grace", "prompt": "Character turnaround sheet of Ms. Grace, a warm, stylish Black woman mentor in her thirties, hair in a neat bun, navy blazer with a gold brooch; front, three-quarter, side and back views, full body, plain white background." }
+  ]
+}

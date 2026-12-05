@@ -12,10 +12,10 @@ Status on 4 December 2026. The approved logo is the only finished artwork. Every
 | --- | --- | --- |
 | Sticker logo, transparent | `public/brand/growing-up-academy-logo-sticker.png` | Approved. Never alter |
 | Kids logo on white | `public/brand/growing-up-academy-logo-kids.png` | Approved, link previews |
-| Charm Crew (6) | `src/components/crew.tsx` | Code-drawn draft |
+| Charm Crew (6) | `src/components/crew.tsx` | Code-drawn draft in the app. Painted character sheets approved by the owner 5 December 2026: `design/art/drafts/crew-sheets-v1/` |
 | Avatar parts | `src/components/avatar.tsx` | Code-drawn, working |
-| Icons (16) | `src/components/gua/icons.tsx` | Code-drawn stand-ins |
-| Academy, meadow, dining room | `src/components/gua/scenery.tsx` | Code-drawn stand-ins |
+| Icons (16) | `src/components/gua/icons.tsx` | 11 painted (`public/art/icons/`, from `design/art/drafts/dashboard-v1/`); wave, check, lock, play and mountain still drawn |
+| Academy, meadow, dining room | `src/components/gua/scenery.tsx` | Painted versions on the student dashboard and shell (`public/art/scenes/`); drawn versions still used on public pages |
 | Campus map buildings | `src/app/student/learning/page.tsx` | Code-drawn draft |
 | Charm School Kids book covers | none | **Owner to supply the real covers** |
 
@@ -55,3 +55,7 @@ Character sheets and painting notes: [EVERY_ABILITY_CREW.md](EVERY_ABILITY_CREW.
 ## Delivery
 
 Originals go in `design/characters/` and `design/environments/`; optimized WebP or PNG copies in `public/art/` with responsive sizes. Each piece is labeled draft until the owner approves it.
+
+## How art is made
+
+Batches are JSON files in `design/art/` (style line, model, size, items; `reference` sends an approved sheet so a character stays on model; `background: transparent` for icons). Pushing a branch named `art/...` runs `.github/workflows/generate-art.yml`, which calls OpenAI with the `OPENAI_API_KEY` repository secret, stops at $10 per run, skips images that already exist and commits PNGs to `design/art/drafts/<batch>/`. Optimized WebP copies go in `public/art/`. Prompts for icons and strips must say "isolated object, no people, no animals, no tile", or the model adds them.
