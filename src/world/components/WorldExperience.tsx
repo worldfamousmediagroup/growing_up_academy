@@ -14,10 +14,11 @@ import { createInput, isMoveKey, type RoundObstacle, type WorldInput } from "../
 import { getMission } from "../missions";
 import { MissionPlayer, type SaveResult } from "../missions/MissionPlayer";
 import type { MissionStep, StepAnswer } from "../missions/schema";
-import { SCENES, spots, type SceneData, type SceneId, type Spot } from "../scenes";
+import { CAMPUS_SPOTS, type CampusPlace } from "../campus";
+import { frontOf, SCENES, signs, spots, type SceneData, type SceneId, type Spot } from "../scenes";
 import { COURTYARD_LINES, MAP_PLACES, RESTAURANT_LINES } from "../scenes/courtyard-lines";
 import { Joystick } from "./Joystick";
-import { ArchLogo, CameraRig, GuidedPath, Lights, MsGrace, PlaceSetting, Player, SceneColliders, SceneModel, SpotMarkers, TapFloor, type CameraView } from "./Scene";
+import { ArchLogo, BuildingSigns, CameraRig, GuidedPath, Lights, MsGrace, PlaceSetting, Player, SceneColliders, SceneModel, SpotMarkers, TapFloor, type CameraView } from "./Scene";
 
 export type WorldMission = { slug: string; nextStep: number; timesCompleted: number };
 
@@ -35,6 +36,8 @@ type Props = {
   /** Test fixture: play everything, save nothing. */
   demo?: boolean;
   startScene?: SceneId;
+  /** The campus buildings around the plaza and whether this child can go in. */
+  campus?: CampusPlace[];
 };
 
 type Panel =
@@ -44,6 +47,7 @@ type Panel =
   | { kind: "avatar" }
   | { kind: "settings" }
   | { kind: "mission" }
+  | { kind: "place"; spot: Spot }
   | null;
 
 const LINES: Record<SceneId, Record<string, { title: string; lines: string[] }>> = { courtyard: COURTYARD_LINES, restaurant: RESTAURANT_LINES };
@@ -56,6 +60,7 @@ const OBSTACLES: Record<SceneId, RoundObstacle[]> = {
 function roundObstacles(data: SceneData): RoundObstacle[] {
   return data.colliders.filter((c) => c.shape === "cylinder").map((c) => [c.center[0], c.center[2], Math.max(c.size[0], c.size[2]) / 2]);
 }
+const SIGNS = signs(SCENES.courtyard.data);
 const MAP_SCENE: Record<string, SceneId> = { plaza: "courtyard", restaurant: "restaurant" };
 /** A calm view of the practice table and Ms. Grace while the mission is open. */
 const TABLE_VIEW: CameraView = { position: [-0.6, 3.4, 2.3], target: [0.5, -1.4, -2.4] };
@@ -84,7 +89,7 @@ function Loading() {
   );
 }
 
-export default function WorldExperience({ nickname, avatar, baseComfort, homeHref, mission: progress, classicHref, demo = false, startScene = "courtyard" }: Props) {
+export default function WorldExperience({ nickname, avatar, baseComfort, homeHref, mission: progress, classicHref, demo = false, startScene = "courtyard", campus = [] }: Props) {
   const mission = getMission(progress.slug);
   const input = useRef<WorldInput>(createInput());
   const [scene, setScene] = useState<SceneId>(startScene);
@@ -129,6 +134,9 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
     input.current.target = [x, z];
   }, []);
 
+  const places = useMemo(() => Object.fromEntries(campus.map((p) => [p.slug, p])), [campus]);
+  const signNames = useMemo(() => Object.fromEntries(CAMPUS_SPOTS.map((s) => [s.place!, places[s.place!]?.name ?? s.label])), [places]);
+
   const go = useCallback((to: SceneId) => {
     input.current.target = null;
     input.current.cameraYaw = 0;
@@ -138,9 +146,22 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
     setScene(to);
   }, []);
 
+  /** "Go there" for a campus building: straight to its door, facing it. */
+  const travel = useCallback(
+    (spot: Spot) => {
+      if (scene !== "courtyard") go("courtyard");
+      const front = frontOf(spot);
+      input.current.teleport = front;
+      if (!comfort.fixedCamera) input.current.cameraYaw = front.facing;
+      setPanel(null);
+    },
+    [scene, go, comfort.fixedCamera],
+  );
+
   const openSpot = useCallback((spot: Spot) => {
     setVisited((v) => (v.includes(spot.id) ? v : [...v, spot.id]));
     if (spot.kind === "talk") setPanel({ kind: "mission" });
+    else if (spot.kind === "place") setPanel({ kind: "place", spot });
     else setPanel({ kind: "talk", spot, line: 0 });
   }, []);
 
@@ -209,7 +230,8 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
   const guideOrder = scene === "courtyard" ? (finishedCount > 0 ? ["fountain", "sign_east", "academy_door"] : ["academy_door"]) : ["ms_grace", "kitchen", "exit"];
   const nextSpot = comfort.guidedPath ? sceneSpots.find((s) => s.id === guideOrder.find((id) => !visited.includes(id))) ?? null : null;
   const spotButtons = useMemo(
-    () => sceneSpots.filter((s, i, all) => all.findIndex((x) => lines[x.id]?.title === lines[s.id]?.title) === i),
+    // Campus buildings are on My Map instead, so this list stays short.
+    () => sceneSpots.filter((s, i, all) => s.kind !== "place" && all.findIndex((x) => lines[x.id]?.title === lines[s.id]?.title) === i),
     [sceneSpots, lines],
   );
   const graceAt = SCENES.restaurant.data.markers.NPC_ms_grace?.position as [number, number, number] | undefined;
@@ -277,6 +299,7 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
             <Physics gravity={[0, 0, 0]} key={scene}>
               <SceneModel scene={scene} />
               {scene === "courtyard" && <ArchLogo />}
+              {scene === "courtyard" && <BuildingSigns list={SIGNS} names={signNames} />}
               <SceneColliders scene={scene} />
               <Player
                 avatar={avatar}
@@ -336,7 +359,7 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
           {nearest && (
             <button type="button" className={`${btn} kid-btn-sun ${big ? "min-h-20 text-2xl" : "min-h-16 text-xl"}`} onClick={() => openSpot(nearest)}>
               <span aria-hidden="true">✨</span>
-              {nearest.kind === "door" ? (nearest.destination === "courtyard" ? "Go outside" : "Look inside") : nearest.kind === "map" ? "Read the sign" : nearest.kind === "talk" ? "Talk to Ms. Grace" : "Look"}
+              {nearest.kind === "door" ? (nearest.destination === "courtyard" ? "Go outside" : "Look inside") : nearest.kind === "map" ? "Read the sign" : nearest.kind === "talk" ? "Talk to Ms. Grace" : nearest.kind === "place" ? `Visit ${places[nearest.place!]?.name ?? nearest.label}` : "Look"}
             </button>
           )}
           <div />
@@ -416,7 +439,7 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
               <>
                 <h2 id="world-panel-title" className="kid-font text-2xl font-semibold text-navy">My Map</h2>
                 <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-                  {MAP_PLACES.map((p) => {
+                  {MAP_PLACES.filter((p) => p.open).map((p) => {
                     const target = MAP_SCENE[p.id];
                     const here = target === scene;
                     return (
@@ -430,8 +453,28 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
                     );
                   })}
                 </ul>
+                <h3 className="kid-font mt-5 text-xl font-semibold text-navy">Campus buildings</h3>
+                <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+                  {CAMPUS_SPOTS.map((s) => {
+                    const p = places[s.place!];
+                    const open = !p || p.state === "open";
+                    return (
+                      <li key={s.id} className={`flex items-center justify-between gap-2 rounded-2xl border-2 p-3 ${open ? "border-sun bg-sun/10" : "border-sky/30 bg-sky/10"}`}>
+                        <span className="font-bold text-navy">
+                          {!open && <span aria-hidden="true">🔒 </span>}
+                          {p?.name ?? s.label}
+                          {!open && <span className="sr-only"> (closed for now)</span>}
+                        </span>
+                        <button type="button" className="min-h-12 shrink-0 rounded-full bg-royal px-4 font-bold text-white" onClick={() => travel(s)} aria-label={`Go to ${p?.name ?? s.label}`}>Go there</button>
+                      </li>
+                    );
+                  })}
+                </ul>
                 <button type="button" autoFocus className={`${btn} kid-btn-sky mt-5`} onClick={() => setPanel(null)}>Close</button>
               </>
+            )}
+            {panel.kind === "place" && (
+              <PlacePanel spot={panel.spot} place={places[panel.spot.place!]} btn={btn} onClose={() => setPanel(null)} />
             )}
             {panel.kind === "adventure" && mission && (
               <>
@@ -510,5 +553,32 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
         </div>
       )}
     </div>
+  );
+}
+
+/** A campus building's door: go inside (to its Classic Learning page), or why it is closed. */
+function PlacePanel({ spot, place, btn, onClose }: { spot: Spot; place: CampusPlace | undefined; btn: string; onClose: () => void }) {
+  const name = place?.name ?? spot.label;
+  return (
+    <>
+      <h2 id="world-panel-title" className="kid-font text-2xl font-semibold text-navy">{name}</h2>
+      {place?.description && <p className="mt-3 text-xl leading-relaxed text-ink">{place.description}</p>}
+      {place?.state === "locked" && (
+        <p className="mt-3 rounded-2xl bg-sun/20 p-4 text-lg font-semibold text-navy"><span aria-hidden="true">🔒 </span>{place.message}</p>
+      )}
+      {place?.state === "coming_later" && <p className="mt-3 rounded-2xl bg-sky/15 p-4 text-lg text-navy">This building is still being built. Come back soon!</p>}
+      {!place && <p className="mt-3 text-lg text-ink-soft">This building is part of the campus.</p>}
+      <div className="mt-5 flex flex-wrap gap-3">
+        {place?.state === "open" && (
+          <Link href={place.href} autoFocus className={`${btn} kid-btn-sun`}>
+            <span aria-hidden="true">🚪</span>Go inside
+          </Link>
+        )}
+        {place?.state === "locked" && place.needsCharm && (
+          <Link href="/student/place/charm-school" className={`${btn} kid-btn-sun`}>Go to Charm School</Link>
+        )}
+        <button type="button" autoFocus={place?.state !== "open"} className={`${btn} kid-btn-sky`} onClick={onClose}>Not now</button>
+      </div>
+    </>
   );
 }

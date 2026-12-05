@@ -4,12 +4,12 @@ import { useAnimations, useGLTF, useTexture } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import { CapsuleCollider, CuboidCollider, CylinderCollider, RigidBody, useRapier, type RapierCollider, type RapierRigidBody } from "@react-three/rapier";
 import { useEffect, useMemo, useRef } from "react";
-import { LoopOnce, MathUtils, SRGBColorSpace, Vector3, type Group, type Mesh } from "three";
+import { CanvasTexture, LoopOnce, MathUtils, SRGBColorSpace, Vector3, type Group, type Mesh } from "three";
 import type { AvatarChoice } from "@/lib/avatars";
 import type { WorldComfort } from "../accessibility/comfort";
 import { DraftAvatar } from "../characters/DraftAvatar";
 import { keyDirection, steerAround, toWorld, type RoundObstacle, type WorldInput } from "../controllers/input";
-import { assetUrl, COURTYARD, SCENES, type SceneData, type SceneId, type Spot } from "../scenes";
+import { assetUrl, COURTYARD, SCENES, type SceneData, type SceneId, type SignSpot, type Spot } from "../scenes";
 
 const WALK_SPEED = 3.2; // meters per second: a calm walking pace
 const TURN_SPEED = 10;
@@ -74,6 +74,48 @@ export function ArchLogo() {
       <planeGeometry args={[h * aspect, h]} />
       <meshBasicMaterial map={texture} transparent toneMapped={false} />
     </mesh>
+  );
+}
+
+/** Draws a name on a canvas, so signs need no font download. */
+function signTexture(text: string, width: number, height: number): CanvasTexture {
+  const scale = 128;
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(width * scale);
+  canvas.height = Math.round(height * scale);
+  const ctx = canvas.getContext("2d")!;
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#0B3A7E";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  let size = canvas.height * 0.56;
+  const font = (px: number) => `600 ${px}px Fredoka, "Trebuchet MS", system-ui, sans-serif`;
+  ctx.font = font(size);
+  while (ctx.measureText(text).width > canvas.width * 0.92 && size > 12) {
+    size -= 2;
+    ctx.font = font(size);
+  }
+  ctx.fillText(text, canvas.width / 2, canvas.height / 2 + size * 0.04);
+  const t = new CanvasTexture(canvas);
+  t.colorSpace = SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+
+/** The name boards on the campus buildings. */
+export function BuildingSigns({ list, names }: { list: SignSpot[]; names: Record<string, string> }) {
+  const textures = useMemo(() => list.map((s) => signTexture(names[s.place] ?? s.place, s.width, s.height)), [list, names]);
+  useEffect(() => () => textures.forEach((t) => t.dispose()), [textures]);
+  return (
+    <>
+      {list.map((s, i) => (
+        <mesh key={s.place} position={s.position} rotation={[0, s.yaw, 0]}>
+          <planeGeometry args={[s.width, s.height]} />
+          <meshBasicMaterial map={textures[i]} toneMapped={false} />
+        </mesh>
+      ))}
+    </>
   );
 }
 
@@ -211,6 +253,21 @@ export function Player({ avatar, input: inputRef, comfort, paused, spawn, facing
     const col = collider.current;
     const controller = controllerRef.current;
     if (!b || !col || !controller) return;
+    // "Go there" from the map: jump to the spot, facing it.
+    if (input.teleport) {
+      const { to, facing: turn } = input.teleport;
+      input.teleport = null;
+      input.target = null;
+      const at = { x: to[0], y: spawn[1], z: to[1] };
+      b.setNextKinematicTranslation(at);
+      position.current.set(at.x, at.y, at.z);
+      facing.current = turn;
+      if (look.current) {
+        look.current.position.set(at.x, at.y, at.z);
+        look.current.rotation.y = turn;
+      }
+      return;
+    }
     let dir: [number, number] = [0, 0];
     if (!paused) {
       const keys = keyDirection(input.keys);

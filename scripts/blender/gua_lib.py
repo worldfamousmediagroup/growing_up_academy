@@ -60,6 +60,12 @@ PALETTE: dict[str, str] = {
     "eye_dark": "#1A1A2E",
     "lip": "#8A3B32",
     "blush": "#C97B5A",
+    # Campus district accents (Phase Three).
+    "teal": "#2BB3A3",
+    "mint": "#9BE3C9",
+    "lavender": "#B9A6F2",
+    "peach": "#FFC59A",
+    "sky_roof": "#4FA3E0",
 }
 
 # Restaurant walls get one material per side (n, s, e, w), all in the same

@@ -11,14 +11,14 @@
       "buildScript": "scripts/blender/build_courtyard.py",
       "file": "/world/models/courtyard.glb",
       "thumbnail": "/world/thumbnails/courtyard.jpg",
-      "version": "d8315c47d1d8",
-      "bytes": 319964,
-      "triangles": 28636,
-      "drawCalls": 24,
+      "version": "9bfbc0c09d0d",
+      "bytes": 884608,
+      "triangles": 63056,
+      "drawCalls": 31,
       "maxTextureSize": 0,
       "animations": [],
       "blender": "5.3.0",
-      "builtAt": "2026-12-04"
+      "builtAt": "2026-12-05"
     },
     {
       "id": "ms_grace",
