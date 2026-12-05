@@ -1,6 +1,15 @@
 # Development progress
 
-Updated 2026-12-04. "Done" means implemented **and** covered by a passing test. "Built, not yet tested" means the code exists and builds but has no automated test yet. Nothing is deployed.
+Updated 2026-12-05. "Done" means implemented **and** covered by a passing test. "Built, not yet tested" means the code exists and builds but has no automated test yet. Nothing is deployed.
+
+## Every Ability, Phase Three part 1: all ten courses (2026-12-05)
+
+| Area | Status | Notes |
+| --- | --- | --- |
+| Seven more courses (42 DRAFT lessons with simplified versions and quizzes) | Done | Unit tests validate every lesson, variant and quiz plus the safety wording; E2E opens a Safe and Strong lesson |
+| Every Ability Handbook complete (10 badges, 100 DRAFT challenges) | Done | Database and unit tested |
+| Growth Journey suggests the new courses | Done | Unit tested |
+| Talk boards, goal milestones, printables, inclusive Crew drafts | Not started | Phase Three part 2 |
 
 ## Every Ability, Phase Two: first three courses (2026-12-04)
 

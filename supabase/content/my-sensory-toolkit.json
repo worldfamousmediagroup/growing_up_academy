@@ -1,0 +1,597 @@
+{
+ "status_note": "DRAFT Every Ability content written for development. Not yet reviewed by an educator, accessibility reviewer or people with lived experience. Not approved by the owner.",
+ "program": "my-sensory-toolkit",
+ "courses": [
+  {
+   "slug": "my-senses",
+   "title": "My Senses",
+   "summary": "Sounds, lights and textures, and noticing what feels good to you.",
+   "lessons": [
+    {
+     "slug": "my-five-senses",
+     "title": "My Five Senses",
+     "summary": "How we take in the world.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. We have senses that tell us about the world: seeing, hearing, touching, tasting and smelling."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: about your senses and what you like."
+      },
+      {
+       "type": "picture",
+       "icon": "👀",
+       "text": "Seeing."
+      },
+      {
+       "type": "picture",
+       "icon": "👂",
+       "text": "Hearing."
+      },
+      {
+       "type": "picture",
+       "icon": "✋",
+       "text": "Touching."
+      },
+      {
+       "type": "picture",
+       "icon": "👅",
+       "text": "Tasting."
+      },
+      {
+       "type": "picture",
+       "icon": "👃",
+       "text": "Smelling."
+      },
+      {
+       "type": "picture",
+       "icon": "💙",
+       "text": "Everyone's senses are different. Some things feel great to one person and too much to another."
+      },
+      {
+       "type": "tip",
+       "text": "There is no right or wrong way for your senses to feel."
+      },
+      {
+       "type": "question",
+       "text": "Which sense do you notice most?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Senses."
+      },
+      {
+       "type": "picture",
+       "icon": "👀",
+       "text": "See."
+      },
+      {
+       "type": "picture",
+       "icon": "👂",
+       "text": "Hear."
+      },
+      {
+       "type": "picture",
+       "icon": "✋",
+       "text": "Touch."
+      }
+     ],
+     "quiz": {
+      "type": "choose_illustration",
+      "title": "Which sense?",
+      "prompt": "You hear music. Which sense is that?",
+      "config": {
+       "options": [
+        {
+         "icon": "👂",
+         "label": "Hearing",
+         "correct": true
+        },
+        {
+         "icon": "👅",
+         "label": "Tasting",
+         "correct": false
+        },
+        {
+         "icon": "👃",
+         "label": "Smelling",
+         "correct": false
+        }
+       ],
+       "explanation": "We hear with our ears."
+      }
+     }
+    },
+    {
+     "slug": "sounds-and-lights",
+     "title": "Sounds and Lights",
+     "summary": "Noticing sounds and lights that feel okay or too much.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Some sounds and lights feel nice. Some can feel too loud or too bright."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: to notice what feels okay for you. (No loud sounds or flashing lights here.)"
+      },
+      {
+       "type": "picture",
+       "icon": "🔉",
+       "text": "Quiet sounds, like soft music."
+      },
+      {
+       "type": "picture",
+       "icon": "🔊",
+       "text": "Loud sounds, like a hand dryer or a crowd."
+      },
+      {
+       "type": "picture",
+       "icon": "🌤️",
+       "text": "Soft light, like a lamp."
+      },
+      {
+       "type": "picture",
+       "icon": "💡",
+       "text": "Bright light, like a sunny day or strong lamps."
+      },
+      {
+       "type": "picture",
+       "icon": "📝",
+       "text": "You can tell your grown-up which ones feel too much."
+      },
+      {
+       "type": "tip",
+       "text": "Headphones, sunglasses or a cap can help. You can always ask."
+      },
+      {
+       "type": "question",
+       "text": "Which sounds or lights feel too much for you?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Sounds and lights."
+      },
+      {
+       "type": "picture",
+       "icon": "🔉",
+       "text": "Soft is okay."
+      },
+      {
+       "type": "picture",
+       "icon": "🔊",
+       "text": "Loud might be too much."
+      },
+      {
+       "type": "picture",
+       "icon": "🎧",
+       "text": "Headphones help."
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "Too bright",
+      "prompt": "The lights feel too bright. What could help? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "🕶️",
+         "label": "Sunglasses or a cap",
+         "good": true
+        },
+        {
+         "icon": "💡",
+         "label": "Asking to dim the lights",
+         "good": true
+        },
+        {
+         "icon": "🪑",
+         "label": "Moving to a softer spot",
+         "good": true
+        },
+        {
+         "icon": "😣",
+         "label": "Just putting up with it",
+         "good": false
+        }
+       ],
+       "explanation": "You can ask for what helps your senses."
+      }
+     }
+    },
+    {
+     "slug": "textures",
+     "title": "Textures",
+     "summary": "How things feel to touch, and choosing comfortable ones.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Texture is how something feels: soft, rough, smooth, sticky."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: to describe textures and share what you like."
+      },
+      {
+       "type": "picture",
+       "icon": "🧸",
+       "text": "Soft, like a teddy."
+      },
+      {
+       "type": "picture",
+       "icon": "🪨",
+       "text": "Rough, like a rock."
+      },
+      {
+       "type": "picture",
+       "icon": "🪞",
+       "text": "Smooth, like a mirror."
+      },
+      {
+       "type": "picture",
+       "icon": "🍯",
+       "text": "Sticky, like honey."
+      },
+      {
+       "type": "picture",
+       "icon": "👕",
+       "text": "Some clothes or foods have textures that feel uncomfortable. You can say so."
+      },
+      {
+       "type": "tip",
+       "text": "You never have to touch a texture that feels bad to learn about it."
+      },
+      {
+       "type": "question",
+       "text": "What texture do you like best?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Textures."
+      },
+      {
+       "type": "picture",
+       "icon": "🧸",
+       "text": "Soft."
+      },
+      {
+       "type": "picture",
+       "icon": "🪨",
+       "text": "Rough."
+      },
+      {
+       "type": "picture",
+       "icon": "🍯",
+       "text": "Sticky."
+      }
+     ],
+     "quiz": {
+      "type": "choose_illustration",
+      "title": "Soft one",
+      "prompt": "Which one is soft?",
+      "config": {
+       "options": [
+        {
+         "icon": "🧸",
+         "label": "A teddy bear",
+         "correct": true
+        },
+        {
+         "icon": "🪨",
+         "label": "A rock",
+         "correct": false
+        },
+        {
+         "icon": "🌵",
+         "label": "A cactus",
+         "correct": false
+        }
+       ],
+       "explanation": "Teddy bears are soft."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "what-helps-me",
+   "title": "What Helps Me",
+   "summary": "Sensory breaks, quiet spaces and getting ready for new places.",
+   "lessons": [
+    {
+     "slug": "sensory-breaks",
+     "title": "Sensory Breaks",
+     "summary": "Breaks that help your senses reset.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. A sensory break helps when your senses feel full."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: different kinds of sensory breaks."
+      },
+      {
+       "type": "picture",
+       "icon": "🌿",
+       "text": "Quiet time somewhere calm."
+      },
+      {
+       "type": "picture",
+       "icon": "🤲",
+       "text": "Squeezing a soft toy or fidget."
+      },
+      {
+       "type": "picture",
+       "icon": "🏃",
+       "text": "Moving: jumping, swinging or rocking."
+      },
+      {
+       "type": "picture",
+       "icon": "🫂",
+       "text": "Deep pressure, like a heavy blanket, if you like it."
+      },
+      {
+       "type": "tip",
+       "text": "Make a list with your grown-up of the breaks that help you most."
+      },
+      {
+       "type": "question",
+       "text": "Which break helps you?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Sensory breaks."
+      },
+      {
+       "type": "picture",
+       "icon": "🌿",
+       "text": "Quiet."
+      },
+      {
+       "type": "picture",
+       "icon": "🤲",
+       "text": "Squeeze."
+      },
+      {
+       "type": "picture",
+       "icon": "🏃",
+       "text": "Move."
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "Break choices",
+      "prompt": "Your senses feel full. Which breaks might help? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "🌿",
+         "label": "A quiet corner",
+         "good": true
+        },
+        {
+         "icon": "🤲",
+         "label": "A fidget toy",
+         "good": true
+        },
+        {
+         "icon": "🏃",
+         "label": "Jumping or rocking",
+         "good": true
+        },
+        {
+         "icon": "📢",
+         "label": "Going somewhere louder",
+         "good": false
+        }
+       ],
+       "explanation": "What helps is different for everyone."
+      }
+     }
+    },
+    {
+     "slug": "asking-for-quiet",
+     "title": "Asking for a Quiet Space",
+     "summary": "How to ask for somewhere calmer.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Sometimes you need somewhere quieter. You can ask for it."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: how to ask for a quiet space."
+      },
+      {
+       "type": "picture",
+       "icon": "🔊",
+       "text": "Notice: it's too much."
+      },
+      {
+       "type": "picture",
+       "icon": "🙋",
+       "text": "Ask: \"Can I go somewhere quiet?\""
+      },
+      {
+       "type": "picture",
+       "icon": "🃏",
+       "text": "Or show a quiet card or use your talker."
+      },
+      {
+       "type": "picture",
+       "icon": "🌿",
+       "text": "Go with a grown-up if you need."
+      },
+      {
+       "type": "picture",
+       "icon": "↩️",
+       "text": "Come back when you feel ready."
+      },
+      {
+       "type": "tip",
+       "text": "Schools and many places can make a quiet space. Your grown-up can ask too."
+      },
+      {
+       "type": "question",
+       "text": "Where is a quiet space you like?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Quiet space."
+      },
+      {
+       "type": "picture",
+       "icon": "🔊",
+       "text": "Too much."
+      },
+      {
+       "type": "picture",
+       "icon": "🙋",
+       "text": "Ask."
+      },
+      {
+       "type": "picture",
+       "icon": "🌿",
+       "text": "Go somewhere quiet."
+      }
+     ],
+     "quiz": {
+      "type": "order_steps",
+      "title": "Quiet steps",
+      "prompt": "Put the steps in order.",
+      "config": {
+       "steps": [
+        "Notice it's too much",
+        "Ask for a quiet space",
+        "Go there",
+        "Come back when ready"
+       ],
+       "explanation": "Notice, ask, go, come back."
+      }
+     }
+    },
+    {
+     "slug": "visiting-a-new-place",
+     "title": "Visiting a New Place",
+     "summary": "A social story about getting ready for somewhere new.",
+     "kind": "story",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT SOCIAL STORY. Soon I will visit a new place. New places can feel exciting or worrying."
+      },
+      {
+       "type": "picture",
+       "icon": "🗺️",
+       "text": "Before I go, I can look at pictures of the place."
+      },
+      {
+       "type": "picture",
+       "icon": "🎒",
+       "text": "I can pack things that help, like headphones or a comfort toy."
+      },
+      {
+       "type": "picture",
+       "icon": "🚗",
+       "text": "When I arrive, there may be new sounds, lights and smells."
+      },
+      {
+       "type": "picture",
+       "icon": "🧑‍🤝‍🧑",
+       "text": "I stay with my grown-up."
+      },
+      {
+       "type": "picture",
+       "icon": "🌿",
+       "text": "If it feels too much, I can ask for a break."
+      },
+      {
+       "type": "picture",
+       "icon": "🏠",
+       "text": "Afterwards I go home and rest."
+      },
+      {
+       "type": "question",
+       "text": "What would you pack for a new place?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT STORY. New place."
+      },
+      {
+       "type": "picture",
+       "icon": "🗺️",
+       "text": "Look at pictures first."
+      },
+      {
+       "type": "picture",
+       "icon": "🎒",
+       "text": "Pack what helps."
+      },
+      {
+       "type": "picture",
+       "icon": "🌿",
+       "text": "Ask for a break."
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "Packing",
+      "prompt": "What could you pack to help in a new place? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "🎧",
+         "label": "Headphones",
+         "good": true
+        },
+        {
+         "icon": "🧸",
+         "label": "A comfort toy",
+         "good": true
+        },
+        {
+         "icon": "🕶️",
+         "label": "Sunglasses",
+         "good": true
+        },
+        {
+         "icon": "🥁",
+         "label": "A drum to bang loudly",
+         "good": false
+        }
+       ],
+       "explanation": "Bring what helps you feel comfortable."
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

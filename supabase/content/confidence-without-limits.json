@@ -1,0 +1,586 @@
+{
+ "status_note": "DRAFT Every Ability content written for development. Not yet reviewed by an educator, accessibility reviewer or people with lived experience. Not approved by the owner.",
+ "program": "confidence-without-limits",
+ "courses": [
+  {
+   "slug": "this-is-me",
+   "title": "This Is Me",
+   "summary": "Your strengths, your way of learning and celebrating you.",
+   "lessons": [
+    {
+     "slug": "my-strengths",
+     "title": "My Strengths",
+     "summary": "Everyone has things they are good at.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Everyone has strengths. Strengths are things you do well or love to do."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: to find and name your strengths."
+      },
+      {
+       "type": "picture",
+       "icon": "🎨",
+       "text": "Maybe you are creative."
+      },
+      {
+       "type": "picture",
+       "icon": "🤝",
+       "text": "Maybe you are kind to others."
+      },
+      {
+       "type": "picture",
+       "icon": "🧩",
+       "text": "Maybe you are good at puzzles."
+      },
+      {
+       "type": "picture",
+       "icon": "🐶",
+       "text": "Maybe you are great with animals."
+      },
+      {
+       "type": "tip",
+       "text": "Ask someone who knows you: \"What do you think I'm good at?\""
+      },
+      {
+       "type": "question",
+       "text": "What is one of your strengths?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. My strengths."
+      },
+      {
+       "type": "picture",
+       "icon": "🎨",
+       "text": "Creative?"
+      },
+      {
+       "type": "picture",
+       "icon": "🤝",
+       "text": "Kind?"
+      },
+      {
+       "type": "picture",
+       "icon": "🧩",
+       "text": "Puzzles?"
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "Strengths",
+      "prompt": "Which of these are strengths? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "🎨",
+         "label": "Drawing",
+         "good": true
+        },
+        {
+         "icon": "🤝",
+         "label": "Helping friends",
+         "good": true
+        },
+        {
+         "icon": "🔍",
+         "label": "Noticing small details",
+         "good": true
+        },
+        {
+         "icon": "😞",
+         "label": "Saying \"I'm good at nothing\"",
+         "good": false
+        }
+       ],
+       "explanation": "Everyone has strengths, including you."
+      }
+     }
+    },
+    {
+     "slug": "everyone-learns-differently",
+     "title": "Everyone Learns Differently",
+     "summary": "Different brains, different ways. All good.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Every brain is different. People learn in different ways, and that's okay."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: that every way of learning is a real way."
+      },
+      {
+       "type": "picture",
+       "icon": "👀",
+       "text": "Some learn best by seeing."
+      },
+      {
+       "type": "picture",
+       "icon": "👂",
+       "text": "Some learn best by hearing."
+      },
+      {
+       "type": "picture",
+       "icon": "✋",
+       "text": "Some learn best by doing."
+      },
+      {
+       "type": "picture",
+       "icon": "🧑‍🦽",
+       "text": "Some use tools like wheelchairs, hearing aids or talkers."
+      },
+      {
+       "type": "picture",
+       "icon": "💙",
+       "text": "Every way is a good way."
+      },
+      {
+       "type": "tip",
+       "text": "Nobody is better because they learn faster. We all grow at our own pace."
+      },
+      {
+       "type": "question",
+       "text": "How do you like to learn?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. We learn differently."
+      },
+      {
+       "type": "picture",
+       "icon": "👀",
+       "text": "Seeing."
+      },
+      {
+       "type": "picture",
+       "icon": "👂",
+       "text": "Hearing."
+      },
+      {
+       "type": "picture",
+       "icon": "✋",
+       "text": "Doing."
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "Learning my way",
+      "prompt": "Which are good ways to learn? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "👀",
+         "label": "Watching",
+         "good": true
+        },
+        {
+         "icon": "👂",
+         "label": "Listening",
+         "good": true
+        },
+        {
+         "icon": "✋",
+         "label": "Trying it out",
+         "good": true
+        },
+        {
+         "icon": "🏁",
+         "label": "Racing to be first every time",
+         "good": false
+        }
+       ],
+       "explanation": "Every way of learning counts."
+      }
+     }
+    },
+    {
+     "slug": "celebrate-me",
+     "title": "Celebrate Me",
+     "summary": "Celebrating progress, big and small.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. When you learn something new or try something hard, that's worth celebrating!"
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: to notice and celebrate your progress."
+      },
+      {
+       "type": "picture",
+       "icon": "📏",
+       "text": "Look at what you can do now that you couldn't before."
+      },
+      {
+       "type": "picture",
+       "icon": "🙌",
+       "text": "Celebrate trying, not only winning."
+      },
+      {
+       "type": "picture",
+       "icon": "🎉",
+       "text": "Choose a way to celebrate: a dance, a sticker or telling someone."
+      },
+      {
+       "type": "tip",
+       "text": "Compare yourself only with you from before, never with others."
+      },
+      {
+       "type": "question",
+       "text": "What have you learned to do this year?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Celebrate you."
+      },
+      {
+       "type": "picture",
+       "icon": "📏",
+       "text": "Look how you've grown."
+      },
+      {
+       "type": "picture",
+       "icon": "🎉",
+       "text": "Celebrate!"
+      }
+     ],
+     "quiz": {
+      "type": "choose_illustration",
+      "title": "Celebrating",
+      "prompt": "Maya tied her shoes with help for the first time. What could she say?",
+      "config": {
+       "options": [
+        {
+         "icon": "🎉",
+         "label": "\"I'm getting better!\"",
+         "correct": true
+        },
+        {
+         "icon": "😞",
+         "label": "\"It doesn't count with help.\"",
+         "correct": false
+        },
+        {
+         "icon": "🙈",
+         "label": "\"I'm not good at anything.\"",
+         "correct": false
+        }
+       ],
+       "explanation": "It counts! Help is part of learning."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "speaking-up-for-me",
+   "title": "Speaking Up for Me",
+   "summary": "Making choices, asking for what helps and handling mistakes.",
+   "lessons": [
+    {
+     "slug": "asking-for-what-helps",
+     "title": "Asking for What Helps",
+     "summary": "You can ask for things that help you learn.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Things that help you learn or join in are called accommodations. You can ask for them."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: how to ask for something that helps you."
+      },
+      {
+       "type": "picture",
+       "icon": "🎧",
+       "text": "Headphones in a noisy room."
+      },
+      {
+       "type": "picture",
+       "icon": "🪑",
+       "text": "A seat near the front, or by the door."
+      },
+      {
+       "type": "picture",
+       "icon": "⏳",
+       "text": "Extra time."
+      },
+      {
+       "type": "picture",
+       "icon": "🗣️",
+       "text": "You can say, write, sign or show: \"This would help me.\""
+      },
+      {
+       "type": "tip",
+       "text": "Asking for help is a strength. Grown-ups want to know what helps you."
+      },
+      {
+       "type": "question",
+       "text": "What is something that helps you learn?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Ask for what helps."
+      },
+      {
+       "type": "picture",
+       "icon": "🎧",
+       "text": "Headphones."
+      },
+      {
+       "type": "picture",
+       "icon": "⏳",
+       "text": "Extra time."
+      },
+      {
+       "type": "picture",
+       "icon": "🗣️",
+       "text": "\"This would help me.\""
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "What helps",
+      "prompt": "The classroom feels too loud to think. What could you ask for? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "🎧",
+         "label": "Headphones",
+         "good": true
+        },
+        {
+         "icon": "🚪",
+         "label": "A quieter spot",
+         "good": true
+        },
+        {
+         "icon": "⏸️",
+         "label": "A short break",
+         "good": true
+        },
+        {
+         "icon": "🤐",
+         "label": "Nothing, just suffer",
+         "good": false
+        }
+       ],
+       "explanation": "Asking for what helps is a great skill."
+      }
+     }
+    },
+    {
+     "slug": "making-choices",
+     "title": "Making Choices",
+     "summary": "Your choices and preferences matter.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. You make choices every day. What to wear, what to play, what to eat. Your preferences matter."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: how to make a choice and share it."
+      },
+      {
+       "type": "picture",
+       "icon": "🍎",
+       "text": "Look at the choices."
+      },
+      {
+       "type": "picture",
+       "icon": "🤔",
+       "text": "Think: which do I like best?"
+      },
+      {
+       "type": "picture",
+       "icon": "👉",
+       "text": "Show your choice: point, say, sign or tap."
+      },
+      {
+       "type": "picture",
+       "icon": "🔄",
+       "text": "It's okay to change your mind sometimes."
+      },
+      {
+       "type": "tip",
+       "text": "If there are too many choices, ask for just two."
+      },
+      {
+       "type": "question",
+       "text": "What's a choice you made today?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Choices."
+      },
+      {
+       "type": "picture",
+       "icon": "🍎",
+       "text": "Look."
+      },
+      {
+       "type": "picture",
+       "icon": "🤔",
+       "text": "Think."
+      },
+      {
+       "type": "picture",
+       "icon": "👉",
+       "text": "Choose."
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "My choice",
+      "prompt": "How could you show which snack you want? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "👉",
+         "label": "Point to it",
+         "good": true
+        },
+        {
+         "icon": "🗣️",
+         "label": "Say it",
+         "good": true
+        },
+        {
+         "icon": "📱",
+         "label": "Tap it on your device",
+         "good": true
+        },
+        {
+         "icon": "🤐",
+         "label": "Never let anyone know",
+         "good": false
+        }
+       ],
+       "explanation": "Every way of choosing is a good way."
+      }
+     }
+    },
+    {
+     "slug": "oops-mistakes",
+     "title": "Oops! Mistakes Help Us Learn",
+     "summary": "Mistakes are part of learning.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Everyone makes mistakes. Mistakes show us what to try next."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: what to do after a mistake."
+      },
+      {
+       "type": "picture",
+       "icon": "😮",
+       "text": "Oops! A mistake happened."
+      },
+      {
+       "type": "picture",
+       "icon": "😮‍💨",
+       "text": "Take a breath."
+      },
+      {
+       "type": "picture",
+       "icon": "🔍",
+       "text": "Look: what happened?"
+      },
+      {
+       "type": "picture",
+       "icon": "🔁",
+       "text": "Try again, maybe a new way."
+      },
+      {
+       "type": "picture",
+       "icon": "💪",
+       "text": "Every try makes your brain stronger."
+      },
+      {
+       "type": "tip",
+       "text": "You can say \"I made a mistake\" without feeling bad about yourself."
+      },
+      {
+       "type": "question",
+       "text": "What did you learn from a mistake?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Mistakes help."
+      },
+      {
+       "type": "picture",
+       "icon": "😮",
+       "text": "Oops!"
+      },
+      {
+       "type": "picture",
+       "icon": "😮‍💨",
+       "text": "Breathe."
+      },
+      {
+       "type": "picture",
+       "icon": "🔁",
+       "text": "Try again."
+      }
+     ],
+     "quiz": {
+      "type": "choose_illustration",
+      "title": "After a mistake",
+      "prompt": "Cameron spilled his paint. What's a good next step?",
+      "config": {
+       "options": [
+        {
+         "icon": "🧽",
+         "label": "Help clean it up and try again",
+         "correct": true
+        },
+        {
+         "icon": "😠",
+         "label": "Throw the brush",
+         "correct": false
+        },
+        {
+         "icon": "😞",
+         "label": "Say he's bad at art",
+         "correct": false
+        }
+       ],
+       "explanation": "Clean up, try again. That's how we learn."
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

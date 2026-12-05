@@ -1,0 +1,565 @@
+{
+ "status_note": "DRAFT Every Ability content written for development. Not yet reviewed by an educator, accessibility reviewer or people with lived experience. Not approved by the owner.",
+ "program": "focus-and-flourish",
+ "courses": [
+  {
+   "slug": "one-step-at-a-time",
+   "title": "One Step at a Time",
+   "summary": "Breaking big jobs into small steps and following instructions.",
+   "lessons": [
+    {
+     "slug": "big-jobs-small-steps",
+     "title": "Big Jobs, Small Steps",
+     "summary": "A big job is easier in small pieces.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Some jobs look too big. We can cut them into small steps, like slicing a sandwich."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: how to break a big job into small steps."
+      },
+      {
+       "type": "picture",
+       "icon": "🧸",
+       "text": "Big job: tidy my room."
+      },
+      {
+       "type": "picture",
+       "icon": "1️⃣",
+       "text": "Step 1. Put toys in the box."
+      },
+      {
+       "type": "picture",
+       "icon": "2️⃣",
+       "text": "Step 2. Put clothes in the basket."
+      },
+      {
+       "type": "picture",
+       "icon": "3️⃣",
+       "text": "Step 3. Put books on the shelf."
+      },
+      {
+       "type": "picture",
+       "icon": "✅",
+       "text": "Done! One small step at a time."
+      },
+      {
+       "type": "tip",
+       "text": "You can ask a grown-up to help you make the steps. Making a plan together counts."
+      },
+      {
+       "type": "question",
+       "text": "What big job could you cut into small steps?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Big job? Small steps."
+      },
+      {
+       "type": "picture",
+       "icon": "1️⃣",
+       "text": "Toys in the box."
+      },
+      {
+       "type": "picture",
+       "icon": "2️⃣",
+       "text": "Clothes in the basket."
+      },
+      {
+       "type": "picture",
+       "icon": "✅",
+       "text": "Done!"
+      }
+     ],
+     "quiz": {
+      "type": "order_steps",
+      "title": "Tidy-up steps",
+      "prompt": "Put the tidy-up steps in order.",
+      "config": {
+       "steps": [
+        "Put toys in the box",
+        "Put clothes in the basket",
+        "Put books on the shelf",
+        "Look at your tidy room"
+       ],
+       "explanation": "Small steps make a big job done!"
+      }
+     }
+    },
+    {
+     "slug": "following-instructions",
+     "title": "Following Instructions",
+     "summary": "Listen or look, do one part, then the next.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Instructions tell us what to do. It helps to take them one at a time."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: ways to understand and remember instructions."
+      },
+      {
+       "type": "picture",
+       "icon": "👀",
+       "text": "Look or listen to the instruction."
+      },
+      {
+       "type": "picture",
+       "icon": "🔁",
+       "text": "You can ask: \"Can you say it again?\" or \"Can you show me?\""
+      },
+      {
+       "type": "picture",
+       "icon": "☝️",
+       "text": "Do the first part."
+      },
+      {
+       "type": "picture",
+       "icon": "➡️",
+       "text": "Then do the next part."
+      },
+      {
+       "type": "tip",
+       "text": "Pictures, written lists or a grown-up showing you are all good ways to get instructions."
+      },
+      {
+       "type": "question",
+       "text": "What helps you remember instructions?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Instructions."
+      },
+      {
+       "type": "picture",
+       "icon": "👀",
+       "text": "Look or listen."
+      },
+      {
+       "type": "picture",
+       "icon": "🔁",
+       "text": "Ask again if you need."
+      },
+      {
+       "type": "picture",
+       "icon": "☝️",
+       "text": "One part at a time."
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "Didn't catch it",
+      "prompt": "You didn't understand the instruction. What could you do? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "🔁",
+         "label": "Ask to hear it again",
+         "good": true
+        },
+        {
+         "icon": "🖼️",
+         "label": "Ask for a picture",
+         "good": true
+        },
+        {
+         "icon": "👀",
+         "label": "Ask someone to show you",
+         "good": true
+        },
+        {
+         "icon": "🤷",
+         "label": "Guess and give up",
+         "good": false
+        }
+       ],
+       "explanation": "Asking is smart. Everyone needs instructions again sometimes."
+      }
+     }
+    },
+    {
+     "slug": "my-checklist",
+     "title": "My Checklist",
+     "summary": "A checklist helps you remember and feel proud.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. A checklist is a list of things to do. You tick each one when it's done."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: to make and use a checklist."
+      },
+      {
+       "type": "picture",
+       "icon": "📝",
+       "text": "Write or draw each job."
+      },
+      {
+       "type": "picture",
+       "icon": "⬜",
+       "text": "Each job gets a box."
+      },
+      {
+       "type": "picture",
+       "icon": "✔️",
+       "text": "Tick the box when it's done."
+      },
+      {
+       "type": "picture",
+       "icon": "🌟",
+       "text": "Look at all your ticks!"
+      },
+      {
+       "type": "tip",
+       "text": "Your grown-up can make a picture checklist in the app under My routines."
+      },
+      {
+       "type": "question",
+       "text": "What could go on your checklist?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Checklists."
+      },
+      {
+       "type": "picture",
+       "icon": "📝",
+       "text": "List the jobs."
+      },
+      {
+       "type": "picture",
+       "icon": "✔️",
+       "text": "Tick when done."
+      }
+     ],
+     "quiz": {
+      "type": "choose_illustration",
+      "title": "Checklist time",
+      "prompt": "You finished packing your bag. What do you do on your checklist?",
+      "config": {
+       "options": [
+        {
+         "icon": "✔️",
+         "label": "Tick it",
+         "correct": true
+        },
+        {
+         "icon": "🗑️",
+         "label": "Throw the list away",
+         "correct": false
+        },
+        {
+         "icon": "🙈",
+         "label": "Hide it",
+         "correct": false
+        }
+       ],
+       "explanation": "Tick it! Now you can see what's done."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "my-time-my-way",
+   "title": "My Time, My Way",
+   "summary": "Starting tasks, changing activities and taking good breaks.",
+   "lessons": [
+    {
+     "slug": "getting-started",
+     "title": "Getting Started",
+     "summary": "Little tricks that help a task begin.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Starting can be the hardest part. That's okay. Little tricks can help."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: ways to get started on a task."
+      },
+      {
+       "type": "picture",
+       "icon": "🔢",
+       "text": "Count down: 3, 2, 1, go!"
+      },
+      {
+       "type": "picture",
+       "icon": "🤏",
+       "text": "Do just the first tiny part."
+      },
+      {
+       "type": "picture",
+       "icon": "🧑‍🤝‍🧑",
+       "text": "Start together with a grown-up."
+      },
+      {
+       "type": "picture",
+       "icon": "🎵",
+       "text": "Put on a favorite song while you work, if that helps you."
+      },
+      {
+       "type": "tip",
+       "text": "Some people work better with quiet, and some with music. Find your way."
+      },
+      {
+       "type": "question",
+       "text": "Which trick would help you start?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Getting started."
+      },
+      {
+       "type": "picture",
+       "icon": "🔢",
+       "text": "3, 2, 1, go!"
+      },
+      {
+       "type": "picture",
+       "icon": "🤏",
+       "text": "Do a tiny part first."
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "Ready, set",
+      "prompt": "Which could help you start your homework? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "🔢",
+         "label": "Counting down",
+         "good": true
+        },
+        {
+         "icon": "🤏",
+         "label": "Doing just the first question",
+         "good": true
+        },
+        {
+         "icon": "🧑‍🤝‍🧑",
+         "label": "Starting with a grown-up",
+         "good": true
+        },
+        {
+         "icon": "📺",
+         "label": "Watching TV first for hours",
+         "good": false
+        }
+       ],
+       "explanation": "Any of these can help you begin."
+      }
+     }
+    },
+    {
+     "slug": "changing-activities",
+     "title": "Changing Activities",
+     "summary": "Getting ready for what comes next.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Changing from one activity to another is called a transition. Some changes feel hard."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: ways to get ready for a change."
+      },
+      {
+       "type": "picture",
+       "icon": "⏳",
+       "text": "A warning helps: \"Five more minutes.\""
+      },
+      {
+       "type": "picture",
+       "icon": "🖼️",
+       "text": "A picture of what's next can help."
+      },
+      {
+       "type": "picture",
+       "icon": "🧸",
+       "text": "You can bring a comfort item."
+      },
+      {
+       "type": "picture",
+       "icon": "👋",
+       "text": "Say goodbye to the first activity: \"Bye, blocks! See you later.\""
+      },
+      {
+       "type": "tip",
+       "text": "Timers are optional. A spoken warning or picture works just as well."
+      },
+      {
+       "type": "question",
+       "text": "What helps you get ready for a change?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Changes."
+      },
+      {
+       "type": "picture",
+       "icon": "⏳",
+       "text": "A warning helps."
+      },
+      {
+       "type": "picture",
+       "icon": "🖼️",
+       "text": "See what's next."
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "Time to go",
+      "prompt": "Play time is ending soon. What could help? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "⏳",
+         "label": "A five-minute warning",
+         "good": true
+        },
+        {
+         "icon": "🖼️",
+         "label": "A picture of what's next",
+         "good": true
+        },
+        {
+         "icon": "🧸",
+         "label": "Bringing a comfort toy",
+         "good": true
+        },
+        {
+         "icon": "💥",
+         "label": "Stopping with no warning",
+         "good": false
+        }
+       ],
+       "explanation": "Knowing what comes next helps changes feel easier."
+      }
+     }
+    },
+    {
+     "slug": "good-breaks",
+     "title": "Good Breaks",
+     "summary": "Breaks help your brain and body reset.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Breaks are good for everyone. They help your brain and body feel ready again."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: what a good break looks like."
+      },
+      {
+       "type": "picture",
+       "icon": "🚶",
+       "text": "Move: stretch, walk or jump."
+      },
+      {
+       "type": "picture",
+       "icon": "💧",
+       "text": "Have a drink of water."
+      },
+      {
+       "type": "picture",
+       "icon": "🌿",
+       "text": "Rest somewhere calm."
+      },
+      {
+       "type": "picture",
+       "icon": "↩️",
+       "text": "Come back when you're ready."
+      },
+      {
+       "type": "tip",
+       "text": "You can ask for a break any time. It is never a punishment."
+      },
+      {
+       "type": "question",
+       "text": "What is your favorite kind of break?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Breaks help."
+      },
+      {
+       "type": "picture",
+       "icon": "🚶",
+       "text": "Move."
+      },
+      {
+       "type": "picture",
+       "icon": "💧",
+       "text": "Drink."
+      },
+      {
+       "type": "picture",
+       "icon": "↩️",
+       "text": "Come back."
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "Break ideas",
+      "prompt": "Which are good break ideas? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "🤸",
+         "label": "Stretching",
+         "good": true
+        },
+        {
+         "icon": "💧",
+         "label": "Drinking water",
+         "good": true
+        },
+        {
+         "icon": "🌿",
+         "label": "Resting quietly",
+         "good": true
+        },
+        {
+         "icon": "🏃",
+         "label": "Leaving without telling anyone",
+         "good": false
+        }
+       ],
+       "explanation": "Good breaks help you feel ready again."
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

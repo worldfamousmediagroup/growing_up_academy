@@ -1,0 +1,559 @@
+{
+ "status_note": "DRAFT Every Ability content written for development. Not yet reviewed by an educator, accessibility reviewer or people with lived experience. Not approved by the owner.",
+ "program": "safe-and-strong",
+ "courses": [
+  {
+   "slug": "my-safety-team",
+   "title": "My Safety Team",
+   "summary": "Trusted grown-ups, your body and your right to say no.",
+   "lessons": [
+    {
+     "slug": "my-trusted-adults",
+     "title": "My Trusted Grown-ups",
+     "summary": "People who keep you safe.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Trusted grown-ups help keep you safe. You can go to them for help."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: who your trusted grown-ups are."
+      },
+      {
+       "type": "picture",
+       "icon": "👪",
+       "text": "A parent or carer at home."
+      },
+      {
+       "type": "picture",
+       "icon": "🧑‍🏫",
+       "text": "A teacher or helper at school."
+      },
+      {
+       "type": "picture",
+       "icon": "👮",
+       "text": "A police officer or firefighter."
+      },
+      {
+       "type": "picture",
+       "icon": "✋",
+       "text": "Count five trusted grown-ups on your hand."
+      },
+      {
+       "type": "tip",
+       "text": "Make a picture list of your trusted grown-ups with your family."
+      },
+      {
+       "type": "question",
+       "text": "Who is on your safety team?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Trusted grown-ups."
+      },
+      {
+       "type": "picture",
+       "icon": "👪",
+       "text": "Family."
+      },
+      {
+       "type": "picture",
+       "icon": "🧑‍🏫",
+       "text": "Teacher."
+      },
+      {
+       "type": "picture",
+       "icon": "✋",
+       "text": "Five on my hand."
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "My team",
+      "prompt": "Who could be a trusted grown-up? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "👪",
+         "label": "A parent",
+         "good": true
+        },
+        {
+         "icon": "🧑‍🏫",
+         "label": "A teacher",
+         "good": true
+        },
+        {
+         "icon": "👮",
+         "label": "A police officer",
+         "good": true
+        },
+        {
+         "icon": "📱",
+         "label": "A stranger online",
+         "good": false
+        }
+       ],
+       "explanation": "Your trusted grown-ups help keep you safe."
+      }
+     }
+    },
+    {
+     "slug": "my-body-my-rules",
+     "title": "My Body Belongs to Me",
+     "summary": "Personal boundaries and safe touch.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Your body belongs to you. You decide who can touch you."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: about personal boundaries."
+      },
+      {
+       "type": "picture",
+       "icon": "🫧",
+       "text": "You have a personal space bubble."
+      },
+      {
+       "type": "picture",
+       "icon": "🙅",
+       "text": "You can say no to touch you don't want, even from grown-ups you know."
+      },
+      {
+       "type": "picture",
+       "icon": "🩺",
+       "text": "Some touch is for health, like a doctor with your grown-up there."
+      },
+      {
+       "type": "picture",
+       "icon": "🗣️",
+       "text": "If someone touches you in a way that feels wrong, tell a trusted grown-up."
+      },
+      {
+       "type": "tip",
+       "text": "You will never be in trouble for telling."
+      },
+      {
+       "type": "question",
+       "text": "How could you say no to a hug you don't want?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. My body."
+      },
+      {
+       "type": "picture",
+       "icon": "🫧",
+       "text": "My space."
+      },
+      {
+       "type": "picture",
+       "icon": "🙅",
+       "text": "I can say no."
+      },
+      {
+       "type": "picture",
+       "icon": "🗣️",
+       "text": "Tell a grown-up."
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "Saying no",
+      "prompt": "Someone wants a hug and you don't want one. What could you do? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "✋",
+         "label": "Say or show \"No, thank you\"",
+         "good": true
+        },
+        {
+         "icon": "👋",
+         "label": "Offer a wave instead",
+         "good": true
+        },
+        {
+         "icon": "🖐️",
+         "label": "Offer a high five instead",
+         "good": true
+        },
+        {
+         "icon": "😣",
+         "label": "Hug even though you don't want to",
+         "good": false
+        }
+       ],
+       "explanation": "You decide. Another way to say hello is fine."
+      }
+     }
+    },
+    {
+     "slug": "saying-no-and-getting-help",
+     "title": "No, Go, Tell",
+     "summary": "What to do when something feels unsafe.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Sometimes a situation feels wrong or unsafe. You can say no, even to a grown-up."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: the No, Go, Tell steps."
+      },
+      {
+       "type": "picture",
+       "icon": "🙅",
+       "text": "No: say, sign or show no."
+      },
+      {
+       "type": "picture",
+       "icon": "🏃",
+       "text": "Go: move away to a safe place."
+      },
+      {
+       "type": "picture",
+       "icon": "🗣️",
+       "text": "Tell: tell a trusted grown-up right away."
+      },
+      {
+       "type": "picture",
+       "icon": "🔁",
+       "text": "Keep telling until someone helps."
+      },
+      {
+       "type": "tip",
+       "text": "Secrets that make you feel bad or worried are never okay to keep."
+      },
+      {
+       "type": "question",
+       "text": "What are the three steps?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. No, Go, Tell."
+      },
+      {
+       "type": "picture",
+       "icon": "🙅",
+       "text": "No."
+      },
+      {
+       "type": "picture",
+       "icon": "🏃",
+       "text": "Go."
+      },
+      {
+       "type": "picture",
+       "icon": "🗣️",
+       "text": "Tell."
+      }
+     ],
+     "quiz": {
+      "type": "order_steps",
+      "title": "Stay safe steps",
+      "prompt": "Put the safety steps in order.",
+      "config": {
+       "steps": [
+        "Say no",
+        "Go to a safe place",
+        "Tell a trusted grown-up"
+       ],
+       "explanation": "No, Go, Tell!"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "safe-out-and-about",
+   "title": "Safe Out and About",
+   "summary": "Getting lost, crossing roads and staying safe online.",
+   "lessons": [
+    {
+     "slug": "if-i-get-lost",
+     "title": "If I Get Lost",
+     "summary": "A social story about getting separated from your grown-up.",
+     "kind": "story",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT SOCIAL STORY. Sometimes I might get separated from my grown-up in a busy place."
+      },
+      {
+       "type": "picture",
+       "icon": "😟",
+       "text": "I might feel scared. That's okay."
+      },
+      {
+       "type": "picture",
+       "icon": "🛑",
+       "text": "I stop and stay where I am."
+      },
+      {
+       "type": "picture",
+       "icon": "🧑‍💼",
+       "text": "I look for a helper: a shop worker with a name badge, or a parent with children."
+      },
+      {
+       "type": "picture",
+       "icon": "🪪",
+       "text": "I can show my ID card or say my grown-up's name."
+      },
+      {
+       "type": "picture",
+       "icon": "🤗",
+       "text": "The helper helps my grown-up find me."
+      },
+      {
+       "type": "tip",
+       "text": "Practice with your family: what's your grown-up's name and phone number? An ID card in your bag can help."
+      },
+      {
+       "type": "question",
+       "text": "Who could you ask for help if you got lost?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT STORY. I got lost."
+      },
+      {
+       "type": "picture",
+       "icon": "🛑",
+       "text": "Stop and stay."
+      },
+      {
+       "type": "picture",
+       "icon": "🧑‍💼",
+       "text": "Find a helper."
+      },
+      {
+       "type": "picture",
+       "icon": "🪪",
+       "text": "Show my card."
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "Lost in a shop",
+      "prompt": "You can't see your grown-up in a shop. What could you do? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "🛑",
+         "label": "Stop and stay where you are",
+         "good": true
+        },
+        {
+         "icon": "🧑‍💼",
+         "label": "Ask a worker with a name badge",
+         "good": true
+        },
+        {
+         "icon": "🪪",
+         "label": "Show your ID card",
+         "good": true
+        },
+        {
+         "icon": "🚗",
+         "label": "Leave with someone you don't know",
+         "good": false
+        }
+       ],
+       "explanation": "Stop, find a helper and show your card."
+      }
+     }
+    },
+    {
+     "slug": "crossing-the-road",
+     "title": "Crossing the Road",
+     "summary": "Stop, look, listen and cross with a grown-up.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Roads have cars, so we cross carefully."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: safe steps for crossing a road."
+      },
+      {
+       "type": "picture",
+       "icon": "🧑‍🤝‍🧑",
+       "text": "Hold hands with a grown-up or stay close."
+      },
+      {
+       "type": "picture",
+       "icon": "🛑",
+       "text": "Stop at the curb."
+      },
+      {
+       "type": "picture",
+       "icon": "👀",
+       "text": "Look left and right (and left again)."
+      },
+      {
+       "type": "picture",
+       "icon": "👂",
+       "text": "Listen for cars."
+      },
+      {
+       "type": "picture",
+       "icon": "🚦",
+       "text": "Cross at a crossing when the signal says go."
+      },
+      {
+       "type": "tip",
+       "text": "If looking or listening is hard for you, a grown-up can be your eyes or ears. That's okay."
+      },
+      {
+       "type": "question",
+       "text": "Where is a safe place to cross near you?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Crossing."
+      },
+      {
+       "type": "picture",
+       "icon": "🛑",
+       "text": "Stop."
+      },
+      {
+       "type": "picture",
+       "icon": "👀",
+       "text": "Look."
+      },
+      {
+       "type": "picture",
+       "icon": "🚦",
+       "text": "Cross when it's safe."
+      }
+     ],
+     "quiz": {
+      "type": "order_steps",
+      "title": "Road steps",
+      "prompt": "Put the road safety steps in order.",
+      "config": {
+       "steps": [
+        "Stop at the curb",
+        "Look both ways",
+        "Listen for cars",
+        "Cross when it's safe"
+       ],
+       "explanation": "Stop, look, listen, cross!"
+      }
+     }
+    },
+    {
+     "slug": "staying-safe-on-screens",
+     "title": "Safe Online",
+     "summary": "Keeping personal information private.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. The internet can be fun. We keep ourselves safe by keeping some things private."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: what to keep private online."
+      },
+      {
+       "type": "picture",
+       "icon": "🏠",
+       "text": "Keep your address private."
+      },
+      {
+       "type": "picture",
+       "icon": "🏫",
+       "text": "Keep your school name private."
+      },
+      {
+       "type": "picture",
+       "icon": "📷",
+       "text": "Don't share photos without your grown-up."
+      },
+      {
+       "type": "picture",
+       "icon": "🧑‍🏫",
+       "text": "If something online feels strange, tell a trusted grown-up."
+      },
+      {
+       "type": "tip",
+       "text": "You can always close the screen and get a grown-up."
+      },
+      {
+       "type": "question",
+       "text": "What is one thing to keep private online?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Online safety."
+      },
+      {
+       "type": "picture",
+       "icon": "🏠",
+       "text": "Address: private."
+      },
+      {
+       "type": "picture",
+       "icon": "🧑‍🏫",
+       "text": "Tell a grown-up."
+      }
+     ],
+     "quiz": {
+      "type": "choose_illustration",
+      "title": "Private or okay?",
+      "prompt": "A game asks for your home address. What do you do?",
+      "config": {
+       "options": [
+        {
+         "icon": "🧑‍🏫",
+         "label": "Ask a grown-up first",
+         "correct": true
+        },
+        {
+         "icon": "⌨️",
+         "label": "Type it in",
+         "correct": false
+        },
+        {
+         "icon": "📢",
+         "label": "Share it with everyone",
+         "correct": false
+        }
+       ],
+       "explanation": "Your address is private. Ask a grown-up."
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

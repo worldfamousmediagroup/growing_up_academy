@@ -197,14 +197,16 @@ describe("fictional test families", () => {
   });
 });
 
+const EA_SLUGS = Object.fromEntries(["my-everyday-life", "social-stars", "understanding-my-feelings", "focus-and-flourish", "confidence-without-limits", "my-money-journey", "communication-champions", "safe-and-strong", "my-sensory-toolkit", "my-path-to-independence"].map((s) => [s, true]));
+
 describe("Every Ability suggestions", () => {
   it("suggests a matching Every Ability course apart from the plan, never inside it", () => {
     const plan = run({ goals: ["emotional-awareness", "frustration"] });
     expect(plan.every_ability_suggestions.map((p) => p.program)).toContain("understanding-my-feelings");
-    expect(plan.programs.some((p) => ["my-everyday-life", "social-stars", "understanding-my-feelings"].includes(p.program))).toBe(false);
+    expect(plan.programs.some((p) => p.program in EA_SLUGS)).toBe(false);
   });
 
   it("does not suggest one that matches no goal", () => {
-    expect(run({ goals: ["financial-literacy"] }).every_ability_suggestions).toEqual([]);
+    expect(run({ goals: ["leadership"] }).every_ability_suggestions).toEqual([]);
   });
 });

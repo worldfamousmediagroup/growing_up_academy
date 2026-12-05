@@ -33,15 +33,15 @@ create temporary table kid as select id, household_id, nickname from public.chil
 grant select on kid to anon, authenticated;
 
 -- The seeded catalog.
-select is((select count(*)::int from public.programs where collection = 'every_ability'), 3, 'three Every Ability courses are seeded');
+select is((select count(*)::int from public.programs where collection = 'every_ability'), 10, 'all ten Every Ability courses are seeded');
 select is((select count(*)::int from public.lessons l join public.courses c on c.id = l.course_id join public.programs p on p.id = c.program_id
-           where p.collection = 'every_ability' and l.free_preview), 6, 'the first lesson of each of the six courses is free');
+           where p.collection = 'every_ability' and l.free_preview), 20, 'the first lesson of each of the twenty courses is free');
 select is((select count(*)::int from public.achievements a join public.badges b on b.id = a.badge_id join public.achievement_programs ap on ap.id = b.achievement_program_id
-           where ap.slug = 'every-ability-handbook'), 30, 'the Every Ability Handbook has its first 30 challenges');
+           where ap.slug = 'every-ability-handbook'), 100, 'the Every Ability Handbook has all 100 challenges');
 select is((select count(*)::int from public.achievements a join public.badges b on b.id = a.badge_id join public.achievement_programs ap on ap.id = b.achievement_program_id
            where ap.slug = 'charm-school-handbook'), 100, 'the original 100 Charm School challenges are untouched');
 select is((select count(*)::int from public.lesson_variants v join public.lessons l on l.id = v.lesson_id join public.courses c on c.id = l.course_id
-           join public.programs p on p.id = c.program_id where p.collection = 'every_ability' and v.level = 'simplified'), 18, 'every Every Ability lesson has a simplified version');
+           join public.programs p on p.id = c.program_id where p.collection = 'every_ability' and v.level = 'simplified'), 60, 'every Every Ability lesson has a simplified version');
 
 create temporary table tok (who text, token text);
 grant select, insert on tok to anon, authenticated;
