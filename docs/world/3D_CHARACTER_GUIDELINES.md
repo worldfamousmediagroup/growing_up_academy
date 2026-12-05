@@ -29,3 +29,7 @@ Characters with disabilities are complete people with their own interests and go
 ## Phase One
 
 Only a draft student stand-in (`src/world/characters/DraftAvatar.tsx`) built from simple shapes and the child's saved avatar colors. It is not final art.
+
+## Phase Three: draft Crew
+
+Jordan, Maya, Cameron, Sofia and Elijah are draft 3D characters built by `scripts/blender/build_crew.py` on Ms. Grace's four-part body (body, head, two arms) with her idle, wave and nod animations. Colors follow `src/components/crew.tsx`; Jordan wears the blue hoodie with a yellow star from the approved redesign references. They stand in the Welcome Plaza (`src/world/crew.ts`) with scripted lines only. All five stay `draft` in `assets/3d/manifests/assets.json` until Jay approves them.

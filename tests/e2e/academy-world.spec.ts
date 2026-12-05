@@ -169,6 +169,24 @@ test.describe("Academy World fixture", () => {
     await expect(locked.getByRole("link", { name: "Go to Charm School" })).toHaveAttribute("href", "/student/place/charm-school");
   });
 
+  test("a Charm Crew kid in the plaza says hello and shows the way to a building", async ({ page }) => {
+    await page.goto("/design-fixtures/world");
+    await expect(page.getByTestId("academy-world")).toBeVisible({ timeout: 60_000 });
+    for (const name of ["Jordan", "Maya", "Cameron", "Sofia", "Elijah"]) {
+      await expect(page.getByRole("group", { name: "Places to visit" }).getByRole("button", { name: `Go to ${name}` })).toBeVisible();
+    }
+    await page.getByRole("button", { name: "Go to Maya" }).click();
+    await page.getByRole("button", { name: "Talk to Maya" }).click({ timeout: 60_000 });
+    const maya = page.getByRole("dialog", { name: "Maya" });
+    await expect(maya).toContainText("I'm Maya");
+    await maya.getByRole("button", { name: "Next" }).click();
+    await maya.getByRole("button", { name: "Next" }).click();
+    await maya.getByRole("button", { name: "Go to Confidence Center" }).click();
+    await expect(maya).toHaveCount(0);
+    await page.getByRole("button", { name: "Visit Confidence Center" }).click({ timeout: 30_000 });
+    await expect(page.getByRole("dialog", { name: "Confidence Center" })).toBeVisible();
+  });
+
   test("the Avatar Studio changes the 3D look right away, with every style open", async ({ page }) => {
     await page.goto("/design-fixtures/world");
     await expect(page.getByTestId("academy-world")).toBeVisible({ timeout: 60_000 });

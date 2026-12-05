@@ -3,12 +3,13 @@
 import { useAnimations, useGLTF, useTexture } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import { CapsuleCollider, CuboidCollider, CylinderCollider, RigidBody, useRapier, type RapierCollider, type RapierRigidBody } from "@react-three/rapier";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CanvasTexture, LoopOnce, MathUtils, SRGBColorSpace, Vector3, type Group, type Mesh } from "three";
 import type { AvatarChoice } from "@/lib/avatars";
 import type { WorldComfort } from "../accessibility/comfort";
 import { DraftAvatar } from "../characters/DraftAvatar";
 import { keyDirection, steerAround, toWorld, type RoundObstacle, type WorldInput } from "../controllers/input";
+import { CREW_COLLIDERS, CREW_MEMBERS, crewPosition } from "../crew";
 import { assetUrl, COURTYARD, SCENES, type SceneData, type SceneId, type SignSpot, type Spot } from "../scenes";
 
 const WALK_SPEED = 3.2; // meters per second: a calm walking pace
@@ -135,8 +136,8 @@ function Colliders({ list }: { list: SceneData["colliders"] }) {
 
 export function SceneColliders({ scene }: { scene: SceneId }) {
   const all = SCENES[scene].data.colliders;
-  // Room walls stop the child but never the camera, which looks over them.
-  const walls = all.filter((c) => c.name.startsWith("wall_"));
+  // Room walls and the Crew kids stop the child but never the camera, which looks over them.
+  const walls = [...all.filter((c) => c.name.startsWith("wall_")), ...(scene === "courtyard" ? CREW_COLLIDERS : [])];
   const rest = all.filter((c) => !c.name.startsWith("wall_"));
   return (
     <>
@@ -434,14 +435,17 @@ export function TapFloor({ radius, onTap }: { radius: number; onTap: (x: number,
 }
 
 /**
- * Ms. Grace (draft 3D character). She turns gently toward the child, breathes
- * in a slow idle loop, and waves or nods when a mission step asks for it.
- * With "Less movement" on she stands still and only turns.
+ * A draft 3D character (Ms. Grace or a Charm Crew kid). They turn gently toward
+ * the child, breathe in a slow idle loop, and wave or nod when asked. With
+ * greet on, they wave once when the child first comes close. With "Less
+ * movement" on they stand still and only turn.
  */
-export function MsGrace({ position, player, gesture, reducedMotion }: { position: [number, number, number]; player: React.RefObject<Vector3>; gesture: { name: "wave" | "nod"; n: number } | null; reducedMotion: boolean }) {
+export function Character({ asset, position, player, gesture = null, greet = false, reducedMotion }: { asset: string; position: [number, number, number]; player: React.RefObject<Vector3>; gesture?: { name: "wave" | "nod"; n: number } | null; greet?: boolean; reducedMotion: boolean }) {
   const group = useRef<Group>(null);
-  const { scene, animations } = useGLTF(assetUrl("ms_grace"), false, true);
+  const { scene, animations } = useGLTF(assetUrl(asset), false, true);
   const { actions, mixer } = useAnimations(animations, group);
+  const [hello, setHello] = useState<{ name: "wave"; n: number } | null>(null);
+  const greeted = useRef(false);
   useEffect(() => {
     scene.traverse((o) => {
       if ((o as Mesh).isMesh) o.castShadow = true;
@@ -455,9 +459,10 @@ export function MsGrace({ position, player, gesture, reducedMotion }: { position
       idle.fadeOut(0.2);
     };
   }, [actions, reducedMotion]);
+  const play = gesture ?? hello;
   useEffect(() => {
-    if (!gesture || reducedMotion) return;
-    const act = actions[gesture.name];
+    if (!play || reducedMotion) return;
+    const act = actions[play.name];
     if (!act) return;
     actions.idle?.fadeOut(0.2);
     act.reset().setLoop(LoopOnce, 1).fadeIn(0.15).play();
@@ -469,20 +474,47 @@ export function MsGrace({ position, player, gesture, reducedMotion }: { position
     };
     mixer.addEventListener("finished", back);
     return () => mixer.removeEventListener("finished", back);
-  }, [gesture, actions, mixer, reducedMotion]);
+  }, [play, actions, mixer, reducedMotion]);
   useFrame((_, dt) => {
     const g = group.current;
     const p = player.current;
     if (!g || !p) return;
-    const want = Math.atan2(p.x - position[0], p.z - position[2]);
+    const dx = p.x - position[0];
+    const dz = p.z - position[2];
+    const d = Math.hypot(dx, dz);
+    // Kids only turn toward a child who is nearby; Ms. Grace always does.
+    if (greet && d > 9) return;
+    const want = Math.atan2(dx, dz);
     let diff = want - g.rotation.y;
     diff = Math.atan2(Math.sin(diff), Math.cos(diff));
     g.rotation.y += diff * Math.min(1, dt * 3);
+    if (greet && !greeted.current && d < 4) {
+      greeted.current = true;
+      setHello({ name: "wave", n: 1 });
+    } else if (greet && greeted.current && d > 8) {
+      greeted.current = false;
+    }
   });
   return (
     <group ref={group} position={position}>
       <primitive object={scene} />
     </group>
+  );
+}
+
+/** Ms. Grace (draft 3D character) in the restaurant. */
+export function MsGrace(props: { position: [number, number, number]; player: React.RefObject<Vector3>; gesture: { name: "wave" | "nod"; n: number } | null; reducedMotion: boolean }) {
+  return <Character asset="ms_grace" {...props} />;
+}
+
+/** The Charm Crew kids standing around the Welcome Plaza. */
+export function CrewMembers({ player, reducedMotion }: { player: React.RefObject<Vector3>; reducedMotion: boolean }) {
+  return (
+    <>
+      {CREW_MEMBERS.map((m) => (
+        <Character key={m.slug} asset={m.asset} position={crewPosition(m)} player={player} greet reducedMotion={reducedMotion} />
+      ))}
+    </>
   );
 }
 
@@ -551,3 +583,4 @@ export function PlaceSetting({ scene, placements }: { scene: SceneData; placemen
 
 for (const s of Object.values(SCENES)) useGLTF.preload(assetUrl(s.asset), false, true);
 useGLTF.preload(assetUrl("ms_grace"), false, true);
+for (const m of CREW_MEMBERS) useGLTF.preload(assetUrl(m.asset), false, true);

@@ -62,11 +62,11 @@ export function assetUrl(id: string): string {
 export type Spot = {
   id: string;
   label: string;
-  kind: "look" | "door" | "map" | "talk" | "place";
+  kind: "look" | "door" | "map" | "talk" | "place" | "crew";
   position: [number, number, number];
   /** For doors: the scene on the other side. */
   destination?: SceneId;
-  /** For campus buildings: the campus place slug (as on the 2D campus map). */
+  /** For campus buildings: the campus place slug (as on the 2D campus map). For Crew kids: the building they invite the child to. */
   place?: string;
 };
 

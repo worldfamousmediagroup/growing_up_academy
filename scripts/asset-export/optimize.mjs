@@ -51,6 +51,17 @@ const DEFAULTS = {
     approval: "draft",
   },
 };
+// The Charm Crew kids, all built by scripts/blender/build_crew.py.
+for (const [slug, name] of [["jordan", "Jordan"], ["maya", "Maya"], ["cameron", "Cameron"], ["sofia", "Sofia"], ["elijah", "Elijah"]]) {
+  DEFAULTS[`crew_${slug}`] = {
+    name: `${name} (draft character)`,
+    category: "character",
+    program: null,
+    license: "Original work, Growing Up Academy (made by code in this repository), from the approved 2D Charm Crew look",
+    approval: "draft",
+    buildScript: "scripts/blender/build_crew.py",
+  };
+}
 
 const round = (n) => Math.round(n * 1000) / 1000;
 
@@ -137,7 +148,7 @@ async function optimizeOne(id) {
     id,
     ...(DEFAULTS[id] ?? { name: id, category, program: null, license: "unknown", approval: "draft" }),
     source: `assets/3d/source/blender/${id}.blend`,
-    buildScript: `scripts/blender/build_${id}.py`,
+    buildScript: DEFAULTS[id]?.buildScript ?? `scripts/blender/build_${id}.py`,
     file: `/world/models/${id}.glb`,
     thumbnail: existsSync(join(ROOT, "public/world/thumbnails", `${id}.jpg`)) ? `/world/thumbnails/${id}.jpg` : null,
     version,
