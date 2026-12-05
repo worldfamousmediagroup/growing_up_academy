@@ -9,6 +9,8 @@ type Props = {
   mutedByProfile: boolean;
   stillByProfile: boolean;
   breakReminderMinutes: number | null;
+  /** Redesigned shell: round icon buttons only, because the Calm Corner button is always on screen. */
+  compact?: boolean;
 };
 
 const KEY = "gua-comfort";
@@ -18,7 +20,7 @@ const KEY = "gua-comfort";
  * place: Take a Break, sound off, and stop the moving pictures. Quick changes
  * last for this visit only; the saved settings stay with the grown-up.
  */
-export function ComfortBar({ mutedByProfile, stillByProfile, breakReminderMinutes }: Props) {
+export function ComfortBar({ mutedByProfile, stillByProfile, breakReminderMinutes, compact = false }: Props) {
   const pathname = usePathname();
   const ref = useRef<HTMLDivElement>(null);
   const [muted, setMuted] = useState(mutedByProfile);
@@ -64,6 +66,28 @@ export function ComfortBar({ mutedByProfile, stillByProfile, breakReminderMinute
 
   const onCalm = pathname.startsWith("/student/calm");
   const back = encodeURIComponent(pathname);
+  if (compact) {
+    const round = "grid size-12 place-items-center rounded-full border-[3px] text-xl shadow-[0_3px_0_rgb(135_215_250/0.7)] transition hover:-translate-y-0.5";
+    const on = "border-gua-academy bg-gua-academy text-white";
+    const off = "border-gua-baby/80 bg-white text-gua-academy";
+    return (
+      <div ref={ref} className="relative flex items-center gap-2" role="group" aria-label="Comfort controls">
+        <button type="button" aria-pressed={muted} aria-label={muted ? "Sound is off" : "Sound off"} title={muted ? "Sound is off" : "Turn sound off"} onClick={() => setMuted((m) => !m)} className={`${round} ${muted ? on : off}`}>
+          <span aria-hidden="true">{muted ? "🔇" : "🔊"}</span>
+        </button>
+        <button type="button" aria-pressed={still} aria-label={still ? "Pictures are still" : "Stop moving"} title={still ? "Pictures are still" : "Stop the moving pictures"} onClick={() => setStill((s) => !s)} className={`${round} ${still ? on : off}`}>
+          <span aria-hidden="true">{still ? "⏸️" : "✋"}</span>
+        </button>
+        {remind && (
+          <p role="status" className="gua-card absolute right-0 top-14 z-30 flex w-72 flex-wrap items-center gap-3 px-4 py-3">
+            Would you like a little break?
+            <Link href={`/student/calm?from=${back}`} className="font-extrabold text-gua-link underline">Yes, please</Link>
+            <button type="button" onClick={() => setRemind(false)} className="font-extrabold underline">Not now</button>
+          </p>
+        )}
+      </div>
+    );
+  }
   const pill = "kid-font flex min-h-12 items-center gap-2 rounded-full px-4 text-base font-semibold transition";
   return (
     <div ref={ref} className="flex flex-wrap items-center gap-2" role="group" aria-label="Comfort controls">

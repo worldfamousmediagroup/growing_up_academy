@@ -32,6 +32,35 @@
   --font-kid: "Fredoka Variable", "Atkinson Hyperlegible", system-ui, sans-serif;
   --font-sans: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
 
+  /* Official redesign tokens (2026-12-04 master prompt). See GROWING_UP_ACADEMY_DESIGN_SYSTEM.md. */
+  --color-gua-baby: #87d7fa;
+  --color-gua-sky: #38bdf8;
+  --color-gua-sun: #ffd629;
+  --color-gua-sun-bright: #ffe65c;
+  --color-gua-sun-deep: #e0a800;
+  --color-gua-academy: #102d80;
+  --color-gua-academy-soft: #3a5a9f;
+  --color-gua-link: #0a6fc9;
+  --color-gua-soft-blue: #ddf3ff;
+  --color-gua-pale-yellow: #fff4c5;
+  --color-gua-success: #22a447;
+  --color-gua-success-ink: #146b2e;
+  --color-gua-lavender: #c9b8f5;
+  --color-gua-lavender-soft: #ece5ff;
+  --color-gua-lavender-ink: #5b3fa8;
+  --color-gua-pink: #ffc7dd;
+  --color-gua-pink-ink: #a33162;
+  --color-gua-gold: #f5b700;
+  --color-gua-gold-ink: #8a5c00;
+  --font-gua-display: "Fredoka Variable", "Nunito Variable", system-ui, sans-serif;
+  --font-gua-body: "Nunito Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-gua-card: 1.75rem;
+  --radius-gua-tile: 1.25rem;
+  --shadow-gua-card: 0 2px 0 rgb(135 215 250 / 0.55), 0 14px 34px rgb(16 45 128 / 0.13);
+  --shadow-gua-lift: 0 4px 0 rgb(135 215 250 / 0.6), 0 20px 44px rgb(16 45 128 / 0.18);
+  --breakpoint-tab: 40rem;
+  --breakpoint-desk: 68.75rem;
+
   --radius-card: 1.25rem;
   --shadow-card: 0 1px 2px rgb(11 42 82 / 0.06), 0 8px 24px rgb(11 42 82 / 0.08);
   --shadow-lift: 0 2px 4px rgb(11 42 82 / 0.08), 0 16px 40px rgb(11 42 82 / 0.14);
@@ -264,3 +293,109 @@ h1, h2, h3, .font-display {
 .calm-in { transform: scale(1.25); }
 .calm-out { transform: scale(0.9); }
 [data-motion="reduced"] .calm-breath { transition: none; transform: none; }
+
+/* ------------------------------------------------------------------------
+ * Growing Up Academy design system (redesign, 2026-12-04).
+ * Every new page uses these classes and the components in src/components/gua/.
+ * Rules live in GROWING_UP_ACADEMY_DESIGN_SYSTEM.md.
+ * ---------------------------------------------------------------------- */
+.gua {
+  font-family: var(--font-gua-body);
+  color: var(--color-gua-academy);
+  font-weight: 600;
+}
+.gua h1, .gua h2, .gua h3, .gua .gua-display {
+  font-family: var(--font-gua-display);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 1.1;
+  color: var(--color-gua-academy);
+  text-shadow: none;
+}
+/* The sky and meadow behind every student page. Simple backgrounds and high contrast turn it off. */
+.gua-sky {
+  background:
+    radial-gradient(120% 60% at 50% 100%, #c9f0a8 0%, rgb(201 240 168 / 0) 60%),
+    linear-gradient(180deg, #7fd0fb 0%, #a8e1fd 28%, #d4f0ff 58%, #eaf8ff 100%);
+  background-attachment: fixed;
+}
+[data-backgrounds="simple"] .gua-sky, [data-backgrounds="simple"].gua-sky { background: #f2faff !important; }
+[data-contrast="high"] .gua-sky, [data-contrast="high"].gua-sky { background: #ffffff !important; }
+
+/* Glassy white card with a baby blue rim. */
+.gua-card {
+  background: rgb(255 255 255 / 0.92);
+  border: 3px solid rgb(135 215 250 / 0.75);
+  border-radius: var(--radius-gua-card);
+  box-shadow: var(--shadow-gua-card), inset 0 1px 0 #fff;
+}
+@supports (backdrop-filter: blur(6px)) { .gua-card { backdrop-filter: blur(6px); } }
+[data-contrast="high"] .gua-card { background: #fff; border-color: #000; }
+
+/* The yellow tab that sits on top of a card's title ("Continue Learning", "My Goals"). */
+.gua-tab {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.45rem 1.4rem 0.45rem 0.9rem;
+  border-radius: 1.25rem 1.25rem 1.25rem 0.5rem;
+  background: linear-gradient(180deg, var(--color-gua-sun-bright) 0%, var(--color-gua-sun) 100%);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.7), 0 4px 0 #f0b900, 0 8px 16px rgb(16 45 128 / 0.12);
+  font-family: var(--font-gua-display); font-weight: 700; color: var(--color-gua-academy);
+}
+
+/* Buttons: glossy pills with a lip that presses in. Sunshine is the one primary action. */
+.gua-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-height: 3.75rem; padding: 0 2rem; border-radius: 999px;
+  font-family: var(--font-gua-display); font-weight: 600; font-size: 1.5rem;
+  color: var(--color-gua-academy);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0.1) 46%, transparent 52%), linear-gradient(180deg, var(--color-gua-sun-bright), var(--color-gua-sun) 60%, #ffc800);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.75), 0 5px 0 var(--color-gua-sun-deep), 0 10px 22px rgb(16 45 128 / 0.18);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+.gua-btn:hover { transform: translateY(-2px); box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.75), 0 7px 0 var(--color-gua-sun-deep), 0 14px 26px rgb(16 45 128 / 0.2); }
+.gua-btn:active { transform: translateY(4px); box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.75), 0 1px 0 var(--color-gua-sun-deep); }
+.gua-btn-blue { color: #fff; background: linear-gradient(180deg, rgb(255 255 255 / 0.4) 0%, rgb(255 255 255 / 0.08) 46%, transparent 52%), linear-gradient(180deg, #4cc6fb, #1a9ee6); box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.6), 0 5px 0 #0c6fb0, 0 10px 22px rgb(16 45 128 / 0.18); }
+.gua-btn-white { background: #fff; box-shadow: inset 0 0 0 3px rgb(135 215 250 / 0.8), 0 4px 0 rgb(135 215 250 / 0.8), 0 8px 18px rgb(16 45 128 / 0.12); }
+.gua-btn-sm { min-height: 2.75rem; font-size: 1.1rem; padding: 0 1.25rem; }
+
+/* Navigation pills. The current page is sunshine yellow. */
+.gua-nav-item {
+  display: flex; align-items: center; gap: 0.85rem; min-height: 3.5rem; padding: 0.35rem 1rem 0.35rem 0.75rem;
+  border-radius: 999px; font-family: var(--font-gua-display); font-weight: 600; font-size: 1.42rem; color: var(--color-gua-academy); white-space: nowrap;
+  transition: background 200ms ease, transform 150ms ease;
+}
+.gua-nav-item:hover { background: var(--color-gua-soft-blue); }
+.gua-nav-item[aria-current="page"] {
+  background: linear-gradient(180deg, var(--color-gua-sun-bright), var(--color-gua-sun));
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.7), 0 4px 0 #f0b900, 0 8px 16px rgb(16 45 128 / 0.12);
+}
+.gua-calm-btn {
+  display: flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.5rem; padding: 0 1rem;
+  border-radius: 999px; font-family: var(--font-gua-display); font-weight: 600; font-size: 1.3rem; color: var(--color-gua-lavender-ink);
+  background: linear-gradient(180deg, #f4efff, #ddd0fb);
+  box-shadow: inset 0 0 0 2px #c4b0f3, 0 4px 0 #b9a3ee, 0 8px 18px rgb(91 63 168 / 0.16);
+}
+.gua-calm-btn:hover { transform: translateY(-1px); }
+
+/* Shortcut tiles and progress. */
+.gua-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;
+  border-radius: var(--radius-gua-card); border: 3px solid #fff;
+  box-shadow: var(--shadow-gua-card), inset 0 2px 0 #fff;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.gua-tile:hover { transform: translateY(-4px); box-shadow: var(--shadow-gua-lift); }
+.gua-tile-blue { background: linear-gradient(180deg, #f4fbff 0%, #dcf2ff 100%); }
+.gua-tile-yellow { background: linear-gradient(180deg, #fffbe8 0%, #fff1bd 100%); }
+.gua-progress { height: 1.6rem; border-radius: 999px; background: #e6f4fc; box-shadow: inset 0 2px 4px rgb(16 45 128 / 0.12); overflow: hidden; }
+.gua-progress > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #1fa4ee 0%, #5ccaf7 45%, #ffe14a 80%, #ffd629 100%); box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.45); transition: width 700ms ease; }
+
+.gua :focus-visible { outline: 4px solid var(--color-gua-academy); outline-offset: 3px; }
+@keyframes gua-wave { 0%, 60%, 100% { transform: rotate(0); } 15%, 45% { transform: rotate(14deg); } 30% { transform: rotate(-8deg); } }
+@keyframes gua-cloud { from { transform: translateX(0); } to { transform: translateX(24px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .gua-wave { display: inline-block; transform-origin: 70% 80%; animation: gua-wave 2.6s ease-in-out 0.4s 2; }
+  .gua-cloud { animation: gua-cloud 14s ease-in-out infinite alternate; }
+}
+[data-motion="reduced"] .gua-wave, [data-motion="reduced"] .gua-cloud { animation: none; }
+[data-backgrounds="simple"] .gua-scenery { display: none !important; }

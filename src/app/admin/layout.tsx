@@ -10,6 +10,7 @@ const NAV = [
   ["/admin/characters", "Characters"],
   ["/admin/media", "Media queue"],
   ["/admin/brand", "Brand assets"],
+  ["/admin/design-system", "Design system"],
   ["/admin/qr", "QR codes"],
   ["/admin/plans", "Plans"],
   ["/admin/flags", "Feature flags"],

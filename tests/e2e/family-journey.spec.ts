@@ -38,7 +38,7 @@ test("parent sign-up to child lesson and back", async ({ page }) => {
 
   await page.getByRole("button", { name: "Open the academy for Ava" }).click();
   await expect(page).toHaveURL(/\/student$/);
-  await expect(page.getByText("Hi, Ava!")).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Welcome, Ava!/ })).toBeVisible();
   // The parent is signed out on this device: only the child session cookie is left.
   const cookieNames = (await page.context().cookies()).map((c) => c.name);
   expect(cookieNames).toContain("gua_child");
@@ -46,6 +46,7 @@ test("parent sign-up to child lesson and back", async ({ page }) => {
   // No prices or upgrade prompts anywhere in the child's area.
   await expect(page.getByText(/\$\d/)).toHaveCount(0);
 
+  await page.getByRole("link", { name: /^(My Learning|Learn)$/ }).first().click();
   await page.getByRole("link", { name: /Charm School\s*Open/ }).click();
   await page.getByRole("link", { name: /Hello and Welcome/ }).click();
   await page.getByRole("button", { name: "I finished this lesson" }).click();

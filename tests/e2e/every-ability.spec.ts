@@ -56,7 +56,7 @@ test("a parent sets up learning settings and the child's whole area adapts", asy
   await sound.click();
   await expect(page.getByRole("button", { name: "Sound is off" })).toHaveAttribute("aria-pressed", "true");
   await expect(root).toHaveAttribute("data-sound", "off");
-  await page.getByRole("link", { name: "Take a break" }).click();
+  await page.getByRole("link", { name: "The Calm Corner" }).first().click();
   await expect(page.getByRole("heading", { name: "Calm Corner" })).toBeVisible();
   await page.getByRole("button", { name: /Too much/ }).click();
   await expect(page.getByText("a quiet break is a great idea")).toBeVisible();
@@ -76,16 +76,19 @@ test("a parent sets up learning settings and the child's whole area adapts", asy
   await db.from("lesson_variants").delete().eq("lesson_id", lesson!.id);
 });
 
-test("a child with no settings sees the usual campus, plus the comfort controls", async ({ page }) => {
+test("a child with no settings sees the usual dashboard, plus the comfort controls", async ({ page }) => {
   const nickname = nick("Bo");
   await familyWithChild(page, nickname);
   await page.getByRole("button", { name: `Open the academy for ${nickname}` }).click();
   await expect(page).toHaveURL(/\/student$/);
   const root = page.locator("[data-student-root]");
   await expect(root).not.toHaveAttribute("data-text-size", /.+/);
-  await expect(page.getByRole("heading", { name: "Places on campus" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Continue Learning" })).toBeVisible();
   await page.getByRole("button", { name: "Stop moving" }).click();
   await expect(root).toHaveAttribute("data-motion", "reduced");
-  await expect(page.getByRole("link", { name: "Take a break" })).toBeVisible();
-  await expectNoSeriousViolations(page, "campus");
+  await expect(page.getByRole("link", { name: "The Calm Corner" }).first()).toBeVisible();
+  await expectNoSeriousViolations(page, "dashboard");
+  await page.goto("/student/learning");
+  await expect(page.getByRole("heading", { name: "Places on campus" })).toBeVisible();
+  await expectNoSeriousViolations(page, "My Learning");
 });
