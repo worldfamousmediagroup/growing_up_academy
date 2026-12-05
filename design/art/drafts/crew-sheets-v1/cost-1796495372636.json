@@ -1,0 +1,30 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "spent_usd": 0.2638,
+  "items": [
+    {
+      "slug": "jordan",
+      "cost_usd": 0.044
+    },
+    {
+      "slug": "maya",
+      "cost_usd": 0.044
+    },
+    {
+      "slug": "cameron",
+      "cost_usd": 0.044
+    },
+    {
+      "slug": "sofia",
+      "cost_usd": 0.044
+    },
+    {
+      "slug": "elijah",
+      "cost_usd": 0.044
+    },
+    {
+      "slug": "ms-grace",
+      "cost_usd": 0.044
+    }
+  ]
+}
