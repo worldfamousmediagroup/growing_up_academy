@@ -1,6 +1,5 @@
-import Link from "next/link";
-import { AdminTitle } from "@/components/admin-ui";
-import { Card, Notice } from "@/components/ui";
+import { AdminMetrics, AdminTitle } from "@/components/admin-ui";
+import { Notice } from "@/components/ui";
 import { requireStaff } from "@/lib/auth";
 import { serverEnv, stripeMode } from "@/lib/env";
 import { createServiceClient } from "@/lib/supabase/server";
@@ -40,15 +39,7 @@ export default async function AdminOverview() {
         <Notice tone="warning">Development environment. Nothing here is deployed publicly.</Notice>
         <Notice>Billing: {mode === "unconfigured" ? "Stripe is not configured." : mode === "test" ? "Stripe test mode." : "Live keys detected."}</Notice>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {metrics.map(([label, value, href]) => (
-          <Card key={label}>
-            <p className="text-sm text-ink-soft">{label}</p>
-            <p className="mt-1 text-4xl font-bold text-royal">{value}</p>
-            {href && <Link href={href} className="mt-2 inline-block text-sm font-bold text-royal underline">Open</Link>}
-          </Card>
-        ))}
-      </div>
+      <AdminMetrics metrics={metrics} />
     </>
   );
 }
