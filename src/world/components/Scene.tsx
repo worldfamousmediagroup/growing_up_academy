@@ -221,12 +221,14 @@ type PlayerProps = {
   spots: Spot[];
   /** Round things tap-to-move walks around (the fountain). */
   obstacles?: RoundObstacle[];
+  /** Avatar Studio: turn to face the camera. */
+  faceCamera?: boolean;
   /** Shared with the camera and the guided path. */
   position: React.RefObject<Vector3>;
   onNearest: (spot: Spot | null) => void;
 };
 
-export function Player({ avatar, input: inputRef, comfort, paused, spawn, facing: startFacing, spots, obstacles = [], position, onNearest }: PlayerProps) {
+export function Player({ avatar, input: inputRef, comfort, paused, spawn, facing: startFacing, spots, obstacles = [], faceCamera = false, position, onNearest }: PlayerProps) {
   const body = useRef<RapierRigidBody>(null);
   const collider = useRef<RapierCollider>(null);
   const look = useRef<Group>(null);
@@ -303,6 +305,12 @@ export function Player({ avatar, input: inputRef, comfort, paused, spawn, facing
       facing.current += diff * Math.min(1, TURN_SPEED * dt);
       step.current += dt * 9;
     }
+    if (faceCamera) {
+      const yaw = comfort.fixedCamera ? 0 : input.cameraYaw;
+      let diff = yaw + Math.PI - facing.current;
+      diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+      facing.current += comfort.reducedMotion ? diff : diff * Math.min(1, TURN_SPEED * dt);
+    }
     const g = look.current;
     if (g) {
       g.position.set(next.x, next.y + (speed > 0 && !comfort.reducedMotion ? Math.abs(Math.sin(step.current)) * 0.06 : 0), next.z);
@@ -335,8 +343,8 @@ export function Player({ avatar, input: inputRef, comfort, paused, spawn, facing
 }
 
 /** Third-person camera that follows the player and never goes through walls. */
-export function CameraRig({ comfort, input, target, view }: { comfort: WorldComfort; input: React.RefObject<WorldInput>; target: React.RefObject<Vector3>; view: CameraView | null }) {
-  const { camera } = useThree();
+export function CameraRig({ comfort, input, target, view, closeUp = false }: { comfort: WorldComfort; input: React.RefObject<WorldInput>; target: React.RefObject<Vector3>; view: CameraView | null; closeUp?: boolean }) {
+  const { camera, size } = useThree();
   const { world, rapier } = useRapier();
   const desired = useMemo(() => new Vector3(), []);
   const focus = useMemo(() => new Vector3(), []);
@@ -355,9 +363,10 @@ export function CameraRig({ comfort, input, target, view }: { comfort: WorldComf
     const { distance, height } = CAMERA[comfort.cameraDistance];
     // Fixed camera: a calm, higher view that never turns.
     const yaw = comfort.fixedCamera ? 0 : input.current.cameraYaw;
-    const dist = comfort.fixedCamera ? distance * 1.25 : distance;
-    const up = comfort.fixedCamera ? height * 1.9 : height;
-    focus.set(p.x, p.y + 1.4, p.z);
+    // Avatar Studio: a close, friendly view of the child's avatar.
+    const dist = closeUp ? 2.8 : comfort.fixedCamera ? distance * 1.25 : distance;
+    const up = closeUp ? 0.5 : comfort.fixedCamera ? height * 1.9 : height;
+    focus.set(p.x, p.y + (closeUp ? 0.9 : 1.4), p.z);
     const dir = new Vector3(Math.sin(yaw), up / dist, Math.cos(yaw)).normalize();
     let reach = Math.hypot(dist, up);
     // Pull the camera in front of anything between it and the player (room walls fade instead).
@@ -369,11 +378,18 @@ export function CameraRig({ comfort, input, target, view }: { comfort: WorldComf
       const toi = (hit as unknown as { timeOfImpact?: number; toi?: number }).timeOfImpact ?? (hit as unknown as { toi: number }).toi;
       reach = Math.max(1.2, toi - 0.3);
     }
-    desired.copy(focus).addScaledVector(dir, reach);
+    // In landscape the studio panel sits on the right, so move the avatar to the left of the screen.
+    // In portrait it sits at the bottom, so look lower to show the avatar near the top.
+    const portrait = size.width <= size.height;
+    if (closeUp && !portrait) {
+      const shift = 0.75;
+      focus.set(focus.x + Math.cos(yaw) * shift, focus.y, focus.z - Math.sin(yaw) * shift);
+    }
+    desired.copy(focus).addScaledVector(dir, closeUp && portrait ? reach * 1.35 : reach);
     if (comfort.reducedMotion) camera.position.copy(desired);
     else camera.position.lerp(desired, 1 - Math.exp(-dt * 6));
     // Look a little above the player's head so the child sees where they're going.
-    lookAt.set(focus.x, focus.y + 0.9, focus.z);
+    lookAt.set(focus.x, focus.y + (closeUp ? (portrait ? -0.6 : 0) : 0.9), focus.z);
     camera.lookAt(lookAt);
   });
   return null;

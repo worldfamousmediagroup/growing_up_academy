@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { canTransition, contentBody, parseEditorText, toEditorText } from "@/lib/content";
-import { readAvatar, DEFAULT_AVATAR, avatarSchema, switchLook, HAIR_BY_LOOK, ACCESSORY_BY_LOOK } from "@/lib/avatars";
+import { readAvatar, DEFAULT_AVATAR, avatarSchema, switchLook, HAIR_BY_LOOK, ACCESSORY_BY_LOOK, hairFor, accessoriesFor } from "@/lib/avatars";
 import { stripeMode } from "@/lib/env";
 
 describe("lesson editor text", () => {
@@ -40,16 +40,19 @@ describe("avatars", () => {
     expect(HAIR_BY_LOOK.boy).not.toContain("ponytail");
     expect(ACCESSORY_BY_LOOK.boy).not.toContain("bow");
   });
-  it("refuses a hair style or accessory from the other look", () => {
+  it("opens every hair style and accessory to every child, the look's own first", () => {
     const boy = { ...DEFAULT_AVATAR, look: "boy" as const, hair: "fade" };
     expect(avatarSchema.safeParse(boy).success).toBe(true);
-    expect(avatarSchema.safeParse({ ...boy, hair: "ponytail" }).success).toBe(false);
-    expect(avatarSchema.safeParse({ ...boy, accessory: "bow" }).success).toBe(false);
+    expect(avatarSchema.safeParse({ ...boy, hair: "ponytail", accessory: "bow" }).success).toBe(true);
+    expect(avatarSchema.safeParse({ ...boy, hair: "mohawk" }).success).toBe(false);
+    expect(hairFor("boy").slice(0, HAIR_BY_LOOK.boy.length)).toEqual([...HAIR_BY_LOOK.boy]);
+    expect(hairFor("boy")).toContain("ponytail");
+    expect(new Set(hairFor("girl"))).toEqual(new Set(hairFor("boy")));
+    expect(accessoriesFor("boy")).toContain("bow");
   });
-  it("switching looks swaps in a style that fits", () => {
+  it("switching looks keeps the chosen hair and accessory", () => {
     const girl = { ...DEFAULT_AVATAR, hair: "ponytail", accessory: "bow" };
-    expect(switchLook(girl, "boy")).toMatchObject({ look: "boy", hair: "short", accessory: "none" });
-    expect(switchLook({ ...DEFAULT_AVATAR, hair: "curly", accessory: "glasses" }, "boy")).toMatchObject({ hair: "curly", accessory: "glasses" });
+    expect(switchLook(girl, "boy")).toMatchObject({ look: "boy", hair: "ponytail", accessory: "bow" });
   });
   it("gives avatars saved before looks existed the look that fits their hair", () => {
     expect(readAvatar({ hair: "short" }).look).toBe("boy");
@@ -63,5 +66,15 @@ describe("stripe mode", () => {
     expect(stripeMode("")).toBe("unconfigured");
     expect(stripeMode("sk_test_123")).toBe("test");
     expect(stripeMode("sk_live_123")).toBe("live");
+  });
+});
+
+describe("avatar studio database check", () => {
+  it("allows exactly the parts the app offers", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { AVATAR_OPTIONS } = await import("@/lib/avatars");
+    const sql = readFileSync("supabase/migrations/20261205001000_avatar_studio.sql", "utf8");
+    const parts = JSON.parse(sql.match(/select '(\{[\s\S]*?\})'::jsonb/)![1]);
+    expect(parts).toEqual(JSON.parse(JSON.stringify(AVATAR_OPTIONS)));
   });
 });
