@@ -111,3 +111,9 @@ WCAG 2.2 AA. Visible 4 px focus ring, 48 px minimum targets (56 px with large ta
 - Dark panels on the public site use a deeper academy blue so white and sunshine text pass WCAG AA. Headings inside them are white; cards inside them keep academy blue text.
 - Page headers end in the meadow. Log In and Get Started sit beside an illustrated campus scene (`src/components/site/auth-scene.tsx`).
 - Homepage sections live in `src/components/site/home-view.tsx`; the screenshot fixture is `/design-fixtures/home` (DESIGN_FIXTURES=on, sample catalog copied from the seed).
+
+## Admin center (phase 6)
+
+- `src/components/gua/admin-shell.tsx` wraps every staff page in `data-admin-root` with `gua gua-admin`: a white sidebar of compact nav pills (current page sunshine yellow) on the sky wash. Older admin utilities take the design-system look through the theme bridge.
+- `smallButton` is a compact blue academy button (`gua-btn gua-btn-blue gua-btn-xs`), `smallInput` a rounded baby-blue field, `Table` a glass card with a soft blue header, `AdminMetrics` the overview count tiles.
+- Fixture: `/design-fixtures/admin` (DESIGN_FIXTURES=on, sample counts only).
