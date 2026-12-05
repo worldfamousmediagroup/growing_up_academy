@@ -20,9 +20,10 @@ Approved plan: the Claude Doc "Growing Up Academy World: Technical & Visual Impl
 
 | Phase | What | Status |
 | --- | --- | --- |
-| 1 | Engine, Blender pipeline, comfort and graphics settings, draft courtyard, `academy_world` flag | In review (this PR) |
-| 2 | First playable: restaurant, "A Seat at the Table" mission, saving, badge, parent panel, dashboard entry | Next |
-| 3-8 | Campus, adventures, every district, Every Ability adventures, rewards, admin tools | Planned |
+| 1 | Engine, Blender pipeline, comfort and graphics settings, draft courtyard, `academy_world` flag | Merged (PR #32) |
+| 2 | First playable: restaurant, "A Seat at the Table" mission, saving, stamp, parent panel | Merged (PR #34) |
+| 3 | Campus ring with every building, map travel, dashboard entry; then Avatar Studio and draft 3D Crew | In progress |
+| 4-8 | Adventures, every district, Every Ability adventures, rewards, admin tools | Planned |
 
 ## Where things are
 

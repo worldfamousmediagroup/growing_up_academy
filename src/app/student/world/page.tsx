@@ -2,7 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireChild } from "@/lib/auth";
 import { readAvatar } from "@/lib/avatars";
-import { getChildLearning, getWorldState } from "@/lib/student";
+import { lockMessage } from "@/lib/campus-unlock";
+import { getCampus, getChildLearning, getWorldState } from "@/lib/student";
+import type { CampusPlace } from "@/world/campus";
 import { comfortFromProfile } from "@/world/accessibility/comfort";
 import { WorldLoader } from "@/world/components/WorldLoader";
 
@@ -30,7 +32,17 @@ export default async function AcademyWorldPage() {
       </div>
     );
   }
-  const { profile } = await getChildLearning(token);
+  const [{ profile }, { places, charm }] = await Promise.all([getChildLearning(token), getCampus({ premium: child.premium, token })]);
+  // Same doors, same rules and same words as the 2D campus.
+  const campus: CampusPlace[] = places.map((p) => ({
+    slug: p.slug,
+    name: p.name,
+    description: p.description ?? "",
+    state: p.state,
+    message: p.state === "locked" ? lockMessage(p.needs, charm) : null,
+    needsCharm: p.needs.includes("charm"),
+    href: `/student/place/${p.slug}`,
+  }));
   const progress = world.missions.find((m) => m.slug === FIRST_MISSION);
   return (
     <WorldLoader
@@ -39,6 +51,7 @@ export default async function AcademyWorldPage() {
       baseComfort={comfortFromProfile(profile)}
       homeHref="/student"
       classicHref={classicHref}
+      campus={campus}
       mission={{ slug: FIRST_MISSION, nextStep: progress?.next_step ?? 0, timesCompleted: progress?.times_completed ?? 0 }}
     />
   );

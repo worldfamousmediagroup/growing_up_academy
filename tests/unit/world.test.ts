@@ -6,7 +6,8 @@ import { keyDirection, steerAround, toWorld } from "@/world/controllers/input";
 import { chooseQuality, lowerQuality, QUALITY_SETTINGS } from "@/world/engine/graphics";
 import { getMission, MISSIONS, readWorldState } from "@/world/missions";
 import { checkStep, mission as missionSchema, shuffled, type StepAnswer } from "@/world/missions/schema";
-import { ASSETS, assetUrl, COURTYARD, RESTAURANT, spots } from "@/world/scenes";
+import { ASSETS, assetUrl, COURTYARD, frontOf, RESTAURANT, signs, spots } from "@/world/scenes";
+import { CAMPUS_SPOTS, demoCampus } from "@/world/campus";
 import { COURTYARD_LINES, RESTAURANT_LINES } from "@/world/scenes/courtyard-lines";
 import { BUDGETS } from "../../scripts/asset-validation/budgets.mjs";
 
@@ -68,10 +69,11 @@ describe("courtyard scene", () => {
     expect(COURTYARD.markers.SPAWN).toBeDefined();
     expect(COURTYARD.markers.LOGO_SLOT).toBeDefined();
     expect(COURTYARD.colliders.filter((c) => c.name.startsWith("edge_")).length).toBeGreaterThanOrEqual(12);
-    expect(spots(COURTYARD).map((s) => s.id)).toEqual(["academy_door", "fountain", "sign_east", "sign_west"]);
+    expect(spots(COURTYARD).filter((s) => s.kind !== "place").map((s) => s.id)).toEqual(["academy_door", "fountain", "sign_east", "sign_west"]);
   });
   it("has approved-style scripted words for every place, and no empty lines", () => {
-    for (const s of spots(COURTYARD)) {
+    // Campus buildings use their own name and description from the database.
+    for (const s of spots(COURTYARD).filter((x) => x.kind !== "place")) {
       const said = COURTYARD_LINES[s.id];
       expect(said, s.id).toBeDefined();
       expect(said.lines.every((l) => l.trim().length > 0)).toBe(true);
@@ -221,5 +223,48 @@ describe("tap-to-move steering", () => {
   it("walks straight when nothing is in the way or the goal is at the obstacle", () => {
     expect(steerAround([10, 13], [10, -21], [fountain])).toEqual([10, -21]);
     expect(steerAround([0, 13], [0, 3.6], [fountain])).toEqual([0, 3.6]);
+  });
+});
+
+describe("campus buildings around the plaza", () => {
+  const seed = readFileSync(join(process.cwd(), "supabase/seed.sql"), "utf8");
+  const places = [...seed.matchAll(/insert into public\.campus_locations \(slug, name[^)]*\) values \('([^']+)', '([^']+)'/g)].map((m) => ({ slug: m[1], name: m[2] }));
+  // These stand at the plaza itself: the Main Academy (Charm School, Dining Etiquette Hall) and the Welcome Arch.
+  const atPlaza = new Set(["welcome-hall", "charm-school", "dining-etiquette-hall"]);
+
+  it("has a door and a name board for every other campus place, with the same name", () => {
+    const ring = places.filter((p) => !atPlaza.has(p.slug));
+    expect(ring.length).toBeGreaterThan(10);
+    for (const p of ring) {
+      const door = CAMPUS_SPOTS.find((s) => s.place === p.slug);
+      expect(door, p.slug).toBeDefined();
+      expect(door!.label).toBe(p.name);
+      expect(signs(COURTYARD).some((s) => s.place === p.slug), p.slug).toBe(true);
+    }
+    expect(CAMPUS_SPOTS).toHaveLength(ring.length);
+  });
+
+  it("puts every door on the ring road, well apart from the others", () => {
+    for (const s of CAMPUS_SPOTS) {
+      const r = Math.hypot(s.position[0], s.position[2]);
+      expect(r).toBeGreaterThan(34.8);
+      expect(r).toBeLessThan(38.2);
+      for (const o of CAMPUS_SPOTS) if (o !== s) expect(Math.hypot(o.position[0] - s.position[0], o.position[2] - s.position[2])).toBeGreaterThan(6);
+    }
+  });
+
+  it("travels to a spot in front of the door, facing the building", () => {
+    const door = CAMPUS_SPOTS[0];
+    const { to, facing } = frontOf(door);
+    expect(Math.hypot(to[0] - door.position[0], to[1] - door.position[2])).toBeCloseTo(2, 1);
+    expect(Math.hypot(...to)).toBeLessThan(Math.hypot(door.position[0], door.position[2]));
+    // Facing outward: the walk direction for this facing points away from the plaza.
+    expect(-Math.sin(facing) * door.position[0] + -Math.cos(facing) * door.position[2]).toBeGreaterThan(0);
+  });
+
+  it("gives the test page a mix of open and closed buildings", () => {
+    const demo = demoCampus();
+    expect(demo.some((p) => p.state === "locked" && p.message && p.needsCharm)).toBe(true);
+    expect(demo.every((p) => p.href === `/student/place/${p.slug}`)).toBe(true);
   });
 });

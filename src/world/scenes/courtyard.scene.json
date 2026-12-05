@@ -107,15 +107,270 @@
       "yaw": 7.243
     },
     {
+      "name": "bldg_achievement-hall",
+      "shape": "box",
+      "center": [
+        -43.899,
+        3,
+        -2.979
+      ],
+      "size": [
+        10.6,
+        6,
+        7.6
+      ],
+      "yaw": 1.503
+    },
+    {
+      "name": "bldg_confidence-center",
+      "shape": "box",
+      "center": [
+        41.499,
+        3,
+        -14.624
+      ],
+      "size": [
+        8.6,
+        6,
+        7.6
+      ],
+      "yaw": -1.232
+    },
+    {
+      "name": "bldg_digital-safety-center",
+      "shape": "box",
+      "center": [
+        -41.499,
+        3,
+        -14.624
+      ],
+      "size": [
+        8.6,
+        6,
+        7.6
+      ],
+      "yaw": 1.232
+    },
+    {
+      "name": "bldg_emotional-intelligence-center",
+      "shape": "box",
+      "center": [
+        32.333,
+        3,
+        29.842
+      ],
+      "size": [
+        10.6,
+        6,
+        7.6
+      ],
+      "yaw": -2.316
+    },
+    {
+      "name": "bldg_entrepreneur-center",
+      "shape": "box",
+      "center": [
+        -28.005,
+        3,
+        -33.937
+      ],
+      "size": [
+        10.6,
+        6,
+        7.6
+      ],
+      "yaw": 0.69
+    },
+    {
+      "name": "bldg_every-ability-center",
+      "shape": "box",
+      "center": [
+        43.899,
+        3,
+        -2.979
+      ],
+      "size": [
+        10.6,
+        6,
+        7.6
+      ],
+      "yaw": -1.503
+    },
+    {
+      "name": "bldg_friendship-lounge",
+      "shape": "box",
+      "center": [
+        -39.143,
+        3,
+        20.096
+      ],
+      "size": [
+        8.6,
+        6,
+        7.6
+      ],
+      "yaw": 2.045
+    },
+    {
+      "name": "bldg_graduation-auditorium",
+      "shape": "box",
+      "center": [
+        -36.069,
+        3,
+        -25.2
+      ],
+      "size": [
+        10.8,
+        6,
+        7.6
+      ],
+      "yaw": 0.961
+    },
+    {
+      "name": "bldg_growth-tower",
+      "shape": "box",
+      "center": [
+        36.069,
+        3,
+        -25.2
+      ],
+      "size": [
+        8.6,
+        6,
+        7.6
+      ],
+      "yaw": -0.961
+    },
+    {
+      "name": "bldg_independence-workshop",
+      "shape": "box",
+      "center": [
+        -23.163,
+        3,
+        37.41
+      ],
+      "size": [
+        8.6,
+        6,
+        7.6
+      ],
+      "yaw": 2.587
+    },
+    {
+      "name": "bldg_kindness-garden",
+      "shape": "box",
+      "center": [
+        -32.333,
+        3,
+        29.842
+      ],
+      "size": [
+        10.6,
+        6,
+        7.6
+      ],
+      "yaw": 2.316
+    },
+    {
+      "name": "bldg_leadership-hall",
+      "shape": "box",
+      "center": [
+        28.005,
+        3,
+        -33.937
+      ],
+      "size": [
+        8.6,
+        6,
+        7.6
+      ],
+      "yaw": -0.69
+    },
+    {
+      "name": "bldg_money-lab",
+      "shape": "box",
+      "center": [
+        -43.094,
+        3,
+        8.883
+      ],
+      "size": [
+        8.6,
+        6,
+        7.6
+      ],
+      "yaw": 1.774
+    },
+    {
+      "name": "bldg_safety-station",
+      "shape": "box",
+      "center": [
+        43.094,
+        3,
+        8.883
+      ],
+      "size": [
+        8.6,
+        6,
+        7.6
+      ],
+      "yaw": -1.774
+    },
+    {
+      "name": "bldg_storybook-library",
+      "shape": "box",
+      "center": [
+        39.143,
+        3,
+        20.096
+      ],
+      "size": [
+        10.6,
+        6,
+        7.6
+      ],
+      "yaw": -2.045
+    },
+    {
+      "name": "bldg_trophy-room",
+      "shape": "box",
+      "center": [
+        17.896,
+        3,
+        -40.196
+      ],
+      "size": [
+        8.6,
+        6,
+        7.6
+      ],
+      "yaw": -0.419
+    },
+    {
+      "name": "bldg_wellness-center",
+      "shape": "box",
+      "center": [
+        23.163,
+        3,
+        37.41
+      ],
+      "size": [
+        8.6,
+        6,
+        7.6
+      ],
+      "yaw": -2.587
+    },
+    {
       "name": "edge_00",
       "shape": "box",
       "center": [
-        29,
+        54,
         2,
         0
       ],
       "size": [
-        13,
+        15,
         4,
         1
       ],
@@ -125,226 +380,346 @@
       "name": "edge_01",
       "shape": "box",
       "center": [
-        26.793,
+        52.16,
         2,
-        -11.098
+        -13.976
       ],
       "size": [
-        13,
+        15,
         4,
         1
       ],
-      "yaw": 1.963
+      "yaw": 1.833
     },
     {
       "name": "edge_02",
       "shape": "box",
       "center": [
-        20.506,
+        46.765,
         2,
-        -20.506
+        -27
       ],
       "size": [
-        13,
+        15,
+        4,
+        1
+      ],
+      "yaw": 2.094
+    },
+    {
+      "name": "edge_03",
+      "shape": "box",
+      "center": [
+        38.184,
+        2,
+        -38.184
+      ],
+      "size": [
+        15,
         4,
         1
       ],
       "yaw": 2.356
     },
     {
-      "name": "edge_03",
+      "name": "edge_04",
       "shape": "box",
       "center": [
-        11.098,
+        27,
         2,
-        -26.793
+        -46.765
       ],
       "size": [
-        13,
+        15,
         4,
         1
       ],
-      "yaw": 2.749
+      "yaw": 2.618
     },
     {
-      "name": "edge_04",
+      "name": "edge_05",
+      "shape": "box",
+      "center": [
+        13.976,
+        2,
+        -52.16
+      ],
+      "size": [
+        15,
+        4,
+        1
+      ],
+      "yaw": 2.88
+    },
+    {
+      "name": "edge_06",
       "shape": "box",
       "center": [
         0,
         2,
-        -29
+        -54
       ],
       "size": [
-        13,
+        15,
         4,
         1
       ],
       "yaw": 3.142
     },
     {
-      "name": "edge_05",
+      "name": "edge_07",
       "shape": "box",
       "center": [
-        -11.098,
+        -13.976,
         2,
-        -26.793
+        -52.16
       ],
       "size": [
-        13,
+        15,
         4,
         1
       ],
-      "yaw": 3.534
+      "yaw": 3.403
     },
     {
-      "name": "edge_06",
+      "name": "edge_08",
       "shape": "box",
       "center": [
-        -20.506,
+        -27,
         2,
-        -20.506
+        -46.765
       ],
       "size": [
-        13,
+        15,
+        4,
+        1
+      ],
+      "yaw": 3.665
+    },
+    {
+      "name": "edge_09",
+      "shape": "box",
+      "center": [
+        -38.184,
+        2,
+        -38.184
+      ],
+      "size": [
+        15,
         4,
         1
       ],
       "yaw": 3.927
     },
     {
-      "name": "edge_07",
+      "name": "edge_10",
       "shape": "box",
       "center": [
-        -26.793,
+        -46.765,
         2,
-        -11.098
+        -27
       ],
       "size": [
-        13,
+        15,
         4,
         1
       ],
-      "yaw": 4.32
+      "yaw": 4.189
     },
     {
-      "name": "edge_08",
+      "name": "edge_11",
       "shape": "box",
       "center": [
-        -29,
+        -52.16,
+        2,
+        -13.976
+      ],
+      "size": [
+        15,
+        4,
+        1
+      ],
+      "yaw": 4.451
+    },
+    {
+      "name": "edge_12",
+      "shape": "box",
+      "center": [
+        -54,
         2,
         0
       ],
       "size": [
-        13,
+        15,
         4,
         1
       ],
       "yaw": 4.712
     },
     {
-      "name": "edge_09",
+      "name": "edge_13",
       "shape": "box",
       "center": [
-        -26.793,
+        -52.16,
         2,
-        11.098
+        13.976
       ],
       "size": [
-        13,
+        15,
         4,
         1
       ],
-      "yaw": 5.105
+      "yaw": 4.974
     },
     {
-      "name": "edge_10",
+      "name": "edge_14",
       "shape": "box",
       "center": [
-        -20.506,
+        -46.765,
         2,
-        20.506
+        27
       ],
       "size": [
-        13,
+        15,
+        4,
+        1
+      ],
+      "yaw": 5.236
+    },
+    {
+      "name": "edge_15",
+      "shape": "box",
+      "center": [
+        -38.184,
+        2,
+        38.184
+      ],
+      "size": [
+        15,
         4,
         1
       ],
       "yaw": 5.498
     },
     {
-      "name": "edge_11",
+      "name": "edge_16",
       "shape": "box",
       "center": [
-        -11.098,
+        -27,
         2,
-        26.793
+        46.765
       ],
       "size": [
-        13,
+        15,
         4,
         1
       ],
-      "yaw": 5.89
+      "yaw": 5.76
     },
     {
-      "name": "edge_12",
+      "name": "edge_17",
+      "shape": "box",
+      "center": [
+        -13.976,
+        2,
+        52.16
+      ],
+      "size": [
+        15,
+        4,
+        1
+      ],
+      "yaw": 6.021
+    },
+    {
+      "name": "edge_18",
       "shape": "box",
       "center": [
         0,
         2,
-        29
+        54
       ],
       "size": [
-        13,
+        15,
         4,
         1
       ],
       "yaw": 6.283
     },
     {
-      "name": "edge_13",
+      "name": "edge_19",
       "shape": "box",
       "center": [
-        11.098,
+        13.976,
         2,
-        26.793
+        52.16
       ],
       "size": [
-        13,
+        15,
         4,
         1
       ],
-      "yaw": 6.676
+      "yaw": 6.545
     },
     {
-      "name": "edge_14",
+      "name": "edge_20",
       "shape": "box",
       "center": [
-        20.506,
+        27,
         2,
-        20.506
+        46.765
       ],
       "size": [
-        13,
+        15,
+        4,
+        1
+      ],
+      "yaw": 6.807
+    },
+    {
+      "name": "edge_21",
+      "shape": "box",
+      "center": [
+        38.184,
+        2,
+        38.184
+      ],
+      "size": [
+        15,
         4,
         1
       ],
       "yaw": 7.069
     },
     {
-      "name": "edge_15",
+      "name": "edge_22",
       "shape": "box",
       "center": [
-        26.793,
+        46.765,
         2,
-        11.098
+        27
       ],
       "size": [
-        13,
+        15,
         4,
         1
       ],
-      "yaw": 7.461
+      "yaw": 7.33
+    },
+    {
+      "name": "edge_23",
+      "shape": "box",
+      "center": [
+        52.16,
+        2,
+        13.976
+      ],
+      "size": [
+        15,
+        4,
+        1
+      ],
+      "yaw": 7.592
     },
     {
       "name": "flowerbed_0",
@@ -575,9 +950,9 @@
       "name": "tree_00",
       "shape": "cylinder",
       "center": [
-        16.883,
+        48.981,
         1.5,
-        -9.645
+        -16.618
       ],
       "size": [
         0.9,
@@ -590,9 +965,9 @@
       "name": "tree_01",
       "shape": "cylinder",
       "center": [
-        12.88,
+        18.179,
         1.5,
-        -15.21
+        -9.561
       ],
       "size": [
         0.9,
@@ -605,9 +980,9 @@
       "name": "tree_02",
       "shape": "cylinder",
       "center": [
-        6.117,
+        42.172,
         1.5,
-        -16.572
+        -31.48
       ],
       "size": [
         0.9,
@@ -620,9 +995,9 @@
       "name": "tree_03",
       "shape": "cylinder",
       "center": [
-        -5.078,
+        15.974,
         1.5,
-        -14.15
+        -16.392
       ],
       "size": [
         0.9,
@@ -635,9 +1010,9 @@
       "name": "tree_04",
       "shape": "cylinder",
       "center": [
-        -9.594,
+        29.363,
         1.5,
-        -11.539
+        -41.533
       ],
       "size": [
         0.9,
@@ -650,9 +1025,9 @@
       "name": "tree_05",
       "shape": "cylinder",
       "center": [
-        -14.036,
+        11.403,
         1.5,
-        -8.189
+        -23.112
       ],
       "size": [
         0.9,
@@ -665,9 +1040,9 @@
       "name": "tree_06",
       "shape": "cylinder",
       "center": [
-        -19.959,
+        14.94,
         1.5,
-        -3.613
+        -48.087
       ],
       "size": [
         0.9,
@@ -680,9 +1055,9 @@
       "name": "tree_07",
       "shape": "cylinder",
       "center": [
-        -17.873,
+        -0.675,
         1.5,
-        3.068
+        -52.267
       ],
       "size": [
         0.9,
@@ -695,9 +1070,9 @@
       "name": "tree_08",
       "shape": "cylinder",
       "center": [
-        -14.909,
+        -16.535,
         1.5,
-        8.518
+        -48.738
       ],
       "size": [
         0.9,
@@ -710,9 +1085,9 @@
       "name": "tree_09",
       "shape": "cylinder",
       "center": [
-        -12.587,
+        -6.959,
         1.5,
-        14.864
+        -13.233
       ],
       "size": [
         0.9,
@@ -725,9 +1100,9 @@
       "name": "tree_10",
       "shape": "cylinder",
       "center": [
-        -6.355,
+        -31.109,
         1.5,
-        17.217
+        -41.674
       ],
       "size": [
         0.9,
@@ -740,9 +1115,9 @@
       "name": "tree_11",
       "shape": "cylinder",
       "center": [
-        7.178,
+        -16.682,
         1.5,
-        20.003
+        -16.256
       ],
       "size": [
         0.9,
@@ -755,9 +1130,9 @@
       "name": "tree_12",
       "shape": "cylinder",
       "center": [
-        13.068,
+        -42.231,
         1.5,
-        15.718
+        -29.857
       ],
       "size": [
         0.9,
@@ -770,9 +1145,9 @@
       "name": "tree_13",
       "shape": "cylinder",
       "center": [
-        14.317,
+        -22.033,
         1.5,
-        8.352
+        -10.87
       ],
       "size": [
         0.9,
@@ -785,9 +1160,294 @@
       "name": "tree_14",
       "shape": "cylinder",
       "center": [
-        19.073,
+        -48.647,
         1.5,
-        3.452
+        -15.114
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_15",
+      "shape": "cylinder",
+      "center": [
+        -22.263,
+        1.5,
+        -3.232
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_16",
+      "shape": "cylinder",
+      "center": [
+        -51.779,
+        1.5,
+        0.669
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_17",
+      "shape": "cylinder",
+      "center": [
+        -20.864,
+        1.5,
+        3.581
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_18",
+      "shape": "cylinder",
+      "center": [
+        -48.645,
+        1.5,
+        16.504
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_19",
+      "shape": "cylinder",
+      "center": [
+        -21.383,
+        1.5,
+        11.245
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_20",
+      "shape": "cylinder",
+      "center": [
+        -42.339,
+        1.5,
+        31.605
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_21",
+      "shape": "cylinder",
+      "center": [
+        -13.925,
+        1.5,
+        14.289
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_22",
+      "shape": "cylinder",
+      "center": [
+        -30.014,
+        1.5,
+        42.454
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_23",
+      "shape": "cylinder",
+      "center": [
+        -6.724,
+        1.5,
+        13.629
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_24",
+      "shape": "cylinder",
+      "center": [
+        -15.46,
+        1.5,
+        49.758
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_25",
+      "shape": "cylinder",
+      "center": [
+        0.684,
+        1.5,
+        52.975
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_26",
+      "shape": "cylinder",
+      "center": [
+        16.338,
+        1.5,
+        48.158
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_27",
+      "shape": "cylinder",
+      "center": [
+        8.814,
+        1.5,
+        16.76
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_28",
+      "shape": "cylinder",
+      "center": [
+        31.109,
+        1.5,
+        41.675
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_29",
+      "shape": "cylinder",
+      "center": [
+        10.57,
+        1.5,
+        10.301
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_30",
+      "shape": "cylinder",
+      "center": [
+        41.958,
+        1.5,
+        29.664
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_31",
+      "shape": "cylinder",
+      "center": [
+        14.737,
+        1.5,
+        7.27
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_32",
+      "shape": "cylinder",
+      "center": [
+        48.084,
+        1.5,
+        14.939
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_33",
+      "shape": "cylinder",
+      "center": [
+        52.3,
+        1.5,
+        -0.676
       ],
       "size": [
         0.9,
@@ -817,6 +1477,176 @@
       "label": "Make a wish for someone else",
       "kind": "look"
     },
+    "HOT_place_achievement-hall": {
+      "position": [
+        -37.364,
+        0,
+        -2.536
+      ],
+      "label": "Achievement Hall",
+      "kind": "place",
+      "place": "achievement-hall"
+    },
+    "HOT_place_confidence-center": {
+      "position": [
+        35.321,
+        0,
+        -12.447
+      ],
+      "label": "Confidence Center",
+      "kind": "place",
+      "place": "confidence-center"
+    },
+    "HOT_place_digital-safety-center": {
+      "position": [
+        -35.321,
+        0,
+        -12.447
+      ],
+      "label": "Digital Safety Center",
+      "kind": "place",
+      "place": "digital-safety-center"
+    },
+    "HOT_place_emotional-intelligence-center": {
+      "position": [
+        27.52,
+        0,
+        25.4
+      ],
+      "label": "Emotional Intelligence Center",
+      "kind": "place",
+      "place": "emotional-intelligence-center"
+    },
+    "HOT_place_entrepreneur-center": {
+      "position": [
+        -23.836,
+        0,
+        -28.885
+      ],
+      "label": "Entrepreneur Center",
+      "kind": "place",
+      "place": "entrepreneur-center"
+    },
+    "HOT_place_every-ability-center": {
+      "position": [
+        37.364,
+        0,
+        -2.536
+      ],
+      "label": "Every Ability Center",
+      "kind": "place",
+      "place": "every-ability-center"
+    },
+    "HOT_place_friendship-lounge": {
+      "position": [
+        -33.316,
+        0,
+        17.105
+      ],
+      "label": "Friendship Lounge",
+      "kind": "place",
+      "place": "friendship-lounge"
+    },
+    "HOT_place_graduation-auditorium": {
+      "position": [
+        -29.962,
+        0,
+        -20.933
+      ],
+      "label": "Graduation Auditorium",
+      "kind": "place",
+      "place": "graduation-auditorium"
+    },
+    "HOT_place_growth-tower": {
+      "position": [
+        30.699,
+        0,
+        -21.449
+      ],
+      "label": "Growth Tower",
+      "kind": "place",
+      "place": "growth-tower"
+    },
+    "HOT_place_independence-workshop": {
+      "position": [
+        -19.715,
+        0,
+        31.841
+      ],
+      "label": "Independence Workshop",
+      "kind": "place",
+      "place": "independence-workshop"
+    },
+    "HOT_place_kindness-garden": {
+      "position": [
+        -27.52,
+        0,
+        25.4
+      ],
+      "label": "Kindness Garden",
+      "kind": "place",
+      "place": "kindness-garden"
+    },
+    "HOT_place_leadership-hall": {
+      "position": [
+        23.836,
+        0,
+        -28.885
+      ],
+      "label": "Leadership Hall",
+      "kind": "place",
+      "place": "leadership-hall"
+    },
+    "HOT_place_money-lab": {
+      "position": [
+        -36.679,
+        0,
+        7.56
+      ],
+      "label": "Money Lab",
+      "kind": "place",
+      "place": "money-lab"
+    },
+    "HOT_place_safety-station": {
+      "position": [
+        36.679,
+        0,
+        7.56
+      ],
+      "label": "Safety Station",
+      "kind": "place",
+      "place": "safety-station"
+    },
+    "HOT_place_storybook-library": {
+      "position": [
+        33.316,
+        0,
+        17.105
+      ],
+      "label": "Storybook Library",
+      "kind": "place",
+      "place": "storybook-library"
+    },
+    "HOT_place_trophy-room": {
+      "position": [
+        15.232,
+        0,
+        -34.212
+      ],
+      "label": "Trophy Room",
+      "kind": "place",
+      "place": "trophy-room"
+    },
+    "HOT_place_wellness-center": {
+      "position": [
+        19.715,
+        0,
+        31.841
+      ],
+      "label": "Wellness Center",
+      "kind": "place",
+      "place": "wellness-center"
+    },
     "HOT_sign_east": {
       "position": [
         12.5,
@@ -843,6 +1673,176 @@
       ],
       "width": 5.6,
       "height": 2
+    },
+    "SIGN_achievement-hall": {
+      "position": [
+        -40.058,
+        4.05,
+        -2.718
+      ],
+      "width": 5.2,
+      "height": 0.95,
+      "yaw": 1.5030364852468816
+    },
+    "SIGN_confidence-center": {
+      "position": [
+        37.868,
+        4.05,
+        -13.344
+      ],
+      "width": 5.2,
+      "height": 0.95,
+      "yaw": -1.231997119054821
+    },
+    "SIGN_digital-safety-center": {
+      "position": [
+        -37.868,
+        4.05,
+        -13.344
+      ],
+      "width": 5.2,
+      "height": 0.95,
+      "yaw": 1.231997119054821
+    },
+    "SIGN_emotional-intelligence-center": {
+      "position": [
+        29.504,
+        4.05,
+        27.231
+      ],
+      "width": 5.2,
+      "height": 0.95,
+      "yaw": -2.316154583823063
+    },
+    "SIGN_entrepreneur-center": {
+      "position": [
+        -25.554,
+        4.05,
+        -30.968
+      ],
+      "width": 5.2,
+      "height": 0.95,
+      "yaw": 0.6899183866706995
+    },
+    "SIGN_every-ability-center": {
+      "position": [
+        40.058,
+        4.05,
+        -2.718
+      ],
+      "width": 5.2,
+      "height": 0.95,
+      "yaw": -1.5030364852468814
+    },
+    "SIGN_friendship-lounge": {
+      "position": [
+        -35.718,
+        4.05,
+        18.338
+      ],
+      "width": 5.2,
+      "height": 0.95,
+      "yaw": 2.045115217631003
+    },
+    "SIGN_graduation-auditorium": {
+      "position": [
+        -32.175,
+        4.05,
+        -22.48
+      ],
+      "width": 5.2,
+      "height": 0.95,
+      "yaw": 0.9609577528627602
+    },
+    "SIGN_growth-tower": {
+      "position": [
+        32.913,
+        4.05,
+        -22.995
+      ],
+      "width": 5.2,
+      "height": 0.95,
+      "yaw": -0.9609577528627604
+    },
+    "SIGN_independence-workshop": {
+      "position": [
+        -21.136,
+        4.05,
+        34.136
+      ],
+      "width": 5.2,
+      "height": 0.95,
+      "yaw": 2.5871939500151244
+    },
+    "SIGN_kindness-garden": {
+      "position": [
+        -29.504,
+        2.2,
+        27.231
+      ],
+      "width": 5.2,
+      "height": 0.95,
+      "yaw": 2.3161545838230637
+    },
+    "SIGN_leadership-hall": {
+      "position": [
+        25.554,
+        4.05,
+        -30.968
+      ],
+      "width": 5.2,
+      "height": 0.95,
+      "yaw": -0.6899183866706999
+    },
+    "SIGN_money-lab": {
+      "position": [
+        -39.323,
+        4.05,
+        8.106
+      ],
+      "width": 5.2,
+      "height": 0.95,
+      "yaw": 1.7740758514389423
+    },
+    "SIGN_safety-station": {
+      "position": [
+        39.323,
+        4.05,
+        8.106
+      ],
+      "width": 5.2,
+      "height": 0.95,
+      "yaw": -1.7740758514389419
+    },
+    "SIGN_storybook-library": {
+      "position": [
+        35.718,
+        4.05,
+        18.338
+      ],
+      "width": 5.2,
+      "height": 0.95,
+      "yaw": -2.0451152176310026
+    },
+    "SIGN_trophy-room": {
+      "position": [
+        16.33,
+        4.05,
+        -36.679
+      ],
+      "width": 5.2,
+      "height": 0.95,
+      "yaw": -0.41887902047863945
+    },
+    "SIGN_wellness-center": {
+      "position": [
+        21.136,
+        4.05,
+        34.136
+      ],
+      "width": 5.2,
+      "height": 0.95,
+      "yaw": -2.5871939500151235
     },
     "SPAWN": {
       "position": [
