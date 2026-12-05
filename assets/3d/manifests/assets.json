@@ -141,6 +141,26 @@
       "builtAt": "2026-12-05"
     },
     {
+      "id": "grocery",
+      "name": "Academy Market (grocery store)",
+      "category": "scene",
+      "program": "money-masters",
+      "license": "Original work, Growing Up Academy (made by code in this repository)",
+      "approval": "draft",
+      "source": "assets/3d/source/blender/grocery.blend",
+      "buildScript": "scripts/blender/build_grocery.py",
+      "file": "/world/models/grocery.glb",
+      "thumbnail": "/world/thumbnails/grocery.jpg",
+      "version": "d26a22f3f818",
+      "bytes": 377668,
+      "triangles": 38036,
+      "drawCalls": 32,
+      "maxTextureSize": 0,
+      "animations": [],
+      "blender": "5.3.0",
+      "builtAt": "2026-12-05"
+    },
+    {
       "id": "ms_grace",
       "name": "Ms. Grace (draft character)",
       "category": "character",

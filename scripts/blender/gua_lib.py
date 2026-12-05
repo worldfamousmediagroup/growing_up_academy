@@ -66,6 +66,8 @@ PALETTE: dict[str, str] = {
     "lavender": "#B9A6F2",
     "peach": "#FFC59A",
     "sky_roof": "#4FA3E0",
+    # Academy Market (Phase Four).
+    "floor_tile": "#DCEFFB",
 }
 
 # Restaurant walls get one material per side (n, s, e, w), all in the same

@@ -4,12 +4,12 @@ import { describe, expect, it } from "vitest";
 import { comfortFromProfile, mergeSaved } from "@/world/accessibility/comfort";
 import { keyDirection, steerAround, toWorld } from "@/world/controllers/input";
 import { chooseQuality, lowerQuality, QUALITY_SETTINGS } from "@/world/engine/graphics";
-import { getMission, MISSIONS, readWorldState } from "@/world/missions";
-import { checkStep, mission as missionSchema, shuffled, type StepAnswer } from "@/world/missions/schema";
-import { ASSETS, assetUrl, COURTYARD, frontOf, RESTAURANT, signs, spots } from "@/world/scenes";
+import { getMission, MISSION_DOORS, MISSION_ORDER, MISSIONS, readWorldState } from "@/world/missions";
+import { basketTotal, checkStep, mission as missionSchema, money, shuffled, type StepAnswer } from "@/world/missions/schema";
+import { ASSETS, assetUrl, COURTYARD, frontOf, GROCERY, RESTAURANT, signs, spots } from "@/world/scenes";
 import { CAMPUS_SPOTS, demoCampus } from "@/world/campus";
 import { approachPoint, CREW_COLLIDERS, CREW_LINES, CREW_MEMBERS, CREW_RADIUS, CREW_SPOTS } from "@/world/crew";
-import { COURTYARD_LINES, RESTAURANT_LINES } from "@/world/scenes/courtyard-lines";
+import { COURTYARD_LINES, GROCERY_LINES, RESTAURANT_LINES } from "@/world/scenes/courtyard-lines";
 import { BUDGETS } from "../../scripts/asset-validation/budgets.mjs";
 
 const ROOT = join(__dirname, "..", "..");
@@ -140,6 +140,24 @@ describe("restaurant scene", () => {
   });
 });
 
+describe("Academy Market scene", () => {
+  it("has a start point away from the door, Cameron and a way back to the campus", () => {
+    const [sx, , sz] = GROCERY.markers.SPAWN.position;
+    const exit = GROCERY.markers.HOT_exit.position;
+    expect(Math.hypot(exit[0] - sx, exit[2] - sz)).toBeGreaterThan(2.6);
+    expect(GROCERY.markers.NPC_cameron).toBeDefined();
+    expect(spots(GROCERY).find((s) => s.id === "exit")?.destination).toBe("courtyard");
+    expect(spots(GROCERY).find((s) => s.id === "cameron")?.kind).toBe("talk");
+  });
+  it("has scripted words for every place", () => {
+    for (const s of spots(GROCERY)) expect(GROCERY_LINES[s.id], s.id).toBeDefined();
+  });
+  it("keeps each wall in its own material so it can fade on its own", () => {
+    const glb = readFileSync(join(ROOT, "public/world/models/grocery.glb")).toString("latin1");
+    for (const side of "nsew") expect(glb).toContain(`GUA_MAT_wall_${side}`);
+  });
+});
+
 describe("Ms. Grace (draft character)", () => {
   it("is registered as a character within budget, with idle, wave and nod animations", () => {
     const grace = ASSETS.find((a) => a.id === "ms_grace") as (typeof ASSETS)[number] & { animations: string[] };
@@ -157,12 +175,16 @@ describe("mission engine", () => {
       case "reflect": return { kind: "choice", choice: s.choices[0].id };
       case "place": return { kind: "placements", placements: Object.fromEntries(s.items.map((i) => [i.id, i.slot])) };
       case "sequence": return { kind: "order", order: s.items.map((i) => i.id) };
+      case "sort": return { kind: "placements", placements: Object.fromEntries(s.items.map((i) => [i.id, i.bin])) };
+      case "shop": return { kind: "basket", basket: s.items.filter((i) => i.need).map((i) => i.id) };
       default: return { kind: "none" };
     }
   };
 
   it("loads every mission file through the schema", () => {
-    expect(Object.keys(MISSIONS)).toEqual(["a-seat-at-the-table"]);
+    expect(Object.keys(MISSIONS).sort()).toEqual(["a-seat-at-the-table", "grocery-store-challenge"]);
+    expect(MISSION_ORDER.every((slug) => MISSIONS[slug])).toBe(true);
+    expect(Object.keys(MISSION_DOORS).sort()).toEqual([...MISSION_ORDER].sort());
     expect(seat.is_premium).toBe(false); // Free plan includes A Seat at the Table (decision 8)
     expect(seat.steps.map((s) => s.type)).toEqual(["talk", "choose", "place", "choose", "choose", "pause", "sequence", "choose", "reflect", "talk"]);
   });
@@ -203,6 +225,45 @@ describe("mission engine", () => {
     const stored = sql.match(/\$mission\$([\s\S]*?)\$mission\$::jsonb/)?.[1];
     expect(stored).toBeDefined();
     expect(JSON.parse(stored!)).toEqual(JSON.parse(readFileSync(join(ROOT, "src/world/missions/a-seat-at-the-table.json"), "utf8")));
+  });
+  it("plays the whole Grocery Store Challenge with the right answers", () => {
+    const grocery = getMission("grocery-store-challenge")!;
+    expect(grocery.is_premium).toBe(true); // only the starter adventure is free (decision 8)
+    expect(grocery.scene).toBe("grocery");
+    for (const s of grocery.steps) expect(checkStep(s, right(s)), s.id).toBe(true);
+    expect(JSON.stringify(grocery.steps)).not.toMatch(/\b(wrong|fail|failed|bad|stupid|lose|loser)\b/i);
+  });
+  it("sorts needs and wants only when every card is in its group", () => {
+    const sort = getMission("grocery-store-challenge")!.steps.find((s) => s.type === "sort")!;
+    if (sort.type !== "sort") throw new Error();
+    const all = Object.fromEntries(sort.items.map((i) => [i.id, i.bin]));
+    expect(checkStep(sort, { kind: "placements", placements: { ...all, candy: "need" } })).toBe(false);
+    expect(checkStep(sort, { kind: "placements", placements: { bread: "need" } })).toBe(false);
+    expect(checkStep(sort, { kind: "choice", choice: "bread" })).toBe(false);
+  });
+  it("checks the pretend basket: every need, nothing twice, inside the budget", () => {
+    const shop = getMission("grocery-store-challenge")!.steps.find((s) => s.type === "shop")!;
+    if (shop.type !== "shop") throw new Error();
+    const needs = ["bread", "apples", "cheese", "water"];
+    expect(basketTotal(shop, needs)).toBe(900);
+    expect(money(900)).toBe("$9");
+    expect(checkStep(shop, { kind: "basket", basket: [...needs, "sticker"] })).toBe(true); // exactly $10
+    expect(checkStep(shop, { kind: "basket", basket: [...needs, "candy"] })).toBe(false); // $11, over budget
+    expect(checkStep(shop, { kind: "basket", basket: ["bread", "apples", "cheese"] })).toBe(false); // water missing
+    expect(checkStep(shop, { kind: "basket", basket: [...needs, "water"] })).toBe(false); // twice
+    expect(checkStep(shop, { kind: "basket", basket: [...needs, "pizza"] })).toBe(false); // not in the store
+    expect(checkStep(shop, { kind: "choice", choice: "bread" })).toBe(false);
+  });
+  it("refuses a shop step whose needs cost more than the budget", () => {
+    const broken = JSON.parse(JSON.stringify(getMission("grocery-store-challenge")));
+    broken.steps.find((s: { id: string }) => s.id === "basket").budget = 500;
+    expect(missionSchema.safeParse(broken).success).toBe(false);
+  });
+  it("stores the Grocery Store Challenge in its migration exactly as in the file", () => {
+    const sql = readFileSync(join(ROOT, "supabase/migrations/20261205002000_grocery_store_challenge.sql"), "utf8");
+    const stored = sql.match(/\$mission\$([\s\S]*?)\$mission\$::jsonb/)?.[1];
+    expect(stored).toBeDefined();
+    expect(JSON.parse(stored!)).toEqual(JSON.parse(readFileSync(join(ROOT, "src/world/missions/grocery-store-challenge.json"), "utf8")));
   });
   it("reads the child's world state safely", () => {
     expect(readWorldState(null)).toEqual({ open: false, three_d: false, missions: [] });

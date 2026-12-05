@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { checkStep, shuffled, type Mission, type MissionStep, type StepAnswer } from "./schema";
+import { basketTotal, CHARACTER_NAMES, checkStep, money, shuffled, type Mission, type MissionStep, type StepAnswer } from "./schema";
 
 /**
  * Plays a mission one step at a time. The same player runs inside the 3D
@@ -24,12 +24,10 @@ type Props = {
   save: (step: string, answer: StepAnswer) => Promise<SaveResult>;
   restart: () => Promise<unknown>;
   onClose: () => void;
-  /** 3D hooks: the current step (for Ms. Grace's animations and the camera) and the table setting. */
+  /** 3D hooks: the current step (for the guide's animations and the camera) and the table setting. */
   onStep?: (step: MissionStep | null) => void;
   onPlaced?: (placements: Record<string, string>) => void;
 };
-
-const SPEAKER = "Ms. Grace";
 
 function speak(text: string, on: boolean) {
   if (!on || typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -41,6 +39,7 @@ function speak(text: string, on: boolean) {
 
 export function MissionPlayer({ mission, startStep, finishedBefore, big, reducedMotion, soundOn, save, restart, onClose, onStep, onPlaced }: Props) {
   const total = mission.steps.length;
+  const speaker = CHARACTER_NAMES[mission.characters[0]] ?? "Your guide";
   const [index, setIndex] = useState(Math.min(Math.max(startStep, 0), total - 1));
   const [finished, setFinished] = useState<{ firstTime: boolean } | null>(null);
   const [offline, setOffline] = useState(false);
@@ -106,7 +105,7 @@ export function MissionPlayer({ mission, startStep, finishedBefore, big, reduced
       <div className="space-y-4 text-center" data-testid="mission-finished">
         <p className={`mx-auto grid size-28 place-items-center rounded-full border-4 border-sun bg-sun/20 text-6xl ${reducedMotion ? "" : "animate-[bounce_1.2s_ease-in-out_2]"}`} aria-hidden="true">{mission.reward.icon}</p>
         <h2 id="world-panel-title" className="kid-font text-3xl font-semibold text-navy">{finished.firstTime ? `You earned the ${mission.reward.title}!` : "You did it again!"}</h2>
-        <p className="text-xl text-ink">{finished.firstTime ? "Ms. Grace is so proud of you." : "Practice makes wonderful manners. Your stamp is already in your collection."}</p>
+        <p className="text-xl text-ink">{finished.firstTime ? `${speaker} is so proud of you.` : mission.program === "charm-school" ? "Practice makes wonderful manners. Your stamp is already in your collection." : "Practice makes you even better. Your stamp is already in your collection."}</p>
         <div className="rounded-3xl border-2 border-sky/40 bg-sky/10 p-4 text-left">
           <p className="font-bold text-navy">{mission.follow_up.title}</p>
           <p className="mt-1 text-lg text-ink">{mission.follow_up.text}</p>
@@ -146,7 +145,7 @@ export function MissionPlayer({ mission, startStep, finishedBefore, big, reduced
           <li key={s.id} className={`h-2 flex-1 rounded-full ${i < index ? "bg-sun" : i === index ? "bg-royal" : "bg-sky/25"}`} />
         ))}
       </ol>
-      <StepView key={step.id} step={step} btn={btn} soundOn={soundOn} reducedMotion={reducedMotion} onDone={complete} onPlaced={onPlaced} />
+      <StepView key={step.id} step={step} btn={btn} soundOn={soundOn} reducedMotion={reducedMotion} speaker={speaker} onDone={complete} onPlaced={onPlaced} />
       {offline && <p role="status" className="text-base text-ink-soft">No internet right now. Keep going, and we&apos;ll save when you&apos;re back online.</p>}
       <div className="flex flex-wrap justify-between gap-2 border-t border-sky/20 pt-3">
         <button
@@ -172,17 +171,18 @@ export function MissionPlayer({ mission, startStep, finishedBefore, big, reduced
 type StepProps = {
   step: MissionStep;
   btn: string;
+  speaker: string;
   soundOn: boolean;
   reducedMotion: boolean;
   onDone: (answer: StepAnswer) => void;
   onPlaced?: (placements: Record<string, string>) => void;
 };
 
-function Say({ text, soundOn }: { text: string; soundOn: boolean }) {
+function Say({ text, soundOn, speaker }: { text: string; soundOn: boolean; speaker: string }) {
   return (
     <div className="flex items-start gap-3">
       <p className="flex-1 text-xl leading-relaxed text-ink" aria-live="polite">
-        <span className="sr-only">{SPEAKER} says: </span>
+        <span className="sr-only">{speaker} says: </span>
         {text}
       </p>
       {soundOn && (
@@ -217,14 +217,18 @@ function StepView(props: StepProps) {
       return <PlaceView {...props} step={props.step} />;
     case "sequence":
       return <SequenceView {...props} step={props.step} />;
+    case "sort":
+      return <SortView {...props} step={props.step} />;
+    case "shop":
+      return <ShopView {...props} step={props.step} />;
   }
 }
 
-function TalkView({ step, btn, soundOn, onDone }: StepProps & { step: Extract<MissionStep, { type: "talk" }> }) {
+function TalkView({ step, btn, soundOn, speaker, onDone }: StepProps & { step: Extract<MissionStep, { type: "talk" }> }) {
   const [line, setLine] = useState(0);
   return (
     <>
-      <Say text={step.lines[line]} soundOn={soundOn} />
+      <Say text={step.lines[line]} soundOn={soundOn} speaker={speaker} />
       <div className="flex flex-wrap gap-3">
         {line > 0 && <button type="button" className={`${btn} kid-btn-sky`} onClick={() => setLine(line - 1)}>Back</button>}
         {line < step.lines.length - 1 ? (
@@ -237,10 +241,10 @@ function TalkView({ step, btn, soundOn, onDone }: StepProps & { step: Extract<Mi
   );
 }
 
-function PauseView({ step, btn, soundOn, reducedMotion, onDone }: StepProps & { step: Extract<MissionStep, { type: "pause" }> }) {
+function PauseView({ step, btn, soundOn, speaker, reducedMotion, onDone }: StepProps & { step: Extract<MissionStep, { type: "pause" }> }) {
   return (
     <>
-      {step.lines.map((l) => <Say key={l} text={l} soundOn={soundOn} />)}
+      {step.lines.map((l) => <Say key={l} text={l} soundOn={soundOn} speaker={speaker} />)}
       <div className="grid place-items-center py-2" aria-hidden="true">
         <span className={`block size-20 rounded-full bg-sky/40 ${reducedMotion ? "" : "animate-[pulse_4s_ease-in-out_infinite]"}`} />
       </div>
@@ -249,7 +253,7 @@ function PauseView({ step, btn, soundOn, reducedMotion, onDone }: StepProps & { 
   );
 }
 
-function ChooseView({ step, btn, soundOn, onDone }: StepProps & { step: Extract<MissionStep, { type: "choose" }> }) {
+function ChooseView({ step, btn, soundOn, speaker, onDone }: StepProps & { step: Extract<MissionStep, { type: "choose" }> }) {
   const [picked, setPicked] = useState<string | null>(null);
   const [tries, setTries] = useState(0);
   const [hint, setHint] = useState(false);
@@ -257,7 +261,7 @@ function ChooseView({ step, btn, soundOn, onDone }: StepProps & { step: Extract<
   const right = !!choice && checkStep(step, { kind: "choice", choice: choice.id });
   return (
     <>
-      <Say text={step.prompt} soundOn={soundOn} />
+      <Say text={step.prompt} soundOn={soundOn} speaker={speaker} />
       <div className="grid gap-2" role="group" aria-label="Choices">
         {step.choices.map((c) => (
           <button
@@ -289,11 +293,11 @@ function ChooseView({ step, btn, soundOn, onDone }: StepProps & { step: Extract<
   );
 }
 
-function ReflectView({ step, btn, soundOn, onDone }: StepProps & { step: Extract<MissionStep, { type: "reflect" }> }) {
+function ReflectView({ step, btn, soundOn, speaker, onDone }: StepProps & { step: Extract<MissionStep, { type: "reflect" }> }) {
   const [picked, setPicked] = useState<string | null>(null);
   return (
     <>
-      <Say text={step.prompt} soundOn={soundOn} />
+      <Say text={step.prompt} soundOn={soundOn} speaker={speaker} />
       <div className="grid gap-2 sm:grid-cols-3" role="group" aria-label="Choices">
         {step.choices.map((c) => (
           <button
@@ -325,7 +329,7 @@ const SLOT_POS: Record<string, string> = {
   "top-right": "left-[76%] top-[2%]",
 };
 
-function PlaceView({ step, btn, soundOn, onDone, onPlaced }: StepProps & { step: Extract<MissionStep, { type: "place" }> }) {
+function PlaceView({ step, btn, soundOn, speaker, onDone, onPlaced }: StepProps & { step: Extract<MissionStep, { type: "place" }> }) {
   const [placed, setPlaced] = useState<Record<string, string>>({});
   const [holding, setHolding] = useState<string | null>(null);
   const [tries, setTries] = useState(0);
@@ -354,7 +358,7 @@ function PlaceView({ step, btn, soundOn, onDone, onPlaced }: StepProps & { step:
 
   return (
     <>
-      <Say text={step.prompt} soundOn={soundOn} />
+      <Say text={step.prompt} soundOn={soundOn} speaker={speaker} />
       <div className="flex flex-wrap gap-2" role="group" aria-label="Pieces to place">
         {step.items.filter((i) => !placed[i.id]).map((i) => (
           <button
@@ -401,7 +405,7 @@ function PlaceView({ step, btn, soundOn, onDone, onPlaced }: StepProps & { step:
   );
 }
 
-function SequenceView({ step, btn, soundOn, onDone }: StepProps & { step: Extract<MissionStep, { type: "sequence" }> }) {
+function SequenceView({ step, btn, soundOn, speaker, onDone }: StepProps & { step: Extract<MissionStep, { type: "sequence" }> }) {
   const [order, setOrder] = useState<string[]>([]);
   const [tries, setTries] = useState(0);
   const [hint, setHint] = useState(false);
@@ -410,7 +414,7 @@ function SequenceView({ step, btn, soundOn, onDone }: StepProps & { step: Extrac
   const done = order.length === step.items.length;
   return (
     <>
-      <Say text={step.prompt} soundOn={soundOn} />
+      <Say text={step.prompt} soundOn={soundOn} speaker={speaker} />
       <ol className="grid gap-2" aria-label="Your order">
         {order.map((id, n) => {
           const it = step.items.find((i) => i.id === id)!;
@@ -454,6 +458,159 @@ function SequenceView({ step, btn, soundOn, onDone }: StepProps & { step: Extrac
           <button type="button" autoFocus className={`${btn} kid-btn-sun`} onClick={() => onDone({ kind: "order", order })}>Next</button>
         ) : (
           !hint && tries < 2 && <button type="button" className={`${btn} kid-btn-sky`} onClick={() => setHint(true)}>I&apos;d like a hint</button>
+        )}
+      </div>
+    </>
+  );
+}
+
+/** Tap a card, then tap its group. Many cards can share a group. */
+function SortView({ step, btn, soundOn, speaker, onDone }: StepProps & { step: Extract<MissionStep, { type: "sort" }> }) {
+  const [placed, setPlaced] = useState<Record<string, string>>({});
+  const [holding, setHolding] = useState<string | null>(null);
+  const [tries, setTries] = useState(0);
+  const [hint, setHint] = useState(false);
+  const [note, setNote] = useState<string | null>(null);
+  const cards = shuffled(step.items, step.id);
+  const done = step.items.every((i) => placed[i.id] === i.bin);
+  const put = (bin: string) => {
+    const item = step.items.find((i) => i.id === holding);
+    if (!item) {
+      setNote("First tap a card, then tap its group.");
+      return;
+    }
+    if (item.bin === bin) {
+      setPlaced({ ...placed, [item.id]: bin });
+      setHolding(null);
+      setNote(null);
+    } else {
+      setTries((t) => t + 1);
+      setNote(`Hmm, think about the ${item.label.toLowerCase()} again. Try the other group.`);
+    }
+  };
+  return (
+    <>
+      <Say text={step.prompt} soundOn={soundOn} speaker={speaker} />
+      {!done && (
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Cards to sort">
+          {cards.filter((i) => !placed[i.id]).map((i) => (
+            <button
+              key={i.id}
+              type="button"
+              aria-pressed={holding === i.id}
+              className={`flex min-h-14 items-center gap-2 rounded-2xl border-2 px-3 text-lg font-semibold text-navy ${holding === i.id ? "border-royal bg-royal/10 ring-4 ring-sun" : "border-sky/30 bg-white"}`}
+              onClick={() => setHolding(i.id)}
+            >
+              <span aria-hidden="true" className="text-2xl">{i.icon}</span>
+              {i.label}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className={`grid gap-3 ${step.bins.length > 2 ? "sm:grid-cols-3" : "grid-cols-2"}`}>
+        {step.bins.map((b) => {
+          const inside = step.items.filter((i) => placed[i.id] === b.id);
+          return (
+            <div key={b.id} className="flex flex-col gap-2 rounded-3xl border-2 border-sky/30 bg-sky/5 p-3">
+              <button
+                type="button"
+                disabled={done}
+                className={`flex min-h-14 items-center justify-center gap-2 rounded-2xl border-2 border-dashed px-3 text-lg font-bold text-navy ${holding ? "border-royal bg-white" : "border-sky/50 bg-white/70"}`}
+                onClick={() => put(b.id)}
+                aria-label={`Put it in: ${b.label}`}
+              >
+                <span aria-hidden="true" className="text-2xl">{b.icon}</span>
+                {b.label}
+              </button>
+              <ul className="flex flex-wrap gap-1" aria-label={b.label}>
+                {inside.map((i) => (
+                  <li key={i.id} className="rounded-full bg-sun/20 px-2 py-1 text-base font-semibold text-navy">
+                    <span aria-hidden="true">{i.icon} </span>
+                    {i.label}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
+      {note && !done && <Feedback tone="try">{note}</Feedback>}
+      {!done && (hint || tries >= 2) && <Feedback tone="try">Hint: {step.hint}</Feedback>}
+      {done && <Feedback tone="good">{step.explanation}</Feedback>}
+      <div className="flex flex-wrap gap-3">
+        {done ? (
+          <button type="button" autoFocus className={`${btn} kid-btn-sun`} onClick={() => onDone({ kind: "placements", placements: placed })}>Next</button>
+        ) : (
+          !hint && tries < 2 && <button type="button" className={`${btn} kid-btn-sky`} onClick={() => setHint(true)}>I&apos;d like a hint</button>
+        )}
+      </div>
+    </>
+  );
+}
+
+/** Fill a basket with pretend money: tap to add or take out, watch the total and what is left. */
+function ShopView({ step, btn, soundOn, speaker, onDone }: StepProps & { step: Extract<MissionStep, { type: "shop" }> }) {
+  const [basket, setBasket] = useState<string[]>([]);
+  const [tries, setTries] = useState(0);
+  const [hint, setHint] = useState(false);
+  const [note, setNote] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+  const total = basketTotal(step, basket);
+  const left = step.budget - total;
+  const toggle = (id: string) => {
+    setNote(null);
+    setBasket((b) => (b.includes(id) ? b.filter((x) => x !== id) : [...b, id]));
+  };
+  const check = () => {
+    const missing = step.items.filter((i) => i.need && !basket.includes(i.id));
+    if (checkStep(step, { kind: "basket", basket })) {
+      setDone(true);
+      setNote(null);
+      return;
+    }
+    setTries((t) => t + 1);
+    if (total > step.budget) setNote(`Uh oh, that's ${money(total - step.budget)} more than we have. What could we put back?`);
+    else if (missing.length) setNote(`Almost! We still need the ${missing.map((i) => i.label.toLowerCase()).join(" and the ")}.`);
+  };
+  return (
+    <>
+      <Say text={step.prompt} soundOn={soundOn} speaker={speaker} />
+      <div className="grid grid-cols-3 gap-2 rounded-3xl border-2 border-sun bg-sun/10 p-3 text-center text-navy" role="status" aria-live="polite">
+        <p><span className="block text-sm font-bold text-ink-soft">We have</span><span className="text-2xl font-bold">{money(step.budget)}</span></p>
+        <p><span className="block text-sm font-bold text-ink-soft">In the basket</span><span className="text-2xl font-bold">{money(total)}</span></p>
+        <p><span className="block text-sm font-bold text-ink-soft">Left</span><span className={`text-2xl font-bold ${left < 0 ? "text-gua-pink-ink" : ""}`}>{left < 0 ? `-${money(-left)}` : money(left)}</span></p>
+      </div>
+      <div className="grid gap-2 sm:grid-cols-2" role="group" aria-label="Things in the store">
+        {step.items.map((i) => {
+          const inBasket = basket.includes(i.id);
+          return (
+            <button
+              key={i.id}
+              type="button"
+              disabled={done}
+              aria-pressed={inBasket}
+              className={`flex min-h-14 items-center gap-3 rounded-2xl border-2 px-3 text-left text-lg font-semibold text-navy ${inBasket ? "border-sun bg-sun/20" : "border-sky/30 bg-white"}`}
+              onClick={() => toggle(i.id)}
+            >
+              <span aria-hidden="true" className="text-2xl">{i.icon}</span>
+              <span className="flex-1">{i.label}</span>
+              <span className="rounded-full bg-white px-2 py-0.5 text-base font-bold">{money(i.price)}</span>
+              <span aria-hidden="true">{inBasket ? "🛒" : "+"}</span>
+            </button>
+          );
+        })}
+      </div>
+      {note && !done && <Feedback tone="try">{note}</Feedback>}
+      {!done && (hint || tries >= 2) && <Feedback tone="try">Hint: {step.hint}</Feedback>}
+      {done && <Feedback tone="good">{step.explanation}</Feedback>}
+      <div className="flex flex-wrap gap-3">
+        {done ? (
+          <button type="button" autoFocus className={`${btn} kid-btn-sun`} onClick={() => onDone({ kind: "basket", basket })}>Next</button>
+        ) : (
+          <>
+            <button type="button" className={`${btn} kid-btn-sun`} disabled={basket.length === 0} onClick={check}>Check my basket</button>
+            {!hint && tries < 2 && <button type="button" className={`${btn} kid-btn-sky`} onClick={() => setHint(true)}>I&apos;d like a hint</button>}
+          </>
         )}
       </div>
     </>
