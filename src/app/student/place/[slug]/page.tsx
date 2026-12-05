@@ -141,12 +141,12 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
     if (!on) return <div className="space-y-6">{header}<p className="rounded-3xl bg-white p-8 text-center text-xl shadow-card">This building is still being built. Come back soon!</p></div>;
     const { data: progress } = await supabase.rpc("child_progress", { token });
     const done = new Set(((progress ?? []) as { lesson_id: string; status: string }[]).filter((p) => p.status === "completed").map((p) => p.lesson_id));
-    const tools: [string, IconName, string][] = [["/student/routines", "check", "My routines"], ["/student/stories", "storybook", "My social stories"], ["/student/calm?from=%2Fstudent%2Fplace%2Fevery-ability-center", "lotus", "Calm Corner"]];
+    const tools: [string, IconName, string][] = [["/student/routines", "check", "My routines"], ["/student/stories", "storybook", "My social stories"], ["/student/talk", "wave", "My Talk Board"], ["/student/calm?from=%2Fstudent%2Fplace%2Fevery-ability-center", "lotus", "Calm Corner"]];
     return (
       <div className="space-y-6">
         {header}
         <p className="font-display text-xl text-navy">Different Abilities. Endless Possibilities.</p>
-        <ul className="grid gap-4 sm:grid-cols-3" aria-label="My tools">
+        <ul className="grid gap-4 sm:grid-cols-2 tab:grid-cols-4" aria-label="My tools">
           {tools.map(([href, icon, label]) => (
             <li key={href}>
               <Link href={href} className="gua-tile min-h-32 gap-2 p-4 text-center font-[family-name:var(--font-gua-display)] text-xl font-bold">

@@ -4,11 +4,11 @@ import type { ReactNode } from "react";
 import { Button, Card, Container, Notice } from "@/components/ui";
 import { requireParent } from "@/lib/auth";
 import {
-  CHILD_CHANGEABLE, COMMUNICATION, DASHBOARD_SECTIONS, PRESET_INFO, PRESETS, readProfile, SUPPORT_INFO, SUPPORT_LEVELS,
-  type LearningProfile,
+  CHILD_CHANGEABLE, COMMUNICATION, DASHBOARD_SECTIONS, HOW_DONE, HOW_DONE_LABEL, PRESET_INFO, PRESETS, readProfile, SUPPORT_INFO, SUPPORT_LEVELS,
+  type HowDone, type LearningProfile,
 } from "@/lib/learning-profile";
 import { createClient } from "@/lib/supabase/server";
-import { addLearningGoal, chooseLearningPreset, resetLearningProfile, saveLearningProfile, saveSupportLevels, updateLearningGoal } from "../../../learning-actions";
+import { addGoalMilestone, addLearningGoal, chooseLearningPreset, resetLearningProfile, saveLearningProfile, saveSupportLevels, updateGoalMilestone, updateLearningGoal } from "../../../learning-actions";
 
 export const metadata = { title: "Learning settings" };
 
@@ -18,16 +18,19 @@ const SAVED: Record<string, string> = {
   reset: "Settings are back to the standard ones.",
   support: "Support levels saved.",
   goal: "Goals updated.",
+  milestone: "Steps updated.",
 };
 const ERRORS: Record<string, string> = {
   save: "We could not save that. Please try again.",
   preset: "Please choose one of the starting points.",
   goal: "A goal needs 3 to 140 characters.",
   "goal-limit": "We could not add that goal. Each child can have up to 20 active goals.",
+  milestone: "A step needs 2 to 100 characters.",
+  "milestone-limit": "We could not add that step. Each goal can have up to 10 steps.",
 };
 
 const LABEL: Record<string, string> = {
-  goals: "My goals", routines: "My routines", stories: "Social stories", challenges: "Challenges", trophies: "Trophies", calm: "Calm Corner", settings: "Settings",
+  goals: "My goals", routines: "My routines", stories: "Social stories", talk: "Talk board", challenges: "Challenges", trophies: "Trophies", calm: "Calm Corner", settings: "Settings",
   text_size: "Text size", read_aloud: "Read-aloud", reduced_motion: "Moving pictures", high_contrast: "High contrast",
   picture: "Pictures", symbol: "Symbols", text: "Writing or typing", spoken: "Speaking", touch: "Pointing or touch", sign: "Sign language", device: "A communication device or app",
 };
@@ -68,12 +71,14 @@ export default async function LearningSettingsPage({ params, searchParams }: { p
   const supabase = await createClient();
   const { data: child } = await supabase.from("child_profiles").select("id, nickname").eq("id", id).eq("household_id", adult.householdId).maybeSingle();
   if (!child) notFound();
-  const [{ data: row }, { data: programs }, { data: levels }, { data: goals }] = await Promise.all([
+  const [{ data: row }, { data: programs }, { data: levels }, { data: goals }, { data: milestones }] = await Promise.all([
     supabase.from("learning_profiles").select("*").eq("child_id", child.id).maybeSingle(),
     supabase.from("programs").select("id, name, collection").neq("release_state", "hidden").order("sort_order"),
     supabase.from("support_levels").select("program_id, level").eq("child_id", child.id),
     supabase.from("learning_goals").select("id, title, status, program_id, created_at").eq("child_id", child.id).order("status").order("rank", { nullsFirst: false }).order("created_at"),
+    supabase.from("goal_milestones").select("id, goal_id, title, reached_at, how_done").eq("child_id", child.id).order("sort_order").order("created_at"),
   ]);
+  const stepsFor = (goalId: string) => (milestones ?? []).filter((m) => m.goal_id === goalId);
   const p = readProfile(row);
   const levelFor = Object.fromEntries((levels ?? []).map((l) => [l.program_id, l.level]));
   const name = child.nickname;
@@ -210,7 +215,8 @@ export default async function LearningSettingsPage({ params, searchParams }: { p
         {(goals ?? []).length === 0 ? <p className="text-ink-soft">No goals yet.</p> : (
           <ul className="divide-y divide-navy/10">
             {(goals ?? []).map((g) => (
-              <li key={g.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+              <li key={g.id} className="space-y-3 py-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                 <span><b>{g.title}</b> <span className="text-sm text-ink-soft">({g.status === "achieved" ? "achieved" : g.status === "paused" ? "paused" : "active"})</span></span>
                 <span className="flex flex-wrap gap-2">
                   {(g.status === "active" ? [["achieved", "Achieved!"], ["paused", "Pause"], ["delete", "Remove"]] : [["active", "Make active"], ["delete", "Remove"]]).map(([value, label]) => (
@@ -222,6 +228,8 @@ export default async function LearningSettingsPage({ params, searchParams }: { p
                     </form>
                   ))}
                 </span>
+                </div>
+                <MilestoneSteps goalId={g.id} steps={stepsFor(g.id)} hidden={hidden} name={name} />
               </li>
             ))}
           </ul>
@@ -236,5 +244,71 @@ export default async function LearningSettingsPage({ params, searchParams }: { p
         </form>
       </Card>
     </Container>
+  );
+}
+
+type Step = { id: string; title: string; reached_at: string | null; how_done: string[] };
+
+/** Small steps toward one goal. Only a grown-up marks a step reached; any help still counts. */
+function MilestoneSteps({ goalId, steps, hidden, name }: { goalId: string; steps: Step[]; hidden: ReactNode; name: string }) {
+  const small = "min-h-11 rounded-full bg-navy/5 px-4 text-sm font-bold text-navy hover:bg-navy/10";
+  const act = (m: Step, value: string, label: string, aria?: string) => (
+    <form action={updateGoalMilestone}>
+      {hidden}
+      <input type="hidden" name="milestoneId" value={m.id} />
+      <input type="hidden" name="do" value={value} />
+      <button className={small} aria-label={aria}>{label}</button>
+    </form>
+  );
+  return (
+    <div className="space-y-3 rounded-2xl bg-ivory p-4">
+      <p className="font-bold text-navy">Small steps {steps.length > 0 && <span className="font-normal text-ink-soft">({steps.filter((m) => m.reached_at).length} of {steps.length} reached)</span>}</p>
+      {steps.length > 0 && (
+        <ol className="space-y-2">
+          {steps.map((m, i) => (
+            <li key={m.id} className="space-y-2 rounded-xl bg-white p-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span>
+                  <span aria-hidden="true">{m.reached_at ? "✅ " : "⬜ "}</span>
+                  <b>{m.title}</b>
+                  {m.reached_at && <span className="text-sm text-green-900"> Reached{m.how_done.length ? `: ${m.how_done.map((h) => HOW_DONE_LABEL[h as HowDone]?.toLowerCase()).filter(Boolean).join(", ")}` : ""}</span>}
+                </span>
+                <span className="flex flex-wrap gap-2">
+                  {i > 0 && act(m, "up", "↑", `Move ${m.title} earlier`)}
+                  {i < steps.length - 1 && act(m, "down", "↓", `Move ${m.title} later`)}
+                  {m.reached_at && act(m, "not-yet", "Not yet", `Mark ${m.title} not reached yet`)}
+                  {act(m, "delete", "Remove", `Remove step ${m.title}`)}
+                </span>
+              </div>
+              {!m.reached_at && (
+                <form action={updateGoalMilestone} className="flex flex-wrap items-center gap-3">
+                  {hidden}
+                  <input type="hidden" name="milestoneId" value={m.id} />
+                  <input type="hidden" name="do" value="reached" />
+                  <fieldset className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                    <legend className="sr-only">How {name} did it (optional)</legend>
+                    {HOW_DONE.map((h) => (
+                      <label key={h} className="flex min-h-9 items-center gap-2"><input type="checkbox" name="how_done" value={h} className="size-5 accent-royal" />{HOW_DONE_LABEL[h]}</label>
+                    ))}
+                  </fieldset>
+                  <button className="min-h-11 rounded-full bg-green-800 px-4 text-sm font-bold text-white" aria-label={`Mark ${m.title} reached`}>Reached!</button>
+                </form>
+              )}
+            </li>
+          ))}
+        </ol>
+      )}
+      {steps.length < 10 && (
+        <form action={addGoalMilestone} className="flex flex-wrap items-end gap-3">
+          {hidden}
+          <input type="hidden" name="goalId" value={goalId} />
+          <label className="min-w-56 flex-1 space-y-1">
+            <span className="text-sm font-bold">Add a small step</span>
+            <input name="title" required minLength={2} maxLength={100} className="block min-h-11 w-full rounded-xl border border-navy/20 bg-white px-3" placeholder="Use my break card once this week" />
+          </label>
+          <button className="min-h-11 rounded-full bg-royal px-4 font-bold text-white">Add step</button>
+        </form>
+      )}
+    </div>
   );
 }

@@ -24,6 +24,8 @@ export async function GET() {
     ["routines", supabase.from("routines").select("child_id, kind, title, steps, read_aloud, minutes_per_step, is_active, created_at").eq("household_id", h)],
     ["routine_checks", supabase.from("routine_checks").select("routine_id, child_id, day, step, checked_at").eq("household_id", h)],
     ["story_picks", supabase.from("story_picks").select("child_id, lesson_id, note, created_at").eq("household_id", h)],
+    ["talk_boards", supabase.from("talk_boards").select("child_id, title, cells, columns, read_aloud, is_active, created_at, updated_at").eq("household_id", h)],
+    ["goal_milestones", supabase.from("goal_milestones").select("child_id, goal_id, title, reached_at, how_done, created_at").eq("household_id", h)],
     ["learning_goals", supabase.from("learning_goals").select("child_id, title, program_id, rank, source, status, achieved_at, created_at").eq("household_id", h)],
     ["family_events", supabase.from("family_events").select("title, starts_on, child_id, created_at").eq("household_id", h)],
     ["subscriptions", supabase.from("subscriptions").select("status, current_period_end, created_at").eq("household_id", h)],
