@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { familyWithChild, serviceClient } from "./helpers";
+import { familyWithChild, finishCharmSchool, serviceClient } from "./helpers";
 
 /**
  * Phase Two: a child reads The First Class (sample), makes a decision with a
@@ -99,6 +99,7 @@ test("the table-setting game checks every place", async ({ page }) => {
 test("a graduate sees the ceremony and the parent prints the diploma", async ({ page }) => {
   const nickname = `Grad${Date.now().toString().slice(-5)}`.replace(/\d/g, (d) => "abcdefghij"[Number(d)]);
   const { password } = await familyWithChild(page, nickname);
+  await finishCharmSchool(nickname);
   const db = serviceClient();
   const { data: child } = await db.from("child_profiles").select("id, household_id").eq("nickname", nickname).single();
   const { data: member } = await db.from("household_members").select("user_id").eq("household_id", child!.household_id).single();
@@ -127,8 +128,11 @@ test("a graduate sees the ceremony and the parent prints the diploma", async ({ 
 });
 
 test("a new child sees how far they are from graduating", async ({ page }) => {
-  await familyWithChild(page, "Nova");
-  await page.getByRole("button", { name: "Open the academy for Nova" }).click();
+  // A unique name, so the database lookup finds only this child.
+  const nickname = `Nova${Date.now().toString().slice(-5)}`.replace(/\d/g, (d) => "abcdefghij"[Number(d)]);
+  await familyWithChild(page, nickname);
+  await finishCharmSchool(nickname);
+  await page.getByRole("button", { name: `Open the academy for ${nickname}` }).click();
   await expect(page).toHaveURL(/\/student$/);
   await page.goto("/student/place/graduation-auditorium");
   await expect(page.getByText("0 of 100", { exact: true })).toBeVisible();

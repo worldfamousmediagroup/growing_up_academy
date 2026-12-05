@@ -4,6 +4,7 @@ import { SpeechBubble, type CrewSlug } from "@/components/crew";
 import { ButtonLink, SampleLabel } from "@/components/ui";
 import { requireChild } from "@/lib/auth";
 import { BRAND } from "@/lib/brand";
+import { ClosedBuilding } from "@/components/closed-building";
 import { getCampus, getEveryAbility } from "@/lib/student";
 import { isFlagOn } from "@/lib/catalog";
 import { createPublicClient } from "@/lib/supabase/server";
@@ -35,7 +36,8 @@ const GUIDES: Record<string, [CrewSlug, string]> = {
 export default async function PlacePage({ params }: { params: Promise<{ slug: string }> }) {
   const { token, child } = await requireChild();
   const { slug } = await params;
-  const place = (await getCampus(child.premium)).find((p) => p.slug === slug);
+  const { places, charm } = await getCampus({ premium: child.premium, token });
+  const place = places.find((p) => p.slug === slug);
   if (!place) notFound();
   const supabase = createPublicClient();
 
@@ -56,7 +58,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
     return <div className="space-y-6">{header}<p className="rounded-3xl bg-white p-8 text-center text-xl shadow-card">This building is still being built. Come back soon!</p></div>;
   }
   if (place.state === "locked") {
-    return <div className="space-y-6">{header}<p className="rounded-3xl bg-white p-8 text-center text-xl shadow-card">This building is closed for now. Ask your grown-up about it.</p></div>;
+    return <div className="space-y-6">{header}<ClosedBuilding needs={place.needs} charm={charm} /></div>;
   }
 
   if (place.feature === "welcome") {

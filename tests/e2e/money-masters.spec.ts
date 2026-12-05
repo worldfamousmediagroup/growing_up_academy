@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { familyWithChild, serviceClient } from "./helpers";
+import { familyWithChild, finishCharmSchool, serviceClient } from "./helpers";
 
 const nick = (prefix: string) => `${prefix}${Date.now().toString().slice(-5)}`.replace(/\d/g, (d) => "abcdefghij"[Number(d)]);
 
@@ -11,6 +11,7 @@ const nick = (prefix: string) => `${prefix}${Date.now().toString().slice(-5)}`.r
 test("a premium child learns about money and plays the Coin Jar Challenge", async ({ page }) => {
   const nickname = nick("Penny");
   await familyWithChild(page, nickname);
+  await finishCharmSchool(nickname);
   // Premium for this family only, as a test subscription row. No billing involved.
   const db = serviceClient();
   const { data: child } = await db.from("child_profiles").select("id, household_id").eq("nickname", nickname).single();
@@ -87,10 +88,11 @@ test("a premium child learns about money and plays the Coin Jar Challenge", asyn
 test("a free family's child sees the Money Lab closed and no money challenges", async ({ page }) => {
   const nickname = nick("Frankie");
   await familyWithChild(page, nickname);
+  await finishCharmSchool(nickname);
   await page.getByRole("button", { name: `Open the academy for ${nickname}` }).click();
   await expect(page).toHaveURL(/\/student$/);
   await page.goto("/student/place/money-lab");
-  await expect(page.getByText("This building is closed for now. Ask your grown-up about it.")).toBeVisible();
+  await expect(page.getByText("This building opens with the Premium plan. Ask your grown-up about it.")).toBeVisible();
   await expect(page.getByText(/price|upgrade|\$/i)).toHaveCount(0);
   // The page streams, so the not-found shows as content rather than a 404 status.
   await page.goto("/student/money-lab");

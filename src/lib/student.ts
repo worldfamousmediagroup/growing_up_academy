@@ -1,28 +1,49 @@
 import "server-only";
 import { createPublicClient } from "@/lib/supabase/server";
+import { CHARM_PROGRAM, charmProgress, placeState, type CharmProgress } from "@/lib/campus-unlock";
 
-export type PlaceState = "open" | "coming_later" | "locked";
+export type { PlaceState, LockReason } from "@/lib/campus-unlock";
+
+/** The child's Charm School progress: building doors open once one Charm School course is finished. */
+export async function getCharmProgress(token: string): Promise<CharmProgress> {
+  const supabase = createPublicClient();
+  const [{ data: courses }, { data: progress }] = await Promise.all([
+    supabase
+      .from("courses")
+      .select("title, sort_order, lessons(id), program:programs!inner(slug)")
+      .eq("program.slug", CHARM_PROGRAM)
+      .order("sort_order"),
+    supabase.rpc("child_progress", { token }),
+  ]);
+  const completed = new Set(((progress ?? []) as { lesson_id: string; status: string }[]).filter((p) => p.status === "completed").map((p) => p.lesson_id));
+  const list = ((courses ?? []) as unknown as { title: string; lessons: { id: string }[] }[]).map((c) => ({ title: c.title, lessonIds: c.lessons.map((l) => l.id) }));
+  return charmProgress(list, completed);
+}
 
 /**
- * Campus buildings and whether this child can enter. A premium program the
- * family has not unlocked shows as locked, with no price and no upgrade button.
+ * Campus buildings and whether this child can enter. A building stays closed
+ * until the child finishes a Charm School course (except the always-open ones),
+ * and a premium program the family has not unlocked stays closed too, with no
+ * price and no upgrade button. `needs` says why a building is closed.
  */
-export async function getCampus(premium: boolean) {
+export async function getCampus(child: { premium: boolean; token: string }) {
   const supabase = createPublicClient();
-  const { data: places } = await supabase
+  const [{ data: places }, charm] = await Promise.all([
+    supabase
       .from("campus_locations")
       .select("slug, name, description, feature, map_x, map_y, icon, sort_order, program:programs(slug, name, release_state, requires_premium, accent_color)")
       .eq("is_visible", true)
-      .order("sort_order");
-  return (places ?? []).map((p) => {
-    const program = p.program as unknown as { slug: string; name: string; release_state: string; requires_premium: boolean; accent_color: string } | null;
-    let state: PlaceState = "open";
-    if (program) {
-      if (program.release_state !== "available") state = "coming_later";
-      else if (program.requires_premium && !premium) state = "locked";
-    }
-    return { ...p, program, state };
-  });
+      .order("sort_order"),
+    getCharmProgress(child.token),
+  ]);
+  return {
+    charm,
+    places: (places ?? []).map((p) => {
+      const program = p.program as unknown as { slug: string; name: string; release_state: string; requires_premium: boolean; accent_color: string } | null;
+      const { state, needs } = placeState({ feature: p.feature, program }, child.premium, charm.done);
+      return { ...p, program, state, needs };
+    }),
+  };
 }
 
 export type ChildLearning = {
