@@ -105,3 +105,28 @@ export async function requestPasswordReset(_prev: FormState, form: FormData): Pr
   // Same answer whether or not the account exists.
   return { ok: true, message: "If an account uses that email, a reset link is on its way." };
 }
+
+const newPasswordSchema = z
+  .object({
+    password: z.string().min(10, "Use at least 10 characters.").max(128, "Use 128 characters or fewer."),
+    confirm: z.string(),
+  })
+  .refine((v) => v.password === v.confirm, { path: ["confirm"], message: "The two passwords do not match." });
+
+/** Sets or changes the signed-in adult's password (also the landing step of a reset link). */
+export async function setPassword(_prev: FormState, form: FormData): Promise<FormState> {
+  const parsed = newPasswordSchema.safeParse({ password: form.get("password"), confirm: form.get("confirm") });
+  if (!parsed.success) return { message: "Please check the highlighted fields.", errors: fieldErrors(parsed.error) };
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) return { message: "Please sign in again, then set your password." };
+  if (!(await allow(["resetIp", await clientIp()], ["resetEmail", data.user.email ?? data.user.id]))) return { message: RATE_LIMITED_MESSAGE };
+  const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
+  if (error) {
+    if (error.code === "weak_password") return { message: "Please choose a stronger password.", errors: { password: "Please choose a stronger password." } };
+    if (error.code === "same_password") return { message: "That is already your password." };
+    if (error.code === "reauthentication_needed") return { message: "For your safety, use the “Forgot your password?” link on the sign-in page, then set it here." };
+    return { message: "We could not save your password. Please try again." };
+  }
+  return { ok: true, message: "Password saved. You can now sign in with your email and this password." };
+}

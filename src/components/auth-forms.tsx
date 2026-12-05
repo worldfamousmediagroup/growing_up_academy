@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Suspense, useActionState } from "react";
 import { useSearchParams } from "next/navigation";
-import { requestPasswordReset, signIn, signUp, type FormState } from "@/app/auth/actions";
+import { requestPasswordReset, setPassword, signIn, signUp, type FormState } from "@/app/auth/actions";
 import { Button, Field, Notice, inputClass } from "@/components/ui";
 
 const initial: FormState = { message: "" };
@@ -93,6 +93,22 @@ export function ResetForm() {
         </Field>
       </div>
       <Button type="submit" variant="secondary" disabled={pending}>Send reset link</Button>
+    </form>
+  );
+}
+
+export function SetPasswordForm() {
+  const [state, action, pending] = useActionState(setPassword, initial);
+  return (
+    <form action={action} className="space-y-4" noValidate>
+      {state.message && <Notice tone={state.ok ? "success" : "error"}>{state.message}</Notice>}
+      <Field label="New password" hint="At least 10 characters." error={state.errors?.password}>
+        <input name="password" type="password" required minLength={10} autoComplete="new-password" className={inputClass} />
+      </Field>
+      <Field label="Type it again" error={state.errors?.confirm}>
+        <input name="confirm" type="password" required minLength={10} autoComplete="new-password" className={inputClass} />
+      </Field>
+      <Button type="submit" variant="secondary" disabled={pending}>{pending ? "Saving…" : "Save password"}</Button>
     </form>
   );
 }
