@@ -93,6 +93,7 @@ export default async function PlanPage({ params, searchParams }: { params: Promi
   return (
     <Container className="max-w-5xl space-y-8 py-10">
       {from === "check-in" && <Notice tone="info">Here is a new plan built from your check-in. Each suggestion shows its reason. Your current plan stays until you approve this one.</Notice>}
+      {(from === "activity" || from === "next") && <Notice tone="info">Here is a new plan based on {child.nickname}&apos;s recent activity. Each suggestion shows its reason. Your current plan stays until you approve this one.</Notice>}
       {approved && <Notice tone="success">Plan approved. {child.nickname} will see it the next time they open the academy.</Notice>}
       <header className="flex flex-wrap items-center gap-6">
         <Avatar avatar={readAvatar(child.avatar)} size={110} label={`${child.nickname}'s avatar`} />

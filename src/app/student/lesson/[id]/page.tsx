@@ -11,11 +11,12 @@ import { getCharmProgress, getChildLearning } from "@/lib/student";
 import { CHARM_PROGRAM } from "@/lib/campus-unlock";
 import { ClosedBuilding } from "@/components/closed-building";
 import { createPublicClient } from "@/lib/supabase/server";
-import { completeLesson, recordActivity } from "../../actions";
+import { completeLesson, rateLesson, recordActivity } from "../../actions";
+import { FEELINGS } from "@/lib/journey/adapt";
 
-export default async function LessonPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ done?: string }> }) {
+export default async function LessonPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ done?: string; felt?: string }> }) {
   const { token, child } = await requireChild();
-  const [{ id }, { done }] = await Promise.all([params, searchParams]);
+  const [{ id }, { done, felt }] = await Promise.all([params, searchParams]);
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const supabase = createPublicClient();
   const { data: lesson } = await supabase.from("lessons").select("id, title, summary, body, is_sample, course:courses(program_id, program:programs(slug, collection))").eq("id", id).maybeSingle();
@@ -74,6 +75,21 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
           {profile.celebrations && <p aria-hidden="true" className="celebration-motion text-5xl">🎉</p>}
           <p className="font-display text-3xl text-green-900">Well done, {child.nickname}!</p>
           <p className="mt-2 text-lg">You finished this lesson.</p>
+          {felt ? (
+            <p className="mt-3 font-bold text-green-900">Thanks for telling us!</p>
+          ) : (
+            <form action={rateLesson} className="mt-4">
+              <input type="hidden" name="lessonId" value={lesson.id} />
+              <p className="text-lg font-bold">How did it feel?</p>
+              <div className="mt-2 flex flex-wrap justify-center gap-2">
+                {FEELINGS.map((f) => (
+                  <button key={f.value} name="feeling" value={f.value} className="min-h-12 rounded-full bg-white px-5 text-lg font-bold text-navy shadow-card ring-1 ring-navy/10 hover:bg-sky/20">
+                    <span aria-hidden="true">{f.emoji}</span> {f.label}
+                  </button>
+                ))}
+              </div>
+            </form>
+          )}
           <Link href={back} className="mt-4 inline-block font-bold text-royal underline">Choose another lesson</Link>
         </div>
       ) : (
