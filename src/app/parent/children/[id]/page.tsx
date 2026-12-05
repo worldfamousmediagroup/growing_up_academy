@@ -39,10 +39,14 @@ export default async function EditChildPage({ params }: { params: Promise<{ id: 
       </Card>
       <Card className="flex flex-wrap items-center justify-between gap-4 bg-sun/10">
         <div>
-          <h2 className="text-2xl">Routines and social stories</h2>
-          <p className="text-ink-soft">Picture routines, First–Then boards and stories to read before something new.</p>
+          <h2 className="text-2xl">Routines, stories and talk boards</h2>
+          <p className="text-ink-soft">Picture routines, First–Then boards, stories to read before something new, and picture boards for saying things.</p>
         </div>
-        <Link href={`/parent/children/${child.id}/routines`} className="rounded-full bg-royal px-5 py-3 font-bold text-white">Routines and stories</Link>
+        <div className="flex flex-wrap gap-2">
+          <Link href={`/parent/children/${child.id}/routines`} className="rounded-full bg-royal px-5 py-3 font-bold text-white">Routines and stories</Link>
+          <Link href={`/parent/children/${child.id}/talk-boards`} className="rounded-full bg-royal px-5 py-3 font-bold text-white">Talk boards</Link>
+          <Link href={`/parent/children/${child.id}/printables`} className="rounded-full bg-sky/15 px-5 py-3 font-bold text-navy">Printables</Link>
+        </div>
       </Card>
       <Card className="flex flex-wrap items-center justify-between gap-4 bg-sun/15">
         <div>
