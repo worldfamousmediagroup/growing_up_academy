@@ -28,7 +28,7 @@ export default function HowItWorksPage() {
           ))}
         </ol>
         <ButtonLink href="/get-started" variant="gold" className="mt-10">
-          Start Learning
+          Get Started Free
         </ButtonLink>
       </Container>
     </>

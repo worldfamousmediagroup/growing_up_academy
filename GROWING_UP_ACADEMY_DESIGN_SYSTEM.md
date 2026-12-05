@@ -103,3 +103,11 @@ For every page: (1) find its reference panel; (2) list its parts; (3) list missi
 ## 10. Accessibility
 
 WCAG 2.2 AA. Visible 4 px focus ring, 48 px minimum targets (56 px with large targets), real landmarks, `aria-current` on navigation, progress bars with text values, decorative art hidden from screen readers, axe checks in the end-to-end tests.
+
+## Public website (phase 5)
+
+- The `(site)` layout wraps every public page in `data-site-root` with `gua gua-site`, so older utilities (bg-midnight, text-royal, kid-btn, Card, inputs) take the design-system look through the same theme bridge as the student and parent areas.
+- Header links: Home, Programs, For Parents, Pricing, plus Log In (white button) and Get Started (yellow). Other pages live in the Menu and footer.
+- Dark panels on the public site use a deeper academy blue so white and sunshine text pass WCAG AA. Headings inside them are white; cards inside them keep academy blue text.
+- Page headers end in the meadow. Log In and Get Started sit beside an illustrated campus scene (`src/components/site/auth-scene.tsx`).
+- Homepage sections live in `src/components/site/home-view.tsx`; the screenshot fixture is `/design-fixtures/home` (DESIGN_FIXTURES=on, sample catalog copied from the seed).

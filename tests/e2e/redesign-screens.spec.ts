@@ -40,3 +40,21 @@ test("student pages render in the new design", async ({ page }) => {
     await page.screenshot({ path: `test-results/screens/${name}.png`, fullPage: true });
   }
 });
+
+test("public pages render in the new design", async ({ page }) => {
+  const pages: [string, string, string][] = [
+    ["site-home", "/", "Life Skills for Real-Life Success!"],
+    ["site-sign-in", "/sign-in", "Welcome back"],
+    ["site-get-started", "/get-started", "Get Started Free"],
+    ["site-programs", "/programs", ""],
+    ["site-pricing", "/pricing", ""],
+    ["site-parents", "/parents", ""],
+  ];
+  for (const [name, url, heading] of pages) {
+    await page.goto(url);
+    const h1 = page.getByRole("heading", { level: 1 }).first();
+    await expect(heading ? page.getByRole("heading", { level: 1, name: heading }) : h1).toBeVisible();
+    await expect(page.getByRole("banner").getByRole("link", { name: "Get Started", exact: true }).first()).toBeVisible();
+    await page.screenshot({ path: `test-results/screens/${name}.png`, fullPage: true });
+  }
+});

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Meadow } from "@/components/gua/scenery";
 import type { ComponentProps, ReactNode } from "react";
 
 type Variant = "primary" | "gold" | "secondary" | "ghost" | "danger" | "onDark";
@@ -37,8 +38,9 @@ export function Eyebrow({ children, className = "" }: { children: ReactNode; cla
 
 export function PageHeader({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: ReactNode }) {
   return (
-    <header className="bg-midnight text-white">
-      <Container className="py-14 sm:py-20">
+    <header className="relative bg-midnight pb-12 text-white">
+      <Meadow className="absolute inset-x-0 bottom-0 h-14 w-full" />
+      <Container className="relative py-14 sm:py-20">
         {eyebrow && <p className="text-sm font-bold uppercase tracking-[0.18em] text-gold-light">{eyebrow}</p>}
         <h1 className="mt-3 max-w-3xl text-4xl sm:text-5xl">{title}</h1>
         {children && <div className="mt-5 max-w-2xl text-lg text-platinum">{children}</div>}
