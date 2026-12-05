@@ -3,6 +3,7 @@ import { SampleLabel } from "@/components/ui";
 import { requireChild } from "@/lib/auth";
 import { getEveryAbility } from "@/lib/student";
 import { createPublicClient } from "@/lib/supabase/server";
+import { PageTitle } from "@/components/gua/ui";
 
 export const metadata = { title: "My social stories" };
 
@@ -15,8 +16,8 @@ export default async function StoriesPage() {
   const sorted = [...stories.filter((s) => picked.has(s.id)), ...stories.filter((s) => !picked.has(s.id))];
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <Link href="/student" className="kid-btn kid-btn-sky min-h-11 text-base">← Back to campus</Link>
-      <h1 className="text-4xl text-royal sm:text-5xl">My social stories</h1>
+      <Link href="/student" className="gua-btn gua-btn-white gua-btn-sm">← Back home</Link>
+      <PageTitle icon="storybook" title="My social stories" />
       <p className="text-lg">Picture stories about new places and new people. You can read them as many times as you like.</p>
       <SampleLabel>Draft stories</SampleLabel>
       <ul className="grid gap-4 sm:grid-cols-2">

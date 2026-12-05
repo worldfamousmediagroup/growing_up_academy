@@ -399,3 +399,60 @@ h1, h2, h3, .font-display {
 }
 [data-motion="reduced"] .gua-wave, [data-motion="reduced"] .gua-cloud { animation: none; }
 [data-backgrounds="simple"] .gua-scenery { display: none !important; }
+
+/* ------------------------------------------------------------------------
+ * Student area theme bridge (redesign phase 2).
+ * Older student pages and shared components still use the first palette's
+ * utilities (bg-midnight, text-royal, bg-ivory, shadow-card, kid-btn,
+ * ButtonLink "gold"). Inside the student shell they take the approved
+ * design-system look, so every student page matches the dashboard.
+ * Grown-up pages are not inside .gua and keep their own look.
+ * ---------------------------------------------------------------------- */
+[data-student-root] {
+  --color-navy: var(--color-gua-academy);
+  --color-navy-soft: var(--color-gua-academy-soft);
+  --color-ink: var(--color-gua-academy);
+  --color-ink-soft: var(--color-gua-academy-soft);
+  --color-royal: var(--color-gua-link);
+  --color-ivory: #eef9ff;
+  --color-platinum: var(--color-gua-soft-blue);
+  --color-gold: var(--color-gua-sun);
+  --color-gold-light: var(--color-gua-sun-bright);
+  --color-gold-deep: var(--color-gua-gold-ink);
+  --color-leaf: var(--color-gua-success);
+  --color-teal: #0b7fc4;
+  --color-midnight: var(--color-gua-academy);
+  --font-display: var(--font-gua-display);
+  --font-kid: var(--font-gua-display);
+  --shadow-card: var(--shadow-gua-card);
+  --shadow-lift: var(--shadow-gua-lift);
+  --radius-card: var(--radius-gua-card);
+}
+/* Dark panels become the bright academy blue (white text stays above 4.5:1). */
+[data-student-root] .bg-midnight {
+  background: linear-gradient(160deg, #1677c9 0%, #0f4fa8 55%, var(--color-gua-academy) 100%);
+  box-shadow: var(--shadow-gua-card);
+}
+/* Rounded white cards get the white rim and baby-blue lip of the design system. */
+[data-student-root] .rounded-3xl.bg-white,
+[data-student-root] .rounded-\[2rem\].bg-white { border-radius: var(--radius-gua-card); box-shadow: inset 0 0 0 3px #fff, var(--shadow-gua-card); }
+/* Buttons: every older button style uses the two approved button looks. */
+[data-student-root] .kid-btn,
+[data-student-root] .bg-royal.rounded-full {
+  font-family: var(--font-gua-display); font-weight: 600; font-size: 1.2rem; min-height: 3.25rem;
+  color: #fff; text-shadow: none;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.4) 0%, rgb(255 255 255 / 0.08) 46%, transparent 52%), linear-gradient(180deg, #4cc6fb, #1a9ee6);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.6), 0 5px 0 #0c6fb0, 0 10px 22px rgb(16 45 128 / 0.18);
+}
+[data-student-root] .kid-btn-sun,
+[data-student-root] .bg-metallic-gold.rounded-full {
+  font-family: var(--font-gua-display); font-weight: 600; font-size: 1.2rem; min-height: 3.25rem; padding-inline: 1.5rem;
+  color: var(--color-gua-academy); text-shadow: none;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0.1) 46%, transparent 52%), linear-gradient(180deg, var(--color-gua-sun-bright), var(--color-gua-sun) 60%, #ffc800);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.75), 0 5px 0 var(--color-gua-sun-deep), 0 10px 22px rgb(16 45 128 / 0.18);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+[data-student-root] .bg-metallic-gold.rounded-full:hover { transform: translateY(-2px); filter: none; }
+[data-student-root] .bg-metallic-gold.rounded-full:active { transform: translateY(4px); box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.75), 0 1px 0 var(--color-gua-sun-deep); }
+[data-student-root] .bg-white.text-navy.rounded-full.ring-1 { font-family: var(--font-gua-display); font-weight: 600; min-height: 3rem; box-shadow: inset 0 0 0 3px rgb(135 215 250 / 0.8), 0 4px 0 rgb(135 215 250 / 0.8); }
+[data-student-root] :is(h1, h2, h3).text-royal { color: var(--color-gua-academy); }

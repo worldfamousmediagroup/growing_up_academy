@@ -42,3 +42,11 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - name: Upload student page screenshots for design review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: student-screens
+          path: test-results/screens
+          if-no-files-found: ignore
+          retention-days: 14

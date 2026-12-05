@@ -3,6 +3,7 @@ import { Button, SampleLabel } from "@/components/ui";
 import { requireChild } from "@/lib/auth";
 import { createPublicClient } from "@/lib/supabase/server";
 import { sendForReview, startAchievement } from "../actions";
+import { PageTitle } from "@/components/gua/ui";
 
 export const metadata = { title: "My challenges" };
 
@@ -38,7 +39,7 @@ export default async function ChallengesPage() {
   const byAchievement = new Map(((mine ?? []) as Mine[]).map((s) => [s.achievement_id, s]));
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-4xl text-royal">My challenges</h1>
+      <PageTitle icon="target" title="My challenges" />
       <SpeechBubble slug="cameron" size={120}>Try these in real life! When you&apos;re done, tell your grown-up and send it for their approval.</SpeechBubble>
       {achievements.length === 0 && (
         <p className="rounded-3xl bg-white p-8 text-center text-xl shadow-card">New challenges are being prepared. Check back soon!</p>

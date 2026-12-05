@@ -27,8 +27,8 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
     if (!charm.done) {
       return (
         <div className="mx-auto max-w-3xl space-y-6">
-          <Link href="/student" className="kid-btn kid-btn-sky min-h-11 text-base">← Back to campus</Link>
-          <h1 className="font-display text-4xl text-royal">{lesson.title}</h1>
+          <Link href="/student/learning" className="gua-btn gua-btn-white gua-btn-sm">← Back to My Learning</Link>
+          <h1 className="text-[2.2rem] tab:text-[2.8rem]">{lesson.title}</h1>
           <ClosedBuilding needs={["charm"]} charm={charm} thing="lesson" />
         </div>
       );
@@ -57,9 +57,9 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
   const solved = ((results ?? []) as { activity_id: string; solved: boolean }[]).filter((r) => r.solved).map((r) => r.activity_id);
   return (
     <article className="mx-auto max-w-3xl space-y-6">
-      <Link href={back} className="font-bold text-royal">← Back</Link>
+      <Link href={back} className="gua-btn gua-btn-white gua-btn-sm">← Back</Link>
       {lesson.is_sample && <SampleLabel />}
-      <h1 className="font-display text-4xl text-royal">{lesson.title}</h1>
+      <h1 className="text-[2.2rem] tab:text-[2.8rem]">{lesson.title}</h1>
       <div className="rounded-3xl bg-white p-6 shadow-card sm:p-8">
         <LessonView blocks={body.success ? body.data : []} stepByStep={steps} readAloud={profile.read_aloud && !profile.mute_all} narrationRate={profile.narration_rate} />
       </div>
