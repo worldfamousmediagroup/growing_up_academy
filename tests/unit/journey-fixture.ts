@@ -22,7 +22,7 @@ const DIVISIONS: Record<string, string[]> = {
 };
 const NAMES: Record<string, string> = { "charm-school": "Charm School" };
 /** Every Ability courses: all divisions, suggested apart from the plan. */
-const EVERY_ABILITY = new Set(["my-everyday-life", "social-stars", "understanding-my-feelings"]);
+const EVERY_ABILITY = new Set(["my-everyday-life", "social-stars", "understanding-my-feelings", "focus-and-flourish", "confidence-without-limits", "my-money-journey", "communication-champions", "safe-and-strong", "my-sensory-toolkit", "my-path-to-independence"]);
 
 export function catalog(): { programs: Program[]; items: Item[] } {
   const programs: Program[] = Object.entries(bank.catalog.programs).map(([slug, p]) => ({

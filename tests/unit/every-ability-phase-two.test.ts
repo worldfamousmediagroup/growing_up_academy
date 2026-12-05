@@ -7,7 +7,7 @@ import { localDay, moveStep, progressLine, readChildRoutines, routineFromForm, r
 import { parseQuiz } from "@/lib/storybook";
 
 const content = (slug: string) => JSON.parse(readFileSync(join(__dirname, "../../supabase/content", `${slug}.json`), "utf8"));
-const COURSES = ["my-everyday-life", "social-stars", "understanding-my-feelings"];
+const COURSES = ["my-everyday-life", "social-stars", "understanding-my-feelings", "focus-and-flourish", "confidence-without-limits", "my-money-journey", "communication-champions", "safe-and-strong", "my-sensory-toolkit", "my-path-to-independence"];
 
 const form = (entries: Record<string, string>) => {
   const f = new FormData();
@@ -43,10 +43,13 @@ describe("Every Ability course content", () => {
     expect(text).toMatch(/do not have to look into someone's eyes/);
   });
 
-  it("the handbook has three badges of ten, separate from Charm School", () => {
+  it("the handbook has ten badges of ten, separate from Charm School", () => {
     const hb = content("every-ability-handbook");
     expect(hb.slug).toBe("every-ability-handbook");
-    expect(hb.badges.map((b: { slug: string }) => b.slug)).toEqual(["everyday-champion", "social-star", "emotional-explorer"]);
+    expect(hb.badges.map((b: { slug: string }) => b.slug)).toEqual([
+      "everyday-champion", "social-star", "emotional-explorer", "focus-and-flourish-badge", "confidence-without-limits-badge",
+      "money-explorer-badge", "communication-champion-badge", "safe-and-strong-badge", "sensory-awareness-badge", "independence-explorer-badge",
+    ]);
     for (const b of hb.badges) {
       expect(b.challenges).toHaveLength(10);
       for (const [title, instructions, prompt] of b.challenges) {
@@ -119,5 +122,21 @@ describe("how a challenge was done", () => {
   it("keeps only known supports", () => {
     expect(readHowDone(["independently", "caregiver_help", "magic"])).toEqual(["independently", "caregiver_help"]);
     expect(HOW_DONE).toContain("assistive_technology");
+  });
+});
+
+describe("Every Ability Phase Three safety rules", () => {
+  const text = (slug: string) => JSON.stringify(content(slug)).toLowerCase();
+  it("money lessons use pretend money only", () => {
+    expect(text("my-money-journey")).toMatch(/pretend/);
+  });
+  it("safety lessons say children can say no to unsafe requests, even from adults", () => {
+    expect(text("safe-and-strong")).toMatch(/even (to|from) (a )?grown-ups?/);
+  });
+  it("the sensory course never calls every disability a superpower", () => {
+    expect(text("my-sensory-toolkit")).not.toMatch(/superpower/);
+  });
+  it("no course mentions a diagnosis or compares children", () => {
+    for (const slug of COURSES) expect(text(slug)).not.toMatch(/diagnos|better than (other|your) (kids|children|classmates)/);
   });
 });

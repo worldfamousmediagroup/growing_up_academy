@@ -52,6 +52,15 @@ All lesson, story and challenge wording is DRAFT, labeled in the app, until a na
 
 Choices to confirm with Jay: Every Ability Handbook challenges are open on every plan (like the Charm School handbook); picture cards use emoji until a licensed symbol set is approved.
 
+## Phase Three, part 1 (built)
+
+| Piece | Where |
+| --- | --- |
+| Seven more courses, all DRAFT: Focus and Flourish, Confidence Without Limits, My Money Journey (pretend money only), Communication Champions (every way of talking counts), Safe and Strong (children can say no, even to a grown-up), My Sensory Toolkit (no distressing sounds or images, no "superpower" framing), My Path to Independence (supported decisions and assistive tech count as independence). 2 courses × 3 lessons each, simplified version and quiz per lesson, 3 more social stories | `supabase/content/<slug>.json`, EA loop in `scripts/build_seed.py` |
+| Every Ability Handbook complete: 10 badges, 100 DRAFT challenges | `supabase/content/every-ability-handbook.json` |
+| Growth Journey suggests the new courses from matching goals (apart from the plan) | `catalog.programs` in `supabase/content/growth-journey.json` |
+| Safety wording checked by unit tests (pretend money, saying no to adults, no superpower or diagnosis language) | `tests/unit/every-ability-phase-two.test.ts` |
+
 ## Next phases
 
-Phase Three: the other seven courses, all 100 challenges, talk boards, goal milestones, printables, inclusive Charm Crew drafts. Phase Four (behind flags): parent-granted professional access. Phase Five: physical products.
+Phase Three, part 2: talk boards, goal milestones, printables, inclusive Charm Crew drafts. Phase Four (behind flags): parent-granted professional access. Phase Five: physical products.

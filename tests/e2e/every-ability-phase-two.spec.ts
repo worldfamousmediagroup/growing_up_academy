@@ -82,7 +82,10 @@ test("the Every Ability Center opens the first lesson of each course on the free
   await page.goto("/student/place/every-ability-center");
   await expect(page.getByRole("heading", { name: "Every Ability Center" })).toBeVisible();
   await expect(page.getByText("Different Abilities. Endless Possibilities.")).toBeVisible();
-  for (const name of ["My Everyday Life", "Social Stars", "Understanding My Feelings"]) {
+  for (const name of [
+    "My Everyday Life", "Social Stars", "Understanding My Feelings", "Focus and Flourish", "Confidence Without Limits",
+    "My Money Journey", "Communication Champions", "Safe and Strong", "My Sensory Toolkit", "My Path to Independence",
+  ]) {
     await expect(page.getByRole("heading", { name })).toBeVisible();
   }
   await expect(page.getByRole("link", { name: /Washing My Hands/ })).toBeVisible();
@@ -94,4 +97,17 @@ test("the Every Ability Center opens the first lesson of each course on the free
   await expect(page.getByText("Step 1. Turn on the water.")).toBeVisible();
   await expect(page.getByRole("link", { name: "← Back" })).toHaveAttribute("href", "/student/place/every-ability-center");
   await expectNoSeriousViolations(page, "Every Ability lesson");
+});
+
+test("a Phase Three course opens its free first lesson and quiz", async ({ page }) => {
+  const nickname = nick("Gus");
+  await familyWithChild(page, nickname);
+  await page.goto("/parent");
+  await page.getByRole("button", { name: `Open the academy for ${nickname}` }).click();
+  await expect(page).toHaveURL(/\/student$/);
+  await page.goto("/student/place/every-ability-center");
+  await expect(page.getByRole("link", { name: /My Body Belongs to Me/ })).toHaveCount(0);
+  await page.getByRole("link", { name: /My Trusted Grown-ups/ }).click();
+  await expect(page.getByText("A parent or carer at home.").first()).toBeVisible();
+  await expectNoSeriousViolations(page, "Safe and Strong lesson");
 });

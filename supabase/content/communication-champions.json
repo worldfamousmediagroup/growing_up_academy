@@ -1,0 +1,606 @@
+{
+ "status_note": "DRAFT Every Ability content written for development. Not yet reviewed by an educator, accessibility reviewer or people with lived experience. Not approved by the owner.",
+ "program": "communication-champions",
+ "courses": [
+  {
+   "slug": "my-voice-my-way",
+   "title": "My Voice, My Way",
+   "summary": "Every way of communicating is a real way.",
+   "lessons": [
+    {
+     "slug": "many-ways-to-talk",
+     "title": "Many Ways to Talk",
+     "summary": "Speaking, signing, typing, pictures and devices.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. People communicate in many ways. Every way is real and important."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: the many ways people communicate."
+      },
+      {
+       "type": "picture",
+       "icon": "🗣️",
+       "text": "Speaking with words."
+      },
+      {
+       "type": "picture",
+       "icon": "🤟",
+       "text": "Signing with hands."
+      },
+      {
+       "type": "picture",
+       "icon": "📱",
+       "text": "Using a talker or app (AAC)."
+      },
+      {
+       "type": "picture",
+       "icon": "🖼️",
+       "text": "Pointing to pictures or symbols."
+      },
+      {
+       "type": "picture",
+       "icon": "✍️",
+       "text": "Writing or typing."
+      },
+      {
+       "type": "picture",
+       "icon": "👍",
+       "text": "Gestures and facial expressions."
+      },
+      {
+       "type": "tip",
+       "text": "Speaking is not better than other ways. What matters is being understood."
+      },
+      {
+       "type": "question",
+       "text": "How do you like to communicate?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Many ways to talk."
+      },
+      {
+       "type": "picture",
+       "icon": "🗣️",
+       "text": "Words."
+      },
+      {
+       "type": "picture",
+       "icon": "🤟",
+       "text": "Signs."
+      },
+      {
+       "type": "picture",
+       "icon": "📱",
+       "text": "Talker."
+      },
+      {
+       "type": "picture",
+       "icon": "🖼️",
+       "text": "Pictures."
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "Real ways",
+      "prompt": "Which of these are real ways to communicate? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "🤟",
+         "label": "Sign language",
+         "good": true
+        },
+        {
+         "icon": "📱",
+         "label": "A talker app",
+         "good": true
+        },
+        {
+         "icon": "🖼️",
+         "label": "Picture cards",
+         "good": true
+        },
+        {
+         "icon": "🙊",
+         "label": "Only speaking counts",
+         "good": false
+        }
+       ],
+       "explanation": "Every way of communicating counts."
+      }
+     }
+    },
+    {
+     "slug": "telling-what-i-need",
+     "title": "Telling What I Need",
+     "summary": "Sharing needs like hungry, thirsty, help or break.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Telling people what you need helps them help you."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: ways to share a need."
+      },
+      {
+       "type": "picture",
+       "icon": "🍽️",
+       "text": "\"I'm hungry.\""
+      },
+      {
+       "type": "picture",
+       "icon": "💧",
+       "text": "\"I'm thirsty.\""
+      },
+      {
+       "type": "picture",
+       "icon": "🙋",
+       "text": "\"Help, please.\""
+      },
+      {
+       "type": "picture",
+       "icon": "🌿",
+       "text": "\"I need a break.\""
+      },
+      {
+       "type": "picture",
+       "icon": "🚽",
+       "text": "\"Bathroom, please.\""
+      },
+      {
+       "type": "tip",
+       "text": "You can use any way: words, signs, a card, a talker or pointing."
+      },
+      {
+       "type": "question",
+       "text": "Which need do you tell people most?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. My needs."
+      },
+      {
+       "type": "picture",
+       "icon": "🍽️",
+       "text": "Hungry."
+      },
+      {
+       "type": "picture",
+       "icon": "💧",
+       "text": "Thirsty."
+      },
+      {
+       "type": "picture",
+       "icon": "🙋",
+       "text": "Help."
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "I'm thirsty",
+      "prompt": "How could you tell someone you're thirsty? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "🗣️",
+         "label": "Say \"drink, please\"",
+         "good": true
+        },
+        {
+         "icon": "🤟",
+         "label": "Sign drink",
+         "good": true
+        },
+        {
+         "icon": "🖼️",
+         "label": "Point to a cup picture",
+         "good": true
+        },
+        {
+         "icon": "😶",
+         "label": "Wait and hope they guess",
+         "good": false
+        }
+       ],
+       "explanation": "Every way of telling counts."
+      }
+     }
+    },
+    {
+     "slug": "yes-no-and-maybe",
+     "title": "Yes, No and Maybe",
+     "summary": "Clear ways to say yes, no and not sure.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Yes and no are powerful words. You have the right to say both."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: clear ways to say yes, no and not sure."
+      },
+      {
+       "type": "picture",
+       "icon": "👍",
+       "text": "Yes: nod, thumbs up, or tap yes."
+      },
+      {
+       "type": "picture",
+       "icon": "👎",
+       "text": "No: shake head, thumbs down, or tap no."
+      },
+      {
+       "type": "picture",
+       "icon": "🤷",
+       "text": "Not sure: shrug, or say \"I don't know yet.\""
+      },
+      {
+       "type": "picture",
+       "icon": "✋",
+       "text": "Stop: hand up, or say \"stop\"."
+      },
+      {
+       "type": "tip",
+       "text": "Practice with your grown-up so everyone knows your yes and your no."
+      },
+      {
+       "type": "question",
+       "text": "How do you show no?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Yes and no."
+      },
+      {
+       "type": "picture",
+       "icon": "👍",
+       "text": "Yes."
+      },
+      {
+       "type": "picture",
+       "icon": "👎",
+       "text": "No."
+      },
+      {
+       "type": "picture",
+       "icon": "✋",
+       "text": "Stop."
+      }
+     ],
+     "quiz": {
+      "type": "choose_illustration",
+      "title": "Show no",
+      "prompt": "Which one means NO?",
+      "config": {
+       "options": [
+        {
+         "icon": "👎",
+         "label": "Thumbs down",
+         "correct": true
+        },
+        {
+         "icon": "👍",
+         "label": "Thumbs up",
+         "correct": false
+        },
+        {
+         "icon": "🤗",
+         "label": "A hug",
+         "correct": false
+        }
+       ],
+       "explanation": "Thumbs down can mean no."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "talking-together",
+   "title": "Talking Together",
+   "summary": "Asking questions, taking turns and understanding instructions.",
+   "lessons": [
+    {
+     "slug": "asking-questions",
+     "title": "Asking Questions",
+     "summary": "Who, what, where, when and why.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Questions help us learn and understand."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: different question words."
+      },
+      {
+       "type": "picture",
+       "icon": "🧑",
+       "text": "Who? Asks about a person."
+      },
+      {
+       "type": "picture",
+       "icon": "❓",
+       "text": "What? Asks about a thing."
+      },
+      {
+       "type": "picture",
+       "icon": "📍",
+       "text": "Where? Asks about a place."
+      },
+      {
+       "type": "picture",
+       "icon": "⏰",
+       "text": "When? Asks about time."
+      },
+      {
+       "type": "picture",
+       "icon": "🤔",
+       "text": "Why? Asks for a reason."
+      },
+      {
+       "type": "tip",
+       "text": "You can ask questions with words, signs, a talker or a question card."
+      },
+      {
+       "type": "question",
+       "text": "What question would you like to ask today?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Questions."
+      },
+      {
+       "type": "picture",
+       "icon": "🧑",
+       "text": "Who?"
+      },
+      {
+       "type": "picture",
+       "icon": "📍",
+       "text": "Where?"
+      },
+      {
+       "type": "picture",
+       "icon": "⏰",
+       "text": "When?"
+      }
+     ],
+     "quiz": {
+      "type": "choose_illustration",
+      "title": "Question word",
+      "prompt": "You want to know where the park is. Which question word do you use?",
+      "config": {
+       "options": [
+        {
+         "icon": "📍",
+         "label": "Where",
+         "correct": true
+        },
+        {
+         "icon": "🧑",
+         "label": "Who",
+         "correct": false
+        },
+        {
+         "icon": "⏰",
+         "label": "When",
+         "correct": false
+        }
+       ],
+       "explanation": "Where asks about a place."
+      }
+     }
+    },
+    {
+     "slug": "taking-turns-talking",
+     "title": "Taking Turns Talking",
+     "summary": "Conversations go back and forth.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. A conversation is like a game of catch. One person talks, then the other."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: how turns work in a conversation."
+      },
+      {
+       "type": "picture",
+       "icon": "🗣️",
+       "text": "One person shares."
+      },
+      {
+       "type": "picture",
+       "icon": "👂",
+       "text": "The other listens or watches."
+      },
+      {
+       "type": "picture",
+       "icon": "↩️",
+       "text": "Then they swap."
+      },
+      {
+       "type": "picture",
+       "icon": "⏳",
+       "text": "Some people need more time to answer. We wait kindly."
+      },
+      {
+       "type": "tip",
+       "text": "If you use a talker, people can wait while you build your message. That's part of the conversation."
+      },
+      {
+       "type": "question",
+       "text": "Who do you like to talk with?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Turns."
+      },
+      {
+       "type": "picture",
+       "icon": "🗣️",
+       "text": "One talks."
+      },
+      {
+       "type": "picture",
+       "icon": "👂",
+       "text": "One listens."
+      },
+      {
+       "type": "picture",
+       "icon": "↩️",
+       "text": "Swap."
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "Waiting kindly",
+      "prompt": "Elijah is typing his answer on his talker. What could you do? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "⏳",
+         "label": "Wait patiently",
+         "good": true
+        },
+        {
+         "icon": "👀",
+         "label": "Watch his screen if he wants you to",
+         "good": true
+        },
+        {
+         "icon": "🙂",
+         "label": "Show you're listening",
+         "good": true
+        },
+        {
+         "icon": "🗣️",
+         "label": "Answer for him",
+         "good": false
+        }
+       ],
+       "explanation": "Waiting shows respect for every way of talking."
+      }
+     }
+    },
+    {
+     "slug": "talking-to-trusted-adults",
+     "title": "Talking to Trusted Grown-ups",
+     "summary": "Telling a safe grown-up something important.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Trusted grown-ups are people who keep you safe and listen to you."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: how to tell a trusted grown-up something important."
+      },
+      {
+       "type": "picture",
+       "icon": "🧑‍🏫",
+       "text": "Find a trusted grown-up: a parent, teacher or helper."
+      },
+      {
+       "type": "picture",
+       "icon": "🙋",
+       "text": "Get their attention: \"I need to tell you something.\""
+      },
+      {
+       "type": "picture",
+       "icon": "🗣️",
+       "text": "Tell them in your way."
+      },
+      {
+       "type": "picture",
+       "icon": "🔁",
+       "text": "If they don't understand, try another way or another grown-up."
+      },
+      {
+       "type": "tip",
+       "text": "You can keep telling until someone listens. You deserve to be heard."
+      },
+      {
+       "type": "question",
+       "text": "Who are your trusted grown-ups?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Trusted grown-ups."
+      },
+      {
+       "type": "picture",
+       "icon": "🧑‍🏫",
+       "text": "Find one."
+      },
+      {
+       "type": "picture",
+       "icon": "🗣️",
+       "text": "Tell them."
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "Getting help",
+      "prompt": "Your grown-up is busy and you need to tell them something important. What could you do? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "🙋",
+         "label": "Say \"This is important\"",
+         "good": true
+        },
+        {
+         "icon": "👆",
+         "label": "Tap their arm gently",
+         "good": true
+        },
+        {
+         "icon": "🖼️",
+         "label": "Show a help card",
+         "good": true
+        },
+        {
+         "icon": "🤐",
+         "label": "Never tell anyone",
+         "good": false
+        }
+       ],
+       "explanation": "Important things should be told. Keep trying."
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,555 @@
+{
+ "status_note": "DRAFT Every Ability content written for development. Not yet reviewed by an educator, accessibility reviewer or people with lived experience. Not approved by the owner.",
+ "program": "my-money-journey",
+ "courses": [
+  {
+   "slug": "my-money-basics",
+   "title": "Money Basics",
+   "summary": "Coins, notes, counting and prices, with pretend money.",
+   "lessons": [
+    {
+     "slug": "coins-and-notes",
+     "title": "Coins and Notes",
+     "summary": "Getting to know money (pretend money only).",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Money comes in coins and notes (bills). In this course we only use pretend money."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: to recognize coins and notes."
+      },
+      {
+       "type": "picture",
+       "icon": "🪙",
+       "text": "Coins are round and made of metal."
+      },
+      {
+       "type": "picture",
+       "icon": "💵",
+       "text": "Notes, or bills, are made of paper."
+      },
+      {
+       "type": "picture",
+       "icon": "🔢",
+       "text": "Each one has a number. The number tells how much it is worth."
+      },
+      {
+       "type": "picture",
+       "icon": "🧸",
+       "text": "We use pretend coins to practice."
+      },
+      {
+       "type": "tip",
+       "text": "Ask your grown-up to show you real coins at home, safely."
+      },
+      {
+       "type": "question",
+       "text": "Which coin or note have you seen?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Money."
+      },
+      {
+       "type": "picture",
+       "icon": "🪙",
+       "text": "Coins."
+      },
+      {
+       "type": "picture",
+       "icon": "💵",
+       "text": "Notes."
+      },
+      {
+       "type": "picture",
+       "icon": "🔢",
+       "text": "Numbers show the value."
+      }
+     ],
+     "quiz": {
+      "type": "choose_illustration",
+      "title": "Coin or note",
+      "prompt": "Which one is made of paper?",
+      "config": {
+       "options": [
+        {
+         "icon": "💵",
+         "label": "A note (bill)",
+         "correct": true
+        },
+        {
+         "icon": "🪙",
+         "label": "A coin",
+         "correct": false
+        },
+        {
+         "icon": "🍪",
+         "label": "A cookie",
+         "correct": false
+        }
+       ],
+       "explanation": "Notes, or bills, are made of paper."
+      }
+     }
+    },
+    {
+     "slug": "counting-money",
+     "title": "Counting Money",
+     "summary": "Adding up pretend coins.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Counting money means adding the values together."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: to count pretend coins."
+      },
+      {
+       "type": "picture",
+       "icon": "🪙",
+       "text": "1 coin plus 1 coin is 2."
+      },
+      {
+       "type": "picture",
+       "icon": "🪙",
+       "text": "Count one at a time and touch each coin."
+      },
+      {
+       "type": "picture",
+       "icon": "📝",
+       "text": "You can write the number down as you go."
+      },
+      {
+       "type": "picture",
+       "icon": "🧮",
+       "text": "A counting chart or calculator is a good tool too."
+      },
+      {
+       "type": "tip",
+       "text": "Counting slowly is great. Tools like a number line count too."
+      },
+      {
+       "type": "question",
+       "text": "How would you count three coins?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Counting."
+      },
+      {
+       "type": "picture",
+       "icon": "🪙",
+       "text": "Touch each coin."
+      },
+      {
+       "type": "picture",
+       "icon": "🔢",
+       "text": "Count 1, 2, 3."
+      }
+     ],
+     "quiz": {
+      "type": "choose_illustration",
+      "title": "How many?",
+      "prompt": "You have 🪙🪙🪙 (three 1-coins). How much is that?",
+      "config": {
+       "options": [
+        {
+         "icon": "3️⃣",
+         "label": "3",
+         "correct": true
+        },
+        {
+         "icon": "1️⃣",
+         "label": "1",
+         "correct": false
+        },
+        {
+         "icon": "🔟",
+         "label": "10",
+         "correct": false
+        }
+       ],
+       "explanation": "Three coins worth 1 each make 3."
+      }
+     }
+    },
+    {
+     "slug": "prices-and-paying",
+     "title": "Prices and Paying",
+     "summary": "What a price means, and checking your change.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. A price tells you how much something costs."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: how to read a price and pay."
+      },
+      {
+       "type": "picture",
+       "icon": "🏷️",
+       "text": "Look at the price tag."
+      },
+      {
+       "type": "picture",
+       "icon": "👛",
+       "text": "Check you have enough money."
+      },
+      {
+       "type": "picture",
+       "icon": "🤝",
+       "text": "Give the money to the cashier."
+      },
+      {
+       "type": "picture",
+       "icon": "🧾",
+       "text": "Get your change and receipt."
+      },
+      {
+       "type": "picture",
+       "icon": "🔍",
+       "text": "Check your change with a grown-up."
+      },
+      {
+       "type": "tip",
+       "text": "It's okay to use a card reader, a phone or help from a grown-up to pay."
+      },
+      {
+       "type": "question",
+       "text": "What would you like to buy at a pretend shop?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Paying."
+      },
+      {
+       "type": "picture",
+       "icon": "🏷️",
+       "text": "Look at the price."
+      },
+      {
+       "type": "picture",
+       "icon": "👛",
+       "text": "Have enough?"
+      },
+      {
+       "type": "picture",
+       "icon": "🤝",
+       "text": "Pay."
+      },
+      {
+       "type": "picture",
+       "icon": "🧾",
+       "text": "Get change."
+      }
+     ],
+     "quiz": {
+      "type": "order_steps",
+      "title": "At the shop",
+      "prompt": "Put the paying steps in order.",
+      "config": {
+       "steps": [
+        "Look at the price",
+        "Check you have enough",
+        "Give the money",
+        "Get your change"
+       ],
+       "explanation": "Look, check, pay, change!"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "smart-with-money",
+   "title": "Smart with Money",
+   "summary": "Saving, needs and wants, and keeping money safe.",
+   "lessons": [
+    {
+     "slug": "needs-or-wants-picture-sort",
+     "title": "Needs and Wants",
+     "summary": "Things we need, and things we would like.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Needs are things we must have. Wants are nice to have."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: to sort needs and wants."
+      },
+      {
+       "type": "picture",
+       "icon": "🍎",
+       "text": "Food is a need."
+      },
+      {
+       "type": "picture",
+       "icon": "🏠",
+       "text": "A home is a need."
+      },
+      {
+       "type": "picture",
+       "icon": "🎮",
+       "text": "A new game is a want."
+      },
+      {
+       "type": "picture",
+       "icon": "🧸",
+       "text": "A new toy is a want."
+      },
+      {
+       "type": "tip",
+       "text": "Wants are not bad. We just make sure needs come first."
+      },
+      {
+       "type": "question",
+       "text": "What is something you want?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Needs and wants."
+      },
+      {
+       "type": "picture",
+       "icon": "🍎",
+       "text": "Food: need."
+      },
+      {
+       "type": "picture",
+       "icon": "🎮",
+       "text": "Game: want."
+      }
+     ],
+     "quiz": {
+      "type": "choose_illustration",
+      "title": "Need or want",
+      "prompt": "Which one is a NEED?",
+      "config": {
+       "options": [
+        {
+         "icon": "💧",
+         "label": "Water",
+         "correct": true
+        },
+        {
+         "icon": "🎈",
+         "label": "A balloon",
+         "correct": false
+        },
+        {
+         "icon": "🍭",
+         "label": "A lollipop",
+         "correct": false
+        }
+       ],
+       "explanation": "Water is a need. We can't live without it."
+      }
+     }
+    },
+    {
+     "slug": "saving-up",
+     "title": "Saving Up",
+     "summary": "Saving pretend coins for something special.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Saving means keeping money to use later."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: how saving works."
+      },
+      {
+       "type": "picture",
+       "icon": "🫙",
+       "text": "Put some coins in a save jar."
+      },
+      {
+       "type": "picture",
+       "icon": "📅",
+       "text": "Add a little each week."
+      },
+      {
+       "type": "picture",
+       "icon": "📈",
+       "text": "Watch it grow."
+      },
+      {
+       "type": "picture",
+       "icon": "🎁",
+       "text": "Use it for something special."
+      },
+      {
+       "type": "tip",
+       "text": "You can practice with pretend coins in the Money Lab."
+      },
+      {
+       "type": "question",
+       "text": "What would you save up for?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Saving."
+      },
+      {
+       "type": "picture",
+       "icon": "🫙",
+       "text": "Coins in a jar."
+      },
+      {
+       "type": "picture",
+       "icon": "📈",
+       "text": "It grows."
+      },
+      {
+       "type": "picture",
+       "icon": "🎁",
+       "text": "Something special!"
+      }
+     ],
+     "quiz": {
+      "type": "choose_illustration",
+      "title": "Saving",
+      "prompt": "You want a kite that costs 10. You have 4. What can you do?",
+      "config": {
+       "options": [
+        {
+         "icon": "🫙",
+         "label": "Save a little more each week",
+         "correct": true
+        },
+        {
+         "icon": "😠",
+         "label": "Take money that isn't yours",
+         "correct": false
+        },
+        {
+         "icon": "🗑️",
+         "label": "Throw your 4 away",
+         "correct": false
+        }
+       ],
+       "explanation": "Saving a little at a time gets you there."
+      }
+     }
+    },
+    {
+     "slug": "keeping-money-safe",
+     "title": "Keeping Money Safe",
+     "summary": "Protecting money and money information.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Some people try to trick others to get their money. This is called a scam."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: how to keep money and money information safe."
+      },
+      {
+       "type": "picture",
+       "icon": "🔒",
+       "text": "Keep your PIN and passwords secret."
+      },
+      {
+       "type": "picture",
+       "icon": "📞",
+       "text": "Never share card numbers on the phone or online."
+      },
+      {
+       "type": "picture",
+       "icon": "🎁",
+       "text": "\"You won a prize! Send money!\" is a trick."
+      },
+      {
+       "type": "picture",
+       "icon": "🧑‍🏫",
+       "text": "Ask a trusted grown-up if you are unsure."
+      },
+      {
+       "type": "tip",
+       "text": "It is always okay to say no and ask a grown-up first."
+      },
+      {
+       "type": "question",
+       "text": "Who could you ask if something seems like a trick?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Money safety."
+      },
+      {
+       "type": "picture",
+       "icon": "🔒",
+       "text": "Keep secrets secret."
+      },
+      {
+       "type": "picture",
+       "icon": "🧑‍🏫",
+       "text": "Ask a grown-up."
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "Is it a trick?",
+      "prompt": "A message says: \"Send your card number to win a prize!\" What could you do? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "🧑‍🏫",
+         "label": "Show a trusted grown-up",
+         "good": true
+        },
+        {
+         "icon": "🚫",
+         "label": "Don't reply",
+         "good": true
+        },
+        {
+         "icon": "🗑️",
+         "label": "Delete it with a grown-up",
+         "good": true
+        },
+        {
+         "icon": "💳",
+         "label": "Send the card number",
+         "good": false
+        }
+       ],
+       "explanation": "Never share money information. Ask a grown-up."
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

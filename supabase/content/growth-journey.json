@@ -2812,6 +2812,100 @@
      "asking-for-help"
     ],
     "courses": {}
+   },
+   "focus-and-flourish": {
+    "themes": [
+     "building",
+     "science"
+    ],
+    "objectives": [
+     "following-instructions",
+     "organization",
+     "time-and-transitions",
+     "perseverance"
+    ],
+    "courses": {}
+   },
+   "confidence-without-limits": {
+    "themes": [
+     "art",
+     "music"
+    ],
+    "objectives": [
+     "self-belief",
+     "self-expression",
+     "asking-for-help",
+     "handling-feedback"
+    ],
+    "courses": {}
+   },
+   "my-money-journey": {
+    "themes": [
+     "entrepreneurship",
+     "cooking"
+    ],
+    "objectives": [
+     "money-basics",
+     "saving",
+     "spending-wisely",
+     "needs-wants",
+     "financial-safety"
+    ],
+    "courses": {}
+   },
+   "communication-champions": {
+    "themes": [
+     "storytelling",
+     "technology"
+    ],
+    "objectives": [
+     "self-expression",
+     "greetings",
+     "asking-for-help",
+     "listening",
+     "sharing-turns"
+    ],
+    "courses": {}
+   },
+   "safe-and-strong": {
+    "themes": [
+     "outdoors",
+     "animals"
+    ],
+    "objectives": [
+     "trusted-adults",
+     "body-boundaries",
+     "standing-up-safely",
+     "out-and-about-safety",
+     "online-safety"
+    ],
+    "courses": {}
+   },
+   "my-sensory-toolkit": {
+    "themes": [
+     "music",
+     "outdoors"
+    ],
+    "objectives": [
+     "calming-strategies",
+     "self-care-needs",
+     "trying-new-things"
+    ],
+    "courses": {}
+   },
+   "my-path-to-independence": {
+    "themes": [
+     "cooking",
+     "helping-others"
+    ],
+    "objectives": [
+     "everyday-decisions",
+     "caring-for-belongings",
+     "out-and-about-safety",
+     "career-readiness",
+     "organization"
+    ],
+    "courses": {}
    }
   },
   "storybooks": {

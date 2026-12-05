@@ -176,6 +176,412 @@
      "What was it?"
     ]
    ]
+  },
+  {
+   "slug": "focus-and-flourish-badge",
+   "name": "Focus & Flourish Badge",
+   "color": "#36B0F5",
+   "program": "focus-and-flourish",
+   "challenges": [
+    [
+     "Break a job into steps.",
+     "Choose a job and make it into small steps, with pictures or words.",
+     "What were your steps?"
+    ],
+    [
+     "Follow a two-part instruction.",
+     "Follow an instruction with two parts, asking for it again if you need.",
+     "What was the instruction?"
+    ],
+    [
+     "Make a checklist.",
+     "Make a checklist for something you do, with help if you like.",
+     "What is on your checklist?"
+    ],
+    [
+     "Use my checklist.",
+     "Use your checklist and tick each step.",
+     "How many did you tick?"
+    ],
+    [
+     "Start a task with a starting trick.",
+     "Use a trick to begin a task, like counting down or doing a tiny part first.",
+     "Which trick did you use?"
+    ],
+    [
+     "Finish a task.",
+     "Finish a task you started, taking breaks if you need.",
+     "What did you finish?"
+    ],
+    [
+     "Get ready for a change.",
+     "Use a warning or picture to get ready to change activities.",
+     "What helped you?"
+    ],
+    [
+     "Take a good break.",
+     "Take a break that helps, then come back.",
+     "What did you do on your break?"
+    ],
+    [
+     "Find my best focus spot.",
+     "Find a place where it's easier for you to focus.",
+     "Where is your spot?"
+    ],
+    [
+     "Set a small goal.",
+     "Choose a small goal with your grown-up and work toward it.",
+     "What is your goal?"
+    ]
+   ]
+  },
+  {
+   "slug": "confidence-without-limits-badge",
+   "name": "Confidence Without Limits Badge",
+   "color": "#FFC61A",
+   "program": "confidence-without-limits",
+   "challenges": [
+    [
+     "Name three strengths.",
+     "Name or show three things you are good at or love to do.",
+     "What are they?"
+    ],
+    [
+     "Share how I learn best.",
+     "Tell someone how you like to learn.",
+     "Who did you tell?"
+    ],
+    [
+     "Ask for something that helps me.",
+     "Ask for an accommodation, like headphones or extra time.",
+     "What did you ask for?"
+    ],
+    [
+     "Make a choice and share it.",
+     "Make a choice and show it in your way.",
+     "What did you choose?"
+    ],
+    [
+     "Express a preference.",
+     "Tell someone what you like or don't like.",
+     "What was it?"
+    ],
+    [
+     "Try something new.",
+     "Try a new activity, food or game, in the way that suits you.",
+     "What did you try?"
+    ],
+    [
+     "Handle a mistake.",
+     "After a mistake, take a breath and try again.",
+     "What did you learn?"
+    ],
+    [
+     "Say no respectfully.",
+     "Say no to something you don't want, in your way.",
+     "How did you say it?"
+    ],
+    [
+     "Celebrate my progress.",
+     "Celebrate something you can do now that you couldn't before.",
+     "How did you celebrate?"
+    ],
+    [
+     "Work toward my own goal.",
+     "Choose a personal goal and take a step toward it.",
+     "What step did you take?"
+    ]
+   ]
+  },
+  {
+   "slug": "money-explorer-badge",
+   "name": "Money Explorer Badge",
+   "color": "#2E9C93",
+   "program": "my-money-journey",
+   "challenges": [
+    [
+     "Sort pretend coins.",
+     "Sort pretend coins by type.",
+     "How many kinds did you find?"
+    ],
+    [
+     "Count pretend money.",
+     "Count a small pile of pretend coins, using any tool.",
+     "How much was there?"
+    ],
+    [
+     "Read a price tag.",
+     "With your grown-up, read a price on a tag or label.",
+     "What did it cost?"
+    ],
+    [
+     "Make a pretend purchase.",
+     "Buy something in a pretend shop or the Money Lab.",
+     "What did you buy?"
+    ],
+    [
+     "Check my change.",
+     "With your grown-up, check the change after paying.",
+     "Was it right?"
+    ],
+    [
+     "Sort needs and wants.",
+     "Sort five things into needs and wants.",
+     "Which was hardest to sort?"
+    ],
+    [
+     "Save for a goal.",
+     "Save pretend coins toward a goal.",
+     "What are you saving for?"
+    ],
+    [
+     "Make a simple spending plan.",
+     "Plan how to split pretend coins into spend, save and share.",
+     "How did you split them?"
+    ],
+    [
+     "Spot a money trick.",
+     "With your grown-up, look at an example of a scam and spot the trick.",
+     "What gave it away?"
+    ],
+    [
+     "Keep money information private.",
+     "Tell your grown-up what money information to keep private.",
+     "What did you say?"
+    ]
+   ]
+  },
+  {
+   "slug": "communication-champion-badge",
+   "name": "Communication Champion Badge",
+   "color": "#1F8FE5",
+   "program": "communication-champions",
+   "challenges": [
+    [
+     "Share a need in my way.",
+     "Tell someone a need using your preferred way to communicate.",
+     "What did you share?"
+    ],
+    [
+     "Ask for help.",
+     "Ask for help using words, signs, a card or a device.",
+     "Who helped you?"
+    ],
+    [
+     "Show yes and no clearly.",
+     "Practice your clear yes and no with your grown-up.",
+     "How do you show them?"
+    ],
+    [
+     "Ask a question.",
+     "Ask someone a question, in your way.",
+     "What did you ask?"
+    ],
+    [
+     "Make a request.",
+     "Ask for something you want politely, in your way.",
+     "What did you ask for?"
+    ],
+    [
+     "Share a preference.",
+     "Tell someone a favorite thing.",
+     "What is it?"
+    ],
+    [
+     "Take turns in a conversation.",
+     "Have a back-and-forth with someone, in any way.",
+     "Who did you talk with?"
+    ],
+    [
+     "Tell someone I'm uncomfortable.",
+     "Tell a grown-up when something feels uncomfortable.",
+     "What did you tell them?"
+    ],
+    [
+     "Tell a trusted grown-up something important.",
+     "Share something important with a trusted grown-up.",
+     "Who did you tell?"
+    ],
+    [
+     "Use a picture or symbol to communicate.",
+     "Use a picture, symbol or talker to share a message.",
+     "What was your message?"
+    ]
+   ]
+  },
+  {
+   "slug": "safe-and-strong-badge",
+   "name": "Safe & Strong Badge",
+   "color": "#0B3A7E",
+   "program": "safe-and-strong",
+   "challenges": [
+    [
+     "Name my trusted grown-ups.",
+     "Make a list or picture of your trusted grown-ups.",
+     "Who is on your list?"
+    ],
+    [
+     "Show my safe no.",
+     "Practice saying or showing a strong no.",
+     "How do you show it?"
+    ],
+    [
+     "Practice No, Go, Tell.",
+     "Practice the No, Go, Tell steps with your grown-up.",
+     "Which step is easiest?"
+    ],
+    [
+     "Know my grown-up's name and number.",
+     "Learn or carry your grown-up's name and phone number.",
+     "How do you keep it?"
+    ],
+    [
+     "Practice what to do if I get lost.",
+     "Practice with your grown-up: stop, find a helper, show your card.",
+     "Who would you ask?"
+    ],
+    [
+     "Cross the road safely with a grown-up.",
+     "Cross a road with your grown-up using stop, look, listen.",
+     "Where did you cross?"
+    ],
+    [
+     "Learn a home safety rule.",
+     "Learn one home safety rule, like not touching the stove.",
+     "What rule did you learn?"
+    ],
+    [
+     "Keep my information private online.",
+     "Tell your grown-up three things to keep private online.",
+     "What are they?"
+    ],
+    [
+     "Know what an emergency is.",
+     "Talk with your grown-up about what counts as an emergency.",
+     "What did you learn?"
+    ],
+    [
+     "Tell a grown-up when something feels wrong.",
+     "Practice telling a trusted grown-up when something feels wrong.",
+     "What would you say?"
+    ]
+   ]
+  },
+  {
+   "slug": "sensory-awareness-badge",
+   "name": "Sensory Awareness Badge",
+   "color": "#5BB872",
+   "program": "my-sensory-toolkit",
+   "challenges": [
+    [
+     "Name my five senses.",
+     "Name or show your five senses.",
+     "Which is your strongest?"
+    ],
+    [
+     "Find a sound I like.",
+     "Find a sound that feels nice to you.",
+     "What is it?"
+    ],
+    [
+     "Tell someone about a sound or light that's too much.",
+     "Tell a grown-up about a sound or light that feels too much.",
+     "What was it?"
+    ],
+    [
+     "Find a comfortable texture.",
+     "Find clothes or a toy with a texture that feels good.",
+     "What did you find?"
+    ],
+    [
+     "Take a sensory break.",
+     "Take a sensory break that helps you.",
+     "What did you do?"
+    ],
+    [
+     "Ask for a quiet space.",
+     "Ask for a quieter place when you need one.",
+     "Where did you go?"
+    ],
+    [
+     "Use something that helps my senses.",
+     "Use something that helps, like headphones or sunglasses.",
+     "What did you use?"
+    ],
+    [
+     "Pack for a new place.",
+     "Pack things that help before visiting somewhere new.",
+     "What did you pack?"
+    ],
+    [
+     "Make my sensory list.",
+     "With your grown-up, list what feels good and what feels too much.",
+     "What's on your list?"
+    ],
+    [
+     "Find my calm strategy.",
+     "Find a calming idea that works for your senses.",
+     "What is it?"
+    ]
+   ]
+  },
+  {
+   "slug": "independence-explorer-badge",
+   "name": "Independence Explorer Badge",
+   "color": "#E0A800",
+   "program": "my-path-to-independence",
+   "challenges": [
+    [
+     "Follow my day plan.",
+     "Use a day plan for part or all of a day.",
+     "What was on it?"
+    ],
+    [
+     "Make an everyday decision.",
+     "Make a decision, on your own or with support.",
+     "What did you decide?"
+    ],
+    [
+     "Look after my things.",
+     "Put your things in their homes for a day.",
+     "What did you put away?"
+    ],
+    [
+     "Check before I leave.",
+     "Use a checklist before leaving home.",
+     "What did you check?"
+    ],
+    [
+     "Help with a grocery trip.",
+     "Help make a list and find items at the store.",
+     "What did you find?"
+    ],
+    [
+     "Help prepare a simple snack.",
+     "With supervision, help make a simple snack.",
+     "What did you make?"
+    ],
+    [
+     "Practice a trip.",
+     "Practice a short trip with your grown-up, like to the bus stop or a shop.",
+     "Where did you go?"
+    ],
+    [
+     "Ask for assistance.",
+     "Ask someone for help while you're out, like a shop worker.",
+     "What did you ask?"
+    ],
+    [
+     "Talk about an appointment.",
+     "With your grown-up, look at a calendar and talk about an upcoming appointment.",
+     "What is it for?"
+    ],
+    [
+     "Explore a job I might like.",
+     "Learn about a job that matches what you enjoy.",
+     "Which job?"
+    ]
+   ]
   }
  ]
 }

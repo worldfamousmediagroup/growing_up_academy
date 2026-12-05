@@ -1,0 +1,581 @@
+{
+ "status_note": "DRAFT Every Ability content written for development. Not yet reviewed by an educator, accessibility reviewer or people with lived experience. Not approved by the owner.",
+ "program": "my-path-to-independence",
+ "courses": [
+  {
+   "slug": "running-my-day",
+   "title": "Running My Day",
+   "summary": "Routines, decisions and taking care of my things.",
+   "lessons": [
+    {
+     "slug": "planning-my-day",
+     "title": "Planning My Day",
+     "summary": "Using a plan to know what's coming.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. A plan for the day shows what is happening and when."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: how to make and use a day plan."
+      },
+      {
+       "type": "picture",
+       "icon": "🌅",
+       "text": "Morning: get ready."
+      },
+      {
+       "type": "picture",
+       "icon": "🏫",
+       "text": "Daytime: school or activities."
+      },
+      {
+       "type": "picture",
+       "icon": "🍽️",
+       "text": "Evening: dinner and family time."
+      },
+      {
+       "type": "picture",
+       "icon": "😴",
+       "text": "Night: bedtime routine."
+      },
+      {
+       "type": "picture",
+       "icon": "📋",
+       "text": "Check your plan when you're not sure what's next."
+      },
+      {
+       "type": "tip",
+       "text": "Using a planner, an app or help from someone is part of being independent."
+      },
+      {
+       "type": "question",
+       "text": "What is the first thing on your plan today?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. My day plan."
+      },
+      {
+       "type": "picture",
+       "icon": "🌅",
+       "text": "Morning."
+      },
+      {
+       "type": "picture",
+       "icon": "🏫",
+       "text": "Daytime."
+      },
+      {
+       "type": "picture",
+       "icon": "😴",
+       "text": "Night."
+      }
+     ],
+     "quiz": {
+      "type": "order_steps",
+      "title": "My day",
+      "prompt": "Put the day in order.",
+      "config": {
+       "steps": [
+        "Morning: get ready",
+        "Daytime: school",
+        "Evening: dinner",
+        "Night: bedtime"
+       ],
+       "explanation": "Morning, day, evening, night!"
+      }
+     }
+    },
+    {
+     "slug": "making-decisions",
+     "title": "Making Decisions",
+     "summary": "Thinking through choices, with support when you want it.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Making decisions is a big part of growing up. You can make them on your own or with help."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: a simple way to make a decision."
+      },
+      {
+       "type": "picture",
+       "icon": "❓",
+       "text": "What do I need to decide?"
+      },
+      {
+       "type": "picture",
+       "icon": "🔀",
+       "text": "What are my choices?"
+      },
+      {
+       "type": "picture",
+       "icon": "⚖️",
+       "text": "What is good and not so good about each?"
+      },
+      {
+       "type": "picture",
+       "icon": "🧑‍🤝‍🧑",
+       "text": "Who can I ask for advice?"
+      },
+      {
+       "type": "picture",
+       "icon": "✅",
+       "text": "Choose, and see how it goes."
+      },
+      {
+       "type": "tip",
+       "text": "Getting advice and deciding together is called supported decision-making. It is a real way to be independent."
+      },
+      {
+       "type": "question",
+       "text": "What is a decision you made this week?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Decisions."
+      },
+      {
+       "type": "picture",
+       "icon": "🔀",
+       "text": "My choices."
+      },
+      {
+       "type": "picture",
+       "icon": "🧑‍🤝‍🧑",
+       "text": "Ask for advice."
+      },
+      {
+       "type": "picture",
+       "icon": "✅",
+       "text": "Choose."
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "Choosing a club",
+      "prompt": "You can't decide between art club and swimming. What could help? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "⚖️",
+         "label": "Think about what you like in each",
+         "good": true
+        },
+        {
+         "icon": "🧑‍🤝‍🧑",
+         "label": "Ask someone you trust",
+         "good": true
+        },
+        {
+         "icon": "👀",
+         "label": "Visit both first",
+         "good": true
+        },
+        {
+         "icon": "🎲",
+         "label": "Let someone else decide everything for you",
+         "good": false
+        }
+       ],
+       "explanation": "Thinking it through, with help if you like, is great decision-making."
+      }
+     }
+    },
+    {
+     "slug": "looking-after-my-things",
+     "title": "Looking After My Things",
+     "summary": "Keeping track of belongings.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. Your things are easier to find when they have a home."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: ways to keep track of your things."
+      },
+      {
+       "type": "picture",
+       "icon": "🏠",
+       "text": "Give each thing a home: a hook, box or drawer."
+      },
+      {
+       "type": "picture",
+       "icon": "🏷️",
+       "text": "Labels or pictures show where things go."
+      },
+      {
+       "type": "picture",
+       "icon": "🔁",
+       "text": "Put things back after using them."
+      },
+      {
+       "type": "picture",
+       "icon": "✅",
+       "text": "Check before leaving: bag, coat, keys or card."
+      },
+      {
+       "type": "tip",
+       "text": "A checklist by the door helps lots of people, grown-ups too."
+      },
+      {
+       "type": "question",
+       "text": "What do you need to check before leaving home?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. My things."
+      },
+      {
+       "type": "picture",
+       "icon": "🏠",
+       "text": "Everything has a home."
+      },
+      {
+       "type": "picture",
+       "icon": "🔁",
+       "text": "Put it back."
+      },
+      {
+       "type": "picture",
+       "icon": "✅",
+       "text": "Check before leaving."
+      }
+     ],
+     "quiz": {
+      "type": "choose_illustration",
+      "title": "Leaving home",
+      "prompt": "Before leaving for school, what helps you remember everything?",
+      "config": {
+       "options": [
+        {
+         "icon": "✅",
+         "label": "Checking your list",
+         "correct": true
+        },
+        {
+         "icon": "🙈",
+         "label": "Hoping you remember",
+         "correct": false
+        },
+        {
+         "icon": "🏃",
+         "label": "Rushing out fast",
+         "correct": false
+        }
+       ],
+       "explanation": "A quick check helps you remember."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "out-in-the-world",
+   "title": "Out in the World",
+   "summary": "Shopping, getting around and thinking about future jobs.",
+   "lessons": [
+    {
+     "slug": "grocery-shopping",
+     "title": "Going to the Grocery Store",
+     "summary": "A social story about shopping with a list.",
+     "kind": "story",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT SOCIAL STORY. Today I am going to the grocery store with my grown-up."
+      },
+      {
+       "type": "picture",
+       "icon": "📝",
+       "text": "We make a list, with words or pictures."
+      },
+      {
+       "type": "picture",
+       "icon": "🛒",
+       "text": "We get a cart or basket."
+      },
+      {
+       "type": "picture",
+       "icon": "🔍",
+       "text": "I help find things on the list."
+      },
+      {
+       "type": "picture",
+       "icon": "✔️",
+       "text": "I tick them off."
+      },
+      {
+       "type": "picture",
+       "icon": "💳",
+       "text": "We pay at the checkout."
+      },
+      {
+       "type": "picture",
+       "icon": "🎧",
+       "text": "If it gets loud or busy, I can use headphones or ask for a break."
+      },
+      {
+       "type": "question",
+       "text": "What would you put on a shopping list?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT STORY. Shopping."
+      },
+      {
+       "type": "picture",
+       "icon": "📝",
+       "text": "Make a list."
+      },
+      {
+       "type": "picture",
+       "icon": "🔍",
+       "text": "Find things."
+      },
+      {
+       "type": "picture",
+       "icon": "💳",
+       "text": "Pay."
+      }
+     ],
+     "quiz": {
+      "type": "order_steps",
+      "title": "Shopping trip",
+      "prompt": "Put the shopping steps in order.",
+      "config": {
+       "steps": [
+        "Make a list",
+        "Find the things",
+        "Tick them off",
+        "Pay at the checkout"
+       ],
+       "explanation": "List, find, tick, pay!"
+      }
+     }
+    },
+    {
+     "slug": "getting-around",
+     "title": "Getting Around",
+     "summary": "Buses, trains, rides and asking for help.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. There are many ways to get places: walking, bus, train, car or a wheelchair."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: how to plan a trip."
+      },
+      {
+       "type": "picture",
+       "icon": "🗺️",
+       "text": "Plan where you're going."
+      },
+      {
+       "type": "picture",
+       "icon": "🚌",
+       "text": "Know which bus or train, and where to get off."
+      },
+      {
+       "type": "picture",
+       "icon": "🎫",
+       "text": "Have your ticket or pass ready."
+      },
+      {
+       "type": "picture",
+       "icon": "🙋",
+       "text": "Ask the driver or staff for help if you're unsure."
+      },
+      {
+       "type": "picture",
+       "icon": "📱",
+       "text": "Tell someone when you arrive."
+      },
+      {
+       "type": "tip",
+       "text": "Practicing a trip with a grown-up many times is a great way to learn it."
+      },
+      {
+       "type": "question",
+       "text": "How do you like to travel?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Getting around."
+      },
+      {
+       "type": "picture",
+       "icon": "🗺️",
+       "text": "Plan."
+      },
+      {
+       "type": "picture",
+       "icon": "🎫",
+       "text": "Ticket ready."
+      },
+      {
+       "type": "picture",
+       "icon": "🙋",
+       "text": "Ask for help."
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "Missed my stop",
+      "prompt": "You missed your bus stop. What could you do? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "🙋",
+         "label": "Tell the driver",
+         "good": true
+        },
+        {
+         "icon": "📱",
+         "label": "Call your trusted grown-up",
+         "good": true
+        },
+        {
+         "icon": "🚏",
+         "label": "Get off at the next stop and ask for help",
+         "good": true
+        },
+        {
+         "icon": "🚪",
+         "label": "Jump off while it's moving",
+         "good": false
+        }
+       ],
+       "explanation": "Stay calm and ask for help. It happens to everyone."
+      }
+     }
+    },
+    {
+     "slug": "jobs-i-might-like",
+     "title": "Jobs I Might Like",
+     "summary": "Exploring what you enjoy and future work.",
+     "kind": "reading",
+     "minutes": 5,
+     "body": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT LESSON. One day you might have a job. Thinking about what you enjoy helps you find a good fit."
+      },
+      {
+       "type": "paragraph",
+       "text": "What we will learn: to explore jobs that match what you like."
+      },
+      {
+       "type": "picture",
+       "icon": "🐶",
+       "text": "Love animals? Maybe a pet shop or animal shelter."
+      },
+      {
+       "type": "picture",
+       "icon": "🎨",
+       "text": "Love art? Maybe design or crafts."
+      },
+      {
+       "type": "picture",
+       "icon": "🧩",
+       "text": "Love puzzles? Maybe computers or fixing things."
+      },
+      {
+       "type": "picture",
+       "icon": "🤝",
+       "text": "Love helping? Maybe caring or teaching."
+      },
+      {
+       "type": "picture",
+       "icon": "🧑‍💼",
+       "text": "Many jobs offer support at work. You can ask for it."
+      },
+      {
+       "type": "tip",
+       "text": "Every person can contribute in their own way."
+      },
+      {
+       "type": "question",
+       "text": "What job might you like to try?"
+      }
+     ],
+     "simple": [
+      {
+       "type": "paragraph",
+       "text": "DRAFT. Jobs I like."
+      },
+      {
+       "type": "picture",
+       "icon": "🐶",
+       "text": "Animals?"
+      },
+      {
+       "type": "picture",
+       "icon": "🎨",
+       "text": "Art?"
+      },
+      {
+       "type": "picture",
+       "icon": "🤝",
+       "text": "Helping?"
+      }
+     ],
+     "quiz": {
+      "type": "scenario",
+      "title": "Finding a fit",
+      "prompt": "Sofia loves plants and being outside. Which jobs might she enjoy? There is more than one good answer.",
+      "config": {
+       "options": [
+        {
+         "icon": "🌱",
+         "label": "Garden center",
+         "good": true
+        },
+        {
+         "icon": "🌳",
+         "label": "Park helper",
+         "good": true
+        },
+        {
+         "icon": "🥕",
+         "label": "Farm work",
+         "good": true
+        },
+        {
+         "icon": "🏢",
+         "label": "A job she's told she should want",
+         "good": false
+        }
+       ],
+       "explanation": "Jobs that match what you love are worth exploring."
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

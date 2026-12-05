@@ -58,13 +58,27 @@ programs = [
      ["Overcoming failure", "Learning from mistakes", "Realistic goals", "Perseverance", "Patience", "Positive habits"]),
     ("community-and-compassion", "Community and Compassion", "Becoming a thoughtful member of your community.", "The Kindness Garden", "#7DB462", "available", True, ["junior", "intermediate"],
      ["Volunteering", "Generosity", "Cultural awareness", "Caring for the environment", "Gratitude"]),
-    # Every Ability courses (Phase Two). Draft content; see supabase/content/<slug>.json.
+    # Every Ability courses (Phases Two and Three). Draft content; see supabase/content/<slug>.json.
     ("my-everyday-life", "My Everyday Life", "Daily living skills, one picture step at a time.", "The Every Ability Center", "#2BA3E8", "available", True, ["junior", "intermediate"],
      ["Washing hands", "Brushing teeth", "Getting dressed", "Morning routines", "Bedtime routines", "Visiting new places"]),
     ("social-stars", "Social Stars", "Practical social skills, in every way of communicating.", "The Every Ability Center", "#E0A800", "available", True, ["junior", "intermediate"],
      ["Greeting others", "Taking turns", "Personal space", "Asking permission", "Meeting someone new", "Social stories"]),
     ("understanding-my-feelings", "Understanding My Feelings", "Naming feelings, asking for a break and handling change.", "The Every Ability Center", "#5BB872", "available", True, ["junior", "intermediate"],
      ["Identifying emotions", "Feelings scale", "Other people's feelings", "Asking for a break", "Handling change", "Feeling overwhelmed"]),
+    ("focus-and-flourish", "Focus and Flourish", "Breaking big jobs into small steps, with breaks that help.", "The Every Ability Center", "#36B0F5", "available", True, ["junior", "intermediate"],
+     ["Task breakdown", "Following instructions", "Checklists", "Getting started", "Changing activities", "Helpful breaks"]),
+    ("confidence-without-limits", "Confidence Without Limits", "Knowing my strengths and speaking up for what helps me.", "The Every Ability Center", "#FFC61A", "available", True, ["junior", "intermediate"],
+     ["My strengths", "Learning differences", "Celebrating me", "Self-advocacy", "Making choices", "Handling mistakes"]),
+    ("my-money-journey", "My Money Journey", "Coins, prices and saving, with pretend money only.", "The Every Ability Center", "#2E9C93", "available", True, ["junior", "intermediate"],
+     ["Coins and notes", "Counting money", "Paying at the store", "Needs and wants", "Saving up", "Keeping money safe"]),
+    ("communication-champions", "Communication Champions", "Every way of talking counts: words, signs, pictures and devices.", "The Every Ability Center", "#1F8FE5", "available", True, ["junior", "intermediate"],
+     ["Ways to communicate", "Telling what I need", "Yes, no and maybe", "Asking questions", "Taking turns", "Trusted adults"]),
+    ("safe-and-strong", "Safe and Strong", "Trusted adults, body rules, and saying no to unsafe requests.", "The Every Ability Center", "#0B3A7E", "available", True, ["junior", "intermediate"],
+     ["Trusted adults", "Body safety", "Saying no", "Getting lost", "Road safety", "Online safety"]),
+    ("my-sensory-toolkit", "My Sensory Toolkit", "Learning about my senses and the tools that help me feel okay.", "The Every Ability Center", "#5BB872", "available", True, ["junior", "intermediate"],
+     ["Five senses", "Sounds and lights", "Textures", "Sensory breaks", "Asking for quiet", "New places"]),
+    ("my-path-to-independence", "My Path to Independence", "Planning my day, making decisions and getting around, with the support I choose.", "The Every Ability Center", "#E0A800", "available", True, ["junior", "intermediate"],
+     ["Planning my day", "Supported decisions", "Looking after things", "Shopping", "Getting around", "Jobs I might like"]),
     ("preparing-for-life", "Preparing for Life", "Careers, money and independent living for teenagers.", "The Graduation Auditorium", "#0B3A7E", "hidden", True, ["senior"],
      ["Career exploration", "Interviews", "Resumes", "Personal budgeting", "Credit and debt", "Independent living"]),
 ]
@@ -470,7 +484,8 @@ for program_file in ["money-masters", "confidence-academy", "emotional-intellige
 # Every Ability (Phase Two): three courses in the second collection, with a
 # simplified version of every lesson, and the Every Ability Handbook. All DRAFT
 # text until a named reviewer signs off. The first lesson of each course is free.
-for slug in ["my-everyday-life", "social-stars", "understanding-my-feelings"]:
+for slug in ["my-everyday-life", "social-stars", "understanding-my-feelings",
+             "focus-and-flourish", "confidence-without-limits", "my-money-journey", "communication-champions", "safe-and-strong", "my-sensory-toolkit", "my-path-to-independence"]:
     out.append(f"update public.programs set collection = 'every_ability' where slug = {q(slug)};")
     prog = json.loads((content_dir / f"{slug}.json").read_text())
     for ci, course in enumerate(prog["courses"]):
