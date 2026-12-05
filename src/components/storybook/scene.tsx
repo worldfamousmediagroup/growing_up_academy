@@ -53,7 +53,7 @@ export function Scene({
           return (
             <div key={p.slug} className={`flex flex-col items-center transition-transform ${active ? "-translate-y-[6%] scale-105" : ""}`} style={{ width: `${Math.min(18, 80 / Math.max(people.length, 1))}%` }}>
               {p.slug in CREW ? (
-                <CrewCharacter slug={p.slug as CrewSlug} size={400} mood={active ? "cheer" : "happy"} wave={active} className="h-auto w-full" />
+                <CrewCharacter slug={p.slug as CrewSlug} size={400} mood={active ? "cheer" : "happy"} wave={active} className="mx-auto h-auto w-[55%]" />
               ) : (
                 <span className="grid aspect-square w-3/5 place-items-center rounded-full text-xl font-bold text-white" style={{ background: p.color }}>{p.name[0]}</span>
               )}
