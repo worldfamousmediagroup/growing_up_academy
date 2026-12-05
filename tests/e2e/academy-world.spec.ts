@@ -218,7 +218,30 @@ test.describe("Academy World fixture", () => {
     await page.goto("/design-fixtures/world");
     await expect(page.getByRole("heading", { name: "Academy World can't open on this device" })).toBeVisible({ timeout: 30_000 });
     await expect(page.getByRole("link", { name: "Go to Classic Learning" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Play with picture cards" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Play A Seat at the Table with picture cards" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Play The Grocery Store Challenge with picture cards" })).toHaveAttribute("href", "/design-fixtures/world?cards=grocery-store-challenge");
+  });
+
+  test("the Money Lab door leads into the Academy Market, where Cameron starts the Grocery Store Challenge", async ({ page }) => {
+    test.setTimeout(180_000);
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto("/design-fixtures/world");
+    const world = page.getByTestId("academy-world");
+    await expect(world).toBeVisible({ timeout: 60_000 });
+    // Today's Adventures lists both adventures and takes the child to the market.
+    await page.getByRole("button", { name: /Today's Adventure/ }).click();
+    const list = page.getByRole("dialog", { name: "Today's Adventures" });
+    await expect(list).toContainText("A Seat at the Table");
+    await expect(list).toContainText("The Grocery Store Challenge");
+    await list.getByRole("button", { name: "Take me to The Grocery Store Challenge" }).click();
+    await expect(world).toHaveAttribute("data-scene", "grocery", { timeout: 60_000 });
+    await page.getByRole("button", { name: "Go to Cameron" }).click();
+    await page.getByRole("button", { name: "Talk to Cameron" }).click({ timeout: 60_000 });
+    const player = page.getByTestId("mission-player");
+    await expect(player).toHaveAttribute("data-step", "welcome");
+    await expect(page.getByRole("dialog", { name: "The Grocery Store Challenge" })).toContainText("welcome to the Academy Market");
+    expect(errors).toEqual([]);
   });
 });
 
@@ -231,6 +254,45 @@ test("A Seat at the Table plays as picture cards with no 3D", async ({ page }) =
   expect(axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id)).toEqual([]);
   await playMission(page);
   await expect(page.getByTestId("mission-finished")).toContainText("Try it at home");
+});
+
+test("The Grocery Store Challenge plays as picture cards: sort, shop inside the budget, count the change", async ({ page }) => {
+  await page.goto("/design-fixtures/world?cards=grocery-store-challenge");
+  const player = page.getByTestId("mission-player");
+  await expect(page.getByTestId("classic-mission")).toBeVisible();
+  await expect(page.locator("canvas")).toHaveCount(0);
+  const next = () => Promise.race([player.getByRole("button", { name: "Next", exact: true }).click().catch(() => {}), page.getByTestId("mission-finished").waitFor()]);
+  for (let i = 0; i < 3; i++) await next();
+  await expect(player).toHaveAttribute("data-step", "needs-wants");
+  for (const [item, bin] of [["Bread", "Need for lunch"], ["Apples", "Need for lunch"], ["Cheese", "Need for lunch"], ["Water", "Need for lunch"], ["Candy", "Nice to have"], ["Toy car", "Nice to have"], ["Balloons", "Nice to have"]]) {
+    await player.getByRole("button", { name: item, exact: true }).click();
+    await player.getByRole("button", { name: `Put it in: ${bin}` }).click();
+  }
+  await next();
+  await player.getByRole("button", { name: "The $1 bottle." }).click();
+  await next();
+  await expect(player).toHaveAttribute("data-step", "basket");
+  // Too much in the basket gets a kind note and another try.
+  for (const item of ["Bread", "Apples", "Cheese", "Water", "Toy car"]) await player.getByRole("button", { name: new RegExp(`^${item}`) }).click();
+  await player.getByRole("button", { name: "Check my basket" }).click();
+  await expect(player).toContainText("more than we have");
+  await player.getByRole("button", { name: /^Toy car/ }).click();
+  await player.getByRole("button", { name: "Check my basket" }).click();
+  await next();
+  const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+  expect(axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id)).toEqual([]);
+  for (const answer of ["$9", "$1", /Thank you! Have a nice day/]) {
+    await player.getByRole("button", { name: answer, exact: typeof answer === "string" }).click();
+    await next();
+  }
+  await expect(player).toHaveAttribute("data-step", "trip-order");
+  for (const t of ["Make a list with the needs first", "Check how much money we have", "Find our things and compare prices", "Pay at the checkout and say thank you", "Check our change"]) {
+    await player.getByRole("button", { name: t }).click();
+  }
+  await next();
+  await player.getByRole("button", { name: /Writing the list/ }).click();
+  for (let i = 0; i < 5; i++) await next();
+  await expect(page.getByTestId("mission-finished")).toContainText("Smart Shopper");
 });
 
 test.describe.serial("Academy World with a real child", () => {
@@ -287,7 +349,9 @@ test.describe.serial("Academy World with a real child", () => {
     await db.from("world_preferences").upsert({ child_id: kid!.id, household_id: c!.household_id, enabled: false });
     await page.goto("/student/world");
     await expect(page.getByRole("heading", { name: "3D Academy World is resting today" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Play with picture cards" })).toHaveAttribute("href", "/student/world/cards/a-seat-at-the-table");
+    await expect(page.getByRole("link", { name: "Play A Seat at the Table with picture cards" })).toHaveAttribute("href", "/student/world/cards/a-seat-at-the-table");
+    // The Grocery Store Challenge is Premium, so a free family doesn't get a link to it.
+    await expect(page.getByRole("link", { name: "Play The Grocery Store Challenge with picture cards" })).toHaveCount(0);
     await page.goto("/student");
     await expect(page.getByRole("link", { name: /Explore in 3D/ })).toHaveCount(0);
 

@@ -6,8 +6,8 @@ import { z } from "zod";
  * world and as picture cards in Classic Mode. The database keeps a copy of
  * each version and checks every answer against it (world_mission_versions).
  *
- * Step types built so far: talk, choose, place, sequence, pause, reflect.
- * Later phases add collect, sort, match, budget and shop.
+ * Step types built so far: talk, choose, place, sequence, pause, reflect,
+ * sort and shop. Later phases add collect, match and budget.
  */
 
 const id = z.string().regex(/^[a-z0-9-]{1,40}$/);
@@ -50,7 +50,36 @@ export const reflectStep = z.object({
   response: line,
 });
 
-export const missionStep = z.union([talkStep, chooseStep, placeStep, sequenceStep, pauseStep, reflectStep]);
+/** Put each card in the right group (for example "need" or "want"). Many cards can share a group. */
+export const sortStep = z
+  .object({
+    ...base,
+    type: z.literal("sort"),
+    prompt: line,
+    bins: z.array(z.object({ id, icon: z.string().max(16), label: line })).min(2).max(4),
+    items: z.array(z.object({ id, icon: z.string().max(16), label: line, bin: id })).min(2).max(10),
+    hint: line,
+    explanation: line,
+  })
+  .refine((s) => s.items.every((i) => s.bins.some((b) => b.id === i.bin)), "every item needs a real group");
+/**
+ * Fill a basket with a pretend budget: every needed item must be in it and the
+ * total must fit. Prices are whole cents, so the database adds them exactly.
+ */
+export const shopStep = z
+  .object({
+    ...base,
+    type: z.literal("shop"),
+    prompt: line,
+    budget: z.number().int().positive().max(100000),
+    items: z.array(z.object({ id, icon: z.string().max(16), label: line, price: z.number().int().positive().max(100000), need: z.boolean() })).min(2).max(12),
+    hint: line,
+    explanation: line,
+  })
+  .refine((s) => s.items.filter((i) => i.need).reduce((t, i) => t + i.price, 0) <= s.budget, "the needed items must fit the budget")
+  .refine((s) => s.items.some((i) => i.need), "a shop step needs at least one needed item");
+
+export const missionStep = z.union([talkStep, chooseStep, placeStep, sequenceStep, pauseStep, reflectStep, sortStep, shopStep]);
 export type MissionStep = z.infer<typeof missionStep>;
 
 export const mission = z
@@ -61,7 +90,7 @@ export const mission = z
     status_note: z.string(),
     program: id,
     storybook: id.optional(),
-    scene: z.enum(["courtyard", "restaurant"]),
+    scene: z.enum(["courtyard", "restaurant", "grocery"]),
     characters: z.array(id),
     age_band: z.string(),
     minutes: z.number().int().positive(),
@@ -82,13 +111,15 @@ export type StepAnswer =
   | { kind: "none" }
   | { kind: "choice"; choice: string }
   | { kind: "placements"; placements: Record<string, string> }
-  | { kind: "order"; order: string[] };
+  | { kind: "order"; order: string[] }
+  | { kind: "basket"; basket: string[] };
 
 /** The answer as stored and checked by the database (same shape as public.world_check_step). */
 export function answerJson(a: StepAnswer): Record<string, unknown> | null {
   if (a.kind === "choice") return { choice: a.choice };
   if (a.kind === "placements") return { placements: a.placements };
   if (a.kind === "order") return { order: a.order };
+  if (a.kind === "basket") return { basket: a.basket };
   return null;
 }
 
@@ -113,8 +144,39 @@ export function checkStep(step: MissionStep, a: StepAnswer): boolean {
       );
     case "sequence":
       return a.kind === "order" && a.order.length === step.items.length && step.items.every((i, n) => a.order[n] === i.id);
+    case "sort":
+      return (
+        a.kind === "placements" &&
+        Object.keys(a.placements).length === step.items.length &&
+        step.items.every((i) => a.placements[i.id] === i.bin)
+      );
+    case "shop": {
+      if (a.kind !== "basket" || new Set(a.basket).size !== a.basket.length) return false;
+      if (step.items.filter((i) => a.basket.includes(i.id)).length !== a.basket.length) return false;
+      return step.items.every((i) => !i.need || a.basket.includes(i.id)) && basketTotal(step, a.basket) <= step.budget;
+    }
   }
 }
+
+/** The basket's total in cents (unknown ids count as nothing). */
+export function basketTotal(step: z.infer<typeof shopStep>, basket: string[]): number {
+  return step.items.filter((i) => basket.includes(i.id)).reduce((t, i) => t + i.price, 0);
+}
+
+/** Pretend money, shown as dollars: 900 is "$9", 250 is "$2.50". */
+export function money(cents: number): string {
+  return cents % 100 === 0 ? `$${cents / 100}` : `$${(cents / 100).toFixed(2)}`;
+}
+
+/** Who speaks in each mission (its first character). */
+export const CHARACTER_NAMES: Record<string, string> = {
+  "ms-grace": "Ms. Grace",
+  jordan: "Jordan",
+  maya: "Maya",
+  cameron: "Cameron",
+  sofia: "Sofia",
+  elijah: "Elijah",
+};
 
 /** A stable shuffle (same order on every render for the same seed), never already solved. */
 export function shuffled<T extends { id: string }>(items: T[], seed: string): T[] {

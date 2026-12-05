@@ -1,6 +1,7 @@
 import { z } from "zod";
 import courtyardJson from "./courtyard.scene.json";
 import restaurantJson from "./restaurant.scene.json";
+import groceryJson from "./grocery.scene.json";
 import registry from "../../../assets/3d/manifests/assets.json";
 
 /**
@@ -39,17 +40,20 @@ export const ASSETS: AssetEntry[] = z.object({ assets: z.array(assetEntry.passth
 
 export const COURTYARD = sceneData.parse(courtyardJson);
 export const RESTAURANT = sceneData.parse(restaurantJson);
+export const GROCERY = sceneData.parse(groceryJson);
 
-export type SceneId = "courtyard" | "restaurant";
+export type SceneId = "courtyard" | "restaurant" | "grocery";
+export const SCENE_IDS: SceneId[] = ["courtyard", "restaurant", "grocery"];
 
 /** Each place a child can be in, and how it is drawn. */
 export const SCENES: Record<SceneId, { id: SceneId; name: string; data: SceneData; asset: string; floorRadius: number; indoor: boolean }> = {
   courtyard: { id: "courtyard", name: "the Welcome Plaza", data: COURTYARD, asset: "courtyard", floorRadius: 28, indoor: false },
   restaurant: { id: "restaurant", name: "the Charm School Restaurant", data: RESTAURANT, asset: "restaurant", floorRadius: 13, indoor: true },
+  grocery: { id: "grocery", name: "the Academy Market", data: GROCERY, asset: "grocery", floorRadius: 12, indoor: true },
 };
 
 export function isSceneId(v: unknown): v is SceneId {
-  return v === "courtyard" || v === "restaurant";
+  return typeof v === "string" && (SCENE_IDS as string[]).includes(v);
 }
 
 /** The file URL with its version, so browsers cache it until the asset changes. */

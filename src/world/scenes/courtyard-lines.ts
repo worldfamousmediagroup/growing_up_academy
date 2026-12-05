@@ -48,12 +48,40 @@ export const RESTAURANT_LINES: Record<string, { title: string; lines: string[] }
   },
 };
 
+/** What each place in the Academy Market (inside the Money Lab) says. DRAFT WORDING, as above. */
+export const GROCERY_LINES: Record<string, { title: string; lines: string[] }> = {
+  cameron: {
+    title: "Cameron",
+    lines: ["Hi! Ready to shop?"],
+  },
+  produce: {
+    title: "Fruit and vegetables",
+    lines: ["Apples, oranges, bananas and greens!", "Fruit and vegetables help our bodies grow strong. They are often on the needs list."],
+  },
+  shelves: {
+    title: "The shelves",
+    lines: ["Every box and jar has a price tag.", "When two things are the same, comparing the tags helps you choose."],
+  },
+  bakery: {
+    title: "The bakery",
+    lines: ["Fresh bread every morning!", "The bakers start work very early so we can have bread for lunch."],
+  },
+  checkout: {
+    title: "The checkout",
+    lines: ["This is where we pay.", "The cashier adds up the prices. We check our change and say thank you."],
+  },
+  exit: {
+    title: "The front door",
+    lines: ["This door goes back out to the Welcome Plaza, right by the Money Lab."],
+  },
+};
+
 /** The campus districts on My Map (docs/world/WORLD_DESIGN_SYSTEM.md). The plaza and the restaurant are open in Phase Two. */
 export const MAP_PLACES = [
   { id: "plaza", name: "Welcome Plaza", open: true, note: "The Kindness Fountain, signposts and the Main Academy door" },
   { id: "restaurant", name: "Charm School Restaurant", open: true, note: "Inside the Main Academy: A Seat at the Table with Ms. Grace" },
   { id: "character", name: "Character Quarter", open: false, note: "Kindness Garden, Friendship Park, Leadership Hall" },
-  { id: "money", name: "Money and Work", open: false, note: "Money City, Entrepreneur Center, Future City" },
+  { id: "money", name: "Money and Work", open: false, note: "Money Lab (with the Academy Market), Entrepreneur Center, Future City" },
   { id: "heart", name: "Heart and Mind", open: false, note: "Confidence, Feelings, Resilience Mountain, Every Ability Center" },
   { id: "life", name: "Life Skills", open: false, note: "Independence Village, Wellness, Safety, Digital Safety" },
   { id: "celebration", name: "Celebration Row", open: false, note: "Trophy Hall, Graduation Auditorium, Clubhouse" },

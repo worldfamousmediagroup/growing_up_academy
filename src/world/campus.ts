@@ -22,7 +22,7 @@ export type CampusPlace = {
 export const CAMPUS_SPOTS = spots(COURTYARD).filter((s) => s.kind === "place" && s.place);
 
 /** Test fixture: every building, a few still closed, nothing read from a database. */
-const DEMO_LOCKED = new Set(["money-lab", "entrepreneur-center", "leadership-hall", "growth-tower", "safety-station"]);
+const DEMO_LOCKED = new Set(["trophy-room", "entrepreneur-center", "leadership-hall", "growth-tower", "safety-station"]);
 
 export function demoCampus(): CampusPlace[] {
   return CAMPUS_SPOTS.map((s) => ({

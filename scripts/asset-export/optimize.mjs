@@ -43,6 +43,13 @@ const DEFAULTS = {
     license: "Original work, Growing Up Academy (made by code in this repository)",
     approval: "draft",
   },
+  grocery: {
+    name: "Academy Market (grocery store)",
+    category: "scene",
+    program: "money-masters",
+    license: "Original work, Growing Up Academy (made by code in this repository)",
+    approval: "draft",
+  },
   ms_grace: {
     name: "Ms. Grace (draft character)",
     category: "character",

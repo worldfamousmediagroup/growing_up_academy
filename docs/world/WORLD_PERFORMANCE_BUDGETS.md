@@ -28,6 +28,7 @@ The device check picks a start: no WebGL 2 means Classic Learning; software GPUs
 | Courtyard | 311 KB | 28,636 | 23 | 53 |
 | Courtyard with the campus ring (Phase Three) | 864 KB | 63,056 | 31 | 97 |
 | Restaurant (Phase Two) | 323 KB | 27,220 | 36 | 30 |
+| Academy Market (Phase Four) | 369 KB | 38,036 | 32 | 12 |
 | Ms. Grace (Phase Two) | 77 KB | 5,316 | 4 | 0 |
 
 Real frame rates need a real iPad: Jay tests the first playable on his iPad in Phase Two.

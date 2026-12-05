@@ -13,17 +13,17 @@ import type { AvatarChoice } from "@/lib/avatars";
 import { CAMERA_DISTANCES, loadComfort, saveComfort, type WorldComfort } from "../accessibility/comfort";
 import { chooseQuality, lowerQuality, QUALITY_LEVELS, QUALITY_SETTINGS, readDeviceHints, type Quality } from "../engine/graphics";
 import { createInput, isMoveKey, type RoundObstacle, type WorldInput } from "../controllers/input";
-import { getMission } from "../missions";
+import { getMission, MISSION_DOORS } from "../missions";
 import { MissionPlayer, type SaveResult } from "../missions/MissionPlayer";
-import type { MissionStep, StepAnswer } from "../missions/schema";
+import { CHARACTER_NAMES, type MissionStep, type StepAnswer } from "../missions/schema";
 import { CAMPUS_SPOTS, type CampusPlace } from "../campus";
 import { approachPoint, CREW_COLLIDERS, CREW_LINES, CREW_SPOTS } from "../crew";
 import { frontOf, SCENES, signs, spots, type SceneData, type SceneId, type Spot } from "../scenes";
-import { COURTYARD_LINES, MAP_PLACES, RESTAURANT_LINES } from "../scenes/courtyard-lines";
+import { COURTYARD_LINES, GROCERY_LINES, MAP_PLACES, RESTAURANT_LINES } from "../scenes/courtyard-lines";
 import { Joystick } from "./Joystick";
-import { ArchLogo, BuildingSigns, CameraRig, CrewMembers, GuidedPath, Lights, MsGrace, PlaceSetting, Player, SceneColliders, SceneModel, SpotMarkers, TapFloor, type CameraView } from "./Scene";
+import { ArchLogo, BuildingSigns, CameraRig, Character, CrewMembers, GuidedPath, Lights, MsGrace, PlaceSetting, Player, SceneColliders, SceneModel, SpotMarkers, TapFloor, type CameraView } from "./Scene";
 
-export type WorldMission = { slug: string; nextStep: number; timesCompleted: number };
+export type WorldMission = { slug: string; nextStep: number; timesCompleted: number; locked?: boolean };
 
 type Props = {
   nickname: string;
@@ -32,10 +32,10 @@ type Props = {
   baseComfort: WorldComfort;
   /** Classic Learning Mode (the student dashboard). */
   homeHref: string;
-  /** The first mission and where this child is in it. */
-  mission: WorldMission;
-  /** The same mission as picture cards, with no 3D. */
-  classicHref: string;
+  /** Every adventure and where this child is in it. The first one is the free starter adventure. */
+  missions: WorldMission[];
+  /** Picture cards for a mission (no 3D) are at this address followed by the mission slug. */
+  cardsBase: string;
   /** Test fixture: play everything, save nothing. */
   demo?: boolean;
   startScene?: SceneId;
@@ -53,21 +53,25 @@ type Panel =
   | { kind: "place"; spot: Spot }
   | null;
 
-const LINES: Record<SceneId, Record<string, { title: string; lines: string[] }>> = { courtyard: { ...COURTYARD_LINES, ...CREW_LINES }, restaurant: RESTAURANT_LINES };
+const LINES: Record<SceneId, Record<string, { title: string; lines: string[] }>> = { courtyard: { ...COURTYARD_LINES, ...CREW_LINES }, restaurant: RESTAURANT_LINES, grocery: GROCERY_LINES };
 // The Charm Crew kids stand in the plaza, so they are places to visit there too.
-const SPOTS: Record<SceneId, Spot[]> = { courtyard: [...spots(SCENES.courtyard.data), ...CREW_SPOTS], restaurant: spots(SCENES.restaurant.data) };
+const SPOTS: Record<SceneId, Spot[]> = { courtyard: [...spots(SCENES.courtyard.data), ...CREW_SPOTS], restaurant: spots(SCENES.restaurant.data), grocery: spots(SCENES.grocery.data) };
 /** Round colliders (fountain, tables) that tap-to-move walks around. */
 const OBSTACLES: Record<SceneId, RoundObstacle[]> = {
   courtyard: roundObstacles({ ...SCENES.courtyard.data, colliders: [...SCENES.courtyard.data.colliders, ...CREW_COLLIDERS] }),
   restaurant: roundObstacles(SCENES.restaurant.data),
+  grocery: roundObstacles(SCENES.grocery.data),
 };
 function roundObstacles(data: SceneData): RoundObstacle[] {
   return data.colliders.filter((c) => c.shape === "cylinder").map((c) => [c.center[0], c.center[2], Math.max(c.size[0], c.size[2]) / 2]);
 }
 const SIGNS = signs(SCENES.courtyard.data);
 const MAP_SCENE: Record<string, SceneId> = { plaza: "courtyard", restaurant: "restaurant" };
-/** A calm view of the practice table and Ms. Grace while the mission is open. */
-const TABLE_VIEW: CameraView = { position: [-0.6, 3.4, 2.3], target: [0.5, -1.4, -2.4] };
+/** A calm, fixed view while a mission is open: the practice table and Ms. Grace, or Cameron and the shelves. */
+const MISSION_VIEWS: Partial<Record<SceneId, CameraView>> = {
+  restaurant: { position: [-0.6, 3.4, 2.3], target: [0.5, -1.4, -2.4] },
+  grocery: { position: [-1.4, 3.2, 4.6], target: [1.6, -0.9, -2.2] },
+};
 
 function spawnOf(scene: SceneId): [number, number, number] {
   return (SCENES[scene].data.markers.SPAWN?.position ?? [0, 0, 0]) as [number, number, number];
@@ -93,8 +97,7 @@ function Loading() {
   );
 }
 
-export default function WorldExperience({ nickname, avatar, baseComfort, homeHref, mission: progress, classicHref, demo = false, startScene = "courtyard", campus = [] }: Props) {
-  const mission = getMission(progress.slug);
+export default function WorldExperience({ nickname, avatar, baseComfort, homeHref, missions, cardsBase, demo = false, startScene = "courtyard", campus = [] }: Props) {
   const input = useRef<WorldInput>(createInput());
   const [scene, setScene] = useState<SceneId>(startScene);
   const position = useRef(new Vector3(...spawnOf(startScene)));
@@ -107,8 +110,16 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
   const [tooSlow, setTooSlow] = useState(false);
   const [placements, setPlacements] = useState<Record<string, string>>({});
   const [gesture, setGesture] = useState<{ name: "wave" | "nod"; n: number } | null>(null);
-  const [nextStep, setNextStep] = useState(progress.nextStep);
-  const [finishedCount, setFinishedCount] = useState(progress.timesCompleted);
+  // Where the child is in each adventure: the saved step and how many times it was finished.
+  const [progress, setProgress] = useState<Record<string, { next: number; done: number }>>(() =>
+    Object.fromEntries(missions.map((m) => [m.slug, { next: m.nextStep, done: m.timesCompleted }])),
+  );
+  // The adventure that happens in this scene (the starter adventure in the plaza).
+  const activeSlug = missions.find((m) => getMission(m.slug)?.scene === scene)?.slug ?? missions[0]?.slug ?? "";
+  const mission = getMission(activeSlug);
+  const nextStep = progress[activeSlug]?.next ?? 0;
+  const finishedCount = progress[activeSlug]?.done ?? 0;
+  const classicHref = `${cardsBase}${missions[0]?.slug ?? ""}`;
   // Avatar Studio: the look being tried on, and the one last saved.
   const [look, setLook] = useState(avatar);
   const [savedLook, setSavedLook] = useState(avatar);
@@ -183,21 +194,23 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
   // Mission saves: the real database for a child, nothing at all in the test fixture.
   const save = useCallback(
     async (step: string, answer: StepAnswer): Promise<SaveResult> => {
-      const res: SaveResult = demo ? { ok: true, correct: true, finished: step === mission?.steps.at(-1)?.id, first_time: finishedCount === 0 } : await saveMissionStep(progress.slug, step, answer);
+      const res: SaveResult = demo ? { ok: true, correct: true, finished: step === mission?.steps.at(-1)?.id, first_time: finishedCount === 0 } : await saveMissionStep(activeSlug, step, answer);
       if (res.ok && res.correct) {
         const i = mission?.steps.findIndex((s) => s.id === step) ?? -1;
-        setNextStep(res.finished ? 0 : i + 1);
-        if (res.finished) setFinishedCount((n) => n + 1);
+        setProgress((all) => {
+          const was = all[activeSlug] ?? { next: 0, done: 0 };
+          return { ...all, [activeSlug]: { next: res.finished ? 0 : i + 1, done: was.done + (res.finished ? 1 : 0) } };
+        });
       }
       return res;
     },
-    [demo, progress.slug, mission, finishedCount],
+    [demo, activeSlug, mission, finishedCount],
   );
   const restart = useCallback(async () => {
-    setNextStep(0);
+    setProgress((all) => ({ ...all, [activeSlug]: { next: 0, done: all[activeSlug]?.done ?? 0 } }));
     setPlacements({});
-    if (!demo) await restartMission(progress.slug);
-  }, [demo, progress.slug]);
+    if (!demo) await restartMission(activeSlug);
+  }, [demo, activeSlug]);
   const onStep = useCallback((step: MissionStep | null) => {
     if (step?.animation) setGesture((g) => ({ name: step.animation!, n: (g?.n ?? 0) + 1 }));
     // A table set in an earlier visit shows again when the child comes back to it.
@@ -210,6 +223,16 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
     }
   }, [mission]);
   const closeMission = useCallback(() => setPanel(null), []);
+  /** Through a door. Leaving an adventure building comes back out in front of it on the plaza. */
+  const leave = useCallback(
+    (to: SceneId) => {
+      const door = Object.entries(MISSION_DOORS).find(([slug]) => getMission(slug)?.scene === scene)?.[1]?.place;
+      const outside = door && to === "courtyard" ? CAMPUS_SPOTS.find((s) => s.place === door) : undefined;
+      if (outside) travel(outside);
+      else go(to);
+    },
+    [scene, travel, go],
+  );
 
   // Keyboard: arrows/WASD move, E or Enter uses the nearest place, Escape closes a panel.
   useEffect(() => {
@@ -242,7 +265,7 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
   const lines = LINES[scene];
   // Guided path: in the plaza, the Main Academy door is the way to today's
   // adventure; inside, Ms. Grace.
-  const guideOrder = scene === "courtyard" ? (finishedCount > 0 ? ["fountain", "sign_east", "academy_door"] : ["academy_door"]) : ["ms_grace", "kitchen", "exit"];
+  const guideOrder = scene === "courtyard" ? (finishedCount > 0 ? ["fountain", "sign_east", "academy_door"] : ["academy_door"]) : scene === "grocery" ? ["cameron", "checkout", "exit"] : ["ms_grace", "kitchen", "exit"];
   const nextSpot = comfort.guidedPath ? sceneSpots.find((s) => s.id === guideOrder.find((id) => !visited.includes(id))) ?? null : null;
   const spotButtons = useMemo(
     // Campus buildings are on My Map instead, so this list stays short.
@@ -250,6 +273,25 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
     [sceneSpots, lines],
   );
   const graceAt = SCENES.restaurant.data.markers.NPC_ms_grace?.position as [number, number, number] | undefined;
+  const cameronAt = SCENES.grocery.data.markers.NPC_cameron?.position as [number, number, number] | undefined;
+  /** Start an adventure: walk in through its building's door (or play it right here when already inside). */
+  const playMission = useCallback(
+    (slug: string) => {
+      const m = getMission(slug);
+      if (!m) return;
+      if (scene !== m.scene) go(m.scene);
+      else setPanel({ kind: "mission" });
+    },
+    [scene, go],
+  );
+  /** Why an adventure can't start yet, in the same words as its building's door. */
+  const missionLock = (w: WorldMission): string | null => {
+    const door = MISSION_DOORS[w.slug]?.place;
+    const place = door ? places[door] : undefined;
+    if (place && place.state !== "open") return place.message ?? "This building isn't open yet.";
+    if (w.locked) return "This adventure opens with the Premium plan. Ask your grown-up!";
+    return null;
+  };
   const big = comfort.largeTargets;
   const btn = `kid-btn pointer-events-auto flex items-center gap-2 rounded-full font-semibold ${big ? "min-h-16 px-6 text-xl" : "min-h-12 px-4 text-base"}`;
 
@@ -260,9 +302,13 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
       <div className="fixed inset-0 z-50 grid place-items-center bg-gradient-to-b from-sky/40 to-white p-6">
         <div className="max-w-lg rounded-[2rem] border-4 border-white bg-white p-8 text-center shadow-card">
           <h1 className="kid-font text-3xl font-semibold text-navy">Academy World can&apos;t open on this device</h1>
-          <p className="mt-3 text-lg text-ink">That&apos;s okay! You can still play A Seat at the Table as picture cards, and every lesson is waiting in Classic Learning.</p>
+          <p className="mt-3 text-lg text-ink">That&apos;s okay! You can still play your adventures as picture cards, and every lesson is waiting in Classic Learning.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link href={classicHref} className="kid-btn kid-btn-sun inline-flex min-h-14 items-center rounded-full px-6 text-lg">Play with picture cards</Link>
+            {missions.filter((w) => !w.locked).map((w) => (
+              <Link key={w.slug} href={`${cardsBase}${w.slug}`} className="kid-btn kid-btn-sun inline-flex min-h-14 items-center rounded-full px-6 text-lg" aria-label={`Play ${getMission(w.slug)?.title ?? "the adventure"} with picture cards`}>
+                {getMission(w.slug)?.title ?? "Picture cards"}
+              </Link>
+            ))}
             <Link href={homeHref} className="kid-btn kid-btn-sky inline-flex min-h-14 items-center rounded-full px-6 text-lg">Go to Classic Learning</Link>
           </div>
         </div>
@@ -332,10 +378,11 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
                 position={position}
                 onNearest={setNearest}
               />
-              <CameraRig comfort={comfort} input={input} target={position} view={missionOpen ? TABLE_VIEW : null} closeUp={studioOpen} />
+              <CameraRig comfort={comfort} input={input} target={position} view={missionOpen ? MISSION_VIEWS[scene] ?? null : null} closeUp={studioOpen} />
             </Physics>
             {scene === "courtyard" && <CrewMembers player={position} reducedMotion={comfort.reducedMotion} />}
             {scene === "restaurant" && graceAt && <MsGrace position={graceAt} player={position} gesture={gesture} reducedMotion={comfort.reducedMotion} />}
+            {scene === "grocery" && cameronAt && <Character asset="crew_cameron" position={cameronAt} player={position} gesture={gesture} reducedMotion={comfort.reducedMotion} />}
             {scene === "restaurant" && <PlaceSetting scene={SCENES.restaurant.data} placements={placements} />}
             {!missionOpen && <SpotMarkers spots={sceneSpots} comfort={comfort} next={nextSpot?.id ?? null} />}
             {comfort.guidedPath && !panel && <GuidedPath from={position} to={nextSpot} />}
@@ -379,7 +426,7 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
           {nearest && (
             <button type="button" className={`${btn} kid-btn-sun ${big ? "min-h-20 text-2xl" : "min-h-16 text-xl"}`} onClick={() => openSpot(nearest)}>
               <span aria-hidden="true">✨</span>
-              {nearest.kind === "door" ? (nearest.destination === "courtyard" ? "Go outside" : "Look inside") : nearest.kind === "map" ? "Read the sign" : nearest.kind === "talk" ? "Talk to Ms. Grace" : nearest.kind === "crew" ? `Talk to ${nearest.label}` : nearest.kind === "place" ? `Visit ${places[nearest.place!]?.name ?? nearest.label}` : "Look"}
+              {nearest.kind === "door" ? (nearest.destination === "courtyard" ? "Go outside" : "Look inside") : nearest.kind === "map" ? "Read the sign" : nearest.kind === "talk" ? `Talk to ${nearest.label}` : nearest.kind === "crew" ? `Talk to ${nearest.label}` : nearest.kind === "place" ? `Visit ${places[nearest.place!]?.name ?? nearest.label}` : "Look"}
             </button>
           )}
           <div />
@@ -472,7 +519,7 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
                     <button type="button" autoFocus className={`${btn} kid-btn-sun`} onClick={() => setPanel({ ...panel, line: panel.line + 1 })}>Next</button>
                   ) : panel.spot.destination ? (
                     <>
-                      <button type="button" autoFocus className={`${btn} kid-btn-sun`} onClick={() => go(panel.spot.destination!)}>
+                      <button type="button" autoFocus className={`${btn} kid-btn-sun`} onClick={() => leave(panel.spot.destination!)}>
                         {panel.spot.destination === "courtyard" ? "Go outside" : "Go inside"}
                       </button>
                       <button type="button" className={`${btn} kid-btn-sky`} onClick={() => setPanel(null)}>Not now</button>
@@ -531,32 +578,49 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
               </>
             )}
             {panel.kind === "place" && (
-              <PlacePanel spot={panel.spot} place={places[panel.spot.place!]} btn={btn} onClose={() => setPanel(null)} />
+              <PlacePanel
+                spot={panel.spot}
+                place={places[panel.spot.place!]}
+                btn={btn}
+                onClose={() => setPanel(null)}
+                adventure={missions.find((m) => !m.locked && MISSION_DOORS[m.slug]?.place === panel.spot.place)?.slug ?? null}
+                onPlay={playMission}
+              />
             )}
-            {panel.kind === "adventure" && mission && (
+            {panel.kind === "adventure" && (
               <>
-                <h2 id="world-panel-title" className="kid-font text-2xl font-semibold text-navy">Today&apos;s Adventure</h2>
-                <p className="mt-3 text-xl text-ink">
-                  <span aria-hidden="true">{mission.reward.icon} </span>
-                  <b>{mission.title}</b>: Ms. Grace is waiting for you in the Charm School Restaurant, inside the Main Academy.
-                </p>
-                <p className="mt-2 text-lg text-ink-soft">
-                  {finishedCount > 0 ? `You have the ${mission.reward.title}. You can play again any time!` : nextStep > 0 ? `You're on step ${nextStep + 1} of ${mission.steps.length}. Your place is saved.` : `About ${mission.minutes} minutes.`}
-                </p>
-                <div className="mt-5 flex flex-wrap gap-3">
-                  <button
-                    type="button"
-                    autoFocus
-                    className={`${btn} kid-btn-sun`}
-                    onClick={() => {
-                      if (scene !== "restaurant") go("restaurant");
-                      else setPanel({ kind: "mission" });
-                    }}
-                  >
-                    {scene === "restaurant" ? "Start with Ms. Grace" : "Take me there"}
-                  </button>
-                  <Link href={classicHref} className={`${btn} kid-btn-sky`}>Play with picture cards</Link>
-                </div>
+                <h2 id="world-panel-title" className="kid-font text-2xl font-semibold text-navy">Today&apos;s Adventures</h2>
+                <ul className="mt-3 grid gap-3">
+                  {missions.map((w) => {
+                    const m = getMission(w.slug);
+                    if (!m) return null;
+                    const p = progress[w.slug] ?? { next: 0, done: 0 };
+                    const lock = missionLock(w);
+                    const here = scene === m.scene;
+                    return (
+                      <li key={w.slug} className="rounded-3xl border-2 border-sky/30 bg-white p-4">
+                        <p className="text-xl text-ink">
+                          <span aria-hidden="true">{m.reward.icon} </span>
+                          <b>{m.title}</b>: {MISSION_DOORS[w.slug]?.where ?? ""}
+                        </p>
+                        <p className="mt-1 text-lg text-ink-soft">
+                          {p.done > 0 ? `You have the ${m.reward.title}. You can play again any time!` : p.next > 0 ? `You're on step ${p.next + 1} of ${m.steps.length}. Your place is saved.` : `About ${m.minutes} minutes.`}
+                        </p>
+                        {lock ? (
+                          <p className="mt-2 rounded-2xl bg-sun/20 p-3 text-lg font-semibold text-navy"><span aria-hidden="true">🔒 </span>{lock}</p>
+                        ) : (
+                          <div className="mt-3 flex flex-wrap gap-3">
+                            <button type="button" className={`${btn} kid-btn-sun`} onClick={() => playMission(w.slug)}>
+                              {here ? `Start with ${CHARACTER_NAMES[m.characters[0]] ?? "your guide"}` : `Take me to ${m.title}`}
+                            </button>
+                            <Link href={`${cardsBase}${w.slug}`} className={`${btn} kid-btn-sky`} aria-label={`Play ${m.title} with picture cards`}>Picture cards</Link>
+                          </div>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+                <button type="button" autoFocus className={`${btn} kid-btn-sky mt-4`} onClick={() => setPanel(null)}>Close</button>
               </>
             )}
             {panel.kind === "settings" && (
@@ -607,8 +671,11 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
 }
 
 /** A campus building's door: go inside (to its Classic Learning page), or why it is closed. */
-function PlacePanel({ spot, place, btn, onClose }: { spot: Spot; place: CampusPlace | undefined; btn: string; onClose: () => void }) {
+function PlacePanel({ spot, place, btn, onClose, adventure: slug, onPlay }: { spot: Spot; place: CampusPlace | undefined; btn: string; onClose: () => void; adventure: string | null; onPlay: (slug: string) => void }) {
   const name = place?.name ?? spot.label;
+  // The building's 3D adventure, when it has one this child may play.
+  const m = slug ? getMission(slug) : null;
+  const adventure = m ? { title: m.title, icon: m.reward.icon, onPlay: () => onPlay(m.slug) } : null;
   return (
     <>
       <h2 id="world-panel-title" className="kid-font text-2xl font-semibold text-navy">{name}</h2>
@@ -619,9 +686,14 @@ function PlacePanel({ spot, place, btn, onClose }: { spot: Spot; place: CampusPl
       {place?.state === "coming_later" && <p className="mt-3 rounded-2xl bg-sky/15 p-4 text-lg text-navy">This building is still being built. Come back soon!</p>}
       {!place && <p className="mt-3 text-lg text-ink-soft">This building is part of the campus.</p>}
       <div className="mt-5 flex flex-wrap gap-3">
+        {place?.state === "open" && adventure && (
+          <button type="button" autoFocus className={`${btn} kid-btn-sun`} onClick={adventure.onPlay}>
+            <span aria-hidden="true">{adventure.icon}</span>Play {adventure.title}
+          </button>
+        )}
         {place?.state === "open" && (
-          <Link href={place.href} autoFocus className={`${btn} kid-btn-sun`}>
-            <span aria-hidden="true">🚪</span>Go inside
+          <Link href={place.href} autoFocus={!adventure} className={`${btn} ${adventure ? "kid-btn-teal" : "kid-btn-sun"}`}>
+            <span aria-hidden="true">🚪</span>{adventure ? "Lessons inside" : "Go inside"}
           </Link>
         )}
         {place?.state === "locked" && place.needsCharm && (

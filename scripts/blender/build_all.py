@@ -37,6 +37,11 @@ ASSETS = {
         "thumb_cam": ((9, -17, 15), (0, 1, 0)),
         "preview_cam": ((3, -16, 9), (0, 2, 0.5)),
     },
+    "grocery": {
+        "module": "build_grocery",
+        "thumb_cam": ((8, -15, 14), (0, 0.5, 0)),
+        "preview_cam": ((2, -14, 8), (0, 1, 0.5)),
+    },
     "ms_grace": {
         "module": "build_ms_grace",
         "thumb_cam": ((0.9, -2.6, 1.35), (0, 0, 1.0)),

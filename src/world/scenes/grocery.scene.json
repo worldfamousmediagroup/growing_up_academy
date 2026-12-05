@@ -1,0 +1,267 @@
+{
+  "id": "grocery",
+  "colliders": [
+    {
+      "name": "bakery",
+      "shape": "box",
+      "center": [
+        -3.5,
+        0.6,
+        -6.4
+      ],
+      "size": [
+        6.2,
+        1.2,
+        1.1
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "baskets",
+      "shape": "box",
+      "center": [
+        -2.2,
+        0.4,
+        6
+      ],
+      "size": [
+        0.7,
+        0.8,
+        0.5
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "checkout",
+      "shape": "box",
+      "center": [
+        5.2,
+        0.6,
+        4.6
+      ],
+      "size": [
+        3.3,
+        1.2,
+        1
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "produce_0",
+      "shape": "box",
+      "center": [
+        -6.2,
+        0.55,
+        1.6
+      ],
+      "size": [
+        2.5,
+        1.1,
+        1.6
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "produce_1",
+      "shape": "box",
+      "center": [
+        -6.2,
+        0.55,
+        -2
+      ],
+      "size": [
+        2.5,
+        1.1,
+        1.6
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "shelf_0",
+      "shape": "box",
+      "center": [
+        2.6,
+        1,
+        -2
+      ],
+      "size": [
+        0.9,
+        2,
+        5.8
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "shelf_1",
+      "shape": "box",
+      "center": [
+        5.4,
+        1,
+        -2
+      ],
+      "size": [
+        0.9,
+        2,
+        5.8
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "shelf_wall",
+      "shape": "box",
+      "center": [
+        8.45,
+        1,
+        -2
+      ],
+      "size": [
+        0.9,
+        2,
+        5.8
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "wall_e",
+      "shape": "box",
+      "center": [
+        9,
+        1.7,
+        0
+      ],
+      "size": [
+        0.4,
+        3.4,
+        14
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "wall_n",
+      "shape": "box",
+      "center": [
+        0,
+        1.7,
+        -7
+      ],
+      "size": [
+        18.4,
+        3.4,
+        0.4
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "wall_s",
+      "shape": "box",
+      "center": [
+        0,
+        1.7,
+        7
+      ],
+      "size": [
+        18.4,
+        3.4,
+        0.4
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "wall_w",
+      "shape": "box",
+      "center": [
+        -9,
+        1.7,
+        0
+      ],
+      "size": [
+        0.4,
+        3.4,
+        14
+      ],
+      "yaw": 0
+    }
+  ],
+  "markers": {
+    "HOT_bakery": {
+      "position": [
+        -3.5,
+        0,
+        -4.7
+      ],
+      "label": "The bakery",
+      "kind": "look"
+    },
+    "HOT_cameron": {
+      "position": [
+        0.3,
+        0,
+        1.7
+      ],
+      "label": "Cameron",
+      "kind": "talk"
+    },
+    "HOT_checkout": {
+      "position": [
+        4.9,
+        0,
+        3.2
+      ],
+      "label": "The checkout",
+      "kind": "look"
+    },
+    "HOT_exit": {
+      "position": [
+        0,
+        0,
+        5.9
+      ],
+      "label": "Back to the Welcome Plaza",
+      "kind": "door",
+      "destination": "courtyard"
+    },
+    "HOT_produce": {
+      "position": [
+        -4.3,
+        0,
+        -0.2
+      ],
+      "label": "Fruit and vegetables",
+      "kind": "look"
+    },
+    "HOT_shelves": {
+      "position": [
+        4,
+        0,
+        1.5
+      ],
+      "label": "The shelves",
+      "kind": "look"
+    },
+    "NPC_cameron": {
+      "position": [
+        0.8,
+        0,
+        0.4
+      ],
+      "facing": -2.8
+    },
+    "ROOM": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "half_x": 9,
+      "half_z": 7
+    },
+    "SPAWN": {
+      "position": [
+        0,
+        0,
+        3.2
+      ],
+      "facing": 0
+    }
+  }
+}

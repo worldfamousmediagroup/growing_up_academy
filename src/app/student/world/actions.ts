@@ -18,6 +18,7 @@ function cleanAnswer(a: StepAnswer): StepAnswer | null {
   if (a.kind === "none") return a;
   if (a.kind === "choice") return SLUG.test(a.choice) ? a : null;
   if (a.kind === "order") return Array.isArray(a.order) && a.order.length <= 10 && a.order.every((x) => SLUG.test(x)) ? a : null;
+  if (a.kind === "basket") return Array.isArray(a.basket) && a.basket.length <= 12 && a.basket.every((x) => SLUG.test(x)) ? a : null;
   if (a.kind === "placements") {
     const entries = Object.entries(a.placements ?? {});
     return entries.length <= 10 && entries.every(([k, v]) => SLUG.test(k) && SLUG.test(v)) ? a : null;

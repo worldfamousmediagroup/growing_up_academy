@@ -83,8 +83,8 @@ select public.child_mission_step((select tk from w), 'a-seat-at-the-table', x.id
 create temporary table fin as select public.child_mission_step((select tk from w), 'a-seat-at-the-table', 'goodbye', null) as r;
 grant select on fin to anon;
 select ok((select (r ->> 'finished')::boolean and (r ->> 'first_time')::boolean from fin), 'the last step finishes the mission for the first time');
-select is((select (m ->> 'times_completed')::int from jsonb_array_elements(public.child_world((select tk from w)) -> 'missions') m), 1, 'it counts once');
-select is((select (m ->> 'next_step')::int from jsonb_array_elements(public.child_world((select tk from w)) -> 'missions') m), 0, 'a finished mission starts again from the beginning');
+select is((select (m ->> 'times_completed')::int from jsonb_array_elements(public.child_world((select tk from w)) -> 'missions') m where m ->> 'slug' = 'a-seat-at-the-table'), 1, 'it counts once');
+select is((select (m ->> 'next_step')::int from jsonb_array_elements(public.child_world((select tk from w)) -> 'missions') m where m ->> 'slug' = 'a-seat-at-the-table'), 0, 'a finished mission starts again from the beginning');
 reset role;
 
 -- Parents see their own child's progress only, and can turn the world off.
