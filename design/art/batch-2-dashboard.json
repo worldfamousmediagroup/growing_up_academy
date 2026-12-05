@@ -5,19 +5,77 @@
   "quality": "medium",
   "style": "Premium 3D animated children's film style, soft rounded shapes, bright natural sunlight, baby blue sky with soft white clouds, sunshine yellow and baby blue color accents, warm friendly expressions, clean detailed rendering, soft shadows, no text, no letters, no logos, original characters.",
   "items": [
-    { "slug": "sky-academy", "size": "1536x1024", "prompt": "Wide panoramic scene: a cheerful cream and pale yellow academy building with blue roofs, a golden dome with a smiling sun face and a small flag, on a green hill with round trees and flower beds, big blue sky with soft clouds. The academy sits in the right half; the left 40 percent is open sky and gentle hills, empty, for text." },
-    { "slug": "meadow-strip", "size": "1536x1024", "background": "transparent", "prompt": "A long horizontal strip of green grass along the bottom quarter of the image with yellow, pink and white daisies and small blue flowers. Everything above the grass is fully transparent, no sky." },
-    { "slug": "jordan-dinner-table", "size": "1536x1024", "reference": "design/art/drafts/crew-sheets-v1/jordan.png", "prompt": "Jordan, exactly as in the reference character sheet (same face, curly hair, blue hoodie with a small yellow star), sitting at a neatly set family dining table with plates, cutlery and a napkin, smiling and giving a thumbs up, warm cozy home dining room with soft window light." },
-    { "slug": "icon-home", "background": "transparent", "prompt": "One glossy 3D app icon of a small friendly house with a blue roof and yellow door, centered, transparent background." },
-    { "slug": "icon-learning", "background": "transparent", "prompt": "One glossy 3D app icon of an open book with baby blue cover, centered, transparent background." },
-    { "slug": "icon-star", "background": "transparent", "prompt": "One glossy 3D app icon of a shiny golden star, centered, transparent background." },
-    { "slug": "icon-trophy", "background": "transparent", "prompt": "One glossy 3D app icon of a gold trophy cup with a small star, centered, transparent background." },
-    { "slug": "icon-family", "background": "transparent", "prompt": "One glossy 3D app icon of a simple family of three figures in baby blue and sunshine yellow, centered, transparent background." },
-    { "slug": "icon-settings", "background": "transparent", "prompt": "One glossy 3D app icon of a rounded baby blue gear, centered, transparent background." },
-    { "slug": "icon-lotus", "background": "transparent", "prompt": "One glossy 3D app icon of a soft lavender lotus flower, centered, transparent background." },
-    { "slug": "icon-books", "background": "transparent", "prompt": "One chunky glossy 3D icon of a stack of three colorful books, centered, transparent background." },
-    { "slug": "icon-storybook", "background": "transparent", "prompt": "One chunky glossy 3D icon of an open storybook with little golden sparkles rising from it, centered, transparent background." },
-    { "slug": "icon-controller", "background": "transparent", "prompt": "One chunky glossy 3D icon of a rounded baby blue game controller with yellow buttons, centered, transparent background." },
-    { "slug": "icon-target", "background": "transparent", "prompt": "One chunky glossy 3D icon of a red and white target with a dart in the center, centered, transparent background." }
+    {
+      "slug": "sky-academy",
+      "size": "1536x1024",
+      "prompt": "Wide panoramic scene: a cheerful cream and pale yellow academy building with blue roofs, a golden dome with a smiling sun face and a small flag, on a green hill with round trees and flower beds, big blue sky with soft clouds. The academy sits in the right half; the left 40 percent is open sky and gentle hills, empty, for text."
+    },
+    {
+      "slug": "meadow-strip",
+      "size": "1536x1024",
+      "background": "transparent",
+      "prompt": "A long horizontal strip of green grass along the bottom quarter of the image with yellow, pink and white daisies and small blue flowers. Only grass and flowers: no people, no children, no animals, no sky. Everything above the grass is fully transparent."
+    },
+    {
+      "slug": "jordan-dinner-table",
+      "size": "1536x1024",
+      "reference": "design/art/drafts/crew-sheets-v1/jordan.png",
+      "prompt": "Jordan, exactly as in the reference character sheet (same face, curly hair, blue hoodie with a small yellow star), sitting at a neatly set family dining table with plates, cutlery and a napkin, smiling and giving a thumbs up, warm cozy home dining room with soft window light."
+    },
+    {
+      "slug": "icon-home",
+      "background": "transparent",
+      "prompt": "One glossy 3D app icon of a small friendly house with a blue roof and a yellow door. Isolated single object only, floating, no tile, no frame, no scenery, no sky, no people, no animals, fully transparent background."
+    },
+    {
+      "slug": "icon-learning",
+      "background": "transparent",
+      "prompt": "One glossy 3D app icon of an open book with a baby blue cover. Isolated single object only, floating, no tile, no frame, no scenery, no sky, no people, no animals, fully transparent background."
+    },
+    {
+      "slug": "icon-star",
+      "background": "transparent",
+      "prompt": "One glossy 3D app icon of a shiny golden star, no face. Isolated single object only, floating, no tile, no frame, no scenery, no sky, no people, no animals, fully transparent background."
+    },
+    {
+      "slug": "icon-trophy",
+      "background": "transparent",
+      "prompt": "One glossy 3D app icon of a gold trophy cup with a small star on it. Isolated single object only, floating, no tile, no frame, no scenery, no sky, no people, no animals, fully transparent background."
+    },
+    {
+      "slug": "icon-family",
+      "background": "transparent",
+      "prompt": "One glossy 3D app icon of three simple rounded faceless figures, one tall baby blue, one tall sunshine yellow and one small white in the middle, like a friendly family symbol. Isolated single object only, floating, no tile, no frame, no scenery, no sky, no people, no animals, fully transparent background."
+    },
+    {
+      "slug": "icon-settings",
+      "background": "transparent",
+      "prompt": "One glossy 3D app icon of a rounded baby blue gear, centered, transparent background."
+    },
+    {
+      "slug": "icon-lotus",
+      "background": "transparent",
+      "prompt": "One glossy 3D app icon of a soft lavender lotus flower. Isolated single object only, floating, no tile, no frame, no scenery, no sky, no people, no animals, fully transparent background."
+    },
+    {
+      "slug": "icon-books",
+      "background": "transparent",
+      "prompt": "One chunky glossy 3D icon of a stack of three colorful books, centered, transparent background."
+    },
+    {
+      "slug": "icon-storybook",
+      "background": "transparent",
+      "prompt": "One chunky glossy 3D icon of an open storybook with little golden sparkles rising from it, centered, transparent background."
+    },
+    {
+      "slug": "icon-controller",
+      "background": "transparent",
+      "prompt": "One chunky glossy 3D icon of a rounded baby blue game controller with yellow buttons, centered, transparent background."
+    },
+    {
+      "slug": "icon-target",
+      "background": "transparent",
+      "prompt": "One chunky glossy 3D icon of a red and white target with a dart in the center, centered, transparent background."
+    }
   ]
 }
