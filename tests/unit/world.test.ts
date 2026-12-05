@@ -8,6 +8,7 @@ import { getMission, MISSIONS, readWorldState } from "@/world/missions";
 import { checkStep, mission as missionSchema, shuffled, type StepAnswer } from "@/world/missions/schema";
 import { ASSETS, assetUrl, COURTYARD, frontOf, RESTAURANT, signs, spots } from "@/world/scenes";
 import { CAMPUS_SPOTS, demoCampus } from "@/world/campus";
+import { approachPoint, CREW_COLLIDERS, CREW_LINES, CREW_MEMBERS, CREW_RADIUS, CREW_SPOTS } from "@/world/crew";
 import { COURTYARD_LINES, RESTAURANT_LINES } from "@/world/scenes/courtyard-lines";
 import { BUDGETS } from "../../scripts/asset-validation/budgets.mjs";
 
@@ -266,5 +267,67 @@ describe("campus buildings around the plaza", () => {
     const demo = demoCampus();
     expect(demo.some((p) => p.state === "locked" && p.message && p.needsCharm)).toBe(true);
     expect(demo.every((p) => p.href === `/student/place/${p.slug}`)).toBe(true);
+  });
+});
+
+describe("Charm Crew kids in the plaza", () => {
+  const plazaSpots = spots(COURTYARD);
+  const REACH = 2.6; // Scene.tsx: how close a child must be to use a spot
+  it("has all five kids, each a draft 3D model with the shared animations", () => {
+    expect(CREW_MEMBERS.map((m) => m.slug)).toEqual(["jordan", "maya", "cameron", "sofia", "elijah"]);
+    for (const m of CREW_MEMBERS) {
+      const asset = ASSETS.find((a) => a.id === m.asset) as (typeof ASSETS)[number] & { animations?: string[] };
+      expect(asset, m.asset).toBeTruthy();
+      expect(asset.approval).toBe("draft");
+      expect(asset.category).toBe("character");
+      expect(asset.animations).toEqual(expect.arrayContaining(["idle", "wave", "nod"]));
+      expect(existsSync(join(ROOT, "public", asset.file))).toBe(true);
+    }
+  });
+  it("matches the ages in the character bible", () => {
+    const bible = readFileSync(join(ROOT, "docs/CHARACTER_BIBLE.md"), "utf8");
+    for (const m of CREW_MEMBERS) expect(bible).toContain(`| **${m.name}** | ${m.age} |`);
+  });
+  it("stands every kid on the plaza, clear of the fountain, benches, lamps and the main path", () => {
+    for (const s of CREW_SPOTS) {
+      const [x, , z] = s.position;
+      expect(Math.hypot(x, z)).toBeLessThan(10);
+      expect(Math.abs(x), `${s.id} blocks the path from the gate to the Main Academy`).toBeGreaterThan(2.5);
+      for (const c of COURTYARD.colliders) {
+        const r = Math.max(c.size[0], c.size[2]) / 2;
+        expect(Math.hypot(x - c.center[0], z - c.center[2]), `${s.id} overlaps ${c.name}`).toBeGreaterThan(r + CREW_RADIUS + 0.4);
+      }
+    }
+    expect(CREW_COLLIDERS).toHaveLength(CREW_MEMBERS.length);
+  });
+  it("keeps the kids apart from each other and from the plaza's other places", () => {
+    const all = [...plazaSpots.filter((s) => s.kind !== "place"), ...CREW_SPOTS];
+    for (const a of CREW_SPOTS) {
+      for (const b of all) {
+        if (a.id === b.id) continue;
+        expect(Math.hypot(a.position[0] - b.position[0], a.position[2] - b.position[2]), `${a.id} vs ${b.id}`).toBeGreaterThan(REACH);
+      }
+    }
+  });
+  it("gives every kid scripted lines and a real building to invite the child to", () => {
+    for (const s of CREW_SPOTS) {
+      expect(s.kind).toBe("crew");
+      expect(CAMPUS_SPOTS.some((c) => c.place === s.place), `${s.id} -> ${s.place}`).toBe(true);
+      const said = CREW_LINES[s.id];
+      expect(said.title).toBe(s.label);
+      expect(said.lines.length).toBeGreaterThanOrEqual(2);
+      for (const l of said.lines) expect(l.length).toBeLessThan(140);
+    }
+  });
+  it("walks the child to a clear spot beside each kid, close enough to talk", () => {
+    for (const s of CREW_SPOTS) {
+      const [x, z] = approachPoint(s);
+      const d = Math.hypot(x - s.position[0], z - s.position[2]);
+      expect(d).toBeGreaterThan(CREW_RADIUS + 0.5);
+      expect(d).toBeLessThan(REACH);
+      for (const c of COURTYARD.colliders) {
+        expect(Math.hypot(x - c.center[0], z - c.center[2]), `${s.id} stands in ${c.name}`).toBeGreaterThan(Math.max(c.size[0], c.size[2]) / 2 + 0.6);
+      }
+    }
   });
 });

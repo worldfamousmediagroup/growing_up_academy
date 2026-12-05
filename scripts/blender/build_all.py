@@ -44,6 +44,15 @@ ASSETS = {
         "lens": 50,
     },
 }
+# The Charm Crew kids (build_crew.py), one asset each, sharing Ms. Grace's animations.
+for _slug in ("jordan", "maya", "cameron", "sofia", "elijah"):
+    ASSETS[f"crew_{_slug}"] = {
+        "module": "build_crew",
+        "args": (_slug,),
+        "thumb_cam": ((0.6, -1.9, 0.95), (0, 0, 0.68)),
+        "preview_cam": ((0.9, -3.4, 1.05), (0, 0, 0.62)),
+        "lens": 50,
+    }
 
 
 def main() -> None:
@@ -54,7 +63,7 @@ def main() -> None:
             continue
         g.reset_scene()
         module = __import__(cfg["module"])
-        module.build()
+        module.build(*cfg.get("args", ()))
         g.light_rig()
         tris = g.triangle_count()
         g.save_blend(os.path.join(ROOT, "assets/3d/source/blender", f"{asset_id}.blend"))

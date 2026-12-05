@@ -17,10 +17,11 @@ import { getMission } from "../missions";
 import { MissionPlayer, type SaveResult } from "../missions/MissionPlayer";
 import type { MissionStep, StepAnswer } from "../missions/schema";
 import { CAMPUS_SPOTS, type CampusPlace } from "../campus";
+import { approachPoint, CREW_COLLIDERS, CREW_LINES, CREW_SPOTS } from "../crew";
 import { frontOf, SCENES, signs, spots, type SceneData, type SceneId, type Spot } from "../scenes";
 import { COURTYARD_LINES, MAP_PLACES, RESTAURANT_LINES } from "../scenes/courtyard-lines";
 import { Joystick } from "./Joystick";
-import { ArchLogo, BuildingSigns, CameraRig, GuidedPath, Lights, MsGrace, PlaceSetting, Player, SceneColliders, SceneModel, SpotMarkers, TapFloor, type CameraView } from "./Scene";
+import { ArchLogo, BuildingSigns, CameraRig, CrewMembers, GuidedPath, Lights, MsGrace, PlaceSetting, Player, SceneColliders, SceneModel, SpotMarkers, TapFloor, type CameraView } from "./Scene";
 
 export type WorldMission = { slug: string; nextStep: number; timesCompleted: number };
 
@@ -52,11 +53,12 @@ type Panel =
   | { kind: "place"; spot: Spot }
   | null;
 
-const LINES: Record<SceneId, Record<string, { title: string; lines: string[] }>> = { courtyard: COURTYARD_LINES, restaurant: RESTAURANT_LINES };
-const SPOTS: Record<SceneId, Spot[]> = { courtyard: spots(SCENES.courtyard.data), restaurant: spots(SCENES.restaurant.data) };
+const LINES: Record<SceneId, Record<string, { title: string; lines: string[] }>> = { courtyard: { ...COURTYARD_LINES, ...CREW_LINES }, restaurant: RESTAURANT_LINES };
+// The Charm Crew kids stand in the plaza, so they are places to visit there too.
+const SPOTS: Record<SceneId, Spot[]> = { courtyard: [...spots(SCENES.courtyard.data), ...CREW_SPOTS], restaurant: spots(SCENES.restaurant.data) };
 /** Round colliders (fountain, tables) that tap-to-move walks around. */
 const OBSTACLES: Record<SceneId, RoundObstacle[]> = {
-  courtyard: roundObstacles(SCENES.courtyard.data),
+  courtyard: roundObstacles({ ...SCENES.courtyard.data, colliders: [...SCENES.courtyard.data.colliders, ...CREW_COLLIDERS] }),
   restaurant: roundObstacles(SCENES.restaurant.data),
 };
 function roundObstacles(data: SceneData): RoundObstacle[] {
@@ -270,6 +272,8 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
 
   const settings = QUALITY_SETTINGS[quality];
   const talk = panel?.kind === "talk" ? lines[panel.spot.id] : null;
+  // A Crew kid's last line invites the child to a building: "Go there" takes them to its door.
+  const crewTarget = panel?.kind === "talk" && panel.spot.kind === "crew" ? CAMPUS_SPOTS.find((s) => s.place === panel.spot.place) ?? null : null;
   const missionOpen = panel?.kind === "mission";
   const studioOpen = panel?.kind === "avatar";
 
@@ -330,6 +334,7 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
               />
               <CameraRig comfort={comfort} input={input} target={position} view={missionOpen ? TABLE_VIEW : null} closeUp={studioOpen} />
             </Physics>
+            {scene === "courtyard" && <CrewMembers player={position} reducedMotion={comfort.reducedMotion} />}
             {scene === "restaurant" && graceAt && <MsGrace position={graceAt} player={position} gesture={gesture} reducedMotion={comfort.reducedMotion} />}
             {scene === "restaurant" && <PlaceSetting scene={SCENES.restaurant.data} placements={placements} />}
             {!missionOpen && <SpotMarkers spots={sceneSpots} comfort={comfort} next={nextSpot?.id ?? null} />}
@@ -374,7 +379,7 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
           {nearest && (
             <button type="button" className={`${btn} kid-btn-sun ${big ? "min-h-20 text-2xl" : "min-h-16 text-xl"}`} onClick={() => openSpot(nearest)}>
               <span aria-hidden="true">✨</span>
-              {nearest.kind === "door" ? (nearest.destination === "courtyard" ? "Go outside" : "Look inside") : nearest.kind === "map" ? "Read the sign" : nearest.kind === "talk" ? "Talk to Ms. Grace" : nearest.kind === "place" ? `Visit ${places[nearest.place!]?.name ?? nearest.label}` : "Look"}
+              {nearest.kind === "door" ? (nearest.destination === "courtyard" ? "Go outside" : "Look inside") : nearest.kind === "map" ? "Read the sign" : nearest.kind === "talk" ? "Talk to Ms. Grace" : nearest.kind === "crew" ? `Talk to ${nearest.label}` : nearest.kind === "place" ? `Visit ${places[nearest.place!]?.name ?? nearest.label}` : "Look"}
             </button>
           )}
           <div />
@@ -389,7 +394,7 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
               key={s.id}
               type="button"
               className="pointer-events-auto min-h-12 rounded-full border-2 border-white bg-white/85 px-4 text-left text-base font-bold text-navy shadow hover:bg-white"
-              onClick={() => walkTo(s.position[0], s.position[2])}
+              onClick={() => walkTo(...approachPoint(s))}
             >
               Go to {lines[s.id]?.title ?? s.label}
             </button>
@@ -469,6 +474,13 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
                     <>
                       <button type="button" autoFocus className={`${btn} kid-btn-sun`} onClick={() => go(panel.spot.destination!)}>
                         {panel.spot.destination === "courtyard" ? "Go outside" : "Go inside"}
+                      </button>
+                      <button type="button" className={`${btn} kid-btn-sky`} onClick={() => setPanel(null)}>Not now</button>
+                    </>
+                  ) : panel.spot.kind === "crew" && crewTarget ? (
+                    <>
+                      <button type="button" autoFocus className={`${btn} kid-btn-sun`} onClick={() => travel(crewTarget)}>
+                        Go to {places[crewTarget.place!]?.name ?? crewTarget.label}
                       </button>
                       <button type="button" className={`${btn} kid-btn-sky`} onClick={() => setPanel(null)}>Not now</button>
                     </>
