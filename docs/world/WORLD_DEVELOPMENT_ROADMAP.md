@@ -18,7 +18,7 @@ Each phase is one or more PRs that Jay approves. Estimates are Claude build time
 
 - Phase One merged (PR #32).
 - Phase Two merged (PR #34): restaurant, draft Ms. Grace, "A Seat at the Table" in 3D and picture cards, saving, stamp, parent page with the 3D switch, `world_preferences`.
-- Phase Three, in three PRs: (1) the campus: every campus place from `campus_locations` stands around a ring road (`scripts/blender/campus_districts.py`), with a name board, a door that follows the 2D campus rules (`src/lib/campus-unlock.ts`, same words) and "Go there" on My Map; plus the dashboard entry (a card on the regular dashboard and a tile on the simplified one, only when the flag is on and 3D is allowed). (2) Avatar Studio. (3) Draft 3D Crew.
+- Phase Three, in three PRs: (1) the campus: every campus place from `campus_locations` stands around a ring road (`scripts/blender/campus_districts.py`), with a name board, a door that follows the 2D campus rules (`src/lib/campus-unlock.ts`, same words) and "Go there" on My Map; plus the dashboard entry (a card on the regular dashboard and a tile on the simplified one, only when the flag is on and 3D is allowed). (1) merged as PR #37. (2) Avatar Studio: one studio in 2D (`/student/settings`) and 3D (the avatar panel turns the child to face the camera), saving the same `child_profiles.avatar` the grown-up sets through `child_set_avatar` (preset parts only, checked by `avatar_is_valid`, migration `20261205001000`); every hair style and extra open to every child (decision 6), the look's own styles listed first. (3) Draft 3D Crew.
 
 ## Approved decisions (2026-12-04)
 

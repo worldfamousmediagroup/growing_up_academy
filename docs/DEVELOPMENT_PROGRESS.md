@@ -2,6 +2,15 @@
 
 Updated 2026-12-05. "Done" means implemented **and** covered by a passing test. "Built, not yet tested" means the code exists and builds but has no automated test yet. Nothing is deployed.
 
+## Every Ability, Phase Three part 2: talk boards, goal steps, printables (2026-12-05)
+
+| Area | Status | Notes |
+| --- | --- | --- |
+| Talk boards (builder, templates, child board, print) | Done | Database, unit and E2E tested |
+| Goal milestones (parent steps, child view) | Done | Database, unit and E2E tested |
+| Printables hub (goal chart, picture cards) | Done | E2E tested |
+| Inclusive Crew drafts | Not started | Needs Jay's approval of the art approach |
+
 ## Every Ability, Phase Three part 1: all ten courses (2026-12-05)
 
 | Area | Status | Notes |

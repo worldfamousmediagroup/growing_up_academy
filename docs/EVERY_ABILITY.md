@@ -61,6 +61,15 @@ Choices to confirm with Jay: Every Ability Handbook challenges are open on every
 | Growth Journey suggests the new courses from matching goals (apart from the plan) | `catalog.programs` in `supabase/content/growth-journey.json` |
 | Safety wording checked by unit tests (pretend money, saying no to adults, no superpower or diagnosis language) | `tests/unit/every-ability-phase-two.test.ts` |
 
+## Phase Three, part 2 (built)
+
+| Piece | Where |
+| --- | --- |
+| Talk boards: picture grids a grown-up builds (4 starting points: My needs, My feelings, Yes/no/more, What I want to do; up to 24 pictures, 2–6 per row). The child taps pictures into a message strip; the device's own voice reads it. Taps are never saved or sent. Free on every plan | `talk_boards`, `child_talk_boards(token)`, `src/lib/talk-boards.ts`, `/parent/children/[id]/talk-boards`, `/student/talk` |
+| Goal milestones: up to 10 small steps per goal; only a grown-up marks a step reached, with optional how-it-was-done. The child sees steps under each goal on My Goals in encouraging words | `goal_milestones`, `child_goal_milestones(token)`, `src/lib/milestones.ts`, Learning settings goals card |
+| Printables hub: goal steps chart, picture cards to cut out, every routine and talk board | `/parent/children/[id]/printables` |
+| Home section `talk` a grown-up can hide | `learning_profiles.hidden_sections` |
+
 ## Next phases
 
-Phase Three, part 2: talk boards, goal milestones, printables, inclusive Charm Crew drafts. Phase Four (behind flags): parent-granted professional access. Phase Five: physical products.
+Phase Three, part 3: inclusive Charm Crew drafts (need Jay's approval). Phase Four (behind flags): parent-granted professional access. Phase Five: physical products.

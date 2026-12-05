@@ -4,6 +4,7 @@ import { requireChild } from "@/lib/auth";
 import { getEveryAbility } from "@/lib/student";
 import { createPublicClient } from "@/lib/supabase/server";
 import { PageTitle } from "@/components/gua/ui";
+import { Icon } from "@/components/gua/icons";
 
 export const metadata = { title: "My social stories" };
 
@@ -32,7 +33,7 @@ export default async function StoriesPage() {
             ) : (
               <div className="min-h-28 rounded-3xl bg-white/70 p-5 shadow-card">
                 {picked.has(s.id) && <span className="mb-1 inline-block rounded-full bg-sun px-3 py-0.5 text-sm font-bold text-navy">Picked for you{picked.get(s.id) ? `: ${picked.get(s.id)}` : ""}</span>}
-                <span className="block font-display text-2xl text-ink-soft"><span aria-hidden="true">🔒 </span>{s.title}</span>
+                <span className="block font-display text-2xl text-ink-soft"><Icon name="lock" size={28} className="mr-1 inline-block align-[-4px]" />{s.title}</span>
                 <span className="text-ink-soft">Ask your grown-up about this one.</span>
               </div>
             )}
