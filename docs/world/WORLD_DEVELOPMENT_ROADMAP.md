@@ -14,6 +14,11 @@ Each phase is one or more PRs that Jay approves. Estimates are Claude build time
 | 8. Admin | Mission builder, dialogue manager, 3D asset studio, review and publishing | 3 to 4 weeks |
 | 9. Future | Desktop app, native apps, seasonal worlds, family co-op: each needs separate approval | - |
 
+## Status
+
+- Phase One merged (PR #32).
+- Phase Two built: restaurant, draft Ms. Grace, "A Seat at the Table" in 3D and picture cards, saving, stamp, parent page with the 3D switch, `world_preferences`. Still to do: the dashboard entry, after redesign PR #30 merges.
+
 ## Approved decisions (2026-12-04)
 
 1. First playable as above. 2. Blender runs in the cloud workspace and GitHub, not on Jay's PC. 3. Draft Crew now; artist for Ms. Grace later with a separate budget. 4. Ms. Grace is the first 3D character. 5. Netlify serves files now; Cloudflare R2 past about 1,000 students (ask again then). 6. Every hair style and accessory open to every child. 7. Stars: keep the redesign's count now; earn-only ledger in Phase 7. 8. Free: courtyard, A Seat at the Table, basic avatar; Premium: the rest; Family: a profile per child; accessibility on every plan; no price change. 9. React Three Fiber, Drei, Rapier, Meshopt (KTX2 when textures arrive). 10. These docs and the rules in `AGENTS.md`.

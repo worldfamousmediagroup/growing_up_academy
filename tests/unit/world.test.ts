@@ -2,10 +2,12 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { comfortFromProfile, mergeSaved } from "@/world/accessibility/comfort";
-import { keyDirection, toWorld } from "@/world/controllers/input";
+import { keyDirection, steerAround, toWorld } from "@/world/controllers/input";
 import { chooseQuality, lowerQuality, QUALITY_SETTINGS } from "@/world/engine/graphics";
-import { ASSETS, assetUrl, COURTYARD, spots } from "@/world/scenes";
-import { COURTYARD_LINES } from "@/world/scenes/courtyard-lines";
+import { getMission, MISSIONS, readWorldState } from "@/world/missions";
+import { checkStep, mission as missionSchema, shuffled, type StepAnswer } from "@/world/missions/schema";
+import { ASSETS, assetUrl, COURTYARD, RESTAURANT, spots } from "@/world/scenes";
+import { COURTYARD_LINES, RESTAURANT_LINES } from "@/world/scenes/courtyard-lines";
 import { BUDGETS } from "../../scripts/asset-validation/budgets.mjs";
 
 const ROOT = join(__dirname, "..", "..");
@@ -107,5 +109,117 @@ describe("asset registry", () => {
     const loader = readFileSync(join(ROOT, "src/world/components/WorldLoader.tsx"), "utf8");
     expect(loader).toContain("ssr: false");
     expect(loader).toContain('import("./WorldExperience")');
+  });
+});
+
+describe("restaurant scene", () => {
+  it("has a start point away from the door, Ms. Grace, a room size and a slot for every table piece", () => {
+    const [sx, , sz] = RESTAURANT.markers.SPAWN.position;
+    const exit = RESTAURANT.markers.HOT_exit.position;
+    expect(Math.hypot(exit[0] - sx, exit[2] - sz)).toBeGreaterThan(2.6); // not standing on the way out
+    expect(RESTAURANT.markers.NPC_ms_grace).toBeDefined();
+    expect(RESTAURANT.markers.ROOM).toMatchObject({ half_x: 10, half_z: 8 });
+    const place = getMission("a-seat-at-the-table")!.steps.find((s) => s.type === "place");
+    if (place?.type !== "place") throw new Error("no place step");
+    for (const slot of place.slots) expect(RESTAURANT.markers[`SLOT_${slot.id.replace(/-/g, "_")}`], slot.id).toBeDefined();
+  });
+  it("connects both ways with the courtyard", () => {
+    expect(spots(COURTYARD).find((s) => s.id === "academy_door")?.destination).toBe("restaurant");
+    expect(spots(RESTAURANT).find((s) => s.id === "exit")?.destination).toBe("courtyard");
+    expect(spots(RESTAURANT).find((s) => s.id === "ms_grace")?.kind).toBe("talk");
+  });
+  it("has scripted words for every place", () => {
+    for (const s of spots(RESTAURANT)) expect(RESTAURANT_LINES[s.id], s.id).toBeDefined();
+  });
+  it("keeps each wall in its own material so it can fade on its own", () => {
+    const glb = readFileSync(join(ROOT, "public/world/models/restaurant.glb")).toString("latin1");
+    for (const side of "nsew") expect(glb).toContain(`GUA_MAT_wall_${side}`);
+  });
+});
+
+describe("Ms. Grace (draft character)", () => {
+  it("is registered as a character within budget, with idle, wave and nod animations", () => {
+    const grace = ASSETS.find((a) => a.id === "ms_grace") as (typeof ASSETS)[number] & { animations: string[] };
+    expect(grace?.category).toBe("character");
+    expect(grace.approval).toBe("draft");
+    expect([...grace.animations].sort()).toEqual(["idle", "nod", "wave"]);
+  });
+});
+
+describe("mission engine", () => {
+  const seat = getMission("a-seat-at-the-table")!;
+  const right = (s: (typeof seat.steps)[number]): StepAnswer => {
+    switch (s.type) {
+      case "choose": return { kind: "choice", choice: s.choices.find((c) => c.best)!.id };
+      case "reflect": return { kind: "choice", choice: s.choices[0].id };
+      case "place": return { kind: "placements", placements: Object.fromEntries(s.items.map((i) => [i.id, i.slot])) };
+      case "sequence": return { kind: "order", order: s.items.map((i) => i.id) };
+      default: return { kind: "none" };
+    }
+  };
+
+  it("loads every mission file through the schema", () => {
+    expect(Object.keys(MISSIONS)).toEqual(["a-seat-at-the-table"]);
+    expect(seat.is_premium).toBe(false); // Free plan includes A Seat at the Table (decision 8)
+    expect(seat.steps.map((s) => s.type)).toEqual(["talk", "choose", "place", "choose", "choose", "pause", "sequence", "choose", "reflect", "talk"]);
+  });
+  it("accepts the right answer for every step and refuses wrong ones", () => {
+    for (const s of seat.steps) expect(checkStep(s, right(s)), s.id).toBe(true);
+    const greeting = seat.steps.find((s) => s.id === "greeting")!;
+    expect(checkStep(greeting, { kind: "choice", choice: "food" })).toBe(false);
+    const table = seat.steps.find((s) => s.id === "set-table")!;
+    expect(checkStep(table, { kind: "placements", placements: { fork: "right-inner", knife: "left", spoon: "right-outer", glass: "top-right", napkin: "napkin" } })).toBe(false);
+    expect(checkStep(table, { kind: "placements", placements: { fork: "left" } })).toBe(false);
+    const order = seat.steps.find((s) => s.id === "manners")!;
+    expect(checkStep(order, { kind: "order", order: ["eat", "sit", "wait", "thank"] })).toBe(false);
+  });
+  it("gives every wrong choice a kind answer, and every step a hint", () => {
+    for (const s of seat.steps) {
+      if (s.type === "choose") {
+        expect(s.choices.filter((c) => c.best)).toHaveLength(1);
+        for (const c of s.choices) expect(c.response.length).toBeGreaterThan(10);
+        expect(s.hint.length).toBeGreaterThan(5);
+      }
+    }
+    expect(JSON.stringify(seat.steps)).not.toMatch(/\b(wrong|fail|failed|bad|stupid|lose|loser)\b/i);
+  });
+  it("refuses a mission file with two best answers", () => {
+    const broken = JSON.parse(JSON.stringify(seat));
+    broken.steps[1].choices[1].best = true;
+    expect(missionSchema.safeParse(broken).success).toBe(false);
+  });
+  it("shuffles the same way every time and never starts already solved", () => {
+    const seq = seat.steps.find((s) => s.type === "sequence")!;
+    if (seq.type !== "sequence") throw new Error();
+    const a = shuffled(seq.items, "x").map((i) => i.id);
+    expect(shuffled(seq.items, "x").map((i) => i.id)).toEqual(a);
+    for (const seed of ["a", "b", "c", "manners", "zz"]) expect(shuffled(seq.items, seed).map((i) => i.id)).not.toEqual(seq.items.map((i) => i.id));
+  });
+  it("matches the copy stored in the database migration exactly", () => {
+    const sql = readFileSync(join(ROOT, "supabase/migrations/20261204003200_world_missions.sql"), "utf8");
+    const stored = sql.match(/\$mission\$([\s\S]*?)\$mission\$::jsonb/)?.[1];
+    expect(stored).toBeDefined();
+    expect(JSON.parse(stored!)).toEqual(JSON.parse(readFileSync(join(ROOT, "src/world/missions/a-seat-at-the-table.json"), "utf8")));
+  });
+  it("reads the child's world state safely", () => {
+    expect(readWorldState(null)).toEqual({ open: false, three_d: false, missions: [] });
+    expect(readWorldState({ open: true, three_d: true, missions: [{ slug: "a", version: 1, next_step: 2, times_completed: 0, locked: false }, { nope: 1 }] }).missions).toHaveLength(1);
+  });
+});
+
+describe("tap-to-move steering", () => {
+  const fountain: [number, number, number] = [0, 0, 3.2];
+  it("walks around the fountain on the way to the far door", () => {
+    const [x, z] = steerAround([0, 13], [0, -21], [fountain]);
+    expect(Math.hypot(x, z)).toBeGreaterThan(3.2);
+    expect(z).toBeCloseTo(0);
+  });
+  it("keeps to the side the walk already passes", () => {
+    expect(steerAround([1, 13], [1, -21], [fountain])[0]).toBeGreaterThan(0);
+    expect(steerAround([-1, 13], [-1, -21], [fountain])[0]).toBeLessThan(0);
+  });
+  it("walks straight when nothing is in the way or the goal is at the obstacle", () => {
+    expect(steerAround([10, 13], [10, -21], [fountain])).toEqual([10, -21]);
+    expect(steerAround([0, 13], [0, 3.6], [fountain])).toEqual([0, 3.6]);
   });
 });

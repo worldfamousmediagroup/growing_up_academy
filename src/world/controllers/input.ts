@@ -58,3 +58,43 @@ export function toWorld(dir: { x: number; y: number }, cameraYaw: number): [numb
   const wz = -dir.x * sin - dir.y * cos;
   return [wx, wz];
 }
+
+/** A round thing in the way (x, z, radius), such as the fountain. */
+export type RoundObstacle = [number, number, number];
+
+/**
+ * Tap-to-move walks in a straight line. When a round obstacle sits between
+ * the child and where they are going, head for a point beside it first, on
+ * the side they are already on, so a walk to the far door never stops at the
+ * fountain. Returns the point to walk toward now.
+ */
+export function steerAround(from: [number, number], to: [number, number], obstacles: RoundObstacle[], margin = 0.6): [number, number] {
+  const sx = to[0] - from[0];
+  const sz = to[1] - from[1];
+  const len2 = sx * sx + sz * sz;
+  if (len2 < 1e-6) return to;
+  let best: [number, number] = to;
+  let bestT = Infinity;
+  for (const [cx, cz, r] of obstacles) {
+    const t = ((cx - from[0]) * sx + (cz - from[1]) * sz) / len2;
+    if (t <= 0 || t >= 1) continue; // behind the child or past the goal
+    const px = from[0] + sx * t - cx;
+    const pz = from[1] + sz * t - cz;
+    if (Math.hypot(px, pz) >= r + margin) continue;
+    if (Math.hypot(to[0] - cx, to[1] - cz) < r + margin) continue; // the goal is at the obstacle itself
+    const len = Math.sqrt(len2);
+    // Perpendicular to the walk, on the side the straight line already passes.
+    let nx = -sz / len;
+    let nz = sx / len;
+    if (nx * px + nz * pz < 0) {
+      nx = -nx;
+      nz = -nz;
+    }
+    if (t < bestT) {
+      const k = r + margin + 0.8;
+      best = [cx + nx * k, cz + nz * k];
+      bestT = t;
+    }
+  }
+  return best;
+}

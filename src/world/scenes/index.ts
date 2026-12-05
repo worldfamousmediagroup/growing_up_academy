@@ -1,5 +1,6 @@
 import { z } from "zod";
 import courtyardJson from "./courtyard.scene.json";
+import restaurantJson from "./restaurant.scene.json";
 import registry from "../../../assets/3d/manifests/assets.json";
 
 /**
@@ -37,6 +38,19 @@ export type AssetEntry = z.infer<typeof assetEntry>;
 export const ASSETS: AssetEntry[] = z.object({ assets: z.array(assetEntry.passthrough()) }).parse(registry).assets;
 
 export const COURTYARD = sceneData.parse(courtyardJson);
+export const RESTAURANT = sceneData.parse(restaurantJson);
+
+export type SceneId = "courtyard" | "restaurant";
+
+/** Each place a child can be in, and how it is drawn. */
+export const SCENES: Record<SceneId, { id: SceneId; name: string; data: SceneData; asset: string; floorRadius: number; indoor: boolean }> = {
+  courtyard: { id: "courtyard", name: "the Welcome Plaza", data: COURTYARD, asset: "courtyard", floorRadius: 28, indoor: false },
+  restaurant: { id: "restaurant", name: "the Charm School Restaurant", data: RESTAURANT, asset: "restaurant", floorRadius: 13, indoor: true },
+};
+
+export function isSceneId(v: unknown): v is SceneId {
+  return v === "courtyard" || v === "restaurant";
+}
 
 /** The file URL with its version, so browsers cache it until the asset changes. */
 export function assetUrl(id: string): string {
@@ -45,7 +59,14 @@ export function assetUrl(id: string): string {
   return `${a.file}?v=${a.version}`;
 }
 
-export type Spot = { id: string; label: string; kind: "look" | "door" | "map"; position: [number, number, number] };
+export type Spot = {
+  id: string;
+  label: string;
+  kind: "look" | "door" | "map" | "talk";
+  position: [number, number, number];
+  /** For doors: the scene on the other side. */
+  destination?: SceneId;
+};
 
 /** The things a child can visit in a scene, in a fixed order for the list and keyboard. */
 export function spots(scene: SceneData): Spot[] {
@@ -54,8 +75,9 @@ export function spots(scene: SceneData): Spot[] {
     .map(([name, m]): Spot => ({
       id: name.slice(4),
       label: typeof m.label === "string" ? m.label : name.slice(4),
-      kind: m.kind === "door" || m.kind === "map" ? m.kind : "look",
+      kind: m.kind === "door" || m.kind === "map" || m.kind === "talk" ? m.kind : "look",
       position: m.position,
+      destination: isSceneId(m.destination) ? m.destination : undefined,
     }))
     .sort((a, b) => a.id.localeCompare(b.id));
 }

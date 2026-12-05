@@ -6,6 +6,7 @@ import { requireParent } from "@/lib/auth";
 import { readAvatar } from "@/lib/avatars";
 import { createClient } from "@/lib/supabase/server";
 import { birthYears } from "@/lib/divisions";
+import { isFlagOn } from "@/lib/catalog";
 
 export const metadata = { title: "Edit child profile" };
 
@@ -20,9 +21,10 @@ export default async function EditChildPage({ params }: { params: Promise<{ id: 
     .eq("household_id", adult.householdId)
     .maybeSingle();
   if (!child) notFound();
-  const [{ data: reading }, { data: games }] = await Promise.all([
+  const [{ data: reading }, { data: games }, worldOpen] = await Promise.all([
     supabase.from("storybook_progress").select("page_number, pages_total, finished_at, storybook:storybooks(title)").eq("child_id", child.id),
     supabase.from("activity_results").select("solved, attempts").eq("child_id", child.id),
+    isFlagOn("academy_world"),
   ]);
   const solvedGames = (games ?? []).filter((g) => g.solved).length;
   return (
@@ -49,6 +51,15 @@ export default async function EditChildPage({ params }: { params: Promise<{ id: 
         </div>
         <Link href={`/parent/children/${child.id}/journey`} className="rounded-full bg-royal px-5 py-3 font-bold text-white">Open Growth Journey</Link>
       </Card>
+      {worldOpen && (
+        <Card className="flex flex-wrap items-center justify-between gap-4 bg-sky/10">
+          <div>
+            <h2 className="text-2xl">Academy World</h2>
+            <p className="text-ink-soft">The optional 3D world: turn it on or off and see {child.nickname}&apos;s adventures.</p>
+          </div>
+          <Link href={`/parent/children/${child.id}/world`} className="rounded-full bg-royal px-5 py-3 font-bold text-white">Academy World</Link>
+        </Card>
+      )}
       <Card className="space-y-3">
         <h2 className="text-2xl">Reading and quiz games</h2>
         {(reading ?? []).length === 0 ? (

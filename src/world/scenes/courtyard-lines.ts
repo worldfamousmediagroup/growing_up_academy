@@ -16,7 +16,7 @@ export const COURTYARD_LINES: Record<string, { title: string; lines: string[] }>
     title: "The Main Academy",
     lines: [
       "This is the Main Academy, home of Charm School.",
-      "Soon the Charm School restaurant opens inside, where you can practice A Seat at the Table with Ms. Grace.",
+      "The Charm School Restaurant is inside. Ms. Grace is waiting to practice A Seat at the Table with you!",
     ],
   },
   sign_east: {
@@ -29,10 +29,30 @@ export const COURTYARD_LINES: Record<string, { title: string; lines: string[] }>
   },
 };
 
-/** The campus districts on My Map (docs/world/WORLD_DESIGN_SYSTEM.md). Only the plaza is open in Phase One. */
+/** What each place in the Charm School Restaurant says. DRAFT WORDING, as above. */
+export const RESTAURANT_LINES: Record<string, { title: string; lines: string[] }> = {
+  ms_grace: {
+    title: "Ms. Grace",
+    lines: ["Good evening! Your table is ready."],
+  },
+  kitchen: {
+    title: "The kitchen",
+    lines: [
+      "This is where the cooks make every meal.",
+      "Cooks work hard so we can eat together. That's why we always say thank you to the cook!",
+    ],
+  },
+  exit: {
+    title: "The front door",
+    lines: ["This door goes back out to the Welcome Plaza."],
+  },
+};
+
+/** The campus districts on My Map (docs/world/WORLD_DESIGN_SYSTEM.md). The plaza and the restaurant are open in Phase Two. */
 export const MAP_PLACES = [
-  { id: "plaza", name: "Welcome Plaza", open: true, note: "You are here" },
-  { id: "character", name: "Character Quarter", open: false, note: "Charm School, Kindness Garden, Friendship Park, Leadership Hall" },
+  { id: "plaza", name: "Welcome Plaza", open: true, note: "The Kindness Fountain, signposts and the Main Academy door" },
+  { id: "restaurant", name: "Charm School Restaurant", open: true, note: "Inside the Main Academy: A Seat at the Table with Ms. Grace" },
+  { id: "character", name: "Character Quarter", open: false, note: "Kindness Garden, Friendship Park, Leadership Hall" },
   { id: "money", name: "Money and Work", open: false, note: "Money City, Entrepreneur Center, Future City" },
   { id: "heart", name: "Heart and Mind", open: false, note: "Confidence, Feelings, Resilience Mountain, Every Ability Center" },
   { id: "life", name: "Life Skills", open: false, note: "Independence Village, Wellness, Safety, Digital Safety" },

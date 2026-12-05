@@ -77,8 +77,8 @@ def room() -> None:
         box("r_door_frame", (2.6, 0.1, 2.9), (0, -HALF_Y + 0.2, 1.45), "trim_s", bevel=0.06),
     ]
     join("GUA_bldg_restaurant_door", door)
-    marker("HOT_exit", (0, -HALF_Y + 1.6, 0), label="Back to the Welcome Plaza", kind="door", destination="courtyard")
-    marker("SPAWN", (0, -HALF_Y + 2.2, 0), facing=0.0)
+    marker("HOT_exit", (0, -HALF_Y + 1.1, 0), label="Back to the Welcome Plaza", kind="door", destination="courtyard")
+    marker("SPAWN", (0, -HALF_Y + 4.0, 0), facing=0.0)
     marker("ROOM", (0, 0, 0), half_x=HALF_X, half_z=HALF_Y)
 
 

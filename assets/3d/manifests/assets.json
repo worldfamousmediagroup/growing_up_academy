@@ -11,10 +11,10 @@
       "buildScript": "scripts/blender/build_courtyard.py",
       "file": "/world/models/courtyard.glb",
       "thumbnail": "/world/thumbnails/courtyard.jpg",
-      "version": "db2f2949c12e",
-      "bytes": 318400,
+      "version": "d8315c47d1d8",
+      "bytes": 319964,
       "triangles": 28636,
-      "drawCalls": 23,
+      "drawCalls": 24,
       "maxTextureSize": 0,
       "animations": [],
       "blender": "5.3.0",
@@ -55,14 +55,14 @@
       "buildScript": "scripts/blender/build_restaurant.py",
       "file": "/world/models/restaurant.glb",
       "thumbnail": "/world/thumbnails/restaurant.jpg",
-      "version": "be47392cb7f4",
-      "bytes": 316056,
+      "version": "8403396e20a2",
+      "bytes": 331248,
       "triangles": 27220,
-      "drawCalls": 24,
+      "drawCalls": 36,
       "maxTextureSize": 0,
       "animations": [],
       "blender": "5.3.0",
-      "builtAt": "2026-12-04"
+      "builtAt": "2026-12-05"
     }
   ]
 }

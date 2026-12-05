@@ -18,6 +18,7 @@ import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { EXTMeshoptCompression } from "@gltf-transform/extensions";
+import { PropertyType } from "@gltf-transform/core";
 import { dedup, flatten, instance, join as joinMeshes, prune, weld } from "@gltf-transform/functions";
 import { MeshoptEncoder } from "meshoptimizer";
 import { io as makeIO, measure, validate } from "../asset-validation/validate.mjs";
@@ -102,9 +103,12 @@ async function optimizeOne(id) {
   const doc = await io.read(raw);
   const sceneData = extractSceneData(doc);
   const category = DEFAULTS[id]?.category ?? "prop";
+  // Materials are never merged, even when two look the same: the browser reads
+  // their names (clouds cast no shadow, each restaurant wall fades on its own).
+  const dedupe = () => dedup({ propertyTypes: [PropertyType.ACCESSOR, PropertyType.MESH, PropertyType.TEXTURE] });
   // Characters keep their parts and hierarchy, because animations turn them.
-  if (category === "character") await doc.transform(prune(), dedup(), weld(), prune());
-  else await doc.transform(prune(), dedup(), flatten(), instance({ min: 3 }), joinMeshes(), weld(), prune());
+  if (category === "character") await doc.transform(prune(), dedupe(), weld(), prune());
+  else await doc.transform(prune(), dedupe(), flatten(), instance({ min: 3 }), joinMeshes(), weld(), prune());
   // Batches made by instance() and join() have no names; name them after their mesh.
   for (const node of doc.getRoot().listNodes()) {
     if (!node.getName()) node.setName(`GUA_batch_${node.getMesh()?.getName() || "group"}`.replace(/[^A-Za-z0-9_.]/g, "_"));

@@ -3,7 +3,7 @@
 -- the owner's flag are respected, and families only see their own progress.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(22);
+select plan(23);
 
 insert into auth.users (id, email, raw_user_meta_data, aud, role) values
   ('a6666666-6666-6666-6666-666666666666', 'world.a@example.test', '{"display_name":"A"}', 'authenticated', 'authenticated'),
@@ -100,8 +100,9 @@ select is((select count(*)::int from public.world_mission_progress), 0, 'another
 reset role;
 set local role anon;
 set local request.jwt.claims = '{"role":"anon"}';
-select ok(not (public.child_world((select tk from w)) ->> 'open')::boolean, 'a parent can turn the world off for one child');
-select ok((public.child_world((select token from tok where who = 'zed')) ->> 'open')::boolean, 'other children are not affected');
+select ok(not (public.child_world((select tk from w)) ->> 'three_d')::boolean, 'a parent can turn 3D off for one child');
+select ok((public.child_world((select tk from w)) ->> 'open')::boolean, 'the mission still plays as Classic picture cards');
+select ok((public.child_world((select token from tok where who = 'zed')) ->> 'three_d')::boolean, 'other children are not affected');
 
 select * from finish();
 rollback;

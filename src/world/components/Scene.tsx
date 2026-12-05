@@ -1,15 +1,15 @@
 "use client";
 
-import { useGLTF, useTexture } from "@react-three/drei";
+import { useAnimations, useGLTF, useTexture } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import { CapsuleCollider, CuboidCollider, CylinderCollider, RigidBody, useRapier, type RapierCollider, type RapierRigidBody } from "@react-three/rapier";
 import { useEffect, useMemo, useRef } from "react";
-import { MathUtils, SRGBColorSpace, Vector3, type Group, type Mesh } from "three";
+import { LoopOnce, MathUtils, SRGBColorSpace, Vector3, type Group, type Mesh } from "three";
 import type { AvatarChoice } from "@/lib/avatars";
 import type { WorldComfort } from "../accessibility/comfort";
 import { DraftAvatar } from "../characters/DraftAvatar";
-import { keyDirection, toWorld, type WorldInput } from "../controllers/input";
-import { assetUrl, COURTYARD, spots, type Spot } from "../scenes";
+import { keyDirection, steerAround, toWorld, type RoundObstacle, type WorldInput } from "../controllers/input";
+import { assetUrl, COURTYARD, SCENES, type SceneData, type SceneId, type Spot } from "../scenes";
 
 const WALK_SPEED = 3.2; // meters per second: a calm walking pace
 const TURN_SPEED = 10;
@@ -20,25 +20,43 @@ const CAMERA: Record<WorldComfort["cameraDistance"], { distance: number; height:
   far: { distance: 11, height: 5 },
 };
 
-const SPOTS = spots(COURTYARD);
-const SPAWN = COURTYARD.markers.SPAWN?.position ?? [0, 0, 0];
+/** A fixed camera spot and the point it looks at (used while a mission is open). */
+export type CameraView = { position: [number, number, number]; target: [number, number, number] };
 
-export function CourtyardModel() {
-  const { scene } = useGLTF(assetUrl("courtyard"), false, true);
+/** Restaurant walls carry their side in their material name (GUA_MAT_wall_s etc.). */
+const WALL_MATERIAL = /^GUA_MAT_(wall|trim|win|art|door)_([nsew])$/;
+
+export function SceneModel({ scene }: { scene: SceneId }) {
+  const def = SCENES[scene];
+  const { scene: model } = useGLTF(assetUrl(def.asset), false, true);
+  const walls = useRef<{ side: string; show: (visible: boolean) => void }[]>([]);
   useEffect(() => {
-    scene.traverse((o) => {
+    const found: { side: string; show: (visible: boolean) => void }[] = [];
+    model.traverse((o) => {
       const m = o as Mesh;
       if (m.isMesh) {
         // Meshes are merged by material, so the material says what they are.
-        // Ground only receives shadows; clouds neither cast nor receive them.
         const mat = Array.isArray(m.material) ? m.material[0] : m.material;
         const kind = mat?.name ?? "";
         m.receiveShadow = !/cloud/.test(kind);
-        m.castShadow = !/grass|stone|path|hill|cloud|water|baby_blue/.test(kind);
+        m.castShadow = !/grass|stone|path|hill|cloud|water|baby_blue|floor|cream|sunshine|wall_|trim_|win_|art_|door_/.test(kind);
+        const wall = WALL_MATERIAL.exec(kind);
+        if (wall) found.push({ side: wall[2], show: (v) => void (m.visible = v) });
       }
     });
-  }, [scene]);
-  return <primitive object={scene} />;
+    walls.current = found;
+  }, [model]);
+  // Indoors, the wall between the camera and the child fades away, like a doll's house.
+  const room = def.data.markers.ROOM;
+  const halfX = Number(room?.half_x ?? 0);
+  const halfZ = Number(room?.half_z ?? 0);
+  useFrame(({ camera }) => {
+    if (!def.indoor || !walls.current.length) return;
+    const p = camera.position;
+    const out: Record<string, boolean> = { n: p.z < -halfZ + 1, s: p.z > halfZ - 1, e: p.x > halfX - 1, w: p.x < -halfX + 1 };
+    for (const w of walls.current) w.show(!out[w.side]);
+  });
+  return <primitive object={model} />;
 }
 
 /** The approved logo, shown flat on the welcome arch exactly as supplied. */
@@ -59,22 +77,41 @@ export function ArchLogo() {
   );
 }
 
-export function SceneColliders() {
+function Colliders({ list }: { list: SceneData["colliders"] }) {
   return (
-    <RigidBody type="fixed" colliders={false}>
-      {COURTYARD.colliders.map((c) =>
+    <>
+      {list.map((c) =>
         c.shape === "cylinder" ? (
           <CylinderCollider key={c.name} args={[c.size[1] / 2, c.size[0] / 2]} position={c.center} />
         ) : (
           <CuboidCollider key={c.name} args={[c.size[0] / 2, c.size[1] / 2, c.size[2] / 2]} position={c.center} rotation={[0, c.yaw, 0]} />
         ),
       )}
-    </RigidBody>
+    </>
+  );
+}
+
+export function SceneColliders({ scene }: { scene: SceneId }) {
+  const all = SCENES[scene].data.colliders;
+  // Room walls stop the child but never the camera, which looks over them.
+  const walls = all.filter((c) => c.name.startsWith("wall_"));
+  const rest = all.filter((c) => !c.name.startsWith("wall_"));
+  return (
+    <>
+      <RigidBody type="fixed" colliders={false}>
+        <Colliders list={rest} />
+      </RigidBody>
+      {walls.length > 0 && (
+        <RigidBody type="fixed" colliders={false} userData={{ noCamera: true }}>
+          <Colliders list={walls} />
+        </RigidBody>
+      )}
+    </>
   );
 }
 
 /** A soft glowing ring and a floating star over each place a child can visit. */
-export function SpotMarkers({ comfort, next }: { comfort: WorldComfort; next: string | null }) {
+export function SpotMarkers({ spots, comfort, next }: { spots: Spot[]; comfort: WorldComfort; next: string | null }) {
   const stars = useRef<(Group | null)[]>([]);
   useFrame(({ clock }) => {
     if (comfort.reducedMotion) return;
@@ -88,7 +125,7 @@ export function SpotMarkers({ comfort, next }: { comfort: WorldComfort; next: st
   const ring = comfort.largeTargets ? 1.5 : 1.1;
   return (
     <>
-      {SPOTS.map((s, i) => (
+      {spots.map((s, i) => (
         <group key={s.id} position={s.position}>
           <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.09, 0]}>
             <ringGeometry args={[ring * 0.75, ring, 40]} />
@@ -137,12 +174,17 @@ type PlayerProps = {
   input: React.RefObject<WorldInput>;
   comfort: WorldComfort;
   paused: boolean;
+  spawn: [number, number, number];
+  facing: number;
+  spots: Spot[];
+  /** Round things tap-to-move walks around (the fountain). */
+  obstacles?: RoundObstacle[];
   /** Shared with the camera and the guided path. */
   position: React.RefObject<Vector3>;
   onNearest: (spot: Spot | null) => void;
 };
 
-export function Player({ avatar, input: inputRef, comfort, paused, position, onNearest }: PlayerProps) {
+export function Player({ avatar, input: inputRef, comfort, paused, spawn, facing: startFacing, spots, obstacles = [], position, onNearest }: PlayerProps) {
   const body = useRef<RapierRigidBody>(null);
   const collider = useRef<RapierCollider>(null);
   const look = useRef<Group>(null);
@@ -158,7 +200,7 @@ export function Player({ avatar, input: inputRef, comfort, paused, position, onN
       world.removeCharacterController(c);
     };
   }, [world]);
-  const facing = useRef(Number(COURTYARD.markers.SPAWN?.facing ?? 0));
+  const facing = useRef(startFacing);
   const nearest = useRef<string | null>(null);
   const step = useRef(0);
 
@@ -178,18 +220,20 @@ export function Player({ avatar, input: inputRef, comfort, paused, position, onN
         dir = toWorld(stick, input.cameraYaw);
       } else if (input.target) {
         const t = b.translation();
-        const dx = input.target[0] - t.x;
-        const dz = input.target[1] - t.z;
-        const dist = Math.hypot(dx, dz);
+        const dist = Math.hypot(input.target[0] - t.x, input.target[1] - t.z);
         if (dist < 0.35) input.target = null;
-        else dir = [dx / dist, dz / dist];
+        else {
+          const [wx, wz] = steerAround([t.x, t.z], input.target, obstacles);
+          const d = Math.hypot(wx - t.x, wz - t.z) || 1;
+          dir = [(wx - t.x) / d, (wz - t.z) / d];
+        }
       }
     }
     const speed = Math.hypot(dir[0], dir[1]) > 0 ? WALK_SPEED : 0;
     controller.computeColliderMovement(col, { x: dir[0] * speed * dt, y: 0, z: dir[1] * speed * dt });
     const m = controller.computedMovement();
     const t = b.translation();
-    const next = { x: t.x + m.x, y: SPAWN[1], z: t.z + m.z };
+    const next = { x: t.x + m.x, y: spawn[1], z: t.z + m.z };
     b.setNextKinematicTranslation(next);
     position.current.set(next.x, next.y, next.z);
     // If a wall stopped a tap-to-move walk, stop trying.
@@ -210,7 +254,7 @@ export function Player({ avatar, input: inputRef, comfort, paused, position, onN
     // Tell the page which place is close enough to use, only when it changes.
     let best: Spot | null = null;
     let bestD = REACH;
-    for (const s of SPOTS) {
+    for (const s of spots) {
       const d = Math.hypot(s.position[0] - next.x, s.position[2] - next.z);
       if (d < bestD) {
         best = s;
@@ -225,7 +269,7 @@ export function Player({ avatar, input: inputRef, comfort, paused, position, onN
 
   return (
     <>
-      <RigidBody ref={body} type="kinematicPosition" colliders={false} position={SPAWN as [number, number, number]}>
+      <RigidBody ref={body} type="kinematicPosition" colliders={false} position={spawn}>
         <CapsuleCollider ref={collider} args={[0.4, 0.38]} position={[0, 0.8, 0]} />
       </RigidBody>
       <DraftAvatar ref={look} avatar={avatar} />
@@ -234,12 +278,22 @@ export function Player({ avatar, input: inputRef, comfort, paused, position, onN
 }
 
 /** Third-person camera that follows the player and never goes through walls. */
-export function CameraRig({ comfort, input, target }: { comfort: WorldComfort; input: React.RefObject<WorldInput>; target: React.RefObject<Vector3> }) {
+export function CameraRig({ comfort, input, target, view }: { comfort: WorldComfort; input: React.RefObject<WorldInput>; target: React.RefObject<Vector3>; view: CameraView | null }) {
   const { camera } = useThree();
   const { world, rapier } = useRapier();
   const desired = useMemo(() => new Vector3(), []);
   const focus = useMemo(() => new Vector3(), []);
+  const lookAt = useMemo(() => new Vector3(), []);
   useFrame((_, dt) => {
+    const ease = comfort.reducedMotion ? 1 : 1 - Math.exp(-dt * 5);
+    if (view) {
+      // A calm, fixed view of the table while a mission is open.
+      desired.set(...view.position);
+      camera.position.lerp(desired, ease);
+      lookAt.lerp(focus.set(...view.target), ease);
+      camera.lookAt(lookAt);
+      return;
+    }
     const p = target.current;
     const { distance, height } = CAMERA[comfort.cameraDistance];
     // Fixed camera: a calm, higher view that never turns.
@@ -249,8 +303,11 @@ export function CameraRig({ comfort, input, target }: { comfort: WorldComfort; i
     focus.set(p.x, p.y + 1.4, p.z);
     const dir = new Vector3(Math.sin(yaw), up / dist, Math.cos(yaw)).normalize();
     let reach = Math.hypot(dist, up);
-    // Pull the camera in front of anything between it and the player.
-    const hit = world.castRay(new rapier.Ray(focus, dir), reach, true, undefined, undefined, undefined, undefined, (c) => c.parent()?.isFixed() ?? false);
+    // Pull the camera in front of anything between it and the player (room walls fade instead).
+    const hit = world.castRay(new rapier.Ray(focus, dir), reach, true, undefined, undefined, undefined, undefined, (c) => {
+      const body = c.parent();
+      return !!body?.isFixed() && !(body.userData as { noCamera?: boolean } | undefined)?.noCamera;
+    });
     if (hit) {
       const toi = (hit as unknown as { timeOfImpact?: number; toi?: number }).timeOfImpact ?? (hit as unknown as { toi: number }).toi;
       reach = Math.max(1.2, toi - 0.3);
@@ -259,7 +316,8 @@ export function CameraRig({ comfort, input, target }: { comfort: WorldComfort; i
     if (comfort.reducedMotion) camera.position.copy(desired);
     else camera.position.lerp(desired, 1 - Math.exp(-dt * 6));
     // Look a little above the player's head so the child sees where they're going.
-    camera.lookAt(focus.x, focus.y + 0.9, focus.z);
+    lookAt.set(focus.x, focus.y + 0.9, focus.z);
+    camera.lookAt(lookAt);
   });
   return null;
 }
@@ -285,7 +343,7 @@ export function Lights({ shadows, shadowMapSize }: { shadows: boolean; shadowMap
 }
 
 /** An invisible floor that turns a tap into "walk here". */
-export function TapFloor({ onTap }: { onTap: (x: number, z: number) => void }) {
+export function TapFloor({ radius, onTap }: { radius: number; onTap: (x: number, z: number) => void }) {
   return (
     <mesh
       rotation={[-Math.PI / 2, 0, 0]}
@@ -296,10 +354,127 @@ export function TapFloor({ onTap }: { onTap: (x: number, z: number) => void }) {
         onTap(e.point.x, e.point.z);
       }}
     >
-      <circleGeometry args={[28, 48]} />
+      <circleGeometry args={[radius, 48]} />
       <meshBasicMaterial transparent opacity={0} depthWrite={false} />
     </mesh>
   );
 }
 
-useGLTF.preload(assetUrl("courtyard"), false, true);
+/**
+ * Ms. Grace (draft 3D character). She turns gently toward the child, breathes
+ * in a slow idle loop, and waves or nods when a mission step asks for it.
+ * With "Less movement" on she stands still and only turns.
+ */
+export function MsGrace({ position, player, gesture, reducedMotion }: { position: [number, number, number]; player: React.RefObject<Vector3>; gesture: { name: "wave" | "nod"; n: number } | null; reducedMotion: boolean }) {
+  const group = useRef<Group>(null);
+  const { scene, animations } = useGLTF(assetUrl("ms_grace"), false, true);
+  const { actions, mixer } = useAnimations(animations, group);
+  useEffect(() => {
+    scene.traverse((o) => {
+      if ((o as Mesh).isMesh) o.castShadow = true;
+    });
+  }, [scene]);
+  useEffect(() => {
+    const idle = actions.idle;
+    if (!idle || reducedMotion) return;
+    idle.reset().fadeIn(0.3).play();
+    return () => {
+      idle.fadeOut(0.2);
+    };
+  }, [actions, reducedMotion]);
+  useEffect(() => {
+    if (!gesture || reducedMotion) return;
+    const act = actions[gesture.name];
+    if (!act) return;
+    actions.idle?.fadeOut(0.2);
+    act.reset().setLoop(LoopOnce, 1).fadeIn(0.15).play();
+    const back = (e: { action: unknown }) => {
+      if (e.action === act) {
+        act.fadeOut(0.2);
+        actions.idle?.reset().fadeIn(0.3).play();
+      }
+    };
+    mixer.addEventListener("finished", back);
+    return () => mixer.removeEventListener("finished", back);
+  }, [gesture, actions, mixer, reducedMotion]);
+  useFrame((_, dt) => {
+    const g = group.current;
+    const p = player.current;
+    if (!g || !p) return;
+    const want = Math.atan2(p.x - position[0], p.z - position[2]);
+    let diff = want - g.rotation.y;
+    diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+    g.rotation.y += diff * Math.min(1, dt * 3);
+  });
+  return (
+    <group ref={group} position={position}>
+      <primitive object={scene} />
+    </group>
+  );
+}
+
+/** Simple draft tableware: each piece appears on the 3D table when the child places it. */
+const PIECES: Record<string, { color: string; render: () => React.ReactNode }> = {
+  fork: {
+    color: "#C9D3DE",
+    render: () => (
+      <>
+        <mesh position={[0, 0.006, 0.02]}><boxGeometry args={[0.025, 0.008, 0.16]} /><meshStandardMaterial color="#C9D3DE" metalness={0.6} roughness={0.3} /></mesh>
+        {[-0.012, 0, 0.012].map((x) => (
+          <mesh key={x} position={[x, 0.006, -0.08]}><boxGeometry args={[0.006, 0.008, 0.05]} /><meshStandardMaterial color="#C9D3DE" metalness={0.6} roughness={0.3} /></mesh>
+        ))}
+      </>
+    ),
+  },
+  knife: {
+    color: "#C9D3DE",
+    render: () => (
+      <>
+        <mesh position={[0, 0.006, 0.04]}><boxGeometry args={[0.024, 0.01, 0.1]} /><meshStandardMaterial color="#0B3A7E" roughness={0.5} /></mesh>
+        <mesh position={[-0.004, 0.005, -0.05]}><boxGeometry args={[0.03, 0.004, 0.1]} /><meshStandardMaterial color="#DCE3EA" metalness={0.7} roughness={0.25} /></mesh>
+      </>
+    ),
+  },
+  spoon: {
+    color: "#C9D3DE",
+    render: () => (
+      <>
+        <mesh position={[0, 0.006, 0.03]}><boxGeometry args={[0.02, 0.008, 0.13]} /><meshStandardMaterial color="#C9D3DE" metalness={0.6} roughness={0.3} /></mesh>
+        <mesh position={[0, 0.01, -0.06]} scale={[1, 0.35, 1.4]}><sphereGeometry args={[0.025, 12, 8]} /><meshStandardMaterial color="#C9D3DE" metalness={0.6} roughness={0.3} /></mesh>
+      </>
+    ),
+  },
+  glass: {
+    color: "#BFE6FF",
+    render: () => (
+      <>
+        <mesh position={[0, 0.06, 0]}><cylinderGeometry args={[0.04, 0.034, 0.12, 20]} /><meshStandardMaterial color="#BFE6FF" transparent opacity={0.55} roughness={0.1} /></mesh>
+        <mesh position={[0, 0.045, 0]}><cylinderGeometry args={[0.036, 0.032, 0.085, 20]} /><meshStandardMaterial color="#FFFFFF" roughness={0.4} /></mesh>
+      </>
+    ),
+  },
+  napkin: {
+    color: "#FFD21F",
+    render: () => <mesh position={[0, 0.01, 0]} rotation={[0, 0.1, 0]}><boxGeometry args={[0.1, 0.02, 0.16]} /><meshStandardMaterial color="#FFD21F" roughness={0.8} /></mesh>,
+  },
+};
+
+export function PlaceSetting({ scene, placements }: { scene: SceneData; placements: Record<string, string> }) {
+  return (
+    <>
+      {Object.entries(placements).map(([item, slot]) => {
+        const marker = scene.markers[`SLOT_${slot.replace(/-/g, "_")}`];
+        const piece = PIECES[item];
+        if (!marker || !piece) return null;
+        return (
+          <group key={item} position={marker.position} scale={1.25}>
+            {piece.render()}
+          </group>
+        );
+      })}
+    </>
+  );
+}
+
+for (const s of Object.values(SCENES)) useGLTF.preload(assetUrl(s.asset), false, true);
+useGLTF.preload(assetUrl("ms_grace"), false, true);
