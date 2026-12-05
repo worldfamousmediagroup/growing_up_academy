@@ -188,7 +188,10 @@ export async function openChildMode(form: FormData) {
   // The parent is signed out on this device: only the child session remains.
   await supabase.auth.signOut({ scope: "local" });
   const value = encodeChildSession({ token, issuedAt: Date.now() }, serverEnv().childModeSecret);
-  (await cookies()).set(CHILD_COOKIE, value, {
+  const store = await cookies();
+  // Also drop leftover sign-up and reset helper cookies (PKCE code verifiers).
+  for (const { name } of store.getAll()) if (name.startsWith("sb-")) store.delete(name);
+  store.set(CHILD_COOKIE, value, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
