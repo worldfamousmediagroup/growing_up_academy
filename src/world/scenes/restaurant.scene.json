@@ -1,0 +1,558 @@
+{
+  "id": "restaurant",
+  "colliders": [
+    {
+      "name": "chair_0_0",
+      "shape": "box",
+      "center": [
+        -6,
+        0.5,
+        2.25
+      ],
+      "size": [
+        0.6,
+        1,
+        0.6
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "chair_0_1",
+      "shape": "box",
+      "center": [
+        -7.083,
+        0.5,
+        4.125
+      ],
+      "size": [
+        0.6,
+        1,
+        0.6
+      ],
+      "yaw": 2.094
+    },
+    {
+      "name": "chair_0_2",
+      "shape": "box",
+      "center": [
+        -4.917,
+        0.5,
+        4.125
+      ],
+      "size": [
+        0.6,
+        1,
+        0.6
+      ],
+      "yaw": 4.189
+    },
+    {
+      "name": "chair_1_0",
+      "shape": "box",
+      "center": [
+        6,
+        0.5,
+        2.25
+      ],
+      "size": [
+        0.6,
+        1,
+        0.6
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "chair_1_1",
+      "shape": "box",
+      "center": [
+        4.917,
+        0.5,
+        4.125
+      ],
+      "size": [
+        0.6,
+        1,
+        0.6
+      ],
+      "yaw": 2.094
+    },
+    {
+      "name": "chair_1_2",
+      "shape": "box",
+      "center": [
+        7.083,
+        0.5,
+        4.125
+      ],
+      "size": [
+        0.6,
+        1,
+        0.6
+      ],
+      "yaw": 4.189
+    },
+    {
+      "name": "chair_2_0",
+      "shape": "box",
+      "center": [
+        -6,
+        0.5,
+        -4.75
+      ],
+      "size": [
+        0.6,
+        1,
+        0.6
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "chair_2_1",
+      "shape": "box",
+      "center": [
+        -7.083,
+        0.5,
+        -2.875
+      ],
+      "size": [
+        0.6,
+        1,
+        0.6
+      ],
+      "yaw": 2.094
+    },
+    {
+      "name": "chair_2_2",
+      "shape": "box",
+      "center": [
+        -4.917,
+        0.5,
+        -2.875
+      ],
+      "size": [
+        0.6,
+        1,
+        0.6
+      ],
+      "yaw": 4.189
+    },
+    {
+      "name": "chair_3_0",
+      "shape": "box",
+      "center": [
+        6,
+        0.5,
+        -4.75
+      ],
+      "size": [
+        0.6,
+        1,
+        0.6
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "chair_3_1",
+      "shape": "box",
+      "center": [
+        4.917,
+        0.5,
+        -2.875
+      ],
+      "size": [
+        0.6,
+        1,
+        0.6
+      ],
+      "yaw": 2.094
+    },
+    {
+      "name": "chair_3_2",
+      "shape": "box",
+      "center": [
+        7.083,
+        0.5,
+        -2.875
+      ],
+      "size": [
+        0.6,
+        1,
+        0.6
+      ],
+      "yaw": 4.189
+    },
+    {
+      "name": "host_stand",
+      "shape": "box",
+      "center": [
+        -2.6,
+        0.6,
+        6
+      ],
+      "size": [
+        1,
+        1.2,
+        0.7
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "kitchen",
+      "shape": "box",
+      "center": [
+        0,
+        0.6,
+        -7.1
+      ],
+      "size": [
+        9.2,
+        1.2,
+        1.2
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "plant_0",
+      "shape": "cylinder",
+      "center": [
+        -9.1,
+        0.8,
+        7.1
+      ],
+      "size": [
+        1,
+        1.6,
+        1
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "plant_1",
+      "shape": "cylinder",
+      "center": [
+        9.1,
+        0.8,
+        7.1
+      ],
+      "size": [
+        1,
+        1.6,
+        1
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "plant_2",
+      "shape": "cylinder",
+      "center": [
+        -9.1,
+        0.8,
+        -7.1
+      ],
+      "size": [
+        1,
+        1.6,
+        1
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "plant_3",
+      "shape": "cylinder",
+      "center": [
+        9.1,
+        0.8,
+        -7.1
+      ],
+      "size": [
+        1,
+        1.6,
+        1
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "plant_4",
+      "shape": "cylinder",
+      "center": [
+        -3.4,
+        0.8,
+        7.1
+      ],
+      "size": [
+        1,
+        1.6,
+        1
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "plant_5",
+      "shape": "cylinder",
+      "center": [
+        3.4,
+        0.8,
+        7.1
+      ],
+      "size": [
+        1,
+        1.6,
+        1
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "practice_chair",
+      "shape": "box",
+      "center": [
+        0,
+        0.5,
+        -1.55
+      ],
+      "size": [
+        0.6,
+        1,
+        0.6
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "practice_table",
+      "shape": "box",
+      "center": [
+        0,
+        0.5,
+        -2.5
+      ],
+      "size": [
+        2.1,
+        1,
+        1.2
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "round_table_0",
+      "shape": "cylinder",
+      "center": [
+        -6,
+        0.5,
+        3.5
+      ],
+      "size": [
+        2,
+        1,
+        2
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "round_table_1",
+      "shape": "cylinder",
+      "center": [
+        6,
+        0.5,
+        3.5
+      ],
+      "size": [
+        2,
+        1,
+        2
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "round_table_2",
+      "shape": "cylinder",
+      "center": [
+        -6,
+        0.5,
+        -3.5
+      ],
+      "size": [
+        2,
+        1,
+        2
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "round_table_3",
+      "shape": "cylinder",
+      "center": [
+        6,
+        0.5,
+        -3.5
+      ],
+      "size": [
+        2,
+        1,
+        2
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "wall_e",
+      "shape": "box",
+      "center": [
+        10,
+        1.7,
+        0
+      ],
+      "size": [
+        0.4,
+        3.4,
+        16
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "wall_n",
+      "shape": "box",
+      "center": [
+        0,
+        1.7,
+        -8
+      ],
+      "size": [
+        20.4,
+        3.4,
+        0.4
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "wall_s",
+      "shape": "box",
+      "center": [
+        0,
+        1.7,
+        8
+      ],
+      "size": [
+        20.4,
+        3.4,
+        0.4
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "wall_w",
+      "shape": "box",
+      "center": [
+        -10,
+        1.7,
+        0
+      ],
+      "size": [
+        0.4,
+        3.4,
+        16
+      ],
+      "yaw": 0
+    }
+  ],
+  "markers": {
+    "HOT_exit": {
+      "position": [
+        0,
+        0,
+        6.9
+      ],
+      "label": "Back to the Welcome Plaza",
+      "kind": "door",
+      "destination": "courtyard"
+    },
+    "HOT_kitchen": {
+      "position": [
+        0,
+        0,
+        -5.5
+      ],
+      "label": "The kitchen",
+      "kind": "look"
+    },
+    "HOT_ms_grace": {
+      "position": [
+        0.9,
+        0,
+        -0.9
+      ],
+      "label": "Ms. Grace",
+      "kind": "talk"
+    },
+    "NPC_ms_grace": {
+      "position": [
+        1.45,
+        0,
+        -1.8
+      ],
+      "facing": -2.3
+    },
+    "ROOM": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "half_x": 10,
+      "half_z": 8
+    },
+    "SLOT_left": {
+      "position": [
+        -0.31,
+        0.692,
+        -2.15
+      ],
+      "slot": "left"
+    },
+    "SLOT_napkin": {
+      "position": [
+        -0.47,
+        0.692,
+        -2.15
+      ],
+      "slot": "napkin"
+    },
+    "SLOT_plate": {
+      "position": [
+        0,
+        0.7,
+        -2.15
+      ],
+      "slot": "plate"
+    },
+    "SLOT_right_inner": {
+      "position": [
+        0.29,
+        0.692,
+        -2.15
+      ],
+      "slot": "right-inner"
+    },
+    "SLOT_right_outer": {
+      "position": [
+        0.41,
+        0.692,
+        -2.15
+      ],
+      "slot": "right-outer"
+    },
+    "SLOT_top_right": {
+      "position": [
+        0.36,
+        0.692,
+        -2.42
+      ],
+      "slot": "top-right"
+    },
+    "SPAWN": {
+      "position": [
+        0,
+        0,
+        4
+      ],
+      "facing": 0
+    }
+  }
+}

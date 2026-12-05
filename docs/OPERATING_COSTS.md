@@ -57,6 +57,17 @@ Technology (hosting, database, media, storage, email, AI, voice) stays under abo
 - **Institutional licensing:** not priced yet. A placeholder of $150 to $300 per classroom per year can be modeled once schools show demand.
 - **Annual family plans, gift and lifetime plans:** held until after launch.
 
+## Academy World (3D Adventure Mode)
+
+Estimates from the approved Academy World plan (2026-12-04). Assumes each active student downloads about 60 MB of 3D files a month. *Verified* 2026-12-04: Netlify bandwidth 20 credits per GB (Free 300 credits, Personal $9 for 1,000, Pro $20 for 3,000, extra $10 per 1,500); Cloudflare R2 $0 download fees, 10 GB storage and 10 million reads a month free.
+
+| Active students | 100 | 500 | 1,000 | 5,000 | 10,000 | 50,000 | 100,000 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 3D files from Netlify (USD a month) | 0 | 9 | 20 | 40 | 80 | 400 | 800 |
+| 3D files from Cloudflare R2 (USD a month) | 0 | 0 | 0 | 0 | 0 | 2 | 7 |
+
+The private preview runs on Netlify's free plan; the hosting row above was estimated for Vercel and should be re-estimated for Netlify before launch. One-time 3D art and review costs are in the Academy World plan.
+
 ## Sources
 
 Supabase, Vercel, Stripe, Stripe Billing, Resend and ElevenLabs pricing pages, read 2026-12-04 (links in the proposal document).

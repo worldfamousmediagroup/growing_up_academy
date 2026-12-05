@@ -13,7 +13,7 @@ export default async function ParentDashboard({ searchParams }: { searchParams: 
   const adult = await requireParent();
   const { added, deleted, childMode } = await searchParams;
   const supabase = await createClient();
-  const [{ data: consent }, { data: children }, { data: progress }, { data: badges }, { data: pending }, { data: journeys }, { data: plans }] = await Promise.all([
+  const [{ data: consent }, { data: children }, { data: progress }, { data: badges }, { data: pending }, { data: journeys }, { data: plans }, { data: helping }] = await Promise.all([
     supabase.from("consent_records").select("id").eq("household_id", adult.householdId).is("revoked_at", null).limit(1),
     supabase.from("child_profiles").select("id, nickname, birth_year, avatar, division:divisions(name)").eq("household_id", adult.householdId).order("created_at"),
     supabase.from("lesson_progress").select("child_id, status").eq("household_id", adult.householdId),
@@ -21,7 +21,9 @@ export default async function ParentDashboard({ searchParams }: { searchParams: 
     supabase.from("achievement_submissions").select("id, child_id").eq("household_id", adult.householdId).eq("status", "ready_for_review"),
     supabase.from("onboarding_sessions").select("child_id").eq("household_id", adult.householdId).eq("status", "in_progress"),
     supabase.from("learning_plans").select("child_id, status").eq("household_id", adult.householdId).in("status", ["draft", "approved"]),
+    supabase.rpc("caregiver_children"),
   ]);
+  const helpingCount = Array.isArray(helping) ? helping.length : 0;
   // My Growth Journey: start, continue, review the draft, or open the plan.
   const journeyLabel = (id: string) => {
     if ((journeys ?? []).some((j) => j.child_id === id)) return "Continue My Growth Journey";
@@ -60,7 +62,14 @@ export default async function ParentDashboard({ searchParams }: { searchParams: 
       {deleted && <Notice tone="success">The profile and all of its progress were deleted.</Notice>}
       {childMode === "failed" && <Notice tone="error">We could not open the academy for that profile. Please check that consent is still on, then try again.</Notice>}
 
-      {!hasConsent ? (
+      {helpingCount > 0 && (
+        <Card className="flex flex-wrap items-center justify-between gap-3">
+          <p><b>You help with {helpingCount} {helpingCount === 1 ? "child" : "children"} in another family.</b> Follow their progress and approve challenges.</p>
+          <ButtonLink href="/parent/helping" variant="secondary">Children you help with</ButtonLink>
+        </Card>
+      )}
+
+      {!hasConsent && helpingCount > 0 ? null : !hasConsent ? (
         <Card className="space-y-3">
           <h2 className="text-2xl">First, a quick step for your child&apos;s privacy</h2>
           <p className="text-ink-soft">Before you add a child, please read how we handle children&apos;s information and give your consent.</p>

@@ -1,0 +1,856 @@
+{
+  "id": "courtyard",
+  "colliders": [
+    {
+      "name": "arch_pillar_4.2",
+      "shape": "cylinder",
+      "center": [
+        4.2,
+        3,
+        25
+      ],
+      "size": [
+        1.6,
+        6,
+        1.6
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "arch_pillar_-4.2",
+      "shape": "cylinder",
+      "center": [
+        -4.2,
+        3,
+        25
+      ],
+      "size": [
+        1.6,
+        6,
+        1.6
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "arch_top",
+      "shape": "box",
+      "center": [
+        0,
+        8.2,
+        25
+      ],
+      "size": [
+        10.4,
+        4.2,
+        1.2
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "bench_0",
+      "shape": "box",
+      "center": [
+        7.536,
+        0.6,
+        -5.277
+      ],
+      "size": [
+        2.6,
+        1.2,
+        1
+      ],
+      "yaw": 2.182
+    },
+    {
+      "name": "bench_1",
+      "shape": "box",
+      "center": [
+        -7.536,
+        0.6,
+        -5.277
+      ],
+      "size": [
+        2.6,
+        1.2,
+        1
+      ],
+      "yaw": 4.102
+    },
+    {
+      "name": "bench_2",
+      "shape": "box",
+      "center": [
+        -7.536,
+        0.6,
+        5.277
+      ],
+      "size": [
+        2.6,
+        1.2,
+        1
+      ],
+      "yaw": 5.323
+    },
+    {
+      "name": "bench_3",
+      "shape": "box",
+      "center": [
+        7.536,
+        0.6,
+        5.277
+      ],
+      "size": [
+        2.6,
+        1.2,
+        1
+      ],
+      "yaw": 7.243
+    },
+    {
+      "name": "edge_00",
+      "shape": "box",
+      "center": [
+        29,
+        2,
+        0
+      ],
+      "size": [
+        13,
+        4,
+        1
+      ],
+      "yaw": 1.571
+    },
+    {
+      "name": "edge_01",
+      "shape": "box",
+      "center": [
+        26.793,
+        2,
+        -11.098
+      ],
+      "size": [
+        13,
+        4,
+        1
+      ],
+      "yaw": 1.963
+    },
+    {
+      "name": "edge_02",
+      "shape": "box",
+      "center": [
+        20.506,
+        2,
+        -20.506
+      ],
+      "size": [
+        13,
+        4,
+        1
+      ],
+      "yaw": 2.356
+    },
+    {
+      "name": "edge_03",
+      "shape": "box",
+      "center": [
+        11.098,
+        2,
+        -26.793
+      ],
+      "size": [
+        13,
+        4,
+        1
+      ],
+      "yaw": 2.749
+    },
+    {
+      "name": "edge_04",
+      "shape": "box",
+      "center": [
+        0,
+        2,
+        -29
+      ],
+      "size": [
+        13,
+        4,
+        1
+      ],
+      "yaw": 3.142
+    },
+    {
+      "name": "edge_05",
+      "shape": "box",
+      "center": [
+        -11.098,
+        2,
+        -26.793
+      ],
+      "size": [
+        13,
+        4,
+        1
+      ],
+      "yaw": 3.534
+    },
+    {
+      "name": "edge_06",
+      "shape": "box",
+      "center": [
+        -20.506,
+        2,
+        -20.506
+      ],
+      "size": [
+        13,
+        4,
+        1
+      ],
+      "yaw": 3.927
+    },
+    {
+      "name": "edge_07",
+      "shape": "box",
+      "center": [
+        -26.793,
+        2,
+        -11.098
+      ],
+      "size": [
+        13,
+        4,
+        1
+      ],
+      "yaw": 4.32
+    },
+    {
+      "name": "edge_08",
+      "shape": "box",
+      "center": [
+        -29,
+        2,
+        0
+      ],
+      "size": [
+        13,
+        4,
+        1
+      ],
+      "yaw": 4.712
+    },
+    {
+      "name": "edge_09",
+      "shape": "box",
+      "center": [
+        -26.793,
+        2,
+        11.098
+      ],
+      "size": [
+        13,
+        4,
+        1
+      ],
+      "yaw": 5.105
+    },
+    {
+      "name": "edge_10",
+      "shape": "box",
+      "center": [
+        -20.506,
+        2,
+        20.506
+      ],
+      "size": [
+        13,
+        4,
+        1
+      ],
+      "yaw": 5.498
+    },
+    {
+      "name": "edge_11",
+      "shape": "box",
+      "center": [
+        -11.098,
+        2,
+        26.793
+      ],
+      "size": [
+        13,
+        4,
+        1
+      ],
+      "yaw": 5.89
+    },
+    {
+      "name": "edge_12",
+      "shape": "box",
+      "center": [
+        0,
+        2,
+        29
+      ],
+      "size": [
+        13,
+        4,
+        1
+      ],
+      "yaw": 6.283
+    },
+    {
+      "name": "edge_13",
+      "shape": "box",
+      "center": [
+        11.098,
+        2,
+        26.793
+      ],
+      "size": [
+        13,
+        4,
+        1
+      ],
+      "yaw": 6.676
+    },
+    {
+      "name": "edge_14",
+      "shape": "box",
+      "center": [
+        20.506,
+        2,
+        20.506
+      ],
+      "size": [
+        13,
+        4,
+        1
+      ],
+      "yaw": 7.069
+    },
+    {
+      "name": "edge_15",
+      "shape": "box",
+      "center": [
+        26.793,
+        2,
+        11.098
+      ],
+      "size": [
+        13,
+        4,
+        1
+      ],
+      "yaw": 7.461
+    },
+    {
+      "name": "flowerbed_0",
+      "shape": "cylinder",
+      "center": [
+        -6.5,
+        0.5,
+        -6.5
+      ],
+      "size": [
+        3.8,
+        1,
+        3.8
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "flowerbed_1",
+      "shape": "cylinder",
+      "center": [
+        6.5,
+        0.5,
+        -6.5
+      ],
+      "size": [
+        3.8,
+        1,
+        3.8
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "flowerbed_2",
+      "shape": "cylinder",
+      "center": [
+        -6.5,
+        0.5,
+        6.5
+      ],
+      "size": [
+        3.8,
+        1,
+        3.8
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "flowerbed_3",
+      "shape": "cylinder",
+      "center": [
+        6.5,
+        0.5,
+        6.5
+      ],
+      "size": [
+        3.8,
+        1,
+        3.8
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "fountain",
+      "shape": "cylinder",
+      "center": [
+        0,
+        1.5,
+        0
+      ],
+      "size": [
+        6.4,
+        3,
+        6.4
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "lamp_0",
+      "shape": "cylinder",
+      "center": [
+        10.8,
+        2,
+        0
+      ],
+      "size": [
+        0.5,
+        4,
+        0.5
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "lamp_1",
+      "shape": "cylinder",
+      "center": [
+        5.4,
+        2,
+        -9.353
+      ],
+      "size": [
+        0.5,
+        4,
+        0.5
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "lamp_2",
+      "shape": "cylinder",
+      "center": [
+        -5.4,
+        2,
+        -9.353
+      ],
+      "size": [
+        0.5,
+        4,
+        0.5
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "lamp_3",
+      "shape": "cylinder",
+      "center": [
+        -10.8,
+        2,
+        0
+      ],
+      "size": [
+        0.5,
+        4,
+        0.5
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "lamp_4",
+      "shape": "cylinder",
+      "center": [
+        -5.4,
+        2,
+        9.353
+      ],
+      "size": [
+        0.5,
+        4,
+        0.5
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "lamp_5",
+      "shape": "cylinder",
+      "center": [
+        5.4,
+        2,
+        9.353
+      ],
+      "size": [
+        0.5,
+        4,
+        0.5
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "main_academy",
+      "shape": "box",
+      "center": [
+        0,
+        4,
+        -27
+      ],
+      "size": [
+        19,
+        8,
+        8
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "main_academy_tower",
+      "shape": "cylinder",
+      "center": [
+        0,
+        4,
+        -25.5
+      ],
+      "size": [
+        5.6,
+        8,
+        5.6
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "signpost_east",
+      "shape": "cylinder",
+      "center": [
+        12.5,
+        1.5,
+        -2.6
+      ],
+      "size": [
+        0.6,
+        3,
+        0.6
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "signpost_west",
+      "shape": "cylinder",
+      "center": [
+        -12.5,
+        1.5,
+        -2.6
+      ],
+      "size": [
+        0.6,
+        3,
+        0.6
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_00",
+      "shape": "cylinder",
+      "center": [
+        16.883,
+        1.5,
+        -9.645
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_01",
+      "shape": "cylinder",
+      "center": [
+        12.88,
+        1.5,
+        -15.21
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_02",
+      "shape": "cylinder",
+      "center": [
+        6.117,
+        1.5,
+        -16.572
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_03",
+      "shape": "cylinder",
+      "center": [
+        -5.078,
+        1.5,
+        -14.15
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_04",
+      "shape": "cylinder",
+      "center": [
+        -9.594,
+        1.5,
+        -11.539
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_05",
+      "shape": "cylinder",
+      "center": [
+        -14.036,
+        1.5,
+        -8.189
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_06",
+      "shape": "cylinder",
+      "center": [
+        -19.959,
+        1.5,
+        -3.613
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_07",
+      "shape": "cylinder",
+      "center": [
+        -17.873,
+        1.5,
+        3.068
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_08",
+      "shape": "cylinder",
+      "center": [
+        -14.909,
+        1.5,
+        8.518
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_09",
+      "shape": "cylinder",
+      "center": [
+        -12.587,
+        1.5,
+        14.864
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_10",
+      "shape": "cylinder",
+      "center": [
+        -6.355,
+        1.5,
+        17.217
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_11",
+      "shape": "cylinder",
+      "center": [
+        7.178,
+        1.5,
+        20.003
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_12",
+      "shape": "cylinder",
+      "center": [
+        13.068,
+        1.5,
+        15.718
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_13",
+      "shape": "cylinder",
+      "center": [
+        14.317,
+        1.5,
+        8.352
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "tree_14",
+      "shape": "cylinder",
+      "center": [
+        19.073,
+        1.5,
+        3.452
+      ],
+      "size": [
+        0.9,
+        3,
+        0.9
+      ],
+      "yaw": 0
+    }
+  ],
+  "markers": {
+    "HOT_academy_door": {
+      "position": [
+        0,
+        0,
+        -21
+      ],
+      "label": "Main Academy",
+      "kind": "door",
+      "destination": "restaurant"
+    },
+    "HOT_fountain": {
+      "position": [
+        0,
+        0,
+        3.6
+      ],
+      "label": "Make a wish for someone else",
+      "kind": "look"
+    },
+    "HOT_sign_east": {
+      "position": [
+        12.5,
+        0,
+        -0.8
+      ],
+      "label": "Signpost",
+      "kind": "map"
+    },
+    "HOT_sign_west": {
+      "position": [
+        -12.5,
+        0,
+        -0.8
+      ],
+      "label": "Signpost",
+      "kind": "map"
+    },
+    "LOGO_SLOT": {
+      "position": [
+        0,
+        8.6,
+        24.6
+      ],
+      "width": 5.6,
+      "height": 2
+    },
+    "SPAWN": {
+      "position": [
+        0,
+        0,
+        13
+      ],
+      "facing": 0
+    }
+  }
+}

@@ -10,6 +10,7 @@ const NAV = [
   ["/parent/certificates", "Certificates"],
   ["/parent/calendar", "Calendar"],
   ["/parent/resources", "Resources"],
+  ["/parent/family-access", "Family access"],
   ["/parent/billing", "Membership"],
   ["/parent/settings", "Settings"],
 ];

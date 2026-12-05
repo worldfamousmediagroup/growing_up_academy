@@ -49,3 +49,8 @@ next-env.d.ts
 
 # Netlify local build output
 .netlify
+
+# Academy World build outputs (rebuilt by scripts/blender/build_all.py)
+/assets/3d/build/
+__pycache__/
+*.blend1

@@ -14,6 +14,9 @@ export function SignUpForm() {
   return (
     <form action={action} className="space-y-5" noValidate>
       {state.message && <Notice tone="error">{state.message}</Notice>}
+      <Suspense fallback={null}>
+        <NextField />
+      </Suspense>
       <Field label="Your name" hint="Shown only to you and to your child as “your grown-up”." error={state.errors?.displayName}>
         <input name="displayName" required autoComplete="name" defaultValue={state.values?.displayName} className={inputClass} />
       </Field>
@@ -26,7 +29,9 @@ export function SignUpForm() {
       <label className="flex min-h-11 items-start gap-3">
         <input name="adult" type="checkbox" required className="mt-1 size-5 accent-royal" />
         <span>
-          I am a parent or legal guardian and I am 18 or older. I have read the{" "}
+          <Suspense fallback="I am a parent or legal guardian and I am 18 or older.">
+            <AdultLabel />
+          </Suspense>{" "}I have read the{" "}
           <Link href="/privacy" className="font-bold text-royal underline">privacy policy</Link> and{" "}
           <Link href="/terms" className="font-bold text-royal underline">terms</Link>.
           {state.errors?.adult && <span className="mt-1 block text-sm font-bold text-red-700">{state.errors.adult}</span>}
@@ -43,6 +48,12 @@ export function SignUpForm() {
       </Button>
     </form>
   );
+}
+
+/** Invited helpers (grandparents, sitters) are adults but not always guardians. */
+function AdultLabel() {
+  const invited = (useSearchParams().get("next") ?? "").startsWith("/invite/");
+  return <>{invited ? "I am 18 or older and I was invited by a parent." : "I am a parent or legal guardian and I am 18 or older."}</>;
 }
 
 function NextField() {

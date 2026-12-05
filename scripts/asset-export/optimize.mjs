@@ -1,0 +1,165 @@
+/**
+ * Turns Blender's raw export into the files the browser loads, and registers them.
+ *
+ *   node scripts/asset-export/optimize.mjs            # every asset in assets/3d/build
+ *
+ * For each assets/3d/build/<id>.raw.glb:
+ * 1. Pulls collision shapes (COL_*) and markers (SPAWN, ROOM, LOGO_SLOT, HOT_*,
+ *    NPC_*, SLOT_*) out into
+ *    src/world/scenes/<id>.scene.json, so the browser can build physics without
+ *    loading invisible meshes.
+ * 2. Merges, instances and Meshopt-compresses the visible meshes into
+ *    public/world/models/<id>.glb.
+ * 3. Checks the result against its budget (scripts/asset-validation) and stops on failure.
+ * 4. Updates the asset registry assets/3d/manifests/assets.json.
+ */
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { EXTMeshoptCompression } from "@gltf-transform/extensions";
+import { PropertyType } from "@gltf-transform/core";
+import { dedup, flatten, instance, join as joinMeshes, prune, weld } from "@gltf-transform/functions";
+import { MeshoptEncoder } from "meshoptimizer";
+import { io as makeIO, measure, validate } from "../asset-validation/validate.mjs";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const BUILD = join(ROOT, "assets/3d/build");
+const REGISTRY = join(ROOT, "assets/3d/manifests/assets.json");
+
+/** Registry facts a script cannot know: filled in by people, kept between builds. */
+const DEFAULTS = {
+  courtyard: {
+    name: "Academy courtyard (Welcome Plaza)",
+    category: "scene",
+    program: null,
+    license: "Original work, Growing Up Academy (made by code in this repository)",
+    approval: "draft",
+  },
+  restaurant: {
+    name: "Charm School Restaurant",
+    category: "scene",
+    program: "charm-school",
+    license: "Original work, Growing Up Academy (made by code in this repository)",
+    approval: "draft",
+  },
+  ms_grace: {
+    name: "Ms. Grace (draft character)",
+    category: "character",
+    program: "charm-school",
+    license: "Original work, Growing Up Academy (made by code in this repository), from the approved 2D Charm Crew look",
+    approval: "draft",
+  },
+};
+
+const round = (n) => Math.round(n * 1000) / 1000;
+
+function localBounds(mesh) {
+  const min = [Infinity, Infinity, Infinity];
+  const max = [-Infinity, -Infinity, -Infinity];
+  for (const prim of mesh.listPrimitives()) {
+    const pos = prim.getAttribute("POSITION");
+    const a = pos.getMin([]);
+    const b = pos.getMax([]);
+    for (let i = 0; i < 3; i++) {
+      min[i] = Math.min(min[i], a[i]);
+      max[i] = Math.max(max[i], b[i]);
+    }
+  }
+  return { min, max };
+}
+
+/** Rotation about the vertical (Y) axis from a quaternion that only turns around Y. */
+function yaw([x, y, z, w]) {
+  return round(Math.atan2(2 * (w * y + x * z), 1 - 2 * (y * y + x * x)));
+}
+
+function extractSceneData(doc) {
+  const colliders = [];
+  const markers = {};
+  for (const node of doc.getRoot().listNodes()) {
+    const name = node.getName();
+    const extras = node.getExtras() ?? {};
+    if (name.startsWith("COL_")) {
+      const { min, max } = localBounds(node.getMesh());
+      const t = node.getTranslation();
+      const center = [0, 1, 2].map((i) => round(t[i] + (min[i] + max[i]) / 2));
+      const size = Array.isArray(extras.size) ? extras.size.map(round) : [0, 1, 2].map((i) => round(max[i] - min[i]));
+      const turn = typeof extras.yaw === "number" ? round(extras.yaw) : yaw(node.getRotation());
+      colliders.push({ name: name.slice(4), shape: extras.collider === "cylinder" ? "cylinder" : "box", center, size, yaw: turn });
+      node.dispose();
+    } else if (/^(SPAWN|LOGO_SLOT|ROOM)$/.test(name) || /^(HOT|NPC|SLOT)_/.test(name)) {
+      markers[name] = { position: node.getTranslation().map(round), ...extras };
+      node.dispose();
+    }
+  }
+  return { colliders, markers };
+}
+
+async function optimizeOne(id) {
+  await MeshoptEncoder.ready;
+  const io = (await makeIO()).registerDependencies({ "meshopt.encoder": MeshoptEncoder });
+  const raw = join(BUILD, `${id}.raw.glb`);
+  const doc = await io.read(raw);
+  const sceneData = extractSceneData(doc);
+  const category = DEFAULTS[id]?.category ?? "prop";
+  // Materials are never merged, even when two look the same: the browser reads
+  // their names (clouds cast no shadow, each restaurant wall fades on its own).
+  const dedupe = () => dedup({ propertyTypes: [PropertyType.ACCESSOR, PropertyType.MESH, PropertyType.TEXTURE] });
+  // Characters keep their parts and hierarchy, because animations turn them.
+  if (category === "character") await doc.transform(prune(), dedupe(), weld(), prune());
+  else await doc.transform(prune(), dedupe(), flatten(), instance({ min: 3 }), joinMeshes(), weld(), prune());
+  // Batches made by instance() and join() have no names; name them after their mesh.
+  for (const node of doc.getRoot().listNodes()) {
+    if (!node.getName()) node.setName(`GUA_batch_${node.getMesh()?.getName() || "group"}`.replace(/[^A-Za-z0-9_.]/g, "_"));
+  }
+  doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.QUANTIZE });
+  const outFile = join(ROOT, "public/world/models", `${id}.glb`);
+  mkdirSync(dirname(outFile), { recursive: true });
+  const bytes = await io.writeBinary(doc);
+  const check = await io.readBinary(bytes);
+  const problems = validate(check, bytes.byteLength, category);
+  if (problems.length) {
+    console.error(`${id} failed its checks:\n- ${problems.join("\n- ")}`);
+    process.exitCode = 1;
+    return null;
+  }
+  writeFileSync(outFile, bytes);
+  const stats = measure(check);
+  if (category === "scene") {
+    const sceneFile = join(ROOT, "src/world/scenes", `${id}.scene.json`);
+    writeFileSync(sceneFile, JSON.stringify({ id, ...sceneData }, null, 2) + "\n");
+  }
+  const blenderStats = JSON.parse(readFileSync(join(BUILD, `${id}.stats.json`), "utf8"));
+  const version = createHash("sha256").update(bytes).digest("hex").slice(0, 12);
+  console.log(`${id}: ${(bytes.byteLength / 1024).toFixed(0)} KB, ${stats.triangles} triangles, ${stats.drawCalls} draw calls, ${sceneData.colliders.length} colliders`);
+  return {
+    id,
+    ...(DEFAULTS[id] ?? { name: id, category, program: null, license: "unknown", approval: "draft" }),
+    source: `assets/3d/source/blender/${id}.blend`,
+    buildScript: `scripts/blender/build_${id}.py`,
+    file: `/world/models/${id}.glb`,
+    thumbnail: existsSync(join(ROOT, "public/world/thumbnails", `${id}.jpg`)) ? `/world/thumbnails/${id}.jpg` : null,
+    version,
+    bytes: bytes.byteLength,
+    triangles: stats.triangles,
+    drawCalls: stats.drawCalls,
+    maxTextureSize: stats.maxTexture,
+    animations: check.getRoot().listAnimations().map((a) => a.getName()),
+    blender: blenderStats.blender,
+    builtAt: new Date(statSync(raw).mtime).toISOString().slice(0, 10),
+  };
+}
+
+const ids = readdirSync(BUILD).filter((f) => f.endsWith(".raw.glb")).map((f) => f.replace(".raw.glb", ""));
+const registry = existsSync(REGISTRY) ? JSON.parse(readFileSync(REGISTRY, "utf8")) : { assets: [] };
+for (const id of ids) {
+  const entry = await optimizeOne(id);
+  if (!entry) continue;
+  const old = registry.assets.find((a) => a.id === id);
+  // People decide approval and license; a rebuild never resets them.
+  if (old) Object.assign(entry, { approval: old.approval, license: old.license, program: old.program, name: old.name });
+  registry.assets = [...registry.assets.filter((a) => a.id !== id), entry].sort((a, b) => a.id.localeCompare(b.id));
+}
+mkdirSync(dirname(REGISTRY), { recursive: true });
+writeFileSync(REGISTRY, JSON.stringify(registry, null, 2) + "\n");

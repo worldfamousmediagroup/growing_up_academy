@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CrewCharacter } from "@/components/crew";
 import { PageTitle } from "@/components/gua/ui";
 import { requireChild } from "@/lib/auth";
+import { lockLabel } from "@/lib/campus-unlock";
 import { getCampus, type PlaceState } from "@/lib/student";
 
 export const metadata = { title: "My Learning" };
@@ -10,7 +11,7 @@ const ICONS: Record<string, string> = { hall: "🏛️", school: "🎓", dining:
 // Roof colors for places that are not programs.
 const FEATURE_COLOR: Record<string, string> = { welcome: "#1F8FE5", library: "#3FA9F5", achievements: "#FF7A59", trophies: "#FFC83D", graduation: "#1F2A4D", every_ability: "#36B0F5" };
 
-const STATE_TEXT: Record<PlaceState, string> = { open: "Open!", coming_later: "Being built", locked: "Ask your grown-up" };
+const STATE_TEXT: Record<Exclude<PlaceState, "locked">, string> = { open: "Open!", coming_later: "Being built" };
 
 /** A cartoon building with light and shade: a glossy roof, a shaded side wall, shining windows and a sign. */
 function Building({ color, icon, state }: { color: string; icon: string; state: PlaceState }) {
@@ -105,8 +106,8 @@ function Scenery() {
  * new dashboard stays simple. Draft illustration until the painted campus art.
  */
 export default async function MyLearningPage() {
-  const { child } = await requireChild();
-  const places = await getCampus(child.premium);
+  const { token, child } = await requireChild();
+  const { places, charm } = await getCampus({ premium: child.premium, token });
   return (
     <div className="space-y-6">
       <PageTitle icon="learning" title="My Learning">Pick a place on campus to start a lesson, a book or a challenge.</PageTitle>
@@ -145,7 +146,7 @@ export default async function MyLearningPage() {
                   <span aria-hidden="true" className="grid size-16 shrink-0 place-items-center rounded-2xl text-4xl" style={{ background: p.state === "open" ? `${color}22` : "#F1F5F9" }}>{ICONS[p.icon] ?? "🏫"}</span>
                   <span>
                     <span className="block font-[family-name:var(--font-gua-display)] text-xl font-bold">{p.name}</span>
-                    <span className={`text-sm font-extrabold ${p.state === "open" ? "text-gua-success-ink" : "text-gua-academy-soft"}`}>{STATE_TEXT[p.state]}</span>
+                    <span className={`text-sm font-extrabold ${p.state === "open" ? "text-gua-success-ink" : "text-gua-academy-soft"}`}>{p.state === "locked" ? `🔒 ${lockLabel(p.needs, charm)}` : STATE_TEXT[p.state]}</span>
                   </span>
                 </Link>
               </li>
