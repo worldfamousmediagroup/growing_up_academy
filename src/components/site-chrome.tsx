@@ -119,7 +119,7 @@ export function SiteFooter() {
           </div>
         ))}
       </Container>
-      <Container className="border-t border-white/10 py-6 text-xs text-silver">
+      <Container className="border-t border-white/10 py-6 text-xs text-platinum">
         <p>
           Growing Up Academy is in development. Content marked as sample is not final. No trademark registration is
           claimed.

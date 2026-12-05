@@ -628,12 +628,12 @@ export function CrewLineup({ size = 150, className = "", withGrace = true }: { s
 }
 
 /** A character with a speech bubble. */
-export function SpeechBubble({ slug, children, size = 130, side = "left" }: { slug: CrewSlug; children: React.ReactNode; size?: number; side?: "left" | "right" }) {
+export function SpeechBubble({ slug, children, size = 130, side = "left" }: { slug: AnyCrewSlug; children: React.ReactNode; size?: number; side?: "left" | "right" }) {
   return (
     <div className={`flex items-end gap-3 ${side === "right" ? "flex-row-reverse" : ""}`}>
       <CrewCharacter slug={slug} size={size} wave />
       <div className="relative mb-10 max-w-md rounded-[1.75rem] border-4 border-white bg-white px-5 py-4 text-lg font-semibold text-ink shadow-card">
-        <p className="kid-font text-sm font-bold uppercase tracking-wide text-royal">{CREW[slug].name}</p>
+        <p className="kid-font text-sm font-bold uppercase tracking-wide text-royal">{lookFor(slug).name}</p>
         <div>{children}</div>
         <span aria-hidden="true" className={`absolute bottom-3 size-5 rotate-45 bg-white ${side === "right" ? "-right-2" : "-left-2"}`} />
       </div>

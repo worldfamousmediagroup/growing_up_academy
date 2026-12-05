@@ -53,3 +53,23 @@ export const EA_CREW_SHEETS: Record<EaCrewSlug, CrewSheet> = {
     quote: "We'll all get there. Let's go together.",
   },
 };
+
+/**
+ * Which Every Ability Crew friend welcomes the child to each Every Ability
+ * program, and what they say (draft wording, waiting for educational review).
+ */
+export const EA_PROGRAM_HOSTS: Record<string, [EaCrewSlug, string]> = {
+  "my-everyday-life": ["leo", "Let's learn the everyday things, one picture step at a time!"],
+  "social-stars": ["kai", "Hi! Let's practise saying hello, taking turns and being a good friend."],
+  "understanding-my-feelings": ["noah", "Feelings can be big. Let's learn their names, and how to ask for a break."],
+  "focus-and-flourish": ["zara", "Big jobs feel easier in small steps. We'll go at your own pace."],
+  "confidence-without-limits": ["amara", "You have strengths that are all your own. Let's find them!"],
+  "my-money-journey": ["kai", "Pretend coins, real skills! Let's count and save together."],
+  "communication-champions": ["amara", "Talking, signing, pointing or tapping. Every way of talking counts!"],
+  "safe-and-strong": ["rosa", "Your body belongs to you. Let's learn how to stay safe and strong."],
+  "my-sensory-toolkit": ["noah", "Let's find the tools that help your body feel okay."],
+  "my-path-to-independence": ["rosa", "Your day, your choices. Let's plan them together!"],
+};
+
+/** Who greets the child at the Every Ability Center door. */
+export const EA_CENTER_GUIDE: [EaCrewSlug, string] = ["zara", "Everyone learns in their own way. Come in and learn yours!"];
