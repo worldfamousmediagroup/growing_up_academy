@@ -3,10 +3,12 @@ import { notFound } from "next/navigation";
 import { Button, ButtonLink, Card, Container, Notice } from "@/components/ui";
 import { requireParent } from "@/lib/auth";
 import { nextCheckIn } from "@/lib/journey/checkin";
+import { FEELINGS, suggestAdaptations, type Difficulty, type Feeling } from "@/lib/journey/adapt";
 import { weekPlan } from "@/lib/journey/schedule";
 import { loadCompleted, loadQuestionnaire } from "@/lib/journey/server";
 import { createClient } from "@/lib/supabase/server";
 import { addProgramToPlan, retakeJourney, saveJourneySchedule } from "../../../journey/actions";
+import { adaptPlan } from "../../../journey/checkin-actions";
 
 export const metadata = { title: "Growth Journey" };
 
@@ -26,7 +28,7 @@ export default async function GrowthJourneyTab({ params, searchParams }: { param
   const supabase = await createClient();
   const { data: child } = await supabase
     .from("child_profiles")
-    .select("id, nickname, division:divisions(slug, name)")
+    .select("id, nickname, difficulty, division:divisions(slug, name)")
     .eq("id", id)
     .eq("household_id", adult.householdId)
     .maybeSingle();
@@ -65,6 +67,7 @@ export default async function GrowthJourneyTab({ params, searchParams }: { param
     supabase.from("programs").select("slug, name, requires_premium, release_state, program_divisions(divisions(slug))").eq("release_state", "available").order("sort_order"),
     loadQuestionnaire(supabase),
   ]);
+  const { data: feelings } = await supabase.from("lesson_feelings").select("feeling, created_at, lesson:lessons(title)").eq("child_id", child.id).order("created_at", { ascending: false }).limit(10);
   const { data: lastCheckIn } = await supabase.from("parent_checkins").select("id, created_at").eq("child_id", child.id).order("created_at", { ascending: false }).limit(1).maybeSingle();
   const checkIn = plan.status === "approved" ? nextCheckIn(plan.approved_at, lastCheckIn?.created_at ?? null) : null;
 
@@ -74,6 +77,16 @@ export default async function GrowthJourneyTab({ params, searchParams }: { param
   const activities = all
     .filter((i) => i.kind !== "program")
     .map((i) => ({ id: i.id, title: i.title, kind: i.kind, horizon: i.horizon, done: i.status === "done" || done.has(i.item_key) }));
+  const weekOne = activities.filter((a) => a.horizon === 7);
+  const adaptations = plan.status === "approved"
+    ? suggestAdaptations({
+        nickname: child.nickname,
+        difficulty: (child.difficulty ?? "matched") as Difficulty,
+        feelings: (feelings ?? []).map((f) => ({ feeling: f.feeling as Feeling, at: f.created_at })),
+        weekOneTotal: weekOne.length,
+        weekOneDone: weekOne.filter((a) => a.done).length,
+      })
+    : [];
   const days = profile?.days ?? "flexible";
   const minutes = profile?.minutes ?? 10;
   const week = weekPlan(activities, days, minutes);
@@ -108,6 +121,24 @@ export default async function GrowthJourneyTab({ params, searchParams }: { param
       {note.saved === "schedule" && <Notice tone="success">Schedule saved. This week&apos;s calendar is updated.</Notice>}
       {note.added && <Notice tone="success">Course added to the plan.</Notice>}
       {note.error && <Notice tone="error">That change could not be saved. Please try again.</Notice>}
+
+      {adaptations.length > 0 && (
+        <Card className="space-y-4 ring-2 ring-sky" id="suggestions">
+          <h2 className="text-2xl">Suggested changes</h2>
+          <p className="text-ink-soft">Based on what {child.nickname} did and said lately. Nothing changes unless you build and approve a new plan.</p>
+          {adaptations.map((a) => (
+            <div key={a.kind} className="rounded-2xl bg-ivory p-4">
+              <h3 className="text-lg">{a.kind === "easier" ? "Make activities a little easier" : a.kind === "harder" ? "Add a little more challenge" : "Move on to what's next"}</h3>
+              <ul className="mt-1 list-disc pl-6">{a.reasons.map((r) => <li key={r}>{r}</li>)}</ul>
+              <form action={adaptPlan} className="mt-3">
+                <input type="hidden" name="childId" value={child.id} />
+                <input type="hidden" name="kind" value={a.kind} />
+                <Button variant="secondary">Build a new plan to review</Button>
+              </form>
+            </div>
+          ))}
+        </Card>
+      )}
 
       {checkIn && (
         <div className="grid gap-4 md:grid-cols-2">
@@ -185,6 +216,17 @@ export default async function GrowthJourneyTab({ params, searchParams }: { param
             ))}
           </dl>
           {submitted > 0 && <Link href="/parent/achievements" className="font-bold text-royal underline">Review challenges</Link>}
+          {(feelings ?? []).length > 0 && (
+            <div>
+              <h3 className="text-lg">How lessons felt</h3>
+              <ul className="space-y-1 text-sm">
+                {(feelings ?? []).slice(0, 5).map((f, i) => {
+                  const look = FEELINGS.find((x) => x.value === f.feeling);
+                  return <li key={i}><span aria-hidden="true">{look?.emoji}</span> {(f.lesson as unknown as { title: string } | null)?.title}: {look?.label}</li>;
+                })}
+              </ul>
+            </div>
+          )}
           <p className="text-sm text-ink-soft">Progress belongs to {child.nickname} alone. There are no rankings and no streaks.</p>
         </Card>
       </div>

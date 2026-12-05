@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
+import { engagedObjectives } from "@/lib/journey/adapt";
 import { z } from "zod";
 import { requireParent } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -181,6 +182,9 @@ export async function finishJourney(childId: string): Promise<SaveResult> {
     answers,
     new Set(questionnaire.defs.skills.map((s) => s.key)),
   );
+  // Finished lessons, books and approved challenges count toward engagement, except lessons that felt too hard.
+  const { data: hard } = await supabase.from("lesson_feelings").select("lesson_id").eq("child_id", child.id).eq("feeling", "too_hard");
+  engineChild.engaged_objectives = engagedObjectives(catalog.items, completed, (hard ?? []).map((h) => h.lesson_id));
   const plan = recommend(questionnaire.defs, engineChild, catalog.programs, catalog.items);
 
   // Any earlier unapproved draft for this child is replaced by the new one.

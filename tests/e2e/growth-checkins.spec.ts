@@ -59,3 +59,49 @@ test("monthly check-in, plan update to review, and weekly report", async ({ page
   const { data: kid } = await db.from("child_profiles").select("difficulty").eq("id", child!.id).single();
   expect(kid!.difficulty).toBe("easier");
 });
+
+test("lesson feelings become a suggestion the parent can turn into a plan to review", async ({ page, browser }) => {
+  const db = serviceClient();
+  const nickname = `Ari${Array.from({ length: 5 }, () => "abcdefghijklmnopqrstuvwxyz"[Math.floor(Math.random() * 26)]).join("")}`;
+  const { email, password } = await familyWithChild(page, nickname);
+  const { data: child } = await db.from("child_profiles").select("id, household_id").eq("nickname", nickname).single();
+  const { data: version } = await db.from("onboarding_versions").select("id").eq("status", "published").single();
+  const approvedAt = new Date(Date.now() - 3 * 86400000).toISOString();
+  const { data: session } = await db.from("onboarding_sessions").insert({ household_id: child!.household_id, child_id: child!.id, version_id: version!.id, status: "completed", current_step: "done", completed_at: approvedAt }).select("id").single();
+  await db.from("assessment_responses").insert({ session_id: session!.id, household_id: child!.household_id, child_id: child!.id, question_key: "goals", value: ["improve-manners"] });
+  const { data: plan } = await db.from("learning_plans").insert({ household_id: child!.household_id, child_id: child!.id, session_id: session!.id, version_id: version!.id, status: "approved", approved_at: approvedAt }).select("id").single();
+  const { data: lessons } = await db.from("lessons").select("id, title").in("slug", ["hello-and-welcome", "the-magic-words"]);
+
+  // The child finishes two lessons and says both felt too hard.
+  await page.getByRole("button", { name: `Open the academy for ${nickname}` }).click();
+  await expect(page).toHaveURL(/\/student/);
+  for (const lesson of lessons!) {
+    await page.goto(`/student/lesson/${lesson.id}`);
+    await page.getByRole("button", { name: "I finished this lesson" }).click();
+    await expect(page.getByText("How did it feel?")).toBeVisible();
+    await page.getByRole("button", { name: /Too hard/ }).click();
+    await expect(page.getByText("Thanks for telling us!")).toBeVisible();
+  }
+
+  // The parent, on another device, sees the suggestion with its reason.
+  const other = await browser.newContext();
+  const parent = await other.newPage();
+  await parent.goto("/sign-in");
+  await parent.getByLabel("Email").first().fill(email);
+  await parent.getByLabel("Password", { exact: true }).fill(password);
+  await parent.getByRole("button", { name: "Sign in" }).click();
+  await expect(parent).toHaveURL(/\/parent/);
+  await parent.goto(`/parent/children/${child!.id}/journey`);
+  await expect(parent.getByRole("heading", { name: "Suggested changes" })).toBeVisible();
+  await expect(parent.getByText(`${nickname} said 2 of the last 2 lessons felt too hard.`)).toBeVisible();
+  await expect(parent.getByText(/: Too hard/).first()).toBeVisible();
+  await parent.getByRole("button", { name: "Build a new plan to review" }).first().click();
+  await expect(parent).toHaveURL(/\/plan\?from=activity/);
+  await expect(parent.getByText(/based on .* recent activity/)).toBeVisible();
+  const { data: plans } = await db.from("learning_plans").select("id, status").eq("child_id", child!.id);
+  expect(plans!.find((p) => p.id === plan!.id)!.status).toBe("approved");
+  expect(plans!.some((p) => p.status === "draft")).toBe(true);
+  const { data: kid } = await db.from("child_profiles").select("difficulty").eq("id", child!.id).single();
+  expect(kid!.difficulty).toBe("easier");
+  await other.close();
+});

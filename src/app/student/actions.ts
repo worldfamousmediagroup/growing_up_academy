@@ -24,6 +24,17 @@ export async function completeLesson(form: FormData) {
   redirect(`/student/lesson/${lessonId}?done=1`);
 }
 
+/** "How did it feel?" after a lesson. Only the parent's Growth Journey tab uses it. */
+export async function rateLesson(form: FormData) {
+  const { token } = await requireChild();
+  const lessonId = String(form.get("lessonId"));
+  const feeling = String(form.get("feeling"));
+  if (["too_easy", "just_right", "too_hard"].includes(feeling)) {
+    await createPublicClient().rpc("child_lesson_feeling", { token, lesson: lessonId, feeling });
+  }
+  redirect(`/student/lesson/${lessonId}?done=1&felt=1`);
+}
+
 export async function startAchievement(form: FormData) {
   const { token } = await requireChild();
   await createPublicClient().rpc("child_start_achievement", { token, achievement: String(form.get("achievementId")) });
