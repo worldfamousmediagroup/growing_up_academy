@@ -86,7 +86,7 @@ campus = [
     ("dining-etiquette-hall", "Dining Etiquette Hall", "Table manners and restaurant etiquette.", "charm-school", None, 52, 66, "dining"),
     ("storybook-library", "Storybook Library", "Every book in the academy.", None, "library", 72, 60, "library"),
     ("achievement-hall", "Achievement Hall", "Real-world challenges from the handbook.", None, "achievements", 38, 40, "trophy"),
-    ("trophy-room", "Trophy Room", "Badges and certificates you have earned.", None, "trophies", 62, 38, "star"),
+    ("trophy-room", "Trophy Room", "Badges and certificates you have earned.", None, "trophies", 62, 27, "star"),
     ("money-lab", "Money Lab", "Money Masters.", "money-masters", None, 14, 40, "coin"),
     ("confidence-center", "Confidence Center", "Confidence Academy.", "confidence-academy", None, 86, 40, "spark"),
     ("kindness-garden", "Kindness Garden", "Community and Compassion.", "community-and-compassion", None, 14, 76, "garden"),
