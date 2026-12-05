@@ -4,16 +4,22 @@ import { PerformanceMonitor, useProgress } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { Physics } from "@react-three/rapier";
 import Link from "next/link";
-import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Vector3 } from "three";
+import { restartMission, saveMissionStep } from "@/app/student/world/actions";
 import type { AvatarChoice } from "@/lib/avatars";
 import { CAMERA_DISTANCES, loadComfort, saveComfort, type WorldComfort } from "../accessibility/comfort";
 import { chooseQuality, lowerQuality, QUALITY_LEVELS, QUALITY_SETTINGS, readDeviceHints, type Quality } from "../engine/graphics";
-import { createInput, isMoveKey, type WorldInput } from "../controllers/input";
-import { COURTYARD, spots, type Spot } from "../scenes";
-import { COURTYARD_LINES, MAP_PLACES } from "../scenes/courtyard-lines";
+import { createInput, isMoveKey, type RoundObstacle, type WorldInput } from "../controllers/input";
+import { getMission } from "../missions";
+import { MissionPlayer, type SaveResult } from "../missions/MissionPlayer";
+import type { MissionStep, StepAnswer } from "../missions/schema";
+import { SCENES, spots, type SceneData, type SceneId, type Spot } from "../scenes";
+import { COURTYARD_LINES, MAP_PLACES, RESTAURANT_LINES } from "../scenes/courtyard-lines";
 import { Joystick } from "./Joystick";
-import { ArchLogo, CameraRig, CourtyardModel, GuidedPath, Lights, Player, SceneColliders, SpotMarkers, TapFloor } from "./Scene";
+import { ArchLogo, CameraRig, GuidedPath, Lights, MsGrace, PlaceSetting, Player, SceneColliders, SceneModel, SpotMarkers, TapFloor, type CameraView } from "./Scene";
+
+export type WorldMission = { slug: string; nextStep: number; timesCompleted: number };
 
 type Props = {
   nickname: string;
@@ -22,12 +28,41 @@ type Props = {
   baseComfort: WorldComfort;
   /** Classic Learning Mode (the student dashboard). */
   homeHref: string;
+  /** The first mission and where this child is in it. */
+  mission: WorldMission;
+  /** The same mission as picture cards, with no 3D. */
+  classicHref: string;
+  /** Test fixture: play everything, save nothing. */
+  demo?: boolean;
+  startScene?: SceneId;
 };
 
-type Panel = { kind: "talk"; spot: Spot; line: number } | { kind: "map" } | { kind: "adventure" } | { kind: "avatar" } | { kind: "settings" } | null;
+type Panel =
+  | { kind: "talk"; spot: Spot; line: number }
+  | { kind: "map" }
+  | { kind: "adventure" }
+  | { kind: "avatar" }
+  | { kind: "settings" }
+  | { kind: "mission" }
+  | null;
 
-const SPOT_LIST = spots(COURTYARD);
-const GUIDE_ORDER = ["fountain", "sign_east", "academy_door"];
+const LINES: Record<SceneId, Record<string, { title: string; lines: string[] }>> = { courtyard: COURTYARD_LINES, restaurant: RESTAURANT_LINES };
+const SPOTS: Record<SceneId, Spot[]> = { courtyard: spots(SCENES.courtyard.data), restaurant: spots(SCENES.restaurant.data) };
+/** Round colliders (fountain, tables) that tap-to-move walks around. */
+const OBSTACLES: Record<SceneId, RoundObstacle[]> = {
+  courtyard: roundObstacles(SCENES.courtyard.data),
+  restaurant: roundObstacles(SCENES.restaurant.data),
+};
+function roundObstacles(data: SceneData): RoundObstacle[] {
+  return data.colliders.filter((c) => c.shape === "cylinder").map((c) => [c.center[0], c.center[2], Math.max(c.size[0], c.size[2]) / 2]);
+}
+const MAP_SCENE: Record<string, SceneId> = { plaza: "courtyard", restaurant: "restaurant" };
+/** A calm view of the practice table and Ms. Grace while the mission is open. */
+const TABLE_VIEW: CameraView = { position: [-0.6, 3.4, 2.3], target: [0.5, -1.4, -2.4] };
+
+function spawnOf(scene: SceneId): [number, number, number] {
+  return (SCENES[scene].data.markers.SPAWN?.position ?? [0, 0, 0]) as [number, number, number];
+}
 
 function Loading() {
   const { progress, active } = useProgress();
@@ -49,9 +84,11 @@ function Loading() {
   );
 }
 
-export default function WorldExperience({ nickname, avatar, baseComfort, homeHref }: Props) {
+export default function WorldExperience({ nickname, avatar, baseComfort, homeHref, mission: progress, classicHref, demo = false, startScene = "courtyard" }: Props) {
+  const mission = getMission(progress.slug);
   const input = useRef<WorldInput>(createInput());
-  const position = useRef(new Vector3(...(COURTYARD.markers.SPAWN?.position ?? [0, 0, 0])));
+  const [scene, setScene] = useState<SceneId>(startScene);
+  const position = useRef(new Vector3(...spawnOf(startScene)));
   const [comfort, setComfort] = useState(baseComfort);
   const [quality, setQuality] = useState<Quality | null | undefined>(undefined);
   const [touch, setTouch] = useState(false);
@@ -59,6 +96,10 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
   const [panel, setPanel] = useState<Panel>(null);
   const [visited, setVisited] = useState<string[]>([]);
   const [tooSlow, setTooSlow] = useState(false);
+  const [placements, setPlacements] = useState<Record<string, string>>({});
+  const [gesture, setGesture] = useState<{ name: "wave" | "nod"; n: number } | null>(null);
+  const [nextStep, setNextStep] = useState(progress.nextStep);
+  const [finishedCount, setFinishedCount] = useState(progress.timesCompleted);
   const drag = useRef<{ id: number; x: number } | null>(null);
 
   // Device check and this device's saved comfort choices, once, in the browser.
@@ -88,10 +129,51 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
     input.current.target = [x, z];
   }, []);
 
+  const go = useCallback((to: SceneId) => {
+    input.current.target = null;
+    input.current.cameraYaw = 0;
+    position.current.set(...spawnOf(to));
+    setNearest(null);
+    setPanel(null);
+    setScene(to);
+  }, []);
+
   const openSpot = useCallback((spot: Spot) => {
     setVisited((v) => (v.includes(spot.id) ? v : [...v, spot.id]));
-    setPanel({ kind: "talk", spot, line: 0 });
+    if (spot.kind === "talk") setPanel({ kind: "mission" });
+    else setPanel({ kind: "talk", spot, line: 0 });
   }, []);
+
+  // Mission saves: the real database for a child, nothing at all in the test fixture.
+  const save = useCallback(
+    async (step: string, answer: StepAnswer): Promise<SaveResult> => {
+      const res: SaveResult = demo ? { ok: true, correct: true, finished: step === mission?.steps.at(-1)?.id, first_time: finishedCount === 0 } : await saveMissionStep(progress.slug, step, answer);
+      if (res.ok && res.correct) {
+        const i = mission?.steps.findIndex((s) => s.id === step) ?? -1;
+        setNextStep(res.finished ? 0 : i + 1);
+        if (res.finished) setFinishedCount((n) => n + 1);
+      }
+      return res;
+    },
+    [demo, progress.slug, mission, finishedCount],
+  );
+  const restart = useCallback(async () => {
+    setNextStep(0);
+    setPlacements({});
+    if (!demo) await restartMission(progress.slug);
+  }, [demo, progress.slug]);
+  const onStep = useCallback((step: MissionStep | null) => {
+    if (step?.animation) setGesture((g) => ({ name: step.animation!, n: (g?.n ?? 0) + 1 }));
+    // A table set in an earlier visit shows again when the child comes back to it.
+    if (step && step.type !== "place" && mission) {
+      const place = mission.steps.find((s) => s.type === "place");
+      const idx = mission.steps.indexOf(step);
+      if (place && place.type === "place" && idx > mission.steps.indexOf(place)) {
+        setPlacements(Object.fromEntries(place.items.map((i) => [i.id, i.slot])));
+      }
+    }
+  }, [mission]);
+  const closeMission = useCallback(() => setPanel(null), []);
 
   // Keyboard: arrows/WASD move, E or Enter uses the nearest place, Escape closes a panel.
   useEffect(() => {
@@ -120,7 +202,17 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
     };
   }, [input, nearest, panel, openSpot]);
 
-  const nextSpot = comfort.guidedPath ? SPOT_LIST.find((s) => s.id === GUIDE_ORDER.find((id) => !visited.includes(id))) ?? null : null;
+  const sceneSpots = SPOTS[scene];
+  const lines = LINES[scene];
+  // Guided path: in the plaza, the Main Academy door is the way to today's
+  // adventure; inside, Ms. Grace.
+  const guideOrder = scene === "courtyard" ? (finishedCount > 0 ? ["fountain", "sign_east", "academy_door"] : ["academy_door"]) : ["ms_grace", "kitchen", "exit"];
+  const nextSpot = comfort.guidedPath ? sceneSpots.find((s) => s.id === guideOrder.find((id) => !visited.includes(id))) ?? null : null;
+  const spotButtons = useMemo(
+    () => sceneSpots.filter((s, i, all) => all.findIndex((x) => lines[x.id]?.title === lines[s.id]?.title) === i),
+    [sceneSpots, lines],
+  );
+  const graceAt = SCENES.restaurant.data.markers.NPC_ms_grace?.position as [number, number, number] | undefined;
   const big = comfort.largeTargets;
   const btn = `kid-btn pointer-events-auto flex items-center gap-2 rounded-full font-semibold ${big ? "min-h-16 px-6 text-xl" : "min-h-12 px-4 text-base"}`;
 
@@ -131,23 +223,27 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
       <div className="fixed inset-0 z-50 grid place-items-center bg-gradient-to-b from-sky/40 to-white p-6">
         <div className="max-w-lg rounded-[2rem] border-4 border-white bg-white p-8 text-center shadow-card">
           <h1 className="kid-font text-3xl font-semibold text-navy">Academy World can&apos;t open on this device</h1>
-          <p className="mt-3 text-lg text-ink">That&apos;s okay! Every lesson, game and challenge is waiting for you in Classic Learning.</p>
-          <Link href={homeHref} className="kid-btn kid-btn-sky mt-6 inline-flex min-h-14 items-center rounded-full px-6 text-lg">Go to Classic Learning</Link>
+          <p className="mt-3 text-lg text-ink">That&apos;s okay! You can still play A Seat at the Table as picture cards, and every lesson is waiting in Classic Learning.</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link href={classicHref} className="kid-btn kid-btn-sun inline-flex min-h-14 items-center rounded-full px-6 text-lg">Play with picture cards</Link>
+            <Link href={homeHref} className="kid-btn kid-btn-sky inline-flex min-h-14 items-center rounded-full px-6 text-lg">Go to Classic Learning</Link>
+          </div>
         </div>
       </div>
     );
   }
 
   const settings = QUALITY_SETTINGS[quality];
-  const talk = panel?.kind === "talk" ? COURTYARD_LINES[panel.spot.id] : null;
+  const talk = panel?.kind === "talk" ? lines[panel.spot.id] : null;
+  const missionOpen = panel?.kind === "mission";
 
   return (
-    <div className="fixed inset-0 z-50 select-none bg-[#8FCBFF]" data-testid="academy-world" data-quality={quality}>
-      <h1 className="sr-only">Academy World, {nickname}&apos;s visit to the Welcome Plaza</h1>
+    <div className="fixed inset-0 z-50 select-none bg-[#8FCBFF]" data-testid="academy-world" data-quality={quality} data-scene={scene}>
+      <h1 className="sr-only">Academy World, {nickname}&apos;s visit to {SCENES[scene].name}</h1>
       <div
         className="absolute inset-0"
         onPointerDown={(e) => {
-          if (!comfort.fixedCamera) drag.current = { id: e.pointerId, x: e.clientX };
+          if (!comfort.fixedCamera && !missionOpen) drag.current = { id: e.pointerId, x: e.clientX };
         }}
         onPointerMove={(e) => {
           const d = drag.current;
@@ -164,7 +260,7 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
           shadows={settings.shadows ? "percentage" : false}
           dpr={settings.dpr}
           gl={{ antialias: settings.antialias, powerPreference: "high-performance" }}
-          camera={{ fov: 50, near: 0.3, far: 200, position: [0, 6, 28] }}
+          camera={{ fov: 50, near: 0.2, far: 200, position: [0, 6, 28] }}
           key={quality}
         >
           <color attach="background" args={[comfort.calmVisuals ? "#B9DEFA" : "#8FCBFF"]} />
@@ -178,16 +274,29 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
           />
           <Lights shadows={settings.shadows} shadowMapSize={settings.shadowMapSize} />
           <Suspense fallback={null}>
-            <Physics gravity={[0, 0, 0]}>
-              <CourtyardModel />
-              <ArchLogo />
-              <SceneColliders />
-              <Player avatar={avatar} input={input} comfort={comfort} paused={!!panel} position={position} onNearest={setNearest} />
-              <CameraRig comfort={comfort} input={input} target={position} />
+            <Physics gravity={[0, 0, 0]} key={scene}>
+              <SceneModel scene={scene} />
+              {scene === "courtyard" && <ArchLogo />}
+              <SceneColliders scene={scene} />
+              <Player
+                avatar={avatar}
+                input={input}
+                comfort={comfort}
+                paused={!!panel}
+                spawn={spawnOf(scene)}
+                facing={Number(SCENES[scene].data.markers.SPAWN?.facing ?? 0)}
+                spots={sceneSpots}
+                obstacles={OBSTACLES[scene]}
+                position={position}
+                onNearest={setNearest}
+              />
+              <CameraRig comfort={comfort} input={input} target={position} view={missionOpen ? TABLE_VIEW : null} />
             </Physics>
-            <SpotMarkers comfort={comfort} next={nextSpot?.id ?? null} />
-            {comfort.guidedPath && <GuidedPath from={position} to={nextSpot} />}
-            <TapFloor onTap={walkTo} />
+            {scene === "restaurant" && graceAt && <MsGrace position={graceAt} player={position} gesture={gesture} reducedMotion={comfort.reducedMotion} />}
+            {scene === "restaurant" && <PlaceSetting scene={SCENES.restaurant.data} placements={placements} />}
+            {!missionOpen && <SpotMarkers spots={sceneSpots} comfort={comfort} next={nextSpot?.id ?? null} />}
+            {comfort.guidedPath && !panel && <GuidedPath from={position} to={nextSpot} />}
+            <TapFloor radius={SCENES[scene].floorRadius} onTap={walkTo} />
           </Suspense>
         </Canvas>
       </div>
@@ -196,63 +305,88 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
       </Suspense>
 
       {/* Top bar and right column: always there, always in the same place. */}
-      <nav aria-label="Academy World" className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-3">
-        <div className="flex flex-wrap gap-2">
-          <Link href={homeHref} className={`${btn} kid-btn-sky`}><span aria-hidden="true">🏠</span>Home</Link>
-          <button type="button" className={`${btn} kid-btn-sun`} onClick={() => setPanel({ kind: "map" })}><span aria-hidden="true">🗺️</span>My Map</button>
-          <button type="button" className={`${btn} kid-btn-teal`} onClick={() => setPanel({ kind: "adventure" })}><span aria-hidden="true">⭐</span>Today&apos;s Adventure</button>
-        </div>
-        <div className="flex flex-col items-end gap-2">
-          <Link href={homeHref} className={`${btn} kid-btn-coral`}>Exit World</Link>
-          <button type="button" aria-label="Settings" className={`${btn} kid-btn-sky`} onClick={() => setPanel({ kind: "settings" })}><span aria-hidden="true">⚙️</span><span className="hidden sm:inline">Settings</span></button>
-          <Link href="/student/calm?from=/student/world" aria-label="Calm Corner" className={`${btn} kid-btn-teal`}><span aria-hidden="true">🌿</span><span className="hidden sm:inline">Calm Corner</span></Link>
-          <button type="button" aria-label="My Avatar" className={`${btn} kid-btn-coral`} onClick={() => setPanel({ kind: "avatar" })}><span aria-hidden="true">🙂</span><span className="hidden sm:inline">My Avatar</span></button>
-          <Link href="/student/trophies" aria-label="My Achievements" className={`${btn} kid-btn-sun`}><span aria-hidden="true">🏆</span><span className="hidden sm:inline">My Achievements</span></Link>
-        </div>
-      </nav>
+      {!missionOpen && (
+        <nav aria-label="Academy World" className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-3">
+          <div className="flex flex-wrap gap-2">
+            <Link href={homeHref} className={`${btn} kid-btn-sky`}><span aria-hidden="true">🏠</span>Home</Link>
+            <button type="button" className={`${btn} kid-btn-sun`} onClick={() => setPanel({ kind: "map" })}><span aria-hidden="true">🗺️</span>My Map</button>
+            <button type="button" className={`${btn} kid-btn-teal`} onClick={() => setPanel({ kind: "adventure" })}><span aria-hidden="true">⭐</span>Today&apos;s Adventure</button>
+          </div>
+          <div className="flex flex-col items-end gap-2">
+            <Link href={homeHref} className={`${btn} kid-btn-coral`}>Exit World</Link>
+            <button type="button" aria-label="Settings" className={`${btn} kid-btn-sky`} onClick={() => setPanel({ kind: "settings" })}><span aria-hidden="true">⚙️</span><span className="hidden sm:inline">Settings</span></button>
+            <Link href="/student/calm?from=/student/world" aria-label="Calm Corner" className={`${btn} kid-btn-teal`}><span aria-hidden="true">🌿</span><span className="hidden sm:inline">Calm Corner</span></Link>
+            <button type="button" aria-label="My Avatar" className={`${btn} kid-btn-coral`} onClick={() => setPanel({ kind: "avatar" })}><span aria-hidden="true">🙂</span><span className="hidden sm:inline">My Avatar</span></button>
+            <Link href="/student/trophies" aria-label="My Achievements" className={`${btn} kid-btn-sun`}><span aria-hidden="true">🏆</span><span className="hidden sm:inline">My Achievements</span></Link>
+          </div>
+        </nav>
+      )}
 
-      <p className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-white/85 px-3 py-1 text-sm font-bold text-navy shadow">Draft 3D art</p>
-      {tooSlow && (
+      <p className={`pointer-events-none absolute rounded-full bg-white/85 px-3 py-1 text-sm font-bold text-navy shadow ${missionOpen ? "left-3 top-3" : "bottom-3 right-3"}`}>Draft 3D art</p>
+      {tooSlow && !missionOpen && (
         <p role="status" className="absolute left-1/2 top-24 -translate-x-1/2 rounded-2xl bg-white px-5 py-3 text-lg text-navy shadow-card">
-          The world is running slowly here. <Link className="font-bold underline" href={homeHref}>Classic Learning</Link> has everything too.
+          The world is running slowly here. <Link className="font-bold underline" href={classicHref}>Picture cards</Link> work everywhere.
         </p>
       )}
 
       {/* Bottom: joystick on touch screens, and the big "use" button when close to something. */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 pb-10">
-        <div>{(touch || comfort.showJoystick) && !panel && <Joystick onMove={moveStick} large={big} />}</div>
-        {nearest && !panel && (
-          <button type="button" className={`${btn} kid-btn-sun ${big ? "min-h-20 text-2xl" : "min-h-16 text-xl"}`} onClick={() => openSpot(nearest)}>
-            <span aria-hidden="true">✨</span>
-            {nearest.kind === "door" ? "Look inside" : nearest.kind === "map" ? "Read the sign" : "Look"}
-          </button>
-        )}
-        <div />
-      </div>
+      {!panel && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 pb-10">
+          <div>{(touch || comfort.showJoystick) && <Joystick onMove={moveStick} large={big} />}</div>
+          {nearest && (
+            <button type="button" className={`${btn} kid-btn-sun ${big ? "min-h-20 text-2xl" : "min-h-16 text-xl"}`} onClick={() => openSpot(nearest)}>
+              <span aria-hidden="true">✨</span>
+              {nearest.kind === "door" ? (nearest.destination === "courtyard" ? "Go outside" : "Look inside") : nearest.kind === "map" ? "Read the sign" : nearest.kind === "talk" ? "Talk to Ms. Grace" : "Look"}
+            </button>
+          )}
+          <div />
+        </div>
+      )}
 
       {/* Every place can be reached without steering: one tap walks there. */}
       {!panel && (
-        <div className="pointer-events-none absolute left-3 top-1/2 hidden -translate-y-1/2 flex-col gap-2 md:flex" aria-label="Places to visit" role="group">
-          {SPOT_LIST.filter((s, i, all) => all.findIndex((x) => COURTYARD_LINES[x.id]?.title === COURTYARD_LINES[s.id]?.title) === i).map((s) => (
+        <div className="pointer-events-none absolute left-3 top-1/2 hidden max-h-[40vh] -translate-y-1/2 flex-col gap-2 overflow-y-auto md:flex" aria-label="Places to visit" role="group">
+          {spotButtons.map((s) => (
             <button
               key={s.id}
               type="button"
               className="pointer-events-auto min-h-12 rounded-full border-2 border-white bg-white/85 px-4 text-left text-base font-bold text-navy shadow hover:bg-white"
               onClick={() => walkTo(s.position[0], s.position[2])}
             >
-              Go to {COURTYARD_LINES[s.id]?.title ?? s.label}
+              Go to {lines[s.id]?.title ?? s.label}
             </button>
           ))}
         </div>
       )}
 
-      {panel && (
+      {missionOpen && mission && (
+        // The mission sits low on the screen so the table and Ms. Grace stay in view above it.
+        <div className="absolute inset-x-0 bottom-0 z-20 flex justify-center p-3 sm:p-4">
+          <section role="dialog" aria-modal="true" aria-labelledby="world-panel-title" className="max-h-[58vh] w-full max-w-2xl overflow-y-auto rounded-[2rem] border-4 border-white bg-white/95 p-5 shadow-card">
+            <MissionPlayer
+              mission={mission}
+              startStep={nextStep}
+              finishedBefore={finishedCount > 0}
+              big={big}
+              reducedMotion={comfort.reducedMotion}
+              soundOn={comfort.soundOn}
+              save={save}
+              restart={restart}
+              onClose={closeMission}
+              onStep={onStep}
+              onPlaced={setPlacements}
+            />
+          </section>
+        </div>
+      )}
+
+      {panel && !missionOpen && (
         <div className="absolute inset-0 z-20 grid place-items-end justify-center bg-navy/20 p-4 sm:place-items-center" onClick={() => setPanel(null)}>
           <section
             role="dialog"
             aria-modal="true"
             aria-labelledby="world-panel-title"
-            className="w-full max-w-xl rounded-[2rem] border-4 border-white bg-white p-6 shadow-card"
+            className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-[2rem] border-4 border-white bg-white p-6 shadow-card"
             onClick={(e) => e.stopPropagation()}
           >
             {panel.kind === "talk" && talk && (
@@ -260,9 +394,16 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
                 <h2 id="world-panel-title" className="kid-font text-2xl font-semibold text-navy">{talk.title}</h2>
                 <p className="mt-3 text-xl leading-relaxed text-ink" aria-live="polite">{talk.lines[panel.line]}</p>
                 <div className="mt-5 flex flex-wrap gap-3">
-                  {panel.line > 0 && <button type="button" autoFocus className={`${btn} kid-btn-sky`} onClick={() => setPanel({ ...panel, line: panel.line - 1 })}>Back</button>}
+                  {panel.line > 0 && <button type="button" className={`${btn} kid-btn-sky`} onClick={() => setPanel({ ...panel, line: panel.line - 1 })}>Back</button>}
                   {panel.line < talk.lines.length - 1 ? (
                     <button type="button" autoFocus className={`${btn} kid-btn-sun`} onClick={() => setPanel({ ...panel, line: panel.line + 1 })}>Next</button>
+                  ) : panel.spot.destination ? (
+                    <>
+                      <button type="button" autoFocus className={`${btn} kid-btn-sun`} onClick={() => go(panel.spot.destination!)}>
+                        {panel.spot.destination === "courtyard" ? "Go outside" : "Go inside"}
+                      </button>
+                      <button type="button" className={`${btn} kid-btn-sky`} onClick={() => setPanel(null)}>Not now</button>
+                    </>
                   ) : panel.spot.kind === "map" ? (
                     <button type="button" autoFocus className={`${btn} kid-btn-sun`} onClick={() => setPanel({ kind: "map" })}>Open My Map</button>
                   ) : (
@@ -275,22 +416,47 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
               <>
                 <h2 id="world-panel-title" className="kid-font text-2xl font-semibold text-navy">My Map</h2>
                 <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-                  {MAP_PLACES.map((p) => (
-                    <li key={p.id} className={`rounded-2xl border-2 p-3 ${p.open ? "border-sun bg-sun/20" : "border-sky/30 bg-sky/10"}`}>
-                      <p className="font-bold text-navy">{p.name}</p>
-                      <p className="text-sm text-ink-soft">{p.open ? p.note : `Coming soon: ${p.note}`}</p>
-                    </li>
-                  ))}
+                  {MAP_PLACES.map((p) => {
+                    const target = MAP_SCENE[p.id];
+                    const here = target === scene;
+                    return (
+                      <li key={p.id} className={`rounded-2xl border-2 p-3 ${p.open ? "border-sun bg-sun/20" : "border-sky/30 bg-sky/10"}`}>
+                        <p className="font-bold text-navy">{p.name}{here && <span className="ml-2 rounded-full bg-royal px-2 py-0.5 text-xs text-white">You are here</span>}</p>
+                        <p className="text-sm text-ink-soft">{p.open ? p.note : `Coming soon: ${p.note}`}</p>
+                        {target && !here && (
+                          <button type="button" className="mt-2 min-h-12 rounded-full bg-royal px-4 font-bold text-white" onClick={() => go(target)}>Go there</button>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
                 <button type="button" autoFocus className={`${btn} kid-btn-sky mt-5`} onClick={() => setPanel(null)}>Close</button>
               </>
             )}
-            {panel.kind === "adventure" && (
+            {panel.kind === "adventure" && mission && (
               <>
                 <h2 id="world-panel-title" className="kid-font text-2xl font-semibold text-navy">Today&apos;s Adventure</h2>
-                <p className="mt-3 text-xl text-ink">Explore the Welcome Plaza! Visit the Kindness Fountain, read a signpost and peek at the Main Academy.</p>
-                <p className="mt-2 text-lg text-ink-soft">Your first big adventure, A Seat at the Table, opens here soon.</p>
-                <button type="button" autoFocus className={`${btn} kid-btn-sun mt-5`} onClick={() => setPanel(null)}>Let&apos;s go</button>
+                <p className="mt-3 text-xl text-ink">
+                  <span aria-hidden="true">{mission.reward.icon} </span>
+                  <b>{mission.title}</b>: Ms. Grace is waiting for you in the Charm School Restaurant, inside the Main Academy.
+                </p>
+                <p className="mt-2 text-lg text-ink-soft">
+                  {finishedCount > 0 ? `You have the ${mission.reward.title}. You can play again any time!` : nextStep > 0 ? `You're on step ${nextStep + 1} of ${mission.steps.length}. Your place is saved.` : `About ${mission.minutes} minutes.`}
+                </p>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <button
+                    type="button"
+                    autoFocus
+                    className={`${btn} kid-btn-sun`}
+                    onClick={() => {
+                      if (scene !== "restaurant") go("restaurant");
+                      else setPanel({ kind: "mission" });
+                    }}
+                  >
+                    {scene === "restaurant" ? "Start with Ms. Grace" : "Take me there"}
+                  </button>
+                  <Link href={classicHref} className={`${btn} kid-btn-sky`}>Play with picture cards</Link>
+                </div>
               </>
             )}
             {panel.kind === "avatar" && (
@@ -328,6 +494,7 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
                       ["largeTargets", "Bigger buttons"],
                       ["guidedPath", "Show me where to go"],
                       ["showJoystick", "Show the joystick"],
+                      ["soundOn", "Read-aloud button"],
                     ] as const
                   ).map(([key, label]) => (
                     <label key={key} className="flex min-h-12 items-center gap-3">

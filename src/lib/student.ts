@@ -109,3 +109,10 @@ export async function getAdventure(token: string) {
   const { data } = await createPublicClient().rpc("child_adventure", { token });
   return readAdventure(data);
 }
+
+/** Academy World for this child: missions open (owner's flag), 3D allowed (family's choice), and mission progress. */
+export async function getWorldState(token: string) {
+  const { readWorldState } = await import("@/world/missions");
+  const { data } = await createPublicClient().rpc("child_world", { token });
+  return readWorldState(data);
+}

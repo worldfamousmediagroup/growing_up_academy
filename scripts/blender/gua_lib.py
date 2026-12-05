@@ -48,7 +48,28 @@ PALETTE: dict[str, str] = {
     # after meshes are merged by material (clouds cast no shadows).
     "cloud": "#FFFFFF",
     "hill": "#5BAE45",
+    # Charm School restaurant (Phase Two).
+    "floor": "#E2B07A",
+    "floor_dark": "#CF9A62",
+    "cloth": "#FFFFFF",
+    "navy": "#1F2A4D",
+    # Ms. Grace, from the approved 2D Charm Crew look (src/components/crew.tsx).
+    "grace_skin": "#A8693F",
+    "grace_hair": "#2A1A12",
+    "grace_gold": "#D9A441",
+    "eye_dark": "#1A1A2E",
+    "lip": "#8A3B32",
+    "blush": "#C97B5A",
 }
+
+# Restaurant walls get one material per side (n, s, e, w), all in the same
+# colors, so the browser can fade the wall between the camera and the child.
+for _side in "nsew":
+    PALETTE[f"wall_{_side}"] = "#FFF6E0"  # cream
+    PALETTE[f"trim_{_side}"] = "#7CC4F2"  # baby blue
+    PALETTE[f"win_{_side}"] = "#BFE6FF"  # glass
+    PALETTE[f"art_{_side}"] = "#F7A8C8"  # picture inside a frame
+    PALETTE[f"door_{_side}"] = "#0B3A7E"  # deep blue
 
 
 def srgb_to_linear(c: float) -> float:
@@ -83,6 +104,39 @@ def material(name: str, roughness: float = 0.6, emission: float = 0.0, alpha: fl
     if alpha < 1:
         bsdf.inputs["Alpha"].default_value = alpha
     return mat
+
+
+def vertex_material(name: str, roughness: float = 0.6) -> bpy.types.Material:
+    """One material whose color comes from the mesh's vertex colors (GUA_MAT_<name>)."""
+    key = f"GUA_MAT_{name}"
+    mat = bpy.data.materials.get(key)
+    if mat:
+        return mat
+    mat = bpy.data.materials.new(key)
+    mat.use_nodes = True
+    nodes = mat.node_tree.nodes
+    bsdf = nodes["Principled BSDF"]
+    bsdf.inputs["Roughness"].default_value = roughness
+    attr = nodes.new("ShaderNodeVertexColor")
+    attr.layer_name = "Col"
+    mat.node_tree.links.new(attr.outputs["Color"], bsdf.inputs["Base Color"])
+    return mat
+
+
+def bake_vertex_colors(obj: bpy.types.Object, material_name: str) -> bpy.types.Object:
+    """Turn every palette material on obj into vertex colors and one shared
+    material, so a character part is a single draw call."""
+    mesh = obj.data
+    attr = mesh.color_attributes.new("Col", "BYTE_COLOR", "CORNER")
+    for poly in mesh.polygons:
+        mat = mesh.materials[poly.material_index] if mesh.materials else None
+        color = mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value if mat else (1, 1, 1, 1)
+        for li in poly.loop_indices:
+            attr.data[li].color = tuple(color)
+    mesh.color_attributes.active_color = attr
+    mesh.materials.clear()
+    mesh.materials.append(vertex_material(material_name))
+    return obj
 
 
 def collection(name: str) -> bpy.types.Collection:
@@ -178,6 +232,18 @@ def join(name: str, parts: list[bpy.types.Object], col: str = "Scene") -> bpy.ty
     obj = bpy.context.object
     obj.name = name
     obj.data.name = name
+    return obj
+
+
+def ground_origin(obj: bpy.types.Object) -> bpy.types.Object:
+    """Move obj's origin to the world origin (its feet), without moving the mesh,
+    so copies placed at (x, y, 0) stand on the floor."""
+    cursor = bpy.context.scene.cursor
+    cursor.location = (0, 0, 0)
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.origin_set(type="ORIGIN_CURSOR")
     return obj
 
 
@@ -277,6 +343,8 @@ def export_glb(path: str) -> None:
         export_lights=False,
         export_cameras=False,
         export_gpu_instances=True,
+        export_vertex_color="ACTIVE",
+        export_animation_mode="NLA_TRACKS",
     )
 
 

@@ -31,6 +31,17 @@ ASSETS = {
         "thumb_cam": ((26, -30, 22), (0, 4, 2)),
         "preview_cam": ((10, -46, 11), (0, 8, 4)),
     },
+    "restaurant": {
+        "module": "build_restaurant",
+        "thumb_cam": ((9, -17, 15), (0, 1, 0)),
+        "preview_cam": ((3, -16, 9), (0, 2, 0.5)),
+    },
+    "ms_grace": {
+        "module": "build_ms_grace",
+        "thumb_cam": ((0.9, -2.6, 1.35), (0, 0, 1.0)),
+        "preview_cam": ((1.2, -3.6, 1.5), (0, 0, 0.95)),
+        "lens": 50,
+    },
 }
 
 
@@ -47,10 +58,10 @@ def main() -> None:
         tris = g.triangle_count()
         g.save_blend(os.path.join(ROOT, "assets/3d/source/blender", f"{asset_id}.blend"))
         g.export_glb(os.path.join(ROOT, "assets/3d/build", f"{asset_id}.raw.glb"))
-        thumb = g.camera("GUA_Cam_Thumb", *cfg["thumb_cam"], lens=30)
+        thumb = g.camera("GUA_Cam_Thumb", *cfg["thumb_cam"], lens=cfg.get("lens", 30))
         g.render(os.path.join(ROOT, "public/world/thumbnails", f"{asset_id}.jpg"), thumb, 512, 512, samples=24, jpeg=True)
         if preview:
-            cam = g.camera("GUA_Cam_Preview", *cfg["preview_cam"], lens=28)
+            cam = g.camera("GUA_Cam_Preview", *cfg["preview_cam"], lens=cfg.get("lens", 28))
             g.render(os.path.join(ROOT, "assets/3d/build/previews", f"{asset_id}.png"), cam, 1600, 900, samples=64)
         g.write_json(
             os.path.join(ROOT, "assets/3d/build", f"{asset_id}.stats.json"),

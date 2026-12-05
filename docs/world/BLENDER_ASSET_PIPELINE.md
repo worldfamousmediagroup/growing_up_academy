@@ -50,6 +50,16 @@ Default is original work made in this repository. Third-party assets only under 
 
 Compressed GLB, thumbnails and small `.blend` sources live in the repo. When sources grow past about 50 MB in total, move `.blend` and texture sources to Git LFS (check the current GitHub allowance first). Serving files from Cloudflare R2 is planned past about 1,000 students and needs Jay's OK then.
 
+## Characters (Phase Two)
+
+Ms. Grace (`build_ms_grace.py`) is built from parts (body, head, arms) under one root, with colors baked into vertex colors so each part is one draw call. Animations (idle, wave, nod) are NLA tracks exported as glTF animations. Characters skip flatten/instance/join in `optimize.mjs` so their parts and animations survive.
+
+## Gotchas
+
+- `dedup` must not merge materials: walls fade by material name (`GUA_MAT_wall_n` and so on) and shadows are chosen by material name too.
+- Put each object's origin at the floor (`ground_origin`) or it sinks into the floor.
+- Indoor rooms have no ceiling; walls between the camera and the child fade out.
+
 ## Not yet
 
-Textures and KTX2 compression (the courtyard uses colors only), baked lighting, rigged characters and animation export arrive with the first textured and animated assets in Phase Two and Three.
+Textures and KTX2 compression (everything uses colors only), baked lighting and bone rigs arrive with the first textured assets and the artist's Ms. Grace.

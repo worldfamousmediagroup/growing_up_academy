@@ -806,7 +806,7 @@
       ],
       "label": "Main Academy",
       "kind": "door",
-      "destination": "charm-school"
+      "destination": "restaurant"
     },
     "HOT_fountain": {
       "position": [
