@@ -31,16 +31,19 @@ async function ownChild(childId: string) {
 export async function startJourney(form: FormData) {
   const childId = String(form.get("childId"));
   const { adult, supabase, child } = await ownChild(childId);
-  const { data: open } = await supabase.from("onboarding_sessions").select("id").eq("child_id", child.id).eq("status", "in_progress").maybeSingle();
-  if (!open) {
+  // "quick" is the 5-step setup (redesign brief); anything else is the detailed assessment.
+  const first = form.get("mode") === "quick" ? "quick-child" : "about";
+  const { data: open } = await supabase.from("onboarding_sessions").select("id, current_step").eq("child_id", child.id).eq("status", "in_progress").maybeSingle();
+  if (open) redirect(`/parent/journey/${child.id}?step=${encodeURIComponent(open.current_step ?? first)}`);
+  {
     const { data: version } = await supabase.from("onboarding_versions").select("id").eq("status", "published").maybeSingle();
     if (!version) redirect("/parent?journey=unavailable");
     const { error } = await supabase
       .from("onboarding_sessions")
-      .insert({ household_id: adult.householdId, child_id: child.id, version_id: version.id, started_by: adult.id, current_step: "about" });
+      .insert({ household_id: adult.householdId, child_id: child.id, version_id: version.id, started_by: adult.id, current_step: first });
     if (error?.code === "42501") redirect("/parent/consent");
   }
-  redirect(`/parent/journey/${child.id}?step=about`);
+  redirect(`/parent/journey/${child.id}?step=${first}`);
 }
 
 const answerSchema = z.object({

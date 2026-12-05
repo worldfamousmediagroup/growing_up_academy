@@ -34,6 +34,15 @@ type Step =
   | { id: string; chapter: number; type: "finish" };
 
 const CHAPTERS = ["About your child", "What they love", "What they do well", "Goals", "Everyday skills", "How they learn best", "Ready"];
+/** The quick setup from the redesign brief: five short steps, about four minutes. */
+const QUICK_CHAPTERS = ["Meet your child", "Goals", "Personalize", "Schedule", "Review plan"];
+const QUICK_STEPS: Step[] = [
+  { id: "quick-child", chapter: 0, type: "about" },
+  { id: "quick-goals", chapter: 1, type: "rank", key: "goals" },
+  { id: "quick-personalize", chapter: 2, type: "multi", key: "comfort" },
+  { id: "quick-schedule", chapter: 3, type: "schedule" },
+  { id: "quick-finish", chapter: 4, type: "finish" },
+];
 
 const GUIDE_LINES: Record<string, (n: string) => string> = {
   about: (n) => `Let's start with a few basics about ${n}.`,
@@ -46,6 +55,11 @@ const GUIDE_LINES: Record<string, (n: string) => string> = {
   communication: (n) => `How does ${n} like to communicate? Choose all that fit, or skip.`,
   environment: (n) => `What kind of learning space does ${n} enjoy?`,
   schedule: () => `Last one! When would you like learning time to happen?`,
+  "quick-child": (n) => `Hello! Let's meet ${n}. Just two quick choices.`,
+  "quick-goals": () => `What matters most right now? Pick up to five goals and put them in order.`,
+  "quick-personalize": (n) => `Anything that makes learning easier for ${n}? Choose any that help, or skip. No diagnosis needed.`,
+  "quick-schedule": () => `When would you like learning time to happen?`,
+  "quick-finish": (n) => `That's everything! Let's build ${n}'s Growth Journey.`,
   finish: (n) => `Thank you! You've told us so much about ${n}.`,
 };
 
@@ -61,6 +75,9 @@ export function JourneyWizard(props: WizardProps) {
   const [answers, setAnswers] = useState<Record<string, Answer>>(props.initialAnswers);
   const [depth, setDepth] = useState<"standard" | "deep">(props.initialDepth);
   const [stepId, setStepId] = useState(props.initialStep);
+  // Sessions started with the quick setup keep quick step ids, so they resume in the same flow.
+  const quick = props.initialStep.startsWith("quick-");
+  const chapters = quick ? QUICK_CHAPTERS : CHAPTERS;
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
   const heading = useRef<HTMLHeadingElement>(null);
@@ -70,6 +87,7 @@ export function JourneyWizard(props: WizardProps) {
   const interests = useMemo(() => (Array.isArray(answers.interests?.value) ? (answers.interests.value as string[]) : []), [answers.interests]);
 
   const steps: Step[] = useMemo(() => {
+    if (quick) return QUICK_STEPS;
     const ctx = { age, goals, interests };
     const skills = depth === "deep" ? deepSkills(bank, ctx) : standardSkills(bank, ctx);
     return [
@@ -94,7 +112,7 @@ export function JourneyWizard(props: WizardProps) {
       { id: "schedule", chapter: 5, type: "schedule" },
       { id: "finish", chapter: 6, type: "finish" },
     ];
-  }, [bank, age, depth, goals, interests]);
+  }, [quick, bank, age, depth, goals, interests]);
 
   const index = Math.max(0, steps.findIndex((s) => s.id === stepId));
   const step = steps[index];
@@ -140,7 +158,7 @@ export function JourneyWizard(props: WizardProps) {
     step.type === "skill"
       ? `${nickname}: ${step.text}`
       : step.type === "about"
-        ? `About ${nickname}`
+        ? quick ? `Meet ${nickname}` : `About ${nickname}`
         : step.type === "finish"
           ? `${nickname}'s answers are saved`
           : step.type === "schedule"
@@ -152,8 +170,8 @@ export function JourneyWizard(props: WizardProps) {
     <div className="mx-auto max-w-4xl space-y-6">
       {/* Chapter progress, by name rather than question count. */}
       <nav aria-label="Onboarding progress">
-        <ol className="grid grid-cols-7 gap-1.5">
-          {CHAPTERS.map((c, i) => (
+        <ol className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${chapters.length}, minmax(0, 1fr))` }}>
+          {chapters.map((c, i) => (
             <li key={c} className="text-center">
               <span
                 className={`block h-2.5 rounded-full ${i < step.chapter ? "bg-royal" : i === step.chapter ? "bg-metallic-gold" : "bg-navy/10"}`}
@@ -164,7 +182,7 @@ export function JourneyWizard(props: WizardProps) {
           ))}
         </ol>
         <p className="sr-only" aria-live="polite">
-          Chapter {step.chapter + 1} of {CHAPTERS.length}: {CHAPTERS[step.chapter]}
+          {quick ? "Step" : "Chapter"} {step.chapter + 1} of {chapters.length}: {chapters[step.chapter]}
         </p>
       </nav>
 
@@ -218,7 +236,11 @@ export function JourneyWizard(props: WizardProps) {
                 Next, we&apos;ll suggest a personal learning plan for {nickname}. It&apos;s a starting point you can change at any time,
                 not a test result or a diagnosis.
               </p>
-              {depth === "standard" && (
+              {quick ? (
+                <p className="text-ink-soft">
+                  Want deeper personalization later? The detailed assessment is always available from {nickname}&apos;s Growth Journey page.
+                </p>
+              ) : depth === "standard" && (
                 <p className="text-ink-soft">
                   Want deeper personalization? You can answer more everyday-skills questions now (about 8 minutes), or any time later.
                 </p>
@@ -246,7 +268,7 @@ export function JourneyWizard(props: WizardProps) {
         <div className="flex flex-wrap gap-3">
           {step.type === "finish" ? (
             <>
-              {depth === "standard" && (
+              {!quick && depth === "standard" && (
                 <button
                   type="button"
                   disabled={pending}
