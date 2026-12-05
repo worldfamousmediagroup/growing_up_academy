@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SetPasswordForm } from "@/components/auth-forms";
 import { DeleteAccountForm, DisplayNameForm, NotificationForm } from "@/components/parent-forms";
 import { Button, Card, Container } from "@/components/ui";
 import { requireParent } from "@/lib/auth";
@@ -23,6 +24,11 @@ export default async function SettingsPage() {
         <h2 className="text-2xl">Your account</h2>
         <p className="text-ink-soft">Signed in as {adult.email}</p>
         <DisplayNameForm name={adult.displayName} />
+      </Card>
+      <Card id="password" className="space-y-3">
+        <h2 className="text-2xl">Password</h2>
+        <p className="text-ink-soft">Set or change the password you use to sign in. If you came here from a reset email, choose your new password below.</p>
+        <SetPasswordForm />
       </Card>
       <Card className="space-y-3">
         <h2 className="text-2xl">Notifications</h2>
