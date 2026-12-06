@@ -27,16 +27,17 @@ export function ParentNav() {
 /** The same nav with nothing marked: the Suspense fallback while the URL is read. */
 export function ParentNavList({ path = "" }: { path?: string }) {
   return (
-    <nav aria-label="Parent" className="w-full overflow-x-auto">
-      <ul className="flex gap-1.5 pb-1">
+    <nav aria-label="Parent" className="gua-parent-nav w-full">
+      {/* Wraps onto a second line on small screens instead of sliding sideways. */}
+      <ul className="flex flex-wrap gap-1.5 pb-2">
         {PARENT_NAV.map((item) => (
           <li key={item.href}>
             <Link
               href={item.href}
               aria-current={item.match(path) ? "page" : undefined}
-              className="gua-nav-item min-h-11 gap-2 px-3.5 py-1 text-[1.02rem]"
+              className="gua-nav-item"
             >
-              <Icon name={item.icon} size={26} />
+              <Icon name={item.icon} size={24} />
               {item.label}
             </Link>
           </li>
