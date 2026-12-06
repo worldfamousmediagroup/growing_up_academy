@@ -2,7 +2,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { comfortFromProfile, mergeSaved } from "@/world/accessibility/comfort";
-import { keyDirection, steerAround, toWorld } from "@/world/controllers/input";
+import { createWalk, keyDirection, steerAround, toWorld, walkStep } from "@/world/controllers/input";
 import { chooseQuality, lowerQuality, QUALITY_SETTINGS } from "@/world/engine/graphics";
 import { getMission, MISSION_DOORS, MISSION_ORDER, MISSIONS, readWorldState } from "@/world/missions";
 import { basketTotal, checkStep, mission as missionSchema, money, shuffled, type StepAnswer } from "@/world/missions/schema";
@@ -285,6 +285,42 @@ describe("tap-to-move steering", () => {
   it("walks straight when nothing is in the way or the goal is at the obstacle", () => {
     expect(steerAround([10, 13], [10, -21], [fountain])).toEqual([10, -21]);
     expect(steerAround([0, 13], [0, 3.6], [fountain])).toEqual([0, 3.6]);
+  });
+});
+
+describe("walking to a Crew kid", () => {
+  const obstacles = [...COURTYARD.colliders, ...CREW_COLLIDERS]
+    .filter((c) => c.shape === "cylinder")
+    .map((c) => [c.center[0], c.center[2], Math.max(c.size[0], c.size[2]) / 2] as [number, number, number]);
+  const walk = (from: [number, number], goal: [number, number], blocked = false) => {
+    const w = createWalk();
+    let p = from;
+    let turns = 0;
+    let last: [number, number] | null = null;
+    for (let frame = 0; frame < 3000; frame++) {
+      const aim = walkStep(w, p, goal, obstacles, 1 / 60);
+      if (!aim) return { arrived: Math.hypot(goal[0] - p[0], goal[1] - p[1]) < 0.4, turns, frame };
+      if (last && (last[0] !== aim[0] || last[1] !== aim[1])) turns++;
+      last = aim;
+      if (blocked) continue; // a wall in the way: the avatar can't move
+      const d = Math.hypot(aim[0] - p[0], aim[1] - p[1]) || 1;
+      p = [p[0] + ((aim[0] - p[0]) / d) * (3.2 / 60), p[1] + ((aim[1] - p[1]) / d) * (3.2 / 60)];
+    }
+    return { arrived: false, turns, frame: 3000 };
+  };
+  it("walks to every kid without flipping direction (the avatar shook in place beside Jordan)", () => {
+    for (const spot of CREW_SPOTS) {
+      for (const from of [[0, 8], [0, -8], [8, 0], [-8, 0], [5, 5], [-5, -5], [0, 13]] as [number, number][]) {
+        const r = walk(from, approachPoint(spot));
+        expect(r.arrived, `${spot.id} from ${from}`).toBe(true);
+        expect(r.turns, `${spot.id} from ${from}`).toBeLessThanOrEqual(4);
+      }
+    }
+  });
+  it("gives up quietly when something blocks the way", () => {
+    const r = walk([0, 8], [0, -8], true);
+    expect(r.arrived).toBe(false);
+    expect(r.frame).toBeLessThan(120); // about two seconds, not forever
   });
 });
 

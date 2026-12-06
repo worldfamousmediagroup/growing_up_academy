@@ -8,7 +8,7 @@ import { CanvasTexture, LoopOnce, MathUtils, SRGBColorSpace, Vector3, type Group
 import type { AvatarChoice } from "@/lib/avatars";
 import type { WorldComfort } from "../accessibility/comfort";
 import { DraftAvatar } from "../characters/DraftAvatar";
-import { keyDirection, steerAround, toWorld, type RoundObstacle, type WorldInput } from "../controllers/input";
+import { createWalk, keyDirection, toWorld, walkStep, type RoundObstacle, type WorldInput } from "../controllers/input";
 import { CREW_COLLIDERS, CREW_MEMBERS, crewPosition } from "../crew";
 import { assetUrl, COURTYARD, SCENES, type SceneData, type SceneId, type SignSpot, type Spot } from "../scenes";
 
@@ -248,6 +248,7 @@ export function Player({ avatar, input: inputRef, comfort, paused, spawn, facing
   const facing = useRef(startFacing);
   const nearest = useRef<string | null>(null);
   const step = useRef(0);
+  const walk = useRef(createWalk());
 
   useFrame((_, rawDt) => {
     const dt = Math.min(rawDt, 0.1); // slow devices still walk at full speed
@@ -280,12 +281,11 @@ export function Player({ avatar, input: inputRef, comfort, paused, spawn, facing
         dir = toWorld(stick, input.cameraYaw);
       } else if (input.target) {
         const t = b.translation();
-        const dist = Math.hypot(input.target[0] - t.x, input.target[1] - t.z);
-        if (dist < 0.35) input.target = null;
+        const aim = walkStep(walk.current, [t.x, t.z], input.target, obstacles, dt);
+        if (!aim) input.target = null;
         else {
-          const [wx, wz] = steerAround([t.x, t.z], input.target, obstacles);
-          const d = Math.hypot(wx - t.x, wz - t.z) || 1;
-          dir = [(wx - t.x) / d, (wz - t.z) / d];
+          const d = Math.hypot(aim[0] - t.x, aim[1] - t.z) || 1;
+          dir = [(aim[0] - t.x) / d, (aim[1] - t.z) / d];
         }
       }
     }
