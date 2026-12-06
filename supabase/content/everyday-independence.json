@@ -43,7 +43,13 @@
               ],
               "explanation": "Sheet, blanket, smooth, pillow!"
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "How long?", "prompt": "How long does Ms. Grace's bed trick take?", "config": {"options": [{"icon": "⏱️", "label": "About one minute", "correct": true}, {"icon": "🕰️", "label": "One hour", "correct": false}, {"icon": "📅", "label": "All day", "correct": false}], "explanation": "Sheet, blanket, smooth, pillow. Done!"}},
+            {"type": "choose_illustration", "title": "The last step", "prompt": "What goes on top at the very end?", "config": {"options": [{"icon": "👟", "label": "Your shoes", "correct": false}, {"icon": "🧸", "label": "Every toy you own", "correct": false}, {"icon": "🛏️", "label": "The pillow", "correct": true}], "explanation": "The pillow goes on last."}},
+            {"type": "true_false", "title": "Small wins", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Making your bed is your first job done before breakfast.", "answer": true, "explanation": "A small win to start the day."}, {"text": "A made bed makes the whole room look better.", "answer": true, "explanation": "It's a quick tidy-up."}, {"text": "Making your bed takes too long for kids.", "answer": false, "explanation": "It takes about a minute."}]}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which step is NOT part of making the bed?", "config": {"options": [{"icon": "🦶", "label": "Kick the blanket on the floor", "correct": true}, {"icon": "📄", "label": "Pull the sheet up", "correct": false}, {"icon": "🧺", "label": "Pull the blanket up", "correct": false}], "explanation": "Cameron learned to pull it up, not kick it off."}}
+          ]
         },
         {
           "slug": "a-place-for-everything",
@@ -93,7 +99,13 @@
               ],
               "explanation": "Everything has a home!"
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is organizing?", "prompt": "Organizing means...", "config": {"options": [{"icon": "🏠", "label": "Giving each thing a home", "correct": true}, {"icon": "🌪️", "label": "Making big piles", "correct": false}, {"icon": "🙈", "label": "Hiding everything under the bed", "correct": false}], "explanation": "When everything has a home, tidying is quick."}},
+            {"type": "choose_illustration", "title": "Done with it?", "prompt": "You finish reading a book. What do you do?", "config": {"options": [{"icon": "🚪", "label": "Leave it by the door", "correct": false}, {"icon": "📚", "label": "Put it back on the shelf", "correct": true}, {"icon": "🛏️", "label": "Drop it on the bed", "correct": false}], "explanation": "Done with it? Put it home."}},
+            {"type": "true_false", "title": "Tidy every day", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "A little tidying every day stops big messes.", "answer": true, "explanation": "Little and often."}, {"text": "Maya's tidying takes five minutes now.", "answer": true, "explanation": "Everything has a home."}, {"text": "Piles make it easy to find your hairbrush.", "answer": false, "explanation": "Maya could never find it in the piles."}]}},
+            {"type": "order_steps", "title": "Tidy-up time", "prompt": "Put the steps in order.", "config": {"steps": ["Pick up one thing", "Remember its home", "Put it there", "Pick up the next thing"], "explanation": "One thing at a time, back to its home."}}
+          ]
         },
         {
           "slug": "laundry-helper",
@@ -142,7 +154,13 @@
               ],
               "explanation": "Sorting, matching and folding are great jobs. Machines, soap and irons are for grown-ups."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "match", "title": "Sort the laundry", "prompt": "Match each item to its pile.", "config": {"pairs": [{"left": "White T-shirt", "right": "Lights"}, {"left": "Navy jeans", "right": "Darks"}, {"left": "Black socks", "right": "Darks"}, {"left": "Pale yellow top", "right": "Lights"}], "explanation": "Sorting lights and darks keeps colors bright."}},
+            {"type": "choose_illustration", "title": "Sofia's job", "prompt": "What did Sofia fold and put away?", "config": {"options": [{"icon": "🧺", "label": "The washing machine", "correct": false}, {"icon": "👕", "label": "Her own T-shirts", "correct": true}, {"icon": "🧴", "label": "The soap", "correct": false}], "explanation": "Kids can fold and put away their own clothes."}},
+            {"type": "true_false", "title": "Grown-up jobs", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "The washing machine is a grown-up job.", "answer": true, "explanation": "So are the dryer and the soap."}, {"text": "Kids can put dirty clothes in the basket.", "answer": true, "explanation": "A great helper job."}, {"text": "Kids should pour laundry soap alone.", "answer": false, "explanation": "Soap is for grown-ups."}]}},
+            {"type": "order_steps", "title": "Laundry helper", "prompt": "Put the steps in order.", "config": {"steps": ["Dirty clothes in the basket", "Sort lights and darks", "A grown-up washes and dries", "Fold and put away"], "explanation": "Kids can help with many laundry jobs."}}
+          ]
         }
       ]
     },
@@ -188,7 +206,13 @@
               ],
               "explanation": "Same steps, same order, calm mornings."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is a routine?", "prompt": "A routine is...", "config": {"options": [{"icon": "😴", "label": "Sleeping late", "correct": false}, {"icon": "🔁", "label": "Steps you do in the same order every time", "correct": true}, {"icon": "🎲", "label": "Doing something different every day", "correct": false}], "explanation": "Routines help your brain remember."}},
+            {"type": "choose_illustration", "title": "Jordan's helper", "prompt": "What helped Jordan remember his morning steps?", "config": {"options": [{"icon": "📣", "label": "His mom shouting", "correct": false}, {"icon": "⏰", "label": "Ten alarms", "correct": false}, {"icon": "🖼️", "label": "A picture chart", "correct": true}], "explanation": "Now he checks the chart and nobody has to remind him."}},
+            {"type": "true_false", "title": "Calm mornings", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Routines help you feel calm and ready.", "answer": true, "explanation": "Your brain knows what's next."}, {"text": "A picture chart works best hidden in a drawer.", "answer": false, "explanation": "Stick it where you can see it."}, {"text": "Jordan's mornings used to be a rush.", "answer": true, "explanation": "Then he made his chart."}]}},
+            {"type": "match", "title": "Morning match", "prompt": "Match each step to what you need.", "config": {"pairs": [{"left": "Brush teeth", "right": "Toothbrush"}, {"left": "Get dressed", "right": "Clothes"}, {"left": "Pack bag", "right": "School bag"}], "explanation": "Each step has its tools."}}
+          ]
         },
         {
           "slug": "using-time-wisely",
@@ -237,7 +261,13 @@
               ],
               "explanation": "Doing important things first leaves time for fun."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Elijah's plan", "prompt": "What did Elijah do first?", "config": {"options": [{"icon": "📝", "label": "Homework", "correct": true}, {"icon": "🧹", "label": "Nothing at all", "correct": false}, {"icon": "📺", "label": "Watch his show", "correct": false}], "explanation": "Important first, fun after."}},
+            {"type": "order_steps", "title": "Elijah's order", "prompt": "Put Elijah's plan in order.", "config": {"steps": ["Homework", "Tidy for ten minutes", "Watch his show"], "explanation": "Doing important things first means fun isn't interrupted."}},
+            {"type": "true_false", "title": "Managing time", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "A timer can help you manage time.", "answer": true, "explanation": "Elijah used one to tidy."}, {"text": "Fun things first always works best.", "answer": false, "explanation": "Important first, fun after."}, {"text": "Planning means deciding what to do first.", "answer": true, "explanation": "And how long it takes."}]}},
+            {"type": "choose_illustration", "title": "Timer helper", "prompt": "What can help you tidy for just ten minutes?", "config": {"options": [{"icon": "🎈", "label": "A balloon", "correct": false}, {"icon": "⏲️", "label": "A timer", "correct": true}, {"icon": "🧦", "label": "A sock", "correct": false}], "explanation": "Timers help you know when to stop."}}
+          ]
         },
         {
           "slug": "ready-for-school",
@@ -285,7 +315,13 @@
                 }
               ]
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "When to pack", "prompt": "When does Sofia pack her bag now?", "config": {"options": [{"icon": "🚌", "label": "On the bus", "correct": false}, {"icon": "🏃", "label": "Running out the door", "correct": false}, {"icon": "🌙", "label": "The night before", "correct": true}], "explanation": "Pack tonight, relax tomorrow."}},
+            {"type": "match", "title": "In the bag", "prompt": "Match each thing to why Sofia packs it.", "config": {"pairs": [{"left": "Library book", "right": "To return it on time"}, {"left": "Water bottle", "right": "To drink at school"}, {"left": "Homework", "right": "To hand it in"}], "explanation": "A checklist helps you remember."}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which one is NOT a good get-ready step?", "config": {"options": [{"icon": "🙈", "label": "Leaving everything until the morning rush", "correct": true}, {"icon": "🎒", "label": "Packing the night before", "correct": false}, {"icon": "📋", "label": "Using a checklist", "correct": false}], "explanation": "Waiting until morning means things get forgotten."}},
+            {"type": "order_steps", "title": "Night-before plan", "prompt": "Put the steps in order.", "config": {"steps": ["Check your list", "Pack your homework and book", "Fill your water bottle", "Put your bag by the door"], "explanation": "Calm mornings start the night before."}}
+          ]
         }
       ]
     },
@@ -341,7 +377,13 @@
               ],
               "explanation": "Sharp knives and hot stoves are grown-up jobs."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Who's in the kitchen?", "prompt": "Who should always be in the kitchen when you cook?", "config": {"options": [{"icon": "🧑‍🍳", "label": "A grown-up", "correct": true}, {"icon": "🐶", "label": "The dog", "correct": false}, {"icon": "🙅", "label": "Nobody", "correct": false}], "explanation": "A grown-up is always nearby."}},
+            {"type": "match", "title": "Kid job or grown-up job?", "prompt": "Match each job.", "config": {"pairs": [{"left": "Washing vegetables", "right": "Kid job"}, {"left": "Using the oven", "right": "Grown-up job"}, {"left": "Stirring a cold bowl", "right": "Kid job"}, {"left": "Using sharp knives", "right": "Grown-up job"}], "explanation": "Hot and sharp things are for grown-ups."}},
+            {"type": "true_false", "title": "Before cooking", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Wash your hands before you help cook.", "answer": true, "explanation": "Clean hands first."}, {"text": "The stove is a kid job.", "answer": false, "explanation": "It's a grown-up job."}, {"text": "Kitchens are fun places to learn.", "answer": true, "explanation": "With a grown-up nearby."}]}},
+            {"type": "choose_illustration", "title": "First thing", "prompt": "What do you do first, before helping make dinner?", "config": {"options": [{"icon": "🔪", "label": "Get a sharp knife", "correct": false}, {"icon": "🧼", "label": "Wash your hands", "correct": true}, {"icon": "🔥", "label": "Turn on the stove", "correct": false}], "explanation": "Clean hands first, always."}}
+          ]
         },
         {
           "slug": "make-a-sandwich",
@@ -380,7 +422,13 @@
               ],
               "explanation": "Clean hands first, clean counter last."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Which knife?", "prompt": "Which knife should Cameron use to spread?", "config": {"options": [{"icon": "🪚", "label": "A saw", "correct": false}, {"icon": "🔪", "label": "A sharp knife", "correct": false}, {"icon": "🧈", "label": "A butter knife", "correct": true}], "explanation": "Butter knives are safe for spreading."}},
+            {"type": "true_false", "title": "Sandwich time", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "A grown-up should be nearby when you make a sandwich.", "answer": true, "explanation": "Cameron's dad was nearby."}, {"text": "Cleaning up is part of making food.", "answer": true, "explanation": "Clean up when you're done."}, {"text": "You don't need to wash your hands for sandwiches.", "answer": false, "explanation": "Always wash your hands first."}]}},
+            {"type": "choose_illustration", "title": "Proud chef", "prompt": "How did Cameron feel after making his own lunch?", "config": {"options": [{"icon": "😊", "label": "Proud", "correct": true}, {"icon": "😢", "label": "Sad", "correct": false}, {"icon": "😠", "label": "Angry", "correct": false}], "explanation": "Making your own meal feels great."}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which step doesn't belong in making a sandwich?", "config": {"options": [{"icon": "🍞", "label": "Stack the fillings", "correct": false}, {"icon": "🔥", "label": "Turn on the oven", "correct": true}, {"icon": "🧼", "label": "Wash your hands", "correct": false}], "explanation": "Sandwiches don't need the oven."}}
+          ]
         },
         {
           "slug": "measuring-and-pouring",
@@ -429,7 +477,13 @@
               ],
               "explanation": "Measuring is a great helper job. The hot oven is for grown-ups."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Why measure?", "prompt": "Why do recipes need measuring?", "config": {"options": [{"icon": "📏", "label": "So they turn out right", "correct": true}, {"icon": "🎵", "label": "To make music", "correct": false}, {"icon": "🎨", "label": "To make it colorful", "correct": false}], "explanation": "The right amounts make recipes work."}},
+            {"type": "choose_illustration", "title": "Level it", "prompt": "How did Sofia make the cup of flour level?", "config": {"options": [{"icon": "🧈", "label": "Smoothed it with the back of a butter knife", "correct": true}, {"icon": "💨", "label": "Blew on it", "correct": false}, {"icon": "👋", "label": "Patted it with her hand", "correct": false}], "explanation": "Level it flat, pour it slow."}},
+            {"type": "true_false", "title": "Careful pouring", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Pour slowly over the bowl.", "answer": true, "explanation": "So nothing spills."}, {"text": "Kids should take the hot muffins out of the oven.", "answer": false, "explanation": "The hot oven is for grown-ups."}, {"text": "Measuring spoons help with small amounts.", "answer": true, "explanation": "Like two spoons of sugar."}]}},
+            {"type": "order_steps", "title": "Baking muffins", "prompt": "Put the steps in order.", "config": {"steps": ["Wash hands", "Measure the flour", "Measure the sugar", "Pour into the bowl slowly", "A grown-up bakes them"], "explanation": "Measuring is a great kitchen helper job."}}
+          ]
         },
         {
           "slug": "clean-up-crew",
@@ -478,7 +532,13 @@
               ],
               "explanation": "Everyone helps clean up. It's quick when we do it together."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "order_steps", "title": "Clear, wipe, put away", "prompt": "Put Jordan's clean-up steps in order.", "config": {"steps": ["Clear his plate", "Wipe the table", "Put the clean cups away"], "explanation": "Clear, wipe, put away."}},
+            {"type": "true_false", "title": "Clean-up crew", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "When everyone helps, clean-up is quick.", "answer": true, "explanation": "Many hands help."}, {"text": "Kids should put away sharp knives.", "answer": false, "explanation": "Leave sharp knives for a grown-up."}, {"text": "Helping clean up gives the cook a break.", "answer": true, "explanation": "That's kind!"}]}},
+            {"type": "choose_illustration", "title": "Good cooks", "prompt": "What do good cooks do after eating?", "config": {"options": [{"icon": "🧽", "label": "Help clean up", "correct": true}, {"icon": "🍽️", "label": "Hide the plates", "correct": false}, {"icon": "🛋️", "label": "Leave everything", "correct": false}], "explanation": "Good cooks clean up."}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which one is NOT safe for a kid to put away?", "config": {"options": [{"icon": "🍴", "label": "Spoons", "correct": false}, {"icon": "🍳", "label": "A hot pan", "correct": true}, {"icon": "🥤", "label": "Clean plastic cups", "correct": false}], "explanation": "Hot pans are for grown-ups."}}
+          ]
         }
       ]
     }

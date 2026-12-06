@@ -54,7 +54,13 @@
               ],
               "explanation": "Helping others is a real strength, even when nobody claps for it."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Maya's strength", "prompt": "Ms. Grace told Maya she has a strength. What is it?", "config": {"options": [{"icon": "👑", "label": "She is the boss", "correct": false}, {"icon": "🏃", "label": "She is the fastest runner", "correct": false}, {"icon": "🤝", "label": "She is helpful", "correct": true}], "explanation": "Maya helped Elijah find his pencil. That makes her helpful!"}},
+            {"type": "true_false", "title": "Strengths", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Being kind is a strength.", "answer": true, "explanation": "Strengths aren't only about winning."}, {"text": "Only winners have strengths.", "answer": false, "explanation": "Being curious, funny or patient are strengths too."}, {"text": "Everyone has strengths.", "answer": true, "explanation": "Finding yours is the first step."}]}},
+            {"type": "choose_illustration", "title": "Which is a strength?", "prompt": "Which one is a strength?", "config": {"options": [{"icon": "🙈", "label": "Hiding when it's hard", "correct": false}, {"icon": "😤", "label": "Never letting others talk", "correct": false}, {"icon": "👂", "label": "Being a good listener", "correct": true}], "explanation": "Listening well is a wonderful strength."}},
+            {"type": "match", "title": "Strength words", "prompt": "Match what a kid does to the strength it shows.", "config": {"pairs": [{"left": "Waits calmly for a turn", "right": "Patient"}, {"left": "Asks lots of questions", "right": "Curious"}, {"left": "Makes friends laugh", "right": "Funny"}], "explanation": "Every kid has strengths like these."}}
+          ]
         },
         {
           "slug": "confident-not-bossy",
@@ -103,7 +109,13 @@
               ],
               "explanation": "Bragging puts others down. Confidence can celebrate without doing that."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Jordan's pride", "prompt": "What did Jordan say after he scored?", "config": {"options": [{"icon": "🙌", "label": "\"Great pass, Sofia!\"", "correct": true}, {"icon": "🤐", "label": "Nothing at all", "correct": false}, {"icon": "😤", "label": "\"I'm the best!\"", "correct": false}], "explanation": "Jordan shared the credit, and the team felt good."}},
+            {"type": "true_false", "title": "Proud the right way", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "It's fine to feel proud.", "answer": true, "explanation": "Proud is fine."}, {"text": "Confidence means pushing others down.", "answer": false, "explanation": "Confidence lifts you up without pushing others down."}, {"text": "Bragging can make others feel small.", "answer": true, "explanation": "That's how Cameron's team felt."}]}},
+            {"type": "choose_illustration", "title": "A better way", "prompt": "How could Cameron share his happiness?", "config": {"options": [{"icon": "😊", "label": "\"I'm so happy I scored! Good game, everyone!\"", "correct": true}, {"icon": "😝", "label": "\"You're all slow!\"", "correct": false}, {"icon": "🏆", "label": "\"Only I matter!\"", "correct": false}], "explanation": "Share your joy and make room for others to feel proud too."}},
+            {"type": "match", "title": "Sort the sentences", "prompt": "Match each sentence.", "config": {"pairs": [{"left": "\"I practiced and got better!\"", "right": "Confident"}, {"left": "\"You're worse than me.\"", "right": "Bragging"}, {"left": "\"We did it together!\"", "right": "Confident"}], "explanation": "Confident words feel good to everyone."}}
+          ]
         },
         {
           "slug": "kind-self-talk",
@@ -151,7 +163,13 @@
                 }
               ]
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Elijah's answer", "prompt": "What did Elijah learn to say to himself?", "config": {"options": [{"icon": "🙅", "label": "\"I give up.\"", "correct": false}, {"icon": "🌱", "label": "\"I'm still learning, and I can try again.\"", "correct": true}, {"icon": "😞", "label": "\"I'm so dumb.\"", "correct": false}], "explanation": "Kind self-talk helps us keep going."}},
+            {"type": "choose_illustration", "title": "Swap the words", "prompt": "What should you say instead of \"I can't\"?", "config": {"options": [{"icon": "⏳", "label": "\"I can't yet.\"", "correct": true}, {"icon": "🙈", "label": "\"Don't look at me.\"", "correct": false}, {"icon": "😠", "label": "\"I never will.\"", "correct": false}], "explanation": "One small word, yet, changes everything."}},
+            {"type": "match", "title": "Kind or unkind?", "prompt": "Match each thought.", "config": {"pairs": [{"left": "\"I'm still learning.\"", "right": "Kind"}, {"left": "\"I'm bad at everything.\"", "right": "Unkind"}, {"left": "\"I can try again.\"", "right": "Kind"}], "explanation": "Talk to yourself like a good friend."}},
+            {"type": "order_steps", "title": "When something is hard", "prompt": "Put the steps in order.", "config": {"steps": ["Notice the unkind voice", "Take a breath", "Say something kind to yourself", "Try again"], "explanation": "Kind words help you keep going."}}
+          ]
         }
       ]
     },
@@ -197,7 +215,13 @@
               ],
               "explanation": "Stand, look, smile, say your name, then ask theirs!"
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Sofia's hello", "prompt": "What did Sofia say at her new art class?", "config": {"options": [{"icon": "🙃", "label": "\"Go away.\"", "correct": false}, {"icon": "👋", "label": "\"Hi, I'm Sofia. What's your name?\"", "correct": true}, {"icon": "🤐", "label": "Nothing", "correct": false}], "explanation": "A confident hello says your name and asks theirs."}},
+            {"type": "true_false", "title": "The four parts", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Standing tall is part of a confident hello.", "answer": true, "explanation": "Stand tall, look, smile, say your name."}, {"text": "You should look at the floor when you say hello.", "answer": false, "explanation": "Look at the person."}, {"text": "Practicing in a mirror can help.", "answer": true, "explanation": "It gets easier every time."}]}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which part of this hello was not confident?", "config": {"options": [{"icon": "🧍", "label": "Standing tall", "correct": false}, {"icon": "🗣️", "label": "Mumbling with eyes on the floor", "correct": true}, {"icon": "😊", "label": "Smiling", "correct": false}], "explanation": "Look up and say your name clearly."}},
+            {"type": "choose_illustration", "title": "Before the hello", "prompt": "Sofia felt a little nervous. What did she do first?", "config": {"options": [{"icon": "📱", "label": "Looked at a phone", "correct": false}, {"icon": "🏃", "label": "Ran away", "correct": false}, {"icon": "🌬️", "label": "Took a breath", "correct": true}], "explanation": "One breath helps you feel ready."}}
+          ]
         },
         {
           "slug": "speaking-to-a-group",
@@ -246,7 +270,13 @@
               ],
               "explanation": "Slow breaths calm your body so your voice can come out clearly."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Jordan's butterflies", "prompt": "What did Jordan do before reading to the class?", "config": {"options": [{"icon": "🌬️", "label": "Took three slow breaths", "correct": true}, {"icon": "🙈", "label": "Hid under his desk", "correct": false}, {"icon": "🍬", "label": "Ate candy", "correct": false}], "explanation": "Slow breaths help calm the butterflies."}},
+            {"type": "true_false", "title": "Feeling nervous", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Almost everyone feels nervous before speaking.", "answer": true, "explanation": "You're not alone!"}, {"text": "Nervous means you can't do it.", "answer": false, "explanation": "It means it matters to you."}, {"text": "Speaking slowly helps.", "answer": true, "explanation": "Slow and steady is easier to follow."}]}},
+            {"type": "order_steps", "title": "Calm before you speak", "prompt": "Put the steps in order.", "config": {"steps": ["Breathe in for 3", "Breathe out for 3", "Hold your paper steady", "Read slowly"], "explanation": "Breathe, slow down and look up."}},
+            {"type": "choose_illustration", "title": "What butterflies mean", "prompt": "Butterflies in your tummy before a talk mean...", "config": {"options": [{"icon": "💛", "label": "It matters to you", "correct": true}, {"icon": "🦋", "label": "Real butterflies got inside", "correct": false}, {"icon": "🚫", "label": "You should never talk", "correct": false}], "explanation": "Nervous feelings show you care."}}
+          ]
         },
         {
           "slug": "asking-for-help",
@@ -295,7 +325,13 @@
               ],
               "explanation": "Asking for help is brave and smart."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Who is strong?", "prompt": "Asking for help is...", "config": {"options": [{"icon": "😞", "label": "Giving up", "correct": false}, {"icon": "🙊", "label": "Something to hide", "correct": false}, {"icon": "💪", "label": "A strong, smart thing to do", "correct": true}], "explanation": "Strong people ask for help."}},
+            {"type": "true_false", "title": "Asking for help", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Asking for help lets other people be kind.", "answer": true, "explanation": "People like to help."}, {"text": "Asking for help means you're not smart.", "answer": false, "explanation": "It's how we learn faster."}, {"text": "\"Could you help me, please?\" is a brave sentence.", "answer": true, "explanation": "Elijah said it!"}]}},
+            {"type": "choose_illustration", "title": "Who can help?", "prompt": "Elijah is stuck at school. Who could he ask?", "config": {"options": [{"icon": "👩‍🏫", "label": "His teacher", "correct": true}, {"icon": "📺", "label": "The TV", "correct": false}, {"icon": "🐦", "label": "A bird", "correct": false}], "explanation": "Teachers and trusted grown-ups love to help."}},
+            {"type": "order_steps", "title": "Getting help", "prompt": "Put the steps in order.", "config": {"steps": ["Notice you're stuck", "Find someone who can help", "Say \"Could you help me, please?\"", "Say thank you"], "explanation": "Asking is how we learn faster."}}
+          ]
         },
         {
           "slug": "standing-up-for-yourself",
@@ -341,7 +377,13 @@
               ],
               "explanation": "Calm, clear words, and a trusted grown-up when you need one."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Maya's words", "prompt": "What did Maya say to the kid taking her ball?", "config": {"options": [{"icon": "😭", "label": "She cried and hid", "correct": false}, {"icon": "✋", "label": "\"Stop. That's my turn.\"", "correct": true}, {"icon": "👊", "label": "Nothing, she pushed him", "correct": false}], "explanation": "A strong, calm voice is clear and kind."}},
+            {"type": "true_false", "title": "Words, not hands", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Standing up for yourself means using your words, not your hands.", "answer": true, "explanation": "Words, not hands."}, {"text": "If it keeps happening, tell a trusted grown-up.", "answer": true, "explanation": "Maya told the playground teacher."}, {"text": "You should keep it a secret if you feel unsafe.", "answer": false, "explanation": "Tell a trusted grown-up right away."}]}},
+            {"type": "order_steps", "title": "Standing up for yourself", "prompt": "Put the steps in order.", "config": {"steps": ["Stand tall", "Look at them", "Say \"Stop\" clearly", "Walk away and tell a grown-up if you need to"], "explanation": "Stand tall, use your strong voice, get help if needed."}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which one is NOT a strong, calm way?", "config": {"options": [{"icon": "🗣️", "label": "Saying \"Stop\" clearly", "correct": false}, {"icon": "👊", "label": "Hitting back", "correct": true}, {"icon": "🧍", "label": "Standing tall", "correct": false}], "explanation": "Use your words, not your hands."}}
+          ]
         }
       ]
     },
@@ -386,7 +428,13 @@
               ],
               "explanation": "Small steps make big fears smaller."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is brave?", "prompt": "Brave means...", "config": {"options": [{"icon": "🤸", "label": "Jumping in without thinking", "correct": false}, {"icon": "😐", "label": "Never being scared", "correct": false}, {"icon": "🦁", "label": "Being scared and taking a small step anyway", "correct": true}], "explanation": "Brave doesn't mean not scared."}},
+            {"type": "true_false", "title": "Small steps", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Big fears get smaller with small steps.", "answer": true, "explanation": "One step at a time."}, {"text": "Cameron jumped right into the deep end.", "answer": false, "explanation": "He started by sitting on the edge."}, {"text": "It helps to have someone you trust nearby.", "answer": true, "explanation": "Cameron's coach was right beside him."}]}},
+            {"type": "choose_illustration", "title": "Who helped Cameron?", "prompt": "Who was beside Cameron when he swam?", "config": {"options": [{"icon": "🕵️", "label": "A stranger", "correct": false}, {"icon": "🏊", "label": "His coach", "correct": true}, {"icon": "🦈", "label": "A shark", "correct": false}], "explanation": "Trusted people help us be brave."}},
+            {"type": "choose_illustration", "title": "A small brave step", "prompt": "Someone is scared of the dark. Which is a small brave step?", "config": {"options": [{"icon": "💡", "label": "Using a night light", "correct": true}, {"icon": "🏃", "label": "Running out of the house", "correct": false}, {"icon": "🙈", "label": "Never going to bed", "correct": false}], "explanation": "Small steps make big fears smaller."}}
+          ]
         },
         {
           "slug": "handling-criticism",
@@ -435,7 +483,13 @@
               ],
               "explanation": "Feedback helps us grow. A calm thank-you keeps us learning."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What did Sofia say?", "prompt": "After Ms. Grace's feedback, Sofia said...", "config": {"options": [{"icon": "😠", "label": "\"That's mean!\"", "correct": false}, {"icon": "🙏", "label": "\"Thank you. I'll try that.\"", "correct": true}, {"icon": "🗑️", "label": "\"I quit painting.\"", "correct": false}], "explanation": "Sofia listened, breathed and said thank you."}},
+            {"type": "true_false", "title": "Feedback is a gift", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Feedback can help us grow.", "answer": true, "explanation": "It's often a gift."}, {"text": "Feedback means someone doesn't like you.", "answer": false, "explanation": "It's about the work, not about you."}, {"text": "It's okay if feedback feels uncomfortable.", "answer": true, "explanation": "Breathe, then think about it."}]}},
+            {"type": "order_steps", "title": "Four feedback steps", "prompt": "Put the steps in order.", "config": {"steps": ["Listen", "Breathe", "Say thank you", "Pick one thing to try"], "explanation": "Listen, breathe, say thank you, pick one thing."}},
+            {"type": "choose_illustration", "title": "What Ms. Grace liked", "prompt": "What did Ms. Grace love about Sofia's painting?", "config": {"options": [{"icon": "🎨", "label": "Her colors", "correct": true}, {"icon": "🌳", "label": "The tiny tree", "correct": false}, {"icon": "📏", "label": "The frame", "correct": false}], "explanation": "Good feedback often starts with something you did well."}}
+          ]
         },
         {
           "slug": "trying-again",
@@ -484,7 +538,13 @@
               ],
               "explanation": "Mistakes are clues. Change one thing and try again!"
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Jordan's airplane", "prompt": "How many tries did Jordan's plane need to fly?", "config": {"options": [{"icon": "🔟", "label": "Ten", "correct": false}, {"icon": "4️⃣", "label": "Four", "correct": true}, {"icon": "1️⃣", "label": "One", "correct": false}], "explanation": "It crashed three times, and on the fourth try it flew!"}},
+            {"type": "true_false", "title": "Mistakes help", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Every mistake teaches us something.", "answer": true, "explanation": "Mistakes help us learn."}, {"text": "Confident people never fail.", "answer": false, "explanation": "They just try again."}, {"text": "It helps to ask: What can I change?", "answer": true, "explanation": "Jordan changed the wings."}]}},
+            {"type": "order_steps", "title": "Try, try again", "prompt": "Put Jordan's steps in order.", "config": {"steps": ["Throw the plane", "It crashes", "Look at the wings", "Fold them differently", "Try again"], "explanation": "Look, change, try again."}},
+            {"type": "choose_illustration", "title": "What to ask", "prompt": "What is a good question after a mistake?", "config": {"options": [{"icon": "😞", "label": "Why am I so bad?", "correct": false}, {"icon": "🙈", "label": "Who saw me?", "correct": false}, {"icon": "🔧", "label": "What can I change for next time?", "correct": true}], "explanation": "Ask what you can change, then try again."}}
+          ]
         }
       ]
     }

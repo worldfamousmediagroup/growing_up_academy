@@ -54,7 +54,13 @@
               ],
               "explanation": "Businesses start with a problem people want solved."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Problem spotters", "prompt": "Entrepreneurs are...", "config": {"options": [{"icon": "😴", "label": "Nap takers", "correct": false}, {"icon": "🎈", "label": "Balloon sellers only", "correct": false}, {"icon": "🔎", "label": "Problem spotters", "correct": true}], "explanation": "They notice problems and wonder how to make things better."}},
+            {"type": "choose_illustration", "title": "Listen for it", "prompt": "Which words can be a clue to a problem?", "config": {"options": [{"icon": "👋", "label": "\"Hello!\"", "correct": false}, {"icon": "💭", "label": "\"I wish...\"", "correct": true}, {"icon": "😊", "label": "\"Everything is perfect!\"", "correct": false}], "explanation": "\"I wish...\" and \"It's so annoying when...\" point to problems."}},
+            {"type": "true_false", "title": "Starting a business", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Every business starts by noticing a problem.", "answer": true, "explanation": "Like Cameron and the bored dogs."}, {"text": "Problems are things to ignore.", "answer": false, "explanation": "Problems can become great ideas."}, {"text": "Cameron thought, \"Maybe I could help.\"", "answer": true, "explanation": "That's how entrepreneurs think."}]}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which one is NOT a problem someone could solve?", "config": {"options": [{"icon": "🥤", "label": "Lunch boxes spill", "correct": false}, {"icon": "🌈", "label": "The sky is pretty today", "correct": true}, {"icon": "🚲", "label": "Bike chains keep falling off", "correct": false}], "explanation": "A pretty sky is nice, not a problem!"}}
+          ]
         },
         {
           "slug": "problem-to-idea",
@@ -92,7 +98,13 @@
               ],
               "explanation": "Problem, ideas, choose, try!"
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is brainstorming?", "prompt": "Brainstorming means...", "config": {"options": [{"icon": "🌩️", "label": "Watching a storm", "correct": false}, {"icon": "💡", "label": "Thinking of lots of ideas without judging them", "correct": true}, {"icon": "🧠", "label": "Picking one idea right away", "correct": false}], "explanation": "Lots of ideas first, then choose."}},
+            {"type": "choose_illustration", "title": "Cameron's pick", "prompt": "Which idea did Cameron pick?", "config": {"options": [{"icon": "🦴", "label": "Homemade chew toys", "correct": true}, {"icon": "🎵", "label": "A dog playlist", "correct": false}, {"icon": "🚶", "label": "A dog-walking club", "correct": false}], "explanation": "He could make them safely at home."}},
+            {"type": "true_false", "title": "Choosing the idea", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "The best idea solves the problem.", "answer": true, "explanation": "That's what it's for."}, {"text": "The best idea is one you can really do.", "answer": true, "explanation": "Cameron picked what he could make safely."}, {"text": "You should only think of one idea.", "answer": false, "explanation": "Lots of ideas first!"}]}},
+            {"type": "match", "title": "Idea words", "prompt": "Match each word to what it means.", "config": {"pairs": [{"left": "Problem", "right": "Something hard or missing"}, {"left": "Brainstorm", "right": "Lots of ideas"}, {"left": "Choose", "right": "Pick the best one"}], "explanation": "That's how an idea is born."}}
+          ]
         },
         {
           "slug": "who-is-it-for",
@@ -141,7 +153,13 @@
               ],
               "explanation": "Customers are people who need what you make."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is a customer?", "prompt": "Customers are...", "config": {"options": [{"icon": "🐟", "label": "Fish in a pond", "correct": false}, {"icon": "🧑‍🤝‍🧑", "label": "People your idea helps", "correct": true}, {"icon": "🏪", "label": "The shop's walls", "correct": false}], "explanation": "Customers want what you make or do."}},
+            {"type": "choose_illustration", "title": "Maya's customers", "prompt": "Who did Maya think would use her bookmarks?", "config": {"options": [{"icon": "🐦", "label": "Birds", "correct": false}, {"icon": "📚", "label": "Kids at the library book sale", "correct": true}, {"icon": "🚗", "label": "Car drivers", "correct": false}], "explanation": "Readers need bookmarks!"}},
+            {"type": "true_false", "title": "Know your customers", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Knowing your customers helps you make something they'll love.", "answer": true, "explanation": "Ask what they like."}, {"text": "Everyone in the world is your customer.", "answer": false, "explanation": "Think about who needs it."}, {"text": "Grandma's reading club could be customers.", "answer": true, "explanation": "They love books."}]}},
+            {"type": "order_steps", "title": "Finding customers", "prompt": "Put the steps in order.", "config": {"steps": ["Think about what you make", "Ask who needs it", "Ask what they like", "Make it for them"], "explanation": "Who needs this? What do they like?"}}
+          ]
         }
       ]
     },
@@ -194,7 +212,13 @@
               ],
               "explanation": "Revenue comes in, costs go out."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is revenue?", "prompt": "Revenue is...", "config": {"options": [{"icon": "🎁", "label": "A present", "correct": false}, {"icon": "💰", "label": "Money coming in", "correct": true}, {"icon": "🧵", "label": "Money going out", "correct": false}], "explanation": "Revenue comes in. Costs go out."}},
+            {"type": "choose_illustration", "title": "Sofia's cost", "prompt": "What was Sofia's cost for making bracelets?", "config": {"options": [{"icon": "💰", "label": "10 coins", "correct": false}, {"icon": "0️⃣", "label": "Nothing", "correct": false}, {"icon": "🧵", "label": "3 coins for string", "correct": true}], "explanation": "The string cost 3 coins."}},
+            {"type": "true_false", "title": "In and out", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Every business has money coming in and going out.", "answer": true, "explanation": "Revenue and costs."}, {"text": "You only need to know your revenue.", "answer": false, "explanation": "You need to know both."}, {"text": "Selling a bracelet brings money in.", "answer": true, "explanation": "That's revenue."}]}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which one is NOT a cost?", "config": {"options": [{"icon": "🎨", "label": "Buying paint", "correct": false}, {"icon": "🧵", "label": "Buying string", "correct": false}, {"icon": "💰", "label": "A customer paying you", "correct": true}], "explanation": "A customer paying you is revenue, not a cost."}}
+          ]
         },
         {
           "slug": "what-is-profit",
@@ -243,7 +267,13 @@
               ],
               "explanation": "10 minus 3 is 7. That's profit!"
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Profit means", "prompt": "Profit is...", "config": {"options": [{"icon": "🪙", "label": "The money left after paying costs", "correct": true}, {"icon": "🧾", "label": "All the money that comes in", "correct": false}, {"icon": "🧵", "label": "What you spend", "correct": false}], "explanation": "Revenue minus costs equals profit."}},
+            {"type": "choose_illustration", "title": "Do the math", "prompt": "You earned 8 coins and spent 5. What is your profit?", "config": {"options": [{"icon": "3️⃣", "label": "3 coins", "correct": true}, {"icon": "8️⃣", "label": "8 coins", "correct": false}, {"icon": "🔢", "label": "13 coins", "correct": false}], "explanation": "8 minus 5 is 3."}},
+            {"type": "true_false", "title": "No profit", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "If costs are bigger than revenue, there's no profit.", "answer": true, "explanation": "Then you need to change something."}, {"text": "Profit is the same as revenue.", "answer": false, "explanation": "Profit is what's left after costs."}]}},
+            {"type": "order_steps", "title": "Finding profit", "prompt": "Put the steps in order.", "config": {"steps": ["Count the money that came in", "Count the costs", "Take costs away from revenue", "What's left is profit"], "explanation": "Revenue minus costs equals profit."}}
+          ]
         },
         {
           "slug": "setting-a-price",
@@ -292,7 +322,13 @@
               ],
               "explanation": "If the price equals the cost, there's no profit."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Jordan's price", "prompt": "What price did Jordan choose for each cookie?", "config": {"options": [{"icon": "🔢", "label": "20 coins", "correct": false}, {"icon": "2️⃣", "label": "2 coins", "correct": true}, {"icon": "1️⃣", "label": "1 coin", "correct": false}], "explanation": "It's more than the cost and fair for customers."}},
+            {"type": "true_false", "title": "Fair prices", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "A good price is more than it costs to make.", "answer": true, "explanation": "That way you earn profit."}, {"text": "A super high price brings lots of customers.", "answer": false, "explanation": "Customers may say no."}, {"text": "Fair prices keep customers coming back.", "answer": true, "explanation": "They feel good about buying."}]}},
+            {"type": "choose_illustration", "title": "Too high?", "prompt": "What happens if a price is much too high?", "config": {"options": [{"icon": "🍪", "label": "Cookies get bigger", "correct": false}, {"icon": "🙅", "label": "Nobody buys", "correct": true}, {"icon": "🎉", "label": "Everybody buys", "correct": false}], "explanation": "Fair for the customer matters."}},
+            {"type": "match", "title": "Price check", "prompt": "Each cookie costs 1 coin to make. Match each price to what happens.", "config": {"pairs": [{"left": "1 coin", "right": "No profit"}, {"left": "2 coins", "right": "Fair profit"}, {"left": "20 coins", "right": "Nobody buys"}], "explanation": "Price = more than your cost, fair for your customer."}}
+          ]
         }
       ]
     },
@@ -348,7 +384,13 @@
               ],
               "explanation": "Kind fixes turn unhappy customers into happy ones."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What happened next?", "prompt": "After Elijah offered a new bookmark, the customer...", "config": {"options": [{"icon": "😊", "label": "Smiled and bought two more", "correct": true}, {"icon": "🙈", "label": "Hid", "correct": false}, {"icon": "😠", "label": "Left angry", "correct": false}], "explanation": "Happy customers come back."}},
+            {"type": "order_steps", "title": "Great service", "prompt": "Put the steps in order.", "config": {"steps": ["Greet the customer", "Help them choose", "Say thank you", "Fix any problem kindly"], "explanation": "Smile, thank you, fix it kindly."}},
+            {"type": "true_false", "title": "Customer service", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Happy customers tell their friends.", "answer": true, "explanation": "That helps your business."}, {"text": "Ignoring a problem is good service.", "answer": false, "explanation": "Fix problems politely."}, {"text": "Saying thank you is part of great service.", "answer": true, "explanation": "Always!"}]}},
+            {"type": "choose_illustration", "title": "Greeting", "prompt": "A customer walks up. What should you do first?", "config": {"options": [{"icon": "👋", "label": "Smile and say hello", "correct": true}, {"icon": "🙄", "label": "Sigh", "correct": false}, {"icon": "📱", "label": "Keep looking at a phone", "correct": false}], "explanation": "Greeting customers kindly matters."}}
+          ]
         },
         {
           "slug": "honest-advertising",
@@ -396,7 +438,13 @@
                 }
               ]
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Maya's poster", "prompt": "What did Maya write on her poster?", "config": {"options": [{"icon": "🔖", "label": "\"Handmade bookmarks, 2 coins each!\"", "correct": true}, {"icon": "🤷", "label": "Nothing", "correct": false}, {"icon": "✨", "label": "\"Magic bookmarks that make you read faster!\"", "correct": false}], "explanation": "It was clear and true."}},
+            {"type": "choose_illustration", "title": "What is advertising?", "prompt": "Advertising...", "config": {"options": [{"icon": "📣", "label": "Tells people what you sell", "correct": true}, {"icon": "🍋", "label": "Makes lemonade", "correct": false}, {"icon": "🧹", "label": "Cleans the stand", "correct": false}], "explanation": "Good ads are clear, colorful and honest."}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which ad is NOT honest?", "config": {"options": [{"icon": "🍪", "label": "\"Fresh cookies, 2 coins\"", "correct": false}, {"icon": "🎨", "label": "\"Hand-painted rocks\"", "correct": false}, {"icon": "🦄", "label": "\"Cookies that make you fly!\"", "correct": true}], "explanation": "Never promise what your product can't do."}},
+            {"type": "order_steps", "title": "Making a poster", "prompt": "Put the steps in order.", "config": {"steps": ["Say what you sell", "Add the price", "Add bright colors", "Check it is all true"], "explanation": "Clear, colorful and true."}}
+          ]
         },
         {
           "slug": "simple-business-plan",
@@ -435,7 +483,13 @@
               ],
               "explanation": "What, who, cost, price, jobs."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is a business plan?", "prompt": "A business plan is...", "config": {"options": [{"icon": "🗺️", "label": "A map for your business", "correct": true}, {"icon": "📖", "label": "A long storybook", "correct": false}, {"icon": "✈️", "label": "An airplane ticket", "correct": false}], "explanation": "It just needs to be clear."}},
+            {"type": "match", "title": "Lemonade jobs", "prompt": "Match each Crew member to their job.", "config": {"pairs": [{"left": "Jordan", "right": "Pours"}, {"left": "Maya", "right": "Takes coins"}, {"left": "Sofia", "right": "Says thank you"}], "explanation": "Every job is in the plan."}},
+            {"type": "true_false", "title": "Plans", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "A business plan has to be very long.", "answer": false, "explanation": "It just needs to be clear."}, {"text": "Costs are part of the plan.", "answer": true, "explanation": "Like lemons, sugar and cups."}, {"text": "The lemonade price was 2 coins a cup.", "answer": true, "explanation": "That's in the plan."}]}},
+            {"type": "choose_illustration", "title": "Who buys?", "prompt": "Who did the Crew plan to sell lemonade to?", "config": {"options": [{"icon": "❄️", "label": "Snowmen", "correct": false}, {"icon": "🐠", "label": "Fish", "correct": false}, {"icon": "🥵", "label": "Hot, thirsty families", "correct": true}], "explanation": "Knowing who buys is part of the plan."}}
+          ]
         },
         {
           "slug": "selling-safely",
@@ -484,7 +538,13 @@
               ],
               "explanation": "Always sell with a trusted grown-up. Never alone at strangers' doors."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Where Cameron sold", "prompt": "Where did Cameron sell his dog toys?", "config": {"options": [{"icon": "🏫", "label": "At a school fair with his mom", "correct": true}, {"icon": "🚪", "label": "Door to door alone", "correct": false}, {"icon": "💻", "label": "Online by himself", "correct": false}], "explanation": "His mom was with him the whole time."}},
+            {"type": "true_false", "title": "Staying safe", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Young entrepreneurs always work with a trusted grown-up.", "answer": true, "explanation": "For where, money and safety."}, {"text": "It's okay to go to strangers' homes to sell.", "answer": false, "explanation": "Never go to strangers' homes."}, {"text": "Selling online without a grown-up is fine.", "answer": false, "explanation": "Always with a grown-up."}]}},
+            {"type": "match", "title": "Grown-up helps with", "prompt": "Match each thing to how a grown-up helps.", "config": {"pairs": [{"left": "Where to sell", "right": "Picks a safe place"}, {"left": "Real money", "right": "Helps handle it"}, {"left": "Online", "right": "Decides with you"}], "explanation": "A grown-up helps keep it safe."}},
+            {"type": "order_steps", "title": "Selling step by step", "prompt": "Put the steps in order.", "config": {"steps": ["Tell your grown-up your idea", "Choose a safe place together", "Sell with your grown-up nearby", "Count the money together"], "explanation": "Always with a trusted grown-up."}}
+          ]
         }
       ]
     }
