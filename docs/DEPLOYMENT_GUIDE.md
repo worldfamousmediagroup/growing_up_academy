@@ -58,6 +58,13 @@ The accounts must be the owner's, so these steps are done by the owner (about 20
 
 Netlify then rebuilds the preview automatically whenever a change is merged into `main`.
 
+## Custom domains (set up 2026-12-06)
+
+- **growingupacademy.com** is the main address on Netlify, with `www.growingupacademy.com` redirecting to it. **growingupacademy.org** (and its `www`) is added to the same Netlify site and sends visitors to the `.com` through the redirect rules in `netlify.toml`.
+- DNS lives at GoDaddy (the domains' registrar). For each domain: an `A` record for `@` pointing at Netlify's load balancer `75.2.60.5`, and a `CNAME` for `www` pointing at `growing-up-academy.netlify.app`. Netlify issues the free HTTPS certificates once DNS reaches it.
+- Supabase Auth: the redirect URL allow list holds `/auth/confirm` on the `.com`, the `www.com` and the old `netlify.app` address. Once HTTPS works on the `.com`, set the Supabase Site URL and Netlify's `NEXT_PUBLIC_SITE_URL` to `https://growingupacademy.com` and redeploy, so sign-in and password reset emails link to the new address.
+- The preview password gate and `robots: noindex` work the same on every domain, so the site stays private until launch is approved.
+
 ## Steps (once authorized)
 
 1. **Supabase:** create a project in the US region. Run `npx supabase link --project-ref <ref>` and `npx supabase db push` to apply migrations. Load only the catalog parts of `seed.sql` that the owner approves; sample content stays labeled.

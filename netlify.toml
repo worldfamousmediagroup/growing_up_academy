@@ -8,3 +8,17 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# growingupacademy.com is the main address. Send the .org (with or without www)
+# to the same page on the .com, so there is one address for sign-in and links.
+[[redirects]]
+  from = "https://growingupacademy.org/*"
+  to = "https://growingupacademy.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.growingupacademy.org/*"
+  to = "https://growingupacademy.com/:splat"
+  status = 301
+  force = true
