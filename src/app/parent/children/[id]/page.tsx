@@ -7,6 +7,9 @@ import { readAvatar } from "@/lib/avatars";
 import { createClient } from "@/lib/supabase/server";
 import { birthYears } from "@/lib/divisions";
 import { isFlagOn } from "@/lib/catalog";
+import { cookies } from "next/headers";
+import { KidSignInSetup, type KidSignInEvent } from "@/components/kid-sign-in-setup";
+import { FAMILY_COOKIE } from "@/lib/kid-pictures";
 
 export const metadata = { title: "Edit child profile" };
 
@@ -21,15 +24,38 @@ export default async function EditChildPage({ params }: { params: Promise<{ id: 
     .eq("household_id", adult.householdId)
     .maybeSingle();
   if (!child) notFound();
-  const [{ data: reading }, { data: games }, worldOpen] = await Promise.all([
+  const [{ data: reading }, { data: games }, worldOpen, { data: kidState }, { data: familyCode }, { data: kidEvents }, store] = await Promise.all([
     supabase.from("storybook_progress").select("page_number, pages_total, finished_at, storybook:storybooks(title)").eq("child_id", child.id),
     supabase.from("activity_results").select("solved, attempts").eq("child_id", child.id),
     isFlagOn("academy_world"),
+    supabase.rpc("child_kid_sign_in_state", { child: child.id }),
+    supabase.rpc("household_family_code", { renew: false }),
+    supabase.from("child_sign_in_events").select("created_at, succeeded, locked").eq("child_id", child.id).order("created_at", { ascending: false }).limit(6),
+    cookies(),
   ]);
+  const kid = (kidState ?? {}) as { enabled?: boolean; has_code?: boolean; locked_until?: string | null };
   const solvedGames = (games ?? []).filter((g) => g.solved).length;
   return (
     <Container className="max-w-4xl space-y-6 py-10">
       <h1 className="text-4xl">{child.nickname}&apos;s profile</h1>
+      <Card id="kid-sign-in" className="space-y-3">
+        <div>
+          <h2 className="text-2xl">Kid sign-in</h2>
+          <p className="text-ink-soft">
+            Let {child.nickname} sign in on their own with your family code and 4 secret pictures. They only see their lessons, and everything they do shows up here.
+          </p>
+        </div>
+        <KidSignInSetup
+          childId={child.id}
+          nickname={child.nickname}
+          enabled={!!kid.enabled}
+          hasCode={!!kid.has_code}
+          lockedUntil={kid.locked_until ?? null}
+          familyCode={typeof familyCode === "string" ? familyCode : ""}
+          rememberedHere={store.get(FAMILY_COOKIE)?.value === familyCode}
+          events={(kidEvents ?? []) as KidSignInEvent[]}
+        />
+      </Card>
       <Card className="flex flex-wrap items-center justify-between gap-4 bg-sky/10">
         <div>
           <h2 className="text-2xl">How {child.nickname} learns best</h2>

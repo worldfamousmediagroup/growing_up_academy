@@ -18,7 +18,7 @@ export default function SignInPage({ searchParams }: { searchParams: Promise<{ e
       <AuthScene line="Welcome back! Your child's academy is waiting." crew={["jordan", "maya"]} />
       <div>
         <h1 className="text-4xl">Welcome back</h1>
-        <p className="mt-2 text-ink-soft">Parents and guardians sign in here. Children open the academy from a parent&apos;s account.</p>
+        <p className="mt-2 text-ink-soft">Parents and guardians sign in here. Kids, <Link href="/kids" className="font-bold text-royal underline">sign in with your pictures here</Link>.</p>
         <Card className="mt-6 space-y-5">
           <Suspense fallback={null}>
             <LinkError searchParams={searchParams} />

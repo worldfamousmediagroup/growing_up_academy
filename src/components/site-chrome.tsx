@@ -37,6 +37,11 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="flex items-center gap-3">
+          <span className="hidden items-center gap-3 desk:flex">
+            <Link href="/kids" className="gua-btn gua-btn-blue gua-btn-sm whitespace-nowrap">
+              Kids
+            </Link>
+          </span>
           <span className="hidden items-center gap-3 tab:flex">
             <Link href="/sign-in" className="gua-btn gua-btn-white gua-btn-sm whitespace-nowrap">
               Log In
@@ -50,7 +55,7 @@ export function SiteHeader() {
               Menu
             </summary>
             <div className="gua-card gua-site-nav absolute right-0 mt-3 w-64 p-2">
-              {[...nav, ...more, { href: "/sign-in", label: "Log In" }, { href: "/get-started", label: "Get Started" }].map((item) => (
+              {[...nav, ...more, { href: "/sign-in", label: "Log In" }, { href: "/kids", label: "Kids sign in" }, { href: "/get-started", label: "Get Started" }].map((item) => (
                 <Link key={item.href} href={item.href} className="gua-nav-item w-full px-4">
                   {item.label}
                 </Link>

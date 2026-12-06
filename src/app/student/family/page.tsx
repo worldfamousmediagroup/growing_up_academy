@@ -66,7 +66,7 @@ export default async function MyFamilyPage() {
       )}
       <GlassCard className="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
         <p className="text-lg">Grown-ups: open the parent area with your password.</p>
-        <Link href="/student/grown-up" className="gua-btn gua-btn-white gua-btn-sm">Grown-ups</Link>
+        <Link href="/student/grown-up" className="gua-btn gua-btn-white gua-btn-sm">Grown-ups / sign out</Link>
       </GlassCard>
     </div>
   );
