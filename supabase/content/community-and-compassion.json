@@ -54,7 +54,13 @@
               ],
               "explanation": "Helping shows you care how he feels."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Maya's question", "prompt": "What did Maya ask the new girl?", "config": {"options": [{"icon": "🪑", "label": "\"Do you want to sit with us?\"", "correct": true}, {"icon": "🤐", "label": "Nothing", "correct": false}, {"icon": "🙄", "label": "\"Why are you here?\"", "correct": false}], "explanation": "Maya imagined being new and helped."}},
+            {"type": "choose_illustration", "title": "What is compassion?", "prompt": "Compassion means...", "config": {"options": [{"icon": "🙈", "label": "Looking away", "correct": false}, {"icon": "🏆", "label": "Winning a game", "correct": false}, {"icon": "💛", "label": "Noticing how someone feels and wanting to help", "correct": true}], "explanation": "Notice, imagine, help."}},
+            {"type": "order_steps", "title": "Notice, imagine, help", "prompt": "Put the steps in order.", "config": {"steps": ["Notice how someone feels", "Imagine you're in their shoes", "Think what would help", "Help"], "explanation": "Compassion helps you know how to help."}},
+            {"type": "true_false", "title": "In their shoes", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Imagining how someone feels helps you know how to help.", "answer": true, "explanation": "That's walking in their shoes."}, {"text": "A new kid probably loves sitting alone.", "answer": false, "explanation": "Maya guessed she felt lonely."}, {"text": "Small kind acts can make a big difference.", "answer": true, "explanation": "Like an invitation to sit together."}]}}
+          ]
         },
         {
           "slug": "helping-at-home-and-school",
@@ -103,7 +109,13 @@
               ],
               "explanation": "Litter makes more work for others. Put it in the bin."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Cameron helps", "prompt": "What did Cameron do for his teacher?", "config": {"options": [{"icon": "🏃", "label": "Ran past her", "correct": false}, {"icon": "🚪", "label": "Held the door open", "correct": true}, {"icon": "📚", "label": "Dropped her books", "correct": false}], "explanation": "Small helpful acts make a big difference."}},
+            {"type": "true_false", "title": "Little helpers", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Helping has to be something big.", "answer": false, "explanation": "Small things count."}, {"text": "Picking up litter helps your community.", "answer": true, "explanation": "Every bit helps."}, {"text": "Helping a younger child is a way to help.", "answer": true, "explanation": "Kind and helpful!"}]}},
+            {"type": "match", "title": "Helping places", "prompt": "Match each place to a way to help there.", "config": {"pairs": [{"left": "Home", "right": "Set the table"}, {"left": "School", "right": "Tidy the classroom"}, {"left": "Park", "right": "Pick up litter"}], "explanation": "Look for a way to help every day."}},
+            {"type": "choose_illustration", "title": "Every day", "prompt": "How often can you look for a way to help?", "config": {"options": [{"icon": "🙅", "label": "Never", "correct": false}, {"icon": "📅", "label": "Every day", "correct": true}, {"icon": "🎂", "label": "Only on birthdays", "correct": false}], "explanation": "Look for a way to help every day."}}
+          ]
         },
         {
           "slug": "giving-and-sharing",
@@ -151,7 +163,13 @@
                 }
               ]
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Sofia's toys", "prompt": "What did Sofia do with toys she didn't play with?", "config": {"options": [{"icon": "🔒", "label": "Hid them", "correct": false}, {"icon": "🎁", "label": "Picked some to donate with her mom", "correct": true}, {"icon": "🗑️", "label": "Threw them in the trash", "correct": false}], "explanation": "Other kids could enjoy them."}},
+            {"type": "choose_illustration", "title": "What is generosity?", "prompt": "Generosity means...", "config": {"options": [{"icon": "💰", "label": "Selling things", "correct": false}, {"icon": "🤲", "label": "Giving without expecting anything back", "correct": true}, {"icon": "🙅", "label": "Keeping everything", "correct": false}], "explanation": "Giving feels good for everyone."}},
+            {"type": "match", "title": "Free gifts", "prompt": "Match each gift to what it is.", "config": {"pairs": [{"left": "A drawing for Grandma", "right": "Something you made"}, {"left": "Helping carry bags", "right": "Your time and help"}, {"left": "\"You did great!\"", "right": "Kind words"}], "explanation": "You can give without spending money."}},
+            {"type": "order_steps", "title": "Donating toys", "prompt": "Put the steps in order.", "config": {"steps": ["Ask a grown-up first", "Choose toys you don't use", "Clean them up", "Give them together"], "explanation": "Always ask a grown-up before giving."}}
+          ]
         }
       ]
     },
@@ -208,7 +226,13 @@
               ],
               "explanation": "Every helper makes our community better."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is a community?", "prompt": "A community is...", "config": {"options": [{"icon": "🌕", "label": "The moon", "correct": false}, {"icon": "🏘️", "label": "The people and places around you", "correct": true}, {"icon": "🧸", "label": "A toy box", "correct": false}], "explanation": "Many people help it every day."}},
+            {"type": "choose_illustration", "title": "Jordan's class", "prompt": "What did Jordan's class make for community helpers?", "config": {"options": [{"icon": "🍰", "label": "A cake", "correct": false}, {"icon": "💌", "label": "Thank-you cards", "correct": true}, {"icon": "🎈", "label": "Balloons", "correct": false}], "explanation": "Saying thank you shows you notice their work."}},
+            {"type": "true_false", "title": "Helpers", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Firefighters help keep the community safe.", "answer": true, "explanation": "They're community helpers."}, {"text": "Only police officers help a community.", "answer": false, "explanation": "Lots of people help."}, {"text": "A crossing guard helps kids cross safely.", "answer": true, "explanation": "Thank a helper!"}]}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which one is NOT a community helper job?", "config": {"options": [{"icon": "🦖", "label": "Riding a dinosaur to work", "correct": true}, {"icon": "📬", "label": "Delivering mail", "correct": false}, {"icon": "📚", "label": "Helping at the library", "correct": false}], "explanation": "Mail carriers and librarians help every day."}}
+          ]
         },
         {
           "slug": "volunteering-together",
@@ -246,7 +270,13 @@
               ],
               "explanation": "Plan, prepare, help, and clean up yourself too."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is volunteering?", "prompt": "Volunteering means...", "config": {"options": [{"icon": "💵", "label": "Working for money", "correct": false}, {"icon": "🙋", "label": "Helping your community for free", "correct": true}, {"icon": "🎮", "label": "Playing games", "correct": false}], "explanation": "Volunteers give their time."}},
+            {"type": "choose_illustration", "title": "Elijah's Saturday", "prompt": "What did Elijah's family do at the park?", "config": {"options": [{"icon": "🍔", "label": "Had a picnic and left trash", "correct": false}, {"icon": "🌸", "label": "Picked up litter and planted flowers", "correct": true}, {"icon": "🛝", "label": "Only played on the slide", "correct": false}], "explanation": "They helped with their neighbors."}},
+            {"type": "true_false", "title": "Kids can volunteer", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Kids should volunteer with a grown-up.", "answer": true, "explanation": "Always with a grown-up."}, {"text": "A food drive is a way to volunteer.", "answer": true, "explanation": "Collecting food helps families."}, {"text": "Volunteers get paid a lot.", "answer": false, "explanation": "Volunteers help for free."}]}},
+            {"type": "match", "title": "Ways to volunteer", "prompt": "Match each way to how it helps.", "config": {"pairs": [{"left": "Park clean-up", "right": "Keeps the park clean"}, {"left": "Food drive", "right": "Helps families have food"}, {"left": "Helping a neighbor", "right": "Makes their day easier"}], "explanation": "Volunteer with a grown-up."}}
+          ]
         },
         {
           "slug": "different-and-together",
@@ -295,7 +325,13 @@
               ],
               "explanation": "Curious, kind questions help everyone feel welcome."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Culture day", "prompt": "What did Maya try at culture day?", "config": {"options": [{"icon": "🙅", "label": "Nothing", "correct": false}, {"icon": "🥟", "label": "A dumpling from Cameron's family", "correct": true}, {"icon": "🍕", "label": "Only pizza", "correct": false}], "explanation": "Being curious helps everyone feel welcome."}},
+            {"type": "true_false", "title": "Differences", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "People around the world speak different languages.", "answer": true, "explanation": "That makes the world interesting."}, {"text": "Different foods are weird and bad.", "answer": false, "explanation": "Be curious and kind about differences."}, {"text": "Learning a dance from Sofia's grandma is being curious.", "answer": true, "explanation": "Cameron learned something new."}]}},
+            {"type": "choose_illustration", "title": "Kind and curious", "prompt": "Someone celebrates a holiday you don't know. What can you say?", "config": {"options": [{"icon": "🙉", "label": "Nothing", "correct": false}, {"icon": "😝", "label": "\"That's weird.\"", "correct": false}, {"icon": "❓", "label": "\"Can you tell me about it?\"", "correct": true}], "explanation": "Be curious and kind about differences."}},
+            {"type": "match", "title": "Different and together", "prompt": "Match each difference to an example.", "config": {"pairs": [{"left": "Language", "right": "Saying hello another way"}, {"left": "Food", "right": "Trying a new dish"}, {"left": "Tradition", "right": "A special holiday"}], "explanation": "Differences help everyone learn."}}
+          ]
         }
       ]
     },
@@ -352,7 +388,13 @@
               ],
               "explanation": "Every little action helps the planet."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Sofia's jar", "prompt": "What did Sofia make from an old jar?", "config": {"options": [{"icon": "✏️", "label": "A pencil holder", "correct": true}, {"icon": "🎩", "label": "A hat", "correct": false}, {"icon": "🧊", "label": "Ice cubes", "correct": false}], "explanation": "That's reusing!"}},
+            {"type": "true_false", "title": "Three Rs", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Reduce means using less.", "answer": true, "explanation": "Like turning off lights."}, {"text": "Recycle means throwing everything in the trash.", "answer": false, "explanation": "Recycling turns old things into new things."}, {"text": "All three Rs help the planet.", "answer": true, "explanation": "Reduce, reuse, recycle."}]}},
+            {"type": "choose_illustration", "title": "Cameron's bottle", "prompt": "Where did Cameron put his empty bottle?", "config": {"options": [{"icon": "♻️", "label": "The recycling bin", "correct": true}, {"icon": "🗑️", "label": "The trash", "correct": false}, {"icon": "🌳", "label": "On the grass", "correct": false}], "explanation": "Recycling turns old things into new things."}},
+            {"type": "order_steps", "title": "Recycling a bottle", "prompt": "Put the steps in order.", "config": {"steps": ["Finish your drink", "Rinse the bottle", "Put it in the recycling bin", "It gets made into something new"], "explanation": "Recycle to keep the planet clean."}}
+          ]
         },
         {
           "slug": "kind-to-animals-and-nature",
@@ -401,7 +443,13 @@
               ],
               "explanation": "Leave flowers for everyone, including bees, to enjoy."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Elijah and the nest", "prompt": "How did Elijah watch the bird's nest?", "config": {"options": [{"icon": "🧗", "label": "He climbed up to touch it", "correct": false}, {"icon": "📣", "label": "He shouted at the birds", "correct": false}, {"icon": "👀", "label": "Quietly from far away", "correct": true}], "explanation": "He didn't want to scare them."}},
+            {"type": "true_false", "title": "Animal rules", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Never touch a wild animal.", "answer": true, "explanation": "Give wild animals space."}, {"text": "Ask a grown-up before touching any pet.", "answer": true, "explanation": "Always ask first."}, {"text": "Leave parks messier than you found them.", "answer": false, "explanation": "Leave it better!"}]}},
+            {"type": "choose_illustration", "title": "Leave it better", "prompt": "You finish a picnic in the park. What do you do?", "config": {"options": [{"icon": "🧺", "label": "Take all your trash with you", "correct": true}, {"icon": "🍂", "label": "Leave it under a tree", "correct": false}, {"icon": "🙈", "label": "Hide it in the bushes", "correct": false}], "explanation": "Look gently, leave it better."}},
+            {"type": "match", "title": "Caring for nature", "prompt": "Match each thing to how to care for it.", "config": {"pairs": [{"left": "Wild birds", "right": "Watch from far away"}, {"left": "Plants", "right": "Water them"}, {"left": "Parks", "right": "Pick up litter"}], "explanation": "Be gentle with animals and plants."}}
+          ]
         },
         {
           "slug": "thank-you-every-day",
@@ -449,7 +497,13 @@
                 }
               ]
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Jordan's thanks", "prompt": "What was Jordan thankful for?", "config": {"options": [{"icon": "🎮", "label": "A new game", "correct": false}, {"icon": "🍪", "label": "Grandma taught him to bake", "correct": true}, {"icon": "🚗", "label": "A fast car", "correct": false}], "explanation": "Gratitude means noticing good things."}},
+            {"type": "choose_illustration", "title": "When do they share?", "prompt": "When does Jordan's family share what they're thankful for?", "config": {"options": [{"icon": "🍽️", "label": "Every night at dinner", "correct": true}, {"icon": "🙅", "label": "Never", "correct": false}, {"icon": "🎂", "label": "Once a year", "correct": false}], "explanation": "Notice one good thing every day."}},
+            {"type": "order_steps", "title": "A thank-you habit", "prompt": "Put the steps in order.", "config": {"steps": ["Notice something good", "Think about who helped", "Say thank you", "Feel happy together"], "explanation": "Being thankful helps you feel happier."}},
+            {"type": "match", "title": "Thank you for...", "prompt": "Match each helper to a thank you.", "config": {"pairs": [{"left": "Bus driver", "right": "\"Thanks for the ride!\""}, {"left": "Teacher", "right": "\"Thanks for helping me learn!\""}, {"left": "Chef at home", "right": "\"Thanks for dinner!\""}], "explanation": "Saying thank you makes others feel appreciated."}}
+          ]
         },
         {
           "slug": "making-a-difference",
@@ -487,7 +541,13 @@
               ],
               "explanation": "Notice, plan, invite, celebrate."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Maya's idea", "prompt": "What did Maya ask her class to bring?", "config": {"options": [{"icon": "🥫", "label": "One can each for the food bank", "correct": true}, {"icon": "🧸", "label": "Their toys to keep", "correct": false}, {"icon": "🍬", "label": "Candy for herself", "correct": false}], "explanation": "Together they filled three boxes."}},
+            {"type": "true_false", "title": "One kid", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "You have to be grown up to make a difference.", "answer": false, "explanation": "Even one kid can."}, {"text": "Asking a grown-up to help you plan is smart.", "answer": true, "explanation": "Maya's parents helped."}, {"text": "Inviting others makes a bigger difference.", "answer": true, "explanation": "Together they filled three boxes."}]}},
+            {"type": "choose_illustration", "title": "How many boxes?", "prompt": "How many boxes did Maya's class fill?", "config": {"options": [{"icon": "🔟", "label": "Ten", "correct": false}, {"icon": "1️⃣", "label": "One", "correct": false}, {"icon": "3️⃣", "label": "Three", "correct": true}], "explanation": "One can each added up to three boxes."}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which one is NOT a good way to make a difference?", "config": {"options": [{"icon": "🙋", "label": "Invite friends to join", "correct": false}, {"icon": "🙅", "label": "Wait until you're grown up to start", "correct": true}, {"icon": "🗣️", "label": "Ask a grown-up to help plan", "correct": false}], "explanation": "Start small, start today."}}
+          ]
         }
       ]
     }

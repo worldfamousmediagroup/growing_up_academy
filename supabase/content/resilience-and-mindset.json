@@ -54,7 +54,13 @@
               ],
               "explanation": "Adding \"yet\" helps you keep going."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Ms. Grace's word", "prompt": "What word did Ms. Grace add to \"You can't do it\"?", "config": {"options": [{"icon": "😢", "label": "Sadly", "correct": false}, {"icon": "⏳", "label": "Yet", "correct": true}, {"icon": "🚫", "label": "Never", "correct": false}], "explanation": "\"You can't do it yet.\""}},
+            {"type": "true_false", "title": "Growing brains", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Your brain grows stronger when you practise hard things.", "answer": true, "explanation": "A bit like a muscle."}, {"text": "\"Not yet\" means \"never.\"", "answer": false, "explanation": "Not yet is not never."}, {"text": "Adding \"yet\" reminds you that you're still learning.", "answer": true, "explanation": "That's its power."}]}},
+            {"type": "match", "title": "Add yet", "prompt": "Match each sentence to its \"yet\" version.", "config": {"pairs": [{"left": "I can't read this book.", "right": "I can't read it yet."}, {"left": "I can't swim.", "right": "I can't swim yet."}, {"left": "I can't tie my shoes.", "right": "I can't tie them yet."}], "explanation": "One small word changes everything."}},
+            {"type": "choose_illustration", "title": "Elijah's challenge", "prompt": "What was Elijah trying to do?", "config": {"options": [{"icon": "🚲", "label": "Ride a bike", "correct": false}, {"icon": "🎹", "label": "Play piano", "correct": false}, {"icon": "👟", "label": "Tie his shoes", "correct": true}], "explanation": "The loops kept falling, but he was still learning."}}
+          ]
         },
         {
           "slug": "mistakes-help-us-learn",
@@ -92,7 +98,13 @@
               ],
               "explanation": "Notice, breathe, think, try again."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Maya's sheet", "prompt": "What did Maya do after spelling \"because\" wrong?", "config": {"options": [{"icon": "🗑️", "label": "Crumpled it up", "correct": false}, {"icon": "😭", "label": "Gave up", "correct": false}, {"icon": "🔍", "label": "Looked at what went wrong and tried again", "correct": true}], "explanation": "A mistake is a clue."}},
+            {"type": "true_false", "title": "Everybody makes mistakes", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Even famous inventors make mistakes.", "answer": true, "explanation": "Everybody does."}, {"text": "Mistakes mean you're not smart.", "answer": false, "explanation": "Mistakes mean you're learning."}, {"text": "A mistake shows you what to try next time.", "answer": true, "explanation": "It's a clue."}]}},
+            {"type": "choose_illustration", "title": "Oops means", "prompt": "\"Oops\" means...", "config": {"options": [{"icon": "🙈", "label": "I should hide", "correct": false}, {"icon": "🌱", "label": "I'm learning", "correct": true}, {"icon": "🛑", "label": "I should stop", "correct": false}], "explanation": "Oops means I'm learning."}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which kid is NOT learning from a mistake?", "config": {"options": [{"icon": "🗑️", "label": "Cal throws his work away and quits", "correct": true}, {"icon": "🔁", "label": "Ben tries a new way", "correct": false}, {"icon": "🔍", "label": "Ana checks what went wrong", "correct": false}], "explanation": "Mistakes help us learn when we try again."}}
+          ]
         },
         {
           "slug": "bouncing-back",
@@ -140,7 +152,13 @@
                 }
               ]
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Jordan's plan", "prompt": "After losing, what did Jordan say the next day?", "config": {"options": [{"icon": "🙈", "label": "\"Nobody talk to me.\"", "correct": false}, {"icon": "😠", "label": "\"I quit soccer.\"", "correct": false}, {"icon": "⚽", "label": "\"We'll practise our passing and try again.\"", "correct": true}], "explanation": "He bounced back."}},
+            {"type": "choose_illustration", "title": "Resilient means", "prompt": "Being resilient means...", "config": {"options": [{"icon": "🐌", "label": "Going very slowly", "correct": false}, {"icon": "🧱", "label": "Never feeling anything", "correct": false}, {"icon": "🏀", "label": "Bouncing back like a ball", "correct": true}], "explanation": "You can get back up."}},
+            {"type": "order_steps", "title": "Getting back up", "prompt": "Put the steps in order.", "config": {"steps": ["Feel sad or mad", "Rest", "Talk to someone you trust", "Try again"], "explanation": "Feel it, then bounce back."}},
+            {"type": "match", "title": "Bounce-back helpers", "prompt": "Match each helper to how it helps.", "config": {"pairs": [{"left": "Rest", "right": "Gives your body a break"}, {"left": "Talking", "right": "Someone helps you feel better"}, {"left": "Practise", "right": "Gets you ready to try again"}], "explanation": "Bouncing back takes small steps."}}
+          ]
         }
       ]
     },
@@ -185,7 +203,13 @@
               ],
               "explanation": "Practising every day helped Sofia succeed."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is perseverance?", "prompt": "Perseverance means...", "config": {"options": [{"icon": "🏃", "label": "Running away from hard things", "correct": false}, {"icon": "💪", "label": "Keeping going even when it's hard", "correct": true}, {"icon": "😴", "label": "Taking a long nap", "correct": false}], "explanation": "Little tries, big results."}},
+            {"type": "true_false", "title": "Keep trying", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Sofia rode all the way on her first try.", "answer": false, "explanation": "She wobbled many times first."}, {"text": "Small tries every day add up.", "answer": true, "explanation": "Big results come from little tries."}, {"text": "Hard things get easier with practice.", "answer": true, "explanation": "Keep practising."}]}},
+            {"type": "choose_illustration", "title": "Sofia's goal", "prompt": "What did Sofia want to learn?", "config": {"options": [{"icon": "🏊", "label": "Swim underwater", "correct": false}, {"icon": "🚲", "label": "Ride without training wheels", "correct": true}, {"icon": "🎤", "label": "Sing a song", "correct": false}], "explanation": "She tried a little longer every day."}},
+            {"type": "match", "title": "Little tries", "prompt": "Match each day to how far Sofia rode.", "config": {"pairs": [{"left": "Day one", "right": "A tiny wobble"}, {"left": "After a week", "right": "A bit further"}, {"left": "One day", "right": "All the way down the path"}], "explanation": "Little tries, big results."}}
+          ]
         },
         {
           "slug": "waiting-patiently",
@@ -234,7 +258,13 @@
               ],
               "explanation": "Shouting doesn't make waiting faster. Breathing and keeping busy help."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Cameron's sunflower", "prompt": "How long until Cameron's sprout popped up?", "config": {"options": [{"icon": "⚡", "label": "One minute", "correct": false}, {"icon": "📅", "label": "Ten years", "correct": false}, {"icon": "🌱", "label": "About two weeks", "correct": true}], "explanation": "Good things often take time."}},
+            {"type": "choose_illustration", "title": "What is patience?", "prompt": "Patience means...", "config": {"options": [{"icon": "📢", "label": "Shouting \"Hurry up!\"", "correct": false}, {"icon": "🏃", "label": "Running ahead", "correct": false}, {"icon": "😌", "label": "Waiting calmly", "correct": true}], "explanation": "Breathe, wait, find something to do."}},
+            {"type": "true_false", "title": "While you wait", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Counting slowly can help you wait.", "answer": true, "explanation": "So can deep breaths."}, {"text": "Patience means you never want anything.", "answer": false, "explanation": "It means waiting calmly."}, {"text": "Finding something else to do helps.", "answer": true, "explanation": "Like drawing while you wait."}]}},
+            {"type": "order_steps", "title": "Waiting well", "prompt": "Put the steps in order.", "config": {"steps": ["Notice you have to wait", "Take a deep breath", "Find something to do", "Enjoy it when it's your turn"], "explanation": "Waiting gets easier with a plan."}}
+          ]
         },
         {
           "slug": "stuck-ask-for-help",
@@ -283,7 +313,13 @@
               ],
               "explanation": "Trying, then asking for help, is what strong learners do."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Maya's tip", "prompt": "What did Maya's brother show her?", "config": {"options": [{"icon": "🧩", "label": "Start with the corners", "correct": true}, {"icon": "🗑️", "label": "Throw the pieces away", "correct": false}, {"icon": "🙈", "label": "Close the box", "correct": false}], "explanation": "Asking helped her learn a new trick."}},
+            {"type": "true_false", "title": "Smart learners", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Asking for help means you've given up.", "answer": false, "explanation": "It means you're a smart learner."}, {"text": "Try first, then ask.", "answer": true, "explanation": "That's the plan."}, {"text": "A friend can help you when you're stuck.", "answer": true, "explanation": "So can a teacher or grown-up."}]}},
+            {"type": "order_steps", "title": "When I'm stuck", "prompt": "Put the steps in order.", "config": {"steps": ["Try on your own", "Try one more way", "Ask a grown-up, teacher or friend", "Learn the new trick"], "explanation": "Try first, then ask."}},
+            {"type": "match", "title": "Who could help?", "prompt": "Match each place to someone who could help.", "config": {"pairs": [{"left": "School", "right": "A teacher"}, {"left": "Home", "right": "A grown-up"}, {"left": "Playground", "right": "A friend"}], "explanation": "Smart learners ask for help."}}
+          ]
         }
       ]
     },
@@ -328,7 +364,13 @@
               ],
               "explanation": "Pick, plan, do, celebrate."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Jordan's goal", "prompt": "What was Jordan's goal?", "config": {"options": [{"icon": "📖", "label": "Read a whole chapter book", "correct": true}, {"icon": "⚽", "label": "Score ten goals", "correct": false}, {"icon": "🍕", "label": "Eat a pizza", "correct": false}], "explanation": "That's a goal he can really do."}},
+            {"type": "choose_illustration", "title": "Small steps", "prompt": "How did Jordan break his goal into small steps?", "config": {"options": [{"icon": "📚", "label": "The whole book in one night", "correct": false}, {"icon": "🙅", "label": "No plan", "correct": false}, {"icon": "📄", "label": "Five pages every night", "correct": true}], "explanation": "Big goal, small steps."}},
+            {"type": "true_false", "title": "Good goals", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "A good goal is something you really can do.", "answer": true, "explanation": "Pick one you can reach."}, {"text": "A grown-up can help you plan a big goal.", "answer": true, "explanation": "Ask for help."}, {"text": "You should never celebrate a goal.", "answer": false, "explanation": "Celebrate when you reach it!"}]}},
+            {"type": "match", "title": "Goal words", "prompt": "Match each word to what it means.", "config": {"pairs": [{"left": "Goal", "right": "What you want to do"}, {"left": "Step", "right": "One small part"}, {"left": "Check off", "right": "Mark a step done"}], "explanation": "Big goal, small steps."}}
+          ]
         },
         {
           "slug": "positive-self-talk",
@@ -378,7 +420,13 @@
               ],
               "explanation": "Coach words help you keep going."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Elijah's whisper", "prompt": "What did Elijah whisper before the hard math?", "config": {"options": [{"icon": "🧠", "label": "\"I can figure this out, one step at a time.\"", "correct": true}, {"icon": "😞", "label": "\"I'm not smart.\"", "correct": false}, {"icon": "🙈", "label": "\"I'll skip it.\"", "correct": false}], "explanation": "Be your own best coach."}},
+            {"type": "true_false", "title": "Words matter", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "The words you say to yourself matter.", "answer": true, "explanation": "Kind words give courage."}, {"text": "Good coaches only say mean things.", "answer": false, "explanation": "Good coaches help you keep going."}, {"text": "You can talk to yourself like a friend would.", "answer": true, "explanation": "Kindly!"}]}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which words are NOT coach words?", "config": {"options": [{"icon": "🌱", "label": "\"I'm still learning.\"", "correct": false}, {"icon": "💪", "label": "\"I can do hard things.\"", "correct": false}, {"icon": "😞", "label": "\"I'm just bad at everything.\"", "correct": true}], "explanation": "Coach words are kind and helpful."}},
+            {"type": "order_steps", "title": "Be my own coach", "prompt": "Put the steps in order.", "config": {"steps": ["Notice an unkind thought", "Stop", "Swap it for a kind word", "Keep going"], "explanation": "Kind words give you courage."}}
+          ]
         },
         {
           "slug": "good-habits",
@@ -426,7 +474,13 @@
                 }
               ]
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is a habit?", "prompt": "A habit is...", "config": {"options": [{"icon": "🔁", "label": "Something you do so often it becomes easy", "correct": true}, {"icon": "🎩", "label": "A kind of hat", "correct": false}, {"icon": "🦄", "label": "Something you do once", "correct": false}], "explanation": "Same time, every day."}},
+            {"type": "choose_illustration", "title": "Sofia's habit", "prompt": "When does Sofia practise piano?", "config": {"options": [{"icon": "🍎", "label": "After snack, every day", "correct": true}, {"icon": "🙅", "label": "Never", "correct": false}, {"icon": "🌙", "label": "Only on her birthday", "correct": false}], "explanation": "Same time every day helps a habit grow."}},
+            {"type": "order_steps", "title": "Growing a habit", "prompt": "Put the steps in order.", "config": {"steps": ["Pick a good habit", "Choose the same time each day", "Do a little", "Check it off on your chart"], "explanation": "After a while, you won't need a reminder."}},
+            {"type": "match", "title": "Habit helpers", "prompt": "Match each helper to how it helps.", "config": {"pairs": [{"left": "Same time", "right": "Your brain remembers"}, {"left": "A little bit", "right": "It feels easy"}, {"left": "A chart", "right": "You see your progress"}], "explanation": "Little things every day make you stronger."}}
+          ]
         },
         {
           "slug": "proud-of-my-effort",
@@ -475,7 +529,13 @@
               ],
               "explanation": "Effort is the practice and hard work you put in."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is effort?", "prompt": "Effort is...", "config": {"options": [{"icon": "🏆", "label": "Always winning", "correct": false}, {"icon": "💪", "label": "The work you put in", "correct": true}, {"icon": "🍀", "label": "Luck", "correct": false}], "explanation": "You can be proud of trying hard."}},
+            {"type": "true_false", "title": "Proud of trying", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "You can be proud even if it isn't perfect.", "answer": true, "explanation": "Effort matters."}, {"text": "Only perfect work is worth being proud of.", "answer": false, "explanation": "Be proud of how hard you tried."}, {"text": "Cameron worked hard on his painting for a long time.", "answer": true, "explanation": "He felt proud of his effort."}]}},
+            {"type": "choose_illustration", "title": "Cameron's painting", "prompt": "Cameron's painting didn't look how he imagined. How did he feel?", "config": {"options": [{"icon": "🗑️", "label": "Like throwing it away", "correct": false}, {"icon": "😊", "label": "Proud of his effort", "correct": true}, {"icon": "😡", "label": "Angry at the paint", "correct": false}], "explanation": "I'm proud of how hard I tried."}},
+            {"type": "match", "title": "Proud words", "prompt": "Match each kid to an effort they can be proud of.", "config": {"pairs": [{"left": "Sofia", "right": "Practised piano every day"}, {"left": "Elijah", "right": "Kept trying the math"}, {"left": "Jordan", "right": "Read five pages a night"}], "explanation": "Effort is something to be proud of."}}
+          ]
         }
       ]
     }
