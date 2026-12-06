@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LessonView } from "@/components/lesson-view";
-import { QuizList } from "@/components/storybook/quiz";
+import { LessonQuizFlow } from "@/components/lesson-quiz-flow";
 import { Button, SampleLabel } from "@/components/ui";
 import { requireChild } from "@/lib/auth";
 import { contentBody } from "@/lib/content";
@@ -14,9 +14,9 @@ import { createPublicClient } from "@/lib/supabase/server";
 import { completeLesson, rateLesson, recordActivity } from "../../actions";
 import { FEELINGS } from "@/lib/journey/adapt";
 
-export default async function LessonPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ done?: string; felt?: string }> }) {
+export default async function LessonPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ done?: string; felt?: string; quiz?: string }> }) {
   const { token, child } = await requireChild();
-  const [{ id }, { done, felt }] = await Promise.all([params, searchParams]);
+  const [{ id }, { done, felt, quiz }] = await Promise.all([params, searchParams]);
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const supabase = createPublicClient();
   const { data: lesson } = await supabase.from("lessons").select("id, title, summary, body, is_sample, course:courses(program_id, program:programs(slug, collection))").eq("id", id).maybeSingle();
@@ -61,20 +61,11 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
       <Link href={back} className="gua-btn gua-btn-white gua-btn-sm">← Back</Link>
       {lesson.is_sample && <SampleLabel />}
       <h1 className="text-[2.2rem] tab:text-[2.8rem]">{lesson.title}</h1>
-      <div className="rounded-3xl bg-white p-6 shadow-card sm:p-8">
-        <LessonView blocks={body.success ? body.data : []} stepByStep={steps} readAloud={profile.read_aloud && !profile.mute_all} narrationRate={profile.narration_rate} />
-      </div>
-      {quizzes.length > 0 && (
-        <section aria-label="Quiz" className="space-y-3">
-          <h2 className="font-display text-3xl text-royal">Quick quiz</h2>
-          <QuizList quizzes={quizzes} record={recordActivity} solvedIds={solved} />
-        </section>
-      )}
       {done ? (
         <div className="rounded-3xl bg-leaf/15 p-6 text-center">
           {profile.celebrations && <p aria-hidden="true" className="celebration-motion text-5xl">🎉</p>}
           <p className="font-display text-3xl text-green-900">Well done, {child.nickname}!</p>
-          <p className="mt-2 text-lg">You finished this lesson.</p>
+          <p className="mt-2 text-lg">You finished this lesson{quizzes.length > 0 ? " and its quiz" : ""}.</p>
           {felt ? (
             <p className="mt-3 font-bold text-green-900">Thanks for telling us!</p>
           ) : (
@@ -93,10 +84,23 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
           <Link href={back} className="mt-4 inline-block font-bold text-royal underline">Choose another lesson</Link>
         </div>
       ) : (
-        <form action={completeLesson}>
-          <input type="hidden" name="lessonId" value={lesson.id} />
-          <Button variant="gold" className="w-full text-lg">I finished this lesson</Button>
-        </form>
+        <LessonQuizFlow
+          quizzes={quizzes}
+          solvedIds={solved}
+          record={recordActivity}
+          startInQuiz={quiz === "1"}
+          lesson={
+            <div className="rounded-3xl bg-white p-6 shadow-card sm:p-8">
+              <LessonView blocks={body.success ? body.data : []} stepByStep={steps} readAloud={profile.read_aloud && !profile.mute_all} narrationRate={profile.narration_rate} />
+            </div>
+          }
+          finish={
+            <form action={completeLesson}>
+              <input type="hidden" name="lessonId" value={lesson.id} />
+              <Button variant="gold" className="w-full text-lg">I finished this lesson</Button>
+            </form>
+          }
+        />
       )}
     </article>
   );

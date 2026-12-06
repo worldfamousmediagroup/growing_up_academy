@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { familyWithChild, serviceClient } from "./helpers";
+import { familyWithChild, serviceClient, answerLessonQuiz } from "./helpers";
 
 /**
  * Phase Three: a parent with an approved plan takes the monthly check-in,
@@ -77,6 +77,7 @@ test("lesson feelings become a suggestion the parent can turn into a plan to rev
   await expect(page).toHaveURL(/\/student/);
   for (const lesson of lessons!) {
     await page.goto(`/student/lesson/${lesson.id}`);
+    await answerLessonQuiz(page);
     await page.getByRole("button", { name: "I finished this lesson" }).click();
     await expect(page.getByText("How did it feel?")).toBeVisible();
     await page.getByRole("button", { name: /Too hard/ }).click();

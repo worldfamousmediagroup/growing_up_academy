@@ -18,8 +18,8 @@ select (select id from public.households where created_by = 'e1e1e1e1-e1e1-e1e1-
        (select id from public.divisions where slug = 'junior') as junior,
        (select l.id from public.lessons l join public.courses c on c.id = l.course_id where c.slug = 'taking-care-of-me' and l.free_preview) as free_lesson,
        (select l.id from public.lessons l join public.courses c on c.id = l.course_id where c.slug = 'taking-care-of-me' and not l.free_preview order by l.sort_order limit 1) as paid_lesson,
-       (select a.id from public.activities a join public.lessons l on l.id = a.lesson_id join public.courses c on c.id = l.course_id where c.slug = 'taking-care-of-me' and l.free_preview) as free_activity,
-       (select a.id from public.activities a join public.lessons l on l.id = a.lesson_id join public.courses c on c.id = l.course_id where c.slug = 'taking-care-of-me' and not l.free_preview limit 1) as paid_activity,
+       (select a.id from public.activities a join public.lessons l on l.id = a.lesson_id join public.courses c on c.id = l.course_id where c.slug = 'taking-care-of-me' and l.free_preview and a.sort_order = 1) as free_activity,
+       (select a.id from public.activities a join public.lessons l on l.id = a.lesson_id join public.courses c on c.id = l.course_id where c.slug = 'taking-care-of-me' and not l.free_preview and a.sort_order = 1 limit 1) as paid_activity,
        (select l.id from public.lessons l where l.slug = 'visiting-the-dentist') as story;
 grant select on t to anon, authenticated;
 

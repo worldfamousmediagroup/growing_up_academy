@@ -43,7 +43,13 @@
               ],
               "explanation": "Own it, apologize, fix it, learn."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Jordan steps forward", "prompt": "What did Jordan say when the flowerpot broke?", "config": {"options": [{"icon": "🏃", "label": "Nothing, he ran away", "correct": false}, {"icon": "🙋", "label": "\"That was me. I'm sorry. Can I help clean it up?\"", "correct": true}, {"icon": "🤷", "label": "\"Not me!\"", "correct": false}], "explanation": "Owning it takes courage."}},
+            {"type": "choose_illustration", "title": "What is accountability?", "prompt": "Accountability means...", "config": {"options": [{"icon": "🙈", "label": "Hiding mistakes", "correct": false}, {"icon": "🙋", "label": "Owning what you do, good and not-so-good", "correct": true}, {"icon": "👉", "label": "Blaming someone else", "correct": false}], "explanation": "Leaders own what they do."}},
+            {"type": "true_false", "title": "Trust", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Owning mistakes makes people trust you.", "answer": true, "explanation": "That's why leaders do it."}, {"text": "Saying \"That was me\" takes courage.", "answer": true, "explanation": "It can be hard."}, {"text": "Leaders never make mistakes.", "answer": false, "explanation": "Everyone makes mistakes. Leaders own them."}]}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which kid did NOT own their mistake?", "config": {"options": [{"icon": "👉", "label": "Cal says his sister did it", "correct": true}, {"icon": "🙋", "label": "Ana says \"I spilled it, sorry\"", "correct": false}, {"icon": "🧽", "label": "Ben helps clean up", "correct": false}], "explanation": "Leaders own it, say sorry and help fix it."}}
+          ]
         },
         {
           "slug": "telling-the-truth",
@@ -92,7 +98,13 @@
               ],
               "explanation": "Honesty builds trust."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is honesty?", "prompt": "Honesty means...", "config": {"options": [{"icon": "💬", "label": "Telling the truth even when it's hard", "correct": true}, {"icon": "🤫", "label": "Keeping secrets from your family", "correct": false}, {"icon": "🎭", "label": "Pretending", "correct": false}], "explanation": "Every true word builds trust."}},
+            {"type": "true_false", "title": "Truth and trust", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Every true word builds trust.", "answer": true, "explanation": "Trust makes people want to follow a leader."}, {"text": "A lie stays easy forever.", "answer": false, "explanation": "A lie stays hard for a long time."}, {"text": "Maya told the truth about her homework.", "answer": true, "explanation": "She said \"Not yet.\""}]}},
+            {"type": "choose_illustration", "title": "What Maya did next", "prompt": "After telling the truth, what did Maya say she would do?", "config": {"options": [{"icon": "📝", "label": "Finish her homework now", "correct": true}, {"icon": "🛝", "label": "Go play first", "correct": false}, {"icon": "😴", "label": "Take a nap", "correct": false}], "explanation": "Honest and responsible!"}},
+            {"type": "order_steps", "title": "The honest choice", "prompt": "Put the steps in order.", "config": {"steps": ["Someone asks a question", "You feel like saying something untrue", "You stop and think", "You tell the truth"], "explanation": "The truth might be hard for a minute."}}
+          ]
         },
         {
           "slug": "keeping-promises",
@@ -141,7 +153,13 @@
               ],
               "explanation": "Keeping promises makes you someone people can count on."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is a promise?", "prompt": "A promise is...", "config": {"options": [{"icon": "🎈", "label": "A kind of balloon", "correct": false}, {"icon": "🍬", "label": "A snack", "correct": false}, {"icon": "🤝", "label": "A trust you hold for someone", "correct": true}], "explanation": "Leaders keep the trust they hold."}},
+            {"type": "true_false", "title": "Promises", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Only promise what you can do.", "answer": true, "explanation": "Think before you promise."}, {"text": "If something really changes, tell the person early.", "answer": true, "explanation": "That's fair."}, {"text": "Promises only matter on weekdays.", "answer": false, "explanation": "Promises always matter."}]}},
+            {"type": "choose_illustration", "title": "Elijah's choice", "prompt": "His friends invited Elijah to the park. What did he do?", "config": {"options": [{"icon": "📵", "label": "Ignored everyone", "correct": false}, {"icon": "🛝", "label": "Went straight to the park", "correct": false}, {"icon": "📋", "label": "Kept his promise to Sofia first", "correct": true}], "explanation": "Elijah asked if they could go to the park after."}},
+            {"type": "order_steps", "title": "Making a promise", "prompt": "Put the steps in order.", "config": {"steps": ["Think: can I really do this?", "Make the promise", "Remember it", "Do what you said"], "explanation": "Think before you promise. Then keep it."}}
+          ]
         }
       ]
     },
@@ -197,7 +215,13 @@
               ],
               "explanation": "Leaders show the way by doing it first."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What did Sofia do?", "prompt": "Paper scraps covered the floor. What did Sofia do?", "config": {"options": [{"icon": "🚪", "label": "Walked out", "correct": false}, {"icon": "🧹", "label": "Started picking them up", "correct": true}, {"icon": "📣", "label": "Shouted at everyone", "correct": false}], "explanation": "Soon everyone was helping."}},
+            {"type": "true_false", "title": "Be first", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Leading by example means doing the right thing even when nobody tells you.", "answer": true, "explanation": "Don't wait to be asked."}, {"text": "When a leader starts, others often want to join.", "answer": true, "explanation": "That's what happened in art class."}, {"text": "You can only be an example if you're the oldest.", "answer": false, "explanation": "Anyone can be an example."}]}},
+            {"type": "choose_illustration", "title": "At home", "prompt": "Which is leading by example at home?", "config": {"options": [{"icon": "🙈", "label": "Hiding your mess", "correct": false}, {"icon": "🍽️", "label": "Clearing your plate without being asked", "correct": true}, {"icon": "🛋️", "label": "Waiting for someone else to clean", "correct": false}], "explanation": "Be the first to do the right thing."}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which one is NOT leading by example?", "config": {"options": [{"icon": "🙋", "label": "Being first to help", "correct": false}, {"icon": "📣", "label": "Telling others to work while you sit", "correct": true}, {"icon": "🗑️", "label": "Picking up litter", "correct": false}], "explanation": "Leaders do it themselves first."}}
+          ]
         },
         {
           "slug": "helping-without-being-asked",
@@ -245,7 +269,13 @@
                 }
               ]
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is initiative?", "prompt": "Taking initiative means...", "config": {"options": [{"icon": "😴", "label": "Resting", "correct": false}, {"icon": "👀", "label": "Noticing what needs doing and doing it", "correct": true}, {"icon": "⏳", "label": "Waiting to be told", "correct": false}], "explanation": "It's one of a leader's most powerful skills."}},
+            {"type": "choose_illustration", "title": "Cameron helps", "prompt": "What did Cameron do without being asked?", "config": {"options": [{"icon": "📺", "label": "Watched TV", "correct": false}, {"icon": "🛍️", "label": "Carried a grocery bag for his grandpa", "correct": true}, {"icon": "🎮", "label": "Played a game", "correct": false}], "explanation": "He noticed and helped."}},
+            {"type": "order_steps", "title": "Taking initiative", "prompt": "Put the steps in order.", "config": {"steps": ["Look around", "Notice what needs doing", "Ask yourself, can I help?", "Do it"], "explanation": "Look, notice, help."}},
+            {"type": "choose_illustration", "title": "Notice it", "prompt": "Your little sister can't reach her cup. What could you do?", "config": {"options": [{"icon": "😂", "label": "Laugh", "correct": false}, {"icon": "🙄", "label": "Walk away", "correct": false}, {"icon": "🥤", "label": "Hand it to her", "correct": true}], "explanation": "Small helpful things count."}}
+          ]
         },
         {
           "slug": "fair-choices",
@@ -294,7 +324,13 @@
               ],
               "explanation": "Fair leaders include everyone."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Jordan's choice", "prompt": "Who did Jordan choose next for his team?", "config": {"options": [{"icon": "🙅", "label": "Nobody", "correct": false}, {"icon": "👯", "label": "Only his best friends", "correct": false}, {"icon": "🙋", "label": "The new kid nobody had picked", "correct": true}], "explanation": "Fair leaders make everyone feel they belong."}},
+            {"type": "true_false", "title": "What is fair?", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Fair leaders think about everyone.", "answer": true, "explanation": "Not just friends."}, {"text": "Following the rules is part of being fair.", "answer": true, "explanation": "Rules help everyone."}, {"text": "Leaving people out is fair if they're new.", "answer": false, "explanation": "Everyone deserves to belong."}]}},
+            {"type": "choose_illustration", "title": "The fair question", "prompt": "What should a fair leader ask?", "config": {"options": [{"icon": "⚖️", "label": "Is this fair to everyone?", "correct": true}, {"icon": "🏆", "label": "How do I win?", "correct": false}, {"icon": "👑", "label": "How do I get my way?", "correct": false}], "explanation": "Ask: Is this fair to everyone?"}},
+            {"type": "match", "title": "Fair or not?", "prompt": "Match each choice.", "config": {"pairs": [{"left": "Taking turns", "right": "Fair"}, {"left": "Letting only friends play", "right": "Unfair"}, {"left": "Following the game rules", "right": "Fair"}], "explanation": "Fair choices help everyone feel they belong."}}
+          ]
         }
       ]
     },
@@ -347,7 +383,13 @@
               ],
               "explanation": "Every job mattered!"
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Who taped?", "prompt": "Who did the taping for the cardboard castle?", "config": {"options": [{"icon": "🧑🏾", "label": "Elijah", "correct": true}, {"icon": "👧", "label": "Maya", "correct": false}, {"icon": "🧒", "label": "Jordan", "correct": false}], "explanation": "Elijah taped. Everyone had a job."}},
+            {"type": "true_false", "title": "Teamwork", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Every job on a team matters.", "answer": true, "explanation": "Even holding pieces steady."}, {"text": "Teamwork means one person does everything.", "answer": false, "explanation": "Everyone does their part."}, {"text": "A good leader gives people jobs that fit them.", "answer": true, "explanation": "That helps the team."}]}},
+            {"type": "choose_illustration", "title": "How long?", "prompt": "How long did the Crew take to finish the castle together?", "config": {"options": [{"icon": "📅", "label": "A whole month", "correct": false}, {"icon": "🕐", "label": "One minute", "correct": false}, {"icon": "⏱️", "label": "About an hour", "correct": true}], "explanation": "Together, everyone achieves more."}},
+            {"type": "order_steps", "title": "Building together", "prompt": "Put the castle steps in order.", "config": {"steps": ["Maya draws the plan", "Cameron cuts", "Elijah tapes", "Sofia paints"], "explanation": "Every job fits together."}}
+          ]
         },
         {
           "slug": "every-voice-counts",
@@ -396,7 +438,13 @@
               ],
               "explanation": "Leaders invite every voice."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Bubbles", "prompt": "Whose idea was the name Bubbles?", "config": {"options": [{"icon": "🐟", "label": "The fish's", "correct": false}, {"icon": "🧑🏾", "label": "Elijah's", "correct": true}, {"icon": "👩", "label": "Sofia's", "correct": false}], "explanation": "The quiet voice had the winning idea."}},
+            {"type": "true_false", "title": "Listening leaders", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Leaders only talk and never listen.", "answer": false, "explanation": "Leaders listen to everyone."}, {"text": "Quiet people can have the best ideas.", "answer": true, "explanation": "Like Elijah."}, {"text": "Asking \"What do you think?\" helps quiet voices.", "answer": true, "explanation": "Sofia asked Elijah."}]}},
+            {"type": "choose_illustration", "title": "Make room", "prompt": "In a group, one friend hasn't spoken. What can you do?", "config": {"options": [{"icon": "📢", "label": "Talk louder", "correct": false}, {"icon": "⏩", "label": "Decide without them", "correct": false}, {"icon": "💬", "label": "Ask, \"What do you think?\"", "correct": true}], "explanation": "Make sure every voice gets a turn."}},
+            {"type": "order_steps", "title": "A fair group talk", "prompt": "Put the steps in order.", "config": {"steps": ["Share the question", "Let each person speak", "Ask the quiet ones", "Choose together"], "explanation": "Every voice counts."}}
+          ]
         },
         {
           "slug": "solving-team-problems",
@@ -434,7 +482,13 @@
               ],
               "explanation": "Calm, listen, ideas, agree."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Two goalies", "prompt": "Two kids wanted to be goalie. What did Jordan suggest?", "config": {"options": [{"icon": "🥊", "label": "They should fight", "correct": false}, {"icon": "⏱️", "label": "Take turns, one each half", "correct": true}, {"icon": "🪙", "label": "Nobody plays", "correct": false}], "explanation": "Taking turns was fair to both."}},
+            {"type": "true_false", "title": "Team conflict", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Conflict happens on every team.", "answer": true, "explanation": "It's normal."}, {"text": "A leader only listens to one side.", "answer": false, "explanation": "Listen to both sides."}, {"text": "Calming down comes first.", "answer": true, "explanation": "Calm, listen, then decide."}]}},
+            {"type": "choose_illustration", "title": "First thing", "prompt": "What should a leader help with first in an argument?", "config": {"options": [{"icon": "📣", "label": "Yell louder", "correct": false}, {"icon": "😌", "label": "Help everyone calm down", "correct": true}, {"icon": "🏆", "label": "Pick a winner fast", "correct": false}], "explanation": "Calm comes first."}},
+            {"type": "match", "title": "Problem helpers", "prompt": "Match each step to why it helps.", "config": {"pairs": [{"left": "Calm down", "right": "So everyone can think"}, {"left": "Listen", "right": "So both sides are heard"}, {"left": "Agree", "right": "So it's fair for all"}], "explanation": "A fair solution helps the team."}}
+          ]
         },
         {
           "slug": "encouraging-others",
@@ -483,7 +537,13 @@
               ],
               "explanation": "Encouragement helps people be brave."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Cameron's cheer", "prompt": "What did Cameron say to Maya before her race?", "config": {"options": [{"icon": "👍", "label": "\"You've got this!\"", "correct": true}, {"icon": "😒", "label": "\"You'll lose.\"", "correct": false}, {"icon": "🤐", "label": "Nothing", "correct": false}], "explanation": "Encouraging words help people try their best."}},
+            {"type": "true_false", "title": "Lifting others", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Celebrating others' success makes the team stronger.", "answer": true, "explanation": "Cheer them on!"}, {"text": "Leaders only celebrate their own wins.", "answer": false, "explanation": "Leaders celebrate others too."}, {"text": "\"Great job!\" is a leader word.", "answer": true, "explanation": "Use it often."}]}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which words are NOT encouraging?", "config": {"options": [{"icon": "🙌", "label": "\"Great job!\"", "correct": false}, {"icon": "😏", "label": "\"Don't even try.\"", "correct": true}, {"icon": "💪", "label": "\"You've practised so much!\"", "correct": false}], "explanation": "Leader words lift people up."}},
+            {"type": "choose_illustration", "title": "When to cheer", "prompt": "When did Cameron cheer loudest?", "config": {"options": [{"icon": "😴", "label": "Never", "correct": false}, {"icon": "🙈", "label": "Only when nobody was watching", "correct": false}, {"icon": "📣", "label": "After Maya's race", "correct": true}], "explanation": "He celebrated her success."}}
+          ]
         }
       ]
     }

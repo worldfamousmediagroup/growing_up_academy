@@ -22,10 +22,12 @@ test("a premium child learns about feelings", async ({ page }) => {
 
   await page.getByRole("link", { name: /My Calm-Down Toolbox/ }).click();
   await expect(page.getByText(/^SAMPLE LESSON\./)).toBeVisible();
+  // The lesson is taught first; its five-question quiz comes after.
+  await page.getByRole("button", { name: "I'm ready for the quiz!" }).click();
   await page.getByRole("button", { name: /Slam the door/ }).click();
   await expect(page.getByText("Not quite. Have another try!")).toBeVisible();
   await page.getByRole("button", { name: /Smell the flower/ }).click();
-  await expect(page.getByText("1 of 1 games finished")).toBeVisible();
+  await expect(page.getByText(/1 star so far/)).toBeVisible();
   await page.getByRole("link", { name: "← Back" }).click();
 
   await expect(page.getByText("The Emotional Intelligence Badge")).toBeVisible();

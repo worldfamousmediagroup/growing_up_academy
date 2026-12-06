@@ -90,7 +90,13 @@
        ],
        "explanation": "Small steps make a big job done!"
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Big jobs", "prompt": "A big job is easier...", "config": {"options": [{"icon": "🏃", "label": "All at once, super fast", "correct": false}, {"icon": "🥪", "label": "In small pieces", "correct": true}, {"icon": "🙈", "label": "If we never start", "correct": false}], "explanation": "Like slicing a sandwich."}},
+       {"type": "choose_illustration", "title": "First step", "prompt": "Big job: tidy my room. What is step 1?", "config": {"options": [{"icon": "🧸", "label": "Put toys in the box", "correct": true}, {"icon": "🛏️", "label": "Jump on the bed", "correct": false}, {"icon": "📚", "label": "Look at the tidy room", "correct": false}], "explanation": "One small step at a time."}},
+       {"type": "true_false", "title": "Making steps", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "You can ask a grown-up to help make the steps.", "answer": true, "explanation": "Making a plan together counts."}, {"text": "You must do a big job all at once.", "answer": false, "explanation": "Small steps are easier."}]}},
+       {"type": "match", "title": "Where it goes", "prompt": "Match each thing to where it goes.", "config": {"pairs": [{"left": "Toys", "right": "The box"}, {"left": "Clothes", "right": "The basket"}, {"left": "Books", "right": "The shelf"}], "explanation": "Done!"}}
+     ]
     },
     {
      "slug": "following-instructions",
@@ -186,7 +192,13 @@
        ],
        "explanation": "Asking is smart. Everyone needs instructions again sometimes."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "What instructions do", "prompt": "Instructions tell us...", "config": {"options": [{"icon": "🌧️", "label": "The weather", "correct": false}, {"icon": "📋", "label": "What to do", "correct": true}, {"icon": "🎵", "label": "A song", "correct": false}], "explanation": "We take them one at a time."}},
+       {"type": "choose_illustration", "title": "Didn't understand?", "prompt": "I did not understand. What can I ask?", "config": {"options": [{"icon": "😠", "label": "\"No!\"", "correct": false}, {"icon": "🙋", "label": "\"Can you show me?\"", "correct": true}, {"icon": "🙅", "label": "Nothing, just guess", "correct": false}], "explanation": "Asking is a smart idea."}},
+       {"type": "order_steps", "title": "One at a time", "prompt": "Put the steps in order.", "config": {"steps": ["Look or listen", "Do the first part", "Then do the next part"], "explanation": "One part at a time."}},
+       {"type": "true_false", "title": "Ways to get instructions", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Pictures are a good way to get instructions.", "answer": true, "explanation": "So are lists."}, {"text": "A grown-up showing you is a good way too.", "answer": true, "explanation": "Watching helps."}]}}
+     ]
     },
     {
      "slug": "my-checklist",
@@ -272,7 +284,13 @@
        ],
        "explanation": "Tick it! Now you can see what's done."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "What is a checklist?", "prompt": "A checklist is...", "config": {"options": [{"icon": "🧦", "label": "A sock", "correct": false}, {"icon": "🧁", "label": "A cake", "correct": false}, {"icon": "✅", "label": "A list of things to do", "correct": true}], "explanation": "You tick each one when it is done."}},
+       {"type": "order_steps", "title": "Making a checklist", "prompt": "Put the steps in order.", "config": {"steps": ["Write or draw each job", "Give each job a box", "Tick the box when it is done", "Look at all your ticks"], "explanation": "I feel proud!"}},
+       {"type": "true_false", "title": "In the app", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "My grown-up can make a picture checklist in the app.", "answer": true, "explanation": "Under My routines."}, {"text": "A checklist helps you remember.", "answer": true, "explanation": "And feel proud."}]}},
+       {"type": "choose_illustration", "title": "All ticked", "prompt": "How do I feel when every box is ticked?", "config": {"options": [{"icon": "😊", "label": "Proud", "correct": true}, {"icon": "😠", "label": "Cross", "correct": false}, {"icon": "😢", "label": "Sad", "correct": false}], "explanation": "Look at all your ticks!"}}
+     ]
     }
    ]
   },
@@ -370,7 +388,13 @@
        ],
        "explanation": "Any of these can help you begin."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Hardest part", "prompt": "What can be the hardest part?", "config": {"options": [{"icon": "🍪", "label": "Snack time", "correct": false}, {"icon": "🏁", "label": "Finishing", "correct": false}, {"icon": "🚦", "label": "Starting", "correct": true}], "explanation": "That is okay. Little tricks help."}},
+       {"type": "choose_illustration", "title": "Count down", "prompt": "Which countdown helps me start?", "config": {"options": [{"icon": "💤", "label": "1, 2, sleep", "correct": false}, {"icon": "🙈", "label": "Never", "correct": false}, {"icon": "🔢", "label": "3, 2, 1, go!", "correct": true}], "explanation": "3, 2, 1, go!"}},
+       {"type": "true_false", "title": "Music or quiet", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Some people work better with quiet.", "answer": true, "explanation": "And some with music."}, {"text": "Everyone must work the same way.", "answer": false, "explanation": "Find your way."}]}},
+       {"type": "match", "title": "Start tricks", "prompt": "Match each trick to what you do.", "config": {"pairs": [{"left": "Count down", "right": "3, 2, 1, go!"}, {"left": "Tiny part", "right": "Do just the first bit"}, {"left": "Together", "right": "Start with a grown-up"}], "explanation": "Little tricks help you start."}}
+     ]
     },
     {
      "slug": "changing-activities",
@@ -461,7 +485,13 @@
        ],
        "explanation": "Knowing what comes next helps changes feel easier."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "What is a transition?", "prompt": "A transition is...", "config": {"options": [{"icon": "🎨", "label": "A painting", "correct": false}, {"icon": "🔀", "label": "Changing from one activity to another", "correct": true}, {"icon": "🚂", "label": "A train", "correct": false}], "explanation": "Some changes feel hard."}},
+       {"type": "choose_illustration", "title": "A warning", "prompt": "What warning helps me get ready?", "config": {"options": [{"icon": "🚨", "label": "A loud alarm with no words", "correct": false}, {"icon": "⏳", "label": "\"Five more minutes.\"", "correct": true}, {"icon": "🙊", "label": "No warning", "correct": false}], "explanation": "A warning helps."}},
+       {"type": "true_false", "title": "Timers", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Timers are the only way to get ready.", "answer": false, "explanation": "A spoken warning or picture works too."}, {"text": "I can bring a comfort item.", "answer": true, "explanation": "It can help."}]}},
+       {"type": "order_steps", "title": "Getting ready to change", "prompt": "Put the steps in order.", "config": {"steps": ["Hear \"five more minutes\"", "Look at the picture of what's next", "Say \"Bye, blocks!\"", "Start the new activity"], "explanation": "See you later, blocks!"}}
+     ]
     },
     {
      "slug": "good-breaks",
@@ -557,7 +587,13 @@
        ],
        "explanation": "Good breaks help you feel ready again."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Why breaks?", "prompt": "Breaks help my brain and body...", "config": {"options": [{"icon": "😫", "label": "Feel worse", "correct": false}, {"icon": "🌀", "label": "Get dizzy", "correct": false}, {"icon": "🔋", "label": "Feel ready again", "correct": true}], "explanation": "Breaks are good for everyone."}},
+       {"type": "match", "title": "Break kinds", "prompt": "Match each break to what you do.", "config": {"pairs": [{"left": "Move", "right": "Stretch or jump"}, {"left": "Drink", "right": "Have some water"}, {"left": "Rest", "right": "Sit somewhere calm"}], "explanation": "All good breaks."}},
+       {"type": "true_false", "title": "Any time", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "I can ask for a break any time.", "answer": true, "explanation": "It is never a punishment."}, {"text": "I must come back before I am ready.", "answer": false, "explanation": "Come back when you are ready."}]}},
+       {"type": "order_steps", "title": "A good break", "prompt": "Put the steps in order.", "config": {"steps": ["Ask for a break", "Stretch or have water", "Rest somewhere calm", "Come back when ready"], "explanation": "Ready again!"}}
+     ]
     }
    ]
   }

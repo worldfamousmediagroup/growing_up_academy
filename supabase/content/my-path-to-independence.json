@@ -90,7 +90,13 @@
        ],
        "explanation": "Morning, day, evening, night!"
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "What a plan shows", "prompt": "A day plan shows...", "config": {"options": [{"icon": "🗓️", "label": "What is happening and when", "correct": true}, {"icon": "🍕", "label": "Only lunch", "correct": false}, {"icon": "🌧️", "label": "Only the weather", "correct": false}], "explanation": "Check your plan when you're not sure."}},
+       {"type": "match", "title": "Day times", "prompt": "Match each time to what happens.", "config": {"pairs": [{"left": "Morning", "right": "Get ready"}, {"left": "Evening", "right": "Dinner and family time"}, {"left": "Night", "right": "Bedtime routine"}], "explanation": "A plan for the whole day."}},
+       {"type": "true_false", "title": "Independent", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Using a planner or app is part of being independent.", "answer": true, "explanation": "So is help from someone."}, {"text": "You only check your plan once a year.", "answer": false, "explanation": "Check it when you're not sure what's next."}]}},
+       {"type": "choose_illustration", "title": "Not sure", "prompt": "I'm not sure what's next. What do I do?", "config": {"options": [{"icon": "😴", "label": "Go back to sleep", "correct": false}, {"icon": "🙈", "label": "Hide", "correct": false}, {"icon": "📋", "label": "Check my plan", "correct": true}], "explanation": "Your plan shows what's next."}}
+     ]
     },
     {
      "slug": "making-decisions",
@@ -191,7 +197,13 @@
        ],
        "explanation": "Thinking it through, with help if you like, is great decision-making."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "order_steps", "title": "Making a decision", "prompt": "Put the steps in order.", "config": {"steps": ["What do I need to decide?", "What are my choices?", "What is good about each?", "Who can I ask?", "Choose"], "explanation": "Then see how it goes."}},
+       {"type": "true_false", "title": "Supported decisions", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Deciding together with help is a real way to be independent.", "answer": true, "explanation": "It's called supported decision-making."}, {"text": "Asking for advice means you can't decide.", "answer": false, "explanation": "Advice helps you decide."}]}},
+       {"type": "choose_illustration", "title": "Who decides?", "prompt": "When I make a decision with support, who chooses?", "config": {"options": [{"icon": "🎲", "label": "A dice", "correct": false}, {"icon": "🙋", "label": "Me, with advice I trust", "correct": true}, {"icon": "🧑", "label": "Someone else, always", "correct": false}], "explanation": "You make the choice."}},
+       {"type": "choose_illustration", "title": "Choices", "prompt": "Before deciding, I think about...", "config": {"options": [{"icon": "🌕", "label": "The moon", "correct": false}, {"icon": "🎨", "label": "Colors only", "correct": false}, {"icon": "⚖️", "label": "What's good and not so good about each choice", "correct": true}], "explanation": "Thinking it through helps."}}
+     ]
     },
     {
      "slug": "looking-after-my-things",
@@ -282,7 +294,13 @@
        ],
        "explanation": "A quick check helps you remember."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "A home for things", "prompt": "My things are easier to find when they...", "config": {"options": [{"icon": "🙈", "label": "Are hidden everywhere", "correct": false}, {"icon": "🌪️", "label": "Are in big piles", "correct": false}, {"icon": "🏠", "label": "Have a home", "correct": true}], "explanation": "A hook, box or drawer."}},
+       {"type": "match", "title": "Homes", "prompt": "Match each thing to its home.", "config": {"pairs": [{"left": "Coat", "right": "A hook"}, {"left": "Toys", "right": "A box"}, {"left": "Clothes", "right": "A drawer"}], "explanation": "Give each thing a home."}},
+       {"type": "true_false", "title": "Checklists", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "A checklist by the door helps lots of people.", "answer": true, "explanation": "Grown-ups too!"}, {"text": "Labels and pictures show where things go.", "answer": true, "explanation": "They help you put things back."}]}},
+       {"type": "order_steps", "title": "Before leaving", "prompt": "Put the steps in order.", "config": {"steps": ["Look at the checklist", "Get my bag", "Get my coat", "Check for keys or card"], "explanation": "Ready to go!"}}
+     ]
     }
    ]
   },
@@ -371,7 +389,13 @@
        ],
        "explanation": "List, find, tick, pay!"
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "The list", "prompt": "A shopping list can have...", "config": {"options": [{"icon": "🙅", "label": "Nothing", "correct": false}, {"icon": "🎵", "label": "Only songs", "correct": false}, {"icon": "🖼️", "label": "Words or pictures", "correct": true}], "explanation": "Words or pictures both work."}},
+       {"type": "choose_illustration", "title": "Busy store", "prompt": "It gets loud and busy. What can I do?", "config": {"options": [{"icon": "🏃", "label": "Run off alone", "correct": false}, {"icon": "🎧", "label": "Use headphones or ask for a break", "correct": true}, {"icon": "📢", "label": "Shout", "correct": false}], "explanation": "Headphones or a break help."}},
+       {"type": "true_false", "title": "Shopping helper", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "I can help find things on the list.", "answer": true, "explanation": "And tick them off."}, {"text": "We pay before we find things.", "answer": false, "explanation": "We pay at the checkout at the end."}]}},
+       {"type": "match", "title": "Store words", "prompt": "Match each word to what it is.", "config": {"pairs": [{"left": "Cart", "right": "Holds the food"}, {"left": "Checkout", "right": "Where we pay"}, {"left": "List", "right": "What we need"}], "explanation": "Ready to shop."}}
+     ]
     },
     {
      "slug": "getting-around",
@@ -472,7 +496,13 @@
        ],
        "explanation": "Stay calm and ask for help. It happens to everyone."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "match", "title": "Ways to travel", "prompt": "Match each way to what it is.", "config": {"pairs": [{"left": "Bus", "right": "A big vehicle with many seats"}, {"left": "Train", "right": "Runs on tracks"}, {"left": "Walking", "right": "Using your feet"}], "explanation": "Many ways to get places."}},
+       {"type": "order_steps", "title": "Planning a trip", "prompt": "Put the steps in order.", "config": {"steps": ["Plan where you're going", "Know which bus and where to get off", "Have your ticket ready", "Tell someone when you arrive"], "explanation": "Plan your trip."}},
+       {"type": "true_false", "title": "Asking", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "I can ask the driver for help if I'm unsure.", "answer": true, "explanation": "Drivers and staff can help."}, {"text": "Practicing a trip with a grown-up is a great way to learn.", "answer": true, "explanation": "Many times helps."}]}},
+       {"type": "choose_illustration", "title": "When I arrive", "prompt": "What do I do when I arrive?", "config": {"options": [{"icon": "📱", "label": "Tell someone", "correct": true}, {"icon": "🙊", "label": "Tell nobody", "correct": false}, {"icon": "🔁", "label": "Ride again", "correct": false}], "explanation": "Tell someone you arrived."}}
+     ]
     },
     {
      "slug": "jobs-i-might-like",
@@ -573,7 +603,13 @@
        ],
        "explanation": "Jobs that match what you love are worth exploring."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "match", "title": "Job match", "prompt": "Match what you love to a job idea.", "config": {"pairs": [{"left": "Animals", "right": "Animal shelter"}, {"left": "Art", "right": "Design or crafts"}, {"left": "Puzzles", "right": "Fixing things"}, {"left": "Helping", "right": "Caring or teaching"}], "explanation": "What you love can lead to a job."}},
+       {"type": "true_false", "title": "Support at work", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Many jobs offer support at work.", "answer": true, "explanation": "You can ask for it."}, {"text": "Only some people can contribute.", "answer": false, "explanation": "Every person can contribute."}]}},
+       {"type": "choose_illustration", "title": "What I enjoy", "prompt": "What helps find a good job fit?", "config": {"options": [{"icon": "💭", "label": "Thinking about what you enjoy", "correct": true}, {"icon": "🎲", "label": "Picking at random", "correct": false}, {"icon": "🙅", "label": "Never thinking about it", "correct": false}], "explanation": "What you enjoy matters."}},
+       {"type": "choose_illustration", "title": "Love helping", "prompt": "I love helping people. Which job might fit?", "config": {"options": [{"icon": "🎨", "label": "Only painting", "correct": false}, {"icon": "🧰", "label": "Only fixing cars", "correct": false}, {"icon": "🧑‍🏫", "label": "Teaching or caring", "correct": true}], "explanation": "Helping jobs might fit."}}
+     ]
     }
    ]
   }

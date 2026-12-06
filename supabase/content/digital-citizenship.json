@@ -55,7 +55,13 @@
               ],
               "explanation": "Things that help someone find you are private."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Sofia's game", "prompt": "A game asked Sofia for her home address. What did she do?", "config": {"options": [{"icon": "🛑", "label": "Closed the game and told her mom", "correct": true}, {"icon": "🤫", "label": "Kept it a secret", "correct": false}, {"icon": "⌨️", "label": "Typed her address", "correct": false}], "explanation": "Your address is private. Sofia did the right thing."}},
+            {"type": "choose_illustration", "title": "Which is private?", "prompt": "Which one should stay private online?", "config": {"options": [{"icon": "🎂", "label": "Your birthday and full name", "correct": true}, {"icon": "🐶", "label": "That you like dogs", "correct": false}, {"icon": "🌈", "label": "Your favorite color", "correct": false}], "explanation": "Private information could help a stranger find you or pretend to be you."}},
+            {"type": "true_false", "title": "Private facts", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Your school's name is private information.", "answer": true, "explanation": "It could help a stranger find you."}, {"text": "It's fine to share passwords with a website if it asks nicely.", "answer": false, "explanation": "Ask a grown-up first."}, {"text": "When in doubt, leave it out.", "answer": true, "explanation": "And ask a grown-up."}]}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which kid shared something private?", "config": {"options": [{"icon": "🎨", "label": "Ben says he loves drawing", "correct": false}, {"icon": "📞", "label": "Cal types his phone number in a game", "correct": true}, {"icon": "🐱", "label": "Ana says she has a cat", "correct": false}], "explanation": "Phone numbers stay private."}}
+          ]
         },
         {
           "slug": "people-online",
@@ -104,7 +110,13 @@
               ],
               "explanation": "Never share where you live online. Tell a trusted grown-up."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Jordan's feeling", "prompt": "The player asked Jordan for a photo and where he lives. How did Jordan feel?", "config": {"options": [{"icon": "😃", "label": "Excited", "correct": false}, {"icon": "😟", "label": "Uneasy", "correct": true}, {"icon": "😴", "label": "Sleepy", "correct": false}], "explanation": "Uneasy feelings are a signal to stop and tell a grown-up."}},
+            {"type": "true_false", "title": "Online strangers", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "People online can pretend to be anyone.", "answer": true, "explanation": "A \"ten-year-old\" might not be ten."}, {"text": "It's okay to meet someone you only know online.", "answer": false, "explanation": "Never agree to meet them."}, {"text": "You won't be in trouble for telling a grown-up.", "answer": true, "explanation": "Telling is always the right thing."}]}},
+            {"type": "order_steps", "title": "Uneasy online", "prompt": "Put the steps in order.", "config": {"steps": ["Stop", "Don't answer", "Leave the chat", "Tell a grown-up"], "explanation": "Stop, leave, tell a grown-up."}},
+            {"type": "choose_illustration", "title": "What not to share", "prompt": "Which should you never share with someone you only know online?", "config": {"options": [{"icon": "🎮", "label": "Your game score", "correct": false}, {"icon": "📸", "label": "Photos of you and where you live", "correct": true}, {"icon": "👍", "label": "A thumbs-up in a game", "correct": false}], "explanation": "Photos and your location stay private."}}
+          ]
         },
         {
           "slug": "strong-passwords",
@@ -153,7 +165,13 @@
               ],
               "explanation": "Even best friends shouldn't know your passwords."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Like a toothbrush", "prompt": "A password is like a toothbrush because...", "config": {"options": [{"icon": "🪥", "label": "You don't share it", "correct": true}, {"icon": "🫧", "label": "It makes bubbles", "correct": false}, {"icon": "🦷", "label": "It cleans teeth", "correct": false}], "explanation": "Don't share it, and make it strong."}},
+            {"type": "choose_illustration", "title": "Strongest password", "prompt": "Which password is the strongest?", "config": {"options": [{"icon": "🔤", "label": "abc", "correct": false}, {"icon": "🐯", "label": "PurpleTigersEatTacos!", "correct": true}, {"icon": "1️⃣", "label": "1234", "correct": false}], "explanation": "Long, silly phrases are hard to guess."}},
+            {"type": "true_false", "title": "Password rules", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Best friends can know your password.", "answer": false, "explanation": "Only you and your grown-up."}, {"text": "Strong passwords are long and hard to guess.", "answer": true, "explanation": "Long silly phrases work well."}, {"text": "Your grown-up can know your password.", "answer": true, "explanation": "They help keep you safe."}]}},
+            {"type": "choose_illustration", "title": "Cameron's answer", "prompt": "What did Cameron say when his friend asked for his password?", "config": {"options": [{"icon": "😡", "label": "He yelled at him", "correct": false}, {"icon": "🙅", "label": "\"Sorry, passwords are only for me and my mom.\"", "correct": true}, {"icon": "🔑", "label": "He told him", "correct": false}], "explanation": "Cameron kept it safe and stayed kind."}}
+          ]
         },
         {
           "slug": "click-carefully",
@@ -201,7 +219,13 @@
                 }
               ]
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Maya's pop-up", "prompt": "A pop-up said Maya won a free phone. What did she do?", "config": {"options": [{"icon": "📝", "label": "Typed her name", "correct": false}, {"icon": "👆", "label": "Clicked it fast", "correct": false}, {"icon": "👵", "label": "Showed her grandma", "correct": true}], "explanation": "Maya didn't click and asked a grown-up."}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which kid clicked without asking?", "config": {"options": [{"icon": "❓", "label": "Ana asks before downloading", "correct": false}, {"icon": "👵", "label": "Ben shows his grandma the pop-up", "correct": false}, {"icon": "📥", "label": "Cal downloads a game a pop-up offered", "correct": true}], "explanation": "Ask a grown-up first."}},
+            {"type": "order_steps", "title": "Pop-up plan", "prompt": "Put the steps in order.", "config": {"steps": ["See the pop-up", "Don't click", "Show a grown-up", "Let them close it"], "explanation": "When something seems too good to be true, ask first."}},
+            {"type": "choose_illustration", "title": "Too good to be true", "prompt": "\"You won a free phone!\" is probably...", "config": {"options": [{"icon": "🎣", "label": "A trick", "correct": true}, {"icon": "🎁", "label": "A real prize", "correct": false}, {"icon": "📱", "label": "A phone in the mail", "correct": false}], "explanation": "Too good to be true? It probably isn't true."}}
+          ]
         }
       ]
     },
@@ -246,7 +270,13 @@
               ],
               "explanation": "Stop, block, save, tell. You never have to handle it alone."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is cyberbullying?", "prompt": "Cyberbullying is...", "config": {"options": [{"icon": "🎮", "label": "Losing a game", "correct": false}, {"icon": "💻", "label": "Being mean to someone online again and again", "correct": true}, {"icon": "📺", "label": "Watching a funny video", "correct": false}], "explanation": "It's never your fault."}},
+            {"type": "choose_illustration", "title": "Should you reply?", "prompt": "Someone sends you mean messages. Should you reply?", "config": {"options": [{"icon": "🙅", "label": "No, it can make it worse", "correct": true}, {"icon": "💬", "label": "Yes, send something mean back", "correct": false}, {"icon": "🔁", "label": "Yes, send it to everyone", "correct": false}], "explanation": "Don't reply. Stop, block and tell."}},
+            {"type": "true_false", "title": "Never your fault", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Cyberbullying is your fault.", "answer": false, "explanation": "It's never your fault."}, {"text": "Saving the messages helps a grown-up see them.", "answer": true, "explanation": "That's what Elijah did."}, {"text": "If you see someone else bullied, tell a grown-up.", "answer": true, "explanation": "You can help them too."}]}},
+            {"type": "match", "title": "What each step means", "prompt": "Match each step to what it means.", "config": {"pairs": [{"left": "Stop", "right": "Don't reply"}, {"left": "Block", "right": "Stop them sending more"}, {"left": "Tell", "right": "Show a trusted grown-up"}], "explanation": "Stop. Block. Tell."}}
+          ]
         },
         {
           "slug": "think-before-you-post",
@@ -295,7 +325,13 @@
               ],
               "explanation": "Your own creations are great to share, with permission. Never post others without asking."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is a footprint?", "prompt": "A digital footprint is...", "config": {"options": [{"icon": "📏", "label": "How big your feet are", "correct": false}, {"icon": "👣", "label": "A trail of what you post that can stay a long time", "correct": true}, {"icon": "🦶", "label": "A muddy shoe", "correct": false}], "explanation": "Even deleted posts can stay."}},
+            {"type": "order_steps", "title": "Before I post", "prompt": "Put Sofia's questions in order.", "config": {"steps": ["Is it kind?", "Is it true?", "Would Grandma be okay with it?", "Did everyone in it say yes?"], "explanation": "Ask before you post."}},
+            {"type": "true_false", "title": "Posting", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "If you delete a post, it's always gone forever.", "answer": false, "explanation": "It can stay for a very long time."}, {"text": "Ask before posting a photo of a friend.", "answer": true, "explanation": "Did everyone say yes?"}, {"text": "Sofia posted the bus photo.", "answer": false, "explanation": "She asked herself and decided not to."}]}},
+            {"type": "choose_illustration", "title": "Okay or not okay?", "prompt": "Which is okay to post with a grown-up's OK?", "config": {"options": [{"icon": "🌻", "label": "A picture of a flower you grew", "correct": true}, {"icon": "🏫", "label": "Your school's name and address", "correct": false}, {"icon": "😴", "label": "A friend sleeping, without asking", "correct": false}], "explanation": "A flower is safe and kind to share."}}
+          ]
         },
         {
           "slug": "kind-comments",
@@ -344,7 +380,13 @@
               ],
               "explanation": "Real people read comments. Keep them kind."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Behind the screen", "prompt": "Behind every screen is...", "config": {"options": [{"icon": "🤖", "label": "Just a robot", "correct": false}, {"icon": "🧑", "label": "A real person with real feelings", "correct": true}, {"icon": "🫥", "label": "Nobody at all", "correct": false}], "explanation": "People online have feelings too."}},
+            {"type": "choose_illustration", "title": "Cameron's comment", "prompt": "What did Cameron write in the end?", "config": {"options": [{"icon": "😂", "label": "\"LOL so bad.\"", "correct": false}, {"icon": "🙄", "label": "Nothing kind", "correct": false}, {"icon": "🌟", "label": "\"Cool moves! You were brave to share.\"", "correct": true}], "explanation": "He remembered there's a real person behind the screen."}},
+            {"type": "true_false", "title": "Online kindness", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "It's easy to forget feelings online because we can't see faces.", "answer": true, "explanation": "That's why we slow down."}, {"text": "Only type what you'd say to someone's face, kindly.", "answer": true, "explanation": "Good rule!"}, {"text": "Mean comments online don't hurt.", "answer": false, "explanation": "They hurt real people."}]}},
+            {"type": "match", "title": "Swap it", "prompt": "Match each unkind comment to a kind swap.", "config": {"pairs": [{"left": "\"That's ugly.\"", "right": "\"I like your colors!\""}, {"left": "\"You can't sing.\"", "right": "\"You were brave to share!\""}, {"left": "\"Boring.\"", "right": "\"Thanks for posting!\""}], "explanation": "Kind comments make people feel good."}}
+          ]
         }
       ]
     },
@@ -400,7 +442,13 @@
               ],
               "explanation": "Balance means switching to something else when screen time is up."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Jordan's clues", "prompt": "How did Jordan feel after playing a long time?", "config": {"options": [{"icon": "🤩", "label": "Super rested", "correct": false}, {"icon": "😫", "label": "Tired eyes and grumpy", "correct": true}, {"icon": "🥳", "label": "Like dancing", "correct": false}], "explanation": "Tired eyes and grumpy feelings mean time to switch."}},
+            {"type": "true_false", "title": "Healthy days", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Screens are one part of a healthy day.", "answer": true, "explanation": "So are play, movement and sleep."}, {"text": "Your body needs lots of sleep.", "answer": true, "explanation": "Sleep helps your brain and body."}, {"text": "Screens in bed help you sleep better.", "answer": false, "explanation": "Screens before bed can keep you awake."}]}},
+            {"type": "order_steps", "title": "Save and switch", "prompt": "Put Jordan's steps in order.", "config": {"steps": ["The timer beeps", "Save the game", "Turn off the screen", "Go ride his bike"], "explanation": "When the timer beeps, save and switch."}},
+            {"type": "choose_illustration", "title": "Who makes the rules?", "prompt": "Who should agree on screen-time rules?", "config": {"options": [{"icon": "🐦", "label": "A bird", "correct": false}, {"icon": "🏡", "label": "You and your family", "correct": true}, {"icon": "🎮", "label": "The game", "correct": false}], "explanation": "Families agree on rules together."}}
+          ]
         },
         {
           "slug": "is-it-true",
@@ -448,7 +496,13 @@
                 }
               ]
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Sharks", "prompt": "A video said sharks can fly. What did Maya do?", "config": {"options": [{"icon": "🦈", "label": "Believed it", "correct": false}, {"icon": "📚", "label": "Checked in a library book with her mom", "correct": true}, {"icon": "🔁", "label": "Shared it with everyone", "correct": false}], "explanation": "She checked with a trusted source."}},
+            {"type": "order_steps", "title": "Checking something", "prompt": "Put the steps in order.", "config": {"steps": ["See something online", "Ask: who made this?", "Check in a book or with a grown-up", "Decide if it's true"], "explanation": "Who made it? Can I check it?"}},
+            {"type": "choose_illustration", "title": "Trusted places", "prompt": "Which is a trusted place to check a fact?", "config": {"options": [{"icon": "💬", "label": "A random comment", "correct": false}, {"icon": "📖", "label": "A library book", "correct": true}, {"icon": "🎭", "label": "A silly prank video", "correct": false}], "explanation": "Books and trusted grown-ups help check facts."}},
+            {"type": "true_false", "title": "Online facts", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Anyone can put things online.", "answer": true, "explanation": "That's why we check."}, {"text": "If lots of people share it, it must be true.", "answer": false, "explanation": "Lots of shares doesn't make it true."}, {"text": "Check before you share.", "answer": true, "explanation": "Don't pass along untrue things."}]}}
+          ]
         },
         {
           "slug": "ai-helpers",
@@ -497,7 +551,13 @@
               ],
               "explanation": "Never share private information with an AI helper."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "The spider mistake", "prompt": "The AI helper said spiders have six legs. How many do they really have?", "config": {"options": [{"icon": "🕷️", "label": "Eight", "correct": true}, {"icon": "6️⃣", "label": "Six", "correct": false}, {"icon": "🔟", "label": "Ten", "correct": false}], "explanation": "AI can be wrong, so we always check."}},
+            {"type": "true_false", "title": "About AI", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "AI helpers can make mistakes.", "answer": true, "explanation": "Always double-check."}, {"text": "AI helpers know you like a friend does.", "answer": false, "explanation": "They don't know you."}, {"text": "Ask a grown-up before using an AI helper.", "answer": true, "explanation": "Use it with permission."}]}},
+            {"type": "order_steps", "title": "Four AI rules", "prompt": "Put the steps in order.", "config": {"steps": ["Ask a grown-up first", "Use your own brain first", "Keep private things private", "Double-check important answers"], "explanation": "Use AI wisely and safely."}},
+            {"type": "match", "title": "AI or me?", "prompt": "Match each idea to what you should do.", "config": {"pairs": [{"left": "My address", "right": "Never tell AI"}, {"left": "An AI answer", "right": "Double-check it"}, {"left": "My homework", "right": "Do my own thinking first"}], "explanation": "AI can help, but you're in charge."}}
+          ]
         }
       ]
     }

@@ -19,7 +19,13 @@
             { "text": "Before money, people traded things with each other.", "answer": true, "explanation": "Like three apples for a loaf of bread!" },
             { "text": "Money on a card is not real money.", "answer": false, "explanation": "Card money is still real money, it's just numbers instead of coins." },
             { "text": "Money is a tool for trading.", "answer": true, "explanation": "Everyone agrees it has value, so we can trade with it." }
-          ] } }
+          ] } },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Why money was invented", "prompt": "Why did people invent money?", "config": {"options": [{"icon": "🍎", "label": "Trading apples for bread was tricky", "correct": true}, {"icon": "🧸", "label": "Kids needed a new toy", "correct": false}, {"icon": "🎨", "label": "People wanted something to color", "correct": false}], "explanation": "Trading was tricky when the baker didn't want apples, so people invented money."}},
+            {"type": "choose_illustration", "title": "Kinds of money", "prompt": "Which one is NOT money?", "config": {"options": [{"icon": "🪙", "label": "Coins", "correct": false}, {"icon": "💳", "label": "Numbers on a card", "correct": false}, {"icon": "💵", "label": "Paper bills", "correct": false}, {"icon": "🍂", "label": "A pile of leaves", "correct": true}], "explanation": "Coins, bills and card money are all money. Leaves are not!"}},
+            {"type": "true_false", "title": "Money is a tool", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Everyone agrees money has value.", "answer": true, "explanation": "That's what makes it work for trading."}, {"text": "Money only works if it is shiny.", "answer": false, "explanation": "Card money isn't shiny at all, and it still works."}, {"text": "Money works best when we use it carefully.", "answer": true, "explanation": "Like any tool!"}]}},
+            {"type": "match", "title": "What is it?", "prompt": "Match each word to what it means.", "config": {"pairs": [{"left": "Trading", "right": "Swapping one thing for another"}, {"left": "Money", "right": "A tool everyone agrees has value"}, {"left": "Coins", "right": "Metal money you can hold"}], "explanation": "Now you know the words for money."}}
+          ]
         },
         {
           "slug": "needs-and-wants", "title": "Needs and Wants", "summary": "Needs keep us safe and healthy. Wants are nice to have.", "minutes": 7,
@@ -34,7 +40,13 @@
             { "left": "🎮 A new video game", "right": "Want" },
             { "left": "🧥 A warm coat in winter", "right": "Need" },
             { "left": "🍭 A giant lollipop", "right": "Want" }
-          ], "explanation": "Needs keep us safe and healthy. Wants are extras that are nice to have." } }
+          ], "explanation": "Needs keep us safe and healthy. Wants are extras that are nice to have." } },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Cameron's choice", "prompt": "Cameron needs shoes and wants a skateboard. What should come first?", "config": {"options": [{"icon": "👟", "label": "New shoes", "correct": true}, {"icon": "🍬", "label": "Candy", "correct": false}, {"icon": "🛹", "label": "The skateboard", "correct": false}], "explanation": "Needs first, then wants. Shoes with a hole aren't safe!"}},
+            {"type": "choose_illustration", "title": "Spot the need", "prompt": "Which one is a need?", "config": {"options": [{"icon": "💧", "label": "Clean water", "correct": true}, {"icon": "🎮", "label": "A video game", "correct": false}, {"icon": "🎈", "label": "A balloon", "correct": false}], "explanation": "We must have water to be healthy. It's a need."}},
+            {"type": "true_false", "title": "Needs and wants", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "A home is a need.", "answer": true, "explanation": "We need a safe place to live."}, {"text": "A toy is a need.", "answer": false, "explanation": "Toys are fun, but we can live without them."}, {"text": "Clothes that fit are a need.", "answer": true, "explanation": "They keep us warm and safe."}]}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "One of these kids mixed up a need and a want. Who?", "config": {"options": [{"icon": "🎮", "label": "Max says a new game is a need", "correct": true}, {"icon": "🧥", "label": "Sam buys a coat for winter", "correct": false}, {"icon": "🍞", "label": "Lin buys bread for dinner", "correct": false}], "explanation": "Max made the mistake. A game is a want, not a need."}}
+          ]
         },
         {
           "slug": "earning-money", "title": "Earning Money", "summary": "People earn money by doing work that helps others.", "minutes": 6,
@@ -48,7 +60,13 @@
             { "icon": "👩‍🏫", "label": "Doing a job, like teaching", "correct": true },
             { "icon": "🌳", "label": "Picking it from a money tree", "correct": false },
             { "icon": "🪄", "label": "Making it appear with a wand", "correct": false }
-          ], "explanation": "Money doesn't grow on trees! People earn it by working." } }
+          ], "explanation": "Money doesn't grow on trees! People earn it by working." } },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is earning?", "prompt": "What does earning mean?", "config": {"options": [{"icon": "🎁", "label": "Getting a surprise gift", "correct": false}, {"icon": "💤", "label": "Taking a nap", "correct": false}, {"icon": "⏰", "label": "Trading your time and effort for money", "correct": true}], "explanation": "When people work, they earn money."}},
+            {"type": "match", "title": "Who does which job?", "prompt": "Match each person to their job.", "config": {"pairs": [{"left": "Ms. Grace", "right": "Teaching"}, {"left": "A baker", "right": "Baking bread"}, {"left": "A doctor", "right": "Helping people get well"}], "explanation": "Every job helps other people in its own way."}},
+            {"type": "true_false", "title": "Jobs and money", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "People earn money by doing work.", "answer": true, "explanation": "Work helps others, and people get paid for it."}, {"text": "Every family does allowance the same way.", "answer": false, "explanation": "Every family decides what works for them."}, {"text": "Some kids earn by helping with extra jobs at home.", "answer": true, "explanation": "Some families do this."}]}},
+            {"type": "choose_illustration", "title": "An extra job", "prompt": "Which is an extra job a kid might do to earn?", "config": {"options": [{"icon": "🛌", "label": "Sleeping in late", "correct": false}, {"icon": "📺", "label": "Watching TV", "correct": false}, {"icon": "🪴", "label": "Watering the neighbor's plants with a grown-up", "correct": true}], "explanation": "Helping with an extra job is one way to earn."}}
+          ]
         }
       ]
     },
@@ -67,7 +85,13 @@
           ],
           "quiz": { "type": "order_steps", "title": "Growing savings", "prompt": "Put Maya's saving steps in order.", "config": { "steps": [
             "Get coins", "Put some in the save jar", "Wait and add more each week", "Buy the thing she saved for"
-          ], "explanation": "Little by little, savings grow." } }
+          ], "explanation": "Little by little, savings grow." } },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is saving?", "prompt": "What does saving mean?", "config": {"options": [{"icon": "🗑️", "label": "Throwing coins away", "correct": false}, {"icon": "🛍️", "label": "Spending it all right away", "correct": false}, {"icon": "🫙", "label": "Keeping some money for later", "correct": true}], "explanation": "Saving means not spending all your money now."}},
+            {"type": "choose_illustration", "title": "Maya's coins", "prompt": "Maya gets a few coins every week. What is a smart saving choice?", "config": {"options": [{"icon": "🙈", "label": "Lose them under the couch", "correct": false}, {"icon": "🫙", "label": "Save some and spend a little", "correct": true}, {"icon": "🏷️", "label": "Spend them all on stickers today", "correct": false}], "explanation": "Saving a little every time adds up."}},
+            {"type": "true_false", "title": "Little by little", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Savings grow little by little.", "answer": true, "explanation": "A few coins each week becomes a lot."}, {"text": "You can only save if you have lots of money.", "answer": false, "explanation": "Even a little bit counts."}, {"text": "Saving helps you buy something bigger later.", "answer": true, "explanation": "That's why we save!"}]}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Who forgot to save?", "config": {"options": [{"icon": "🫙", "label": "Ana puts 1 coin in her save jar", "correct": false}, {"icon": "🍭", "label": "Cal spends every coin the moment he gets it", "correct": true}, {"icon": "🐷", "label": "Ben feeds his piggy bank", "correct": false}], "explanation": "Cal spent everything. Saving even one coin is a great start."}}
+          ]
         },
         {
           "slug": "savings-goals", "title": "Savings Goals", "summary": "A goal helps us save for something special.", "minutes": 6,
@@ -81,7 +105,13 @@
             { "icon": "2️⃣", "label": "2 weeks", "correct": false },
             { "icon": "4️⃣", "label": "4 weeks", "correct": true },
             { "icon": "🔟", "label": "10 weeks", "correct": false }
-          ], "explanation": "5 + 5 + 5 + 5 = 20. Four weeks!" } }
+          ], "explanation": "5 + 5 + 5 + 5 = 20. Four weeks!" } },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is a goal?", "prompt": "What does a savings goal tell you?", "config": {"options": [{"icon": "🎯", "label": "What you're saving for and how much you need", "correct": true}, {"icon": "🕒", "label": "What time it is", "correct": false}, {"icon": "🍕", "label": "What's for dinner", "correct": false}], "explanation": "A goal gives your saving a plan."}},
+            {"type": "choose_illustration", "title": "Count it up", "prompt": "You save 2 coins a week. How many weeks to save 10 coins?", "config": {"options": [{"icon": "5️⃣", "label": "5 weeks", "correct": true}, {"icon": "🔟", "label": "10 weeks", "correct": false}, {"icon": "2️⃣", "label": "2 weeks", "correct": false}], "explanation": "2 + 2 + 2 + 2 + 2 = 10. Five weeks!"}},
+            {"type": "order_steps", "title": "Make a savings goal", "prompt": "Put the steps in order.", "config": {"steps": ["Choose what you want", "Find out how much it costs", "Save a little each week", "Buy it when you have enough"], "explanation": "Goal + plan + patience = success."}},
+            {"type": "true_false", "title": "Staying patient", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Drawing a picture of your goal can help you stay patient.", "answer": true, "explanation": "Seeing your goal reminds you why you're saving."}, {"text": "Saving for a goal takes no patience at all.", "answer": false, "explanation": "It takes patience, and that's okay!"}]}}
+          ]
         },
         {
           "slug": "budgeting", "title": "Making a Budget", "summary": "A budget is a plan for your money.", "minutes": 7,
@@ -95,7 +125,13 @@
             { "text": "A budget is a plan for your money.", "answer": true, "explanation": "It gives every coin a job." },
             { "text": "Jordan's budget of 5 save, 3 spend, 2 share adds up to 10.", "answer": true, "explanation": "5 + 3 + 2 = 10." },
             { "text": "You should make a budget after you spend all your money.", "answer": false, "explanation": "Plan first, then spend." }
-          ] } }
+          ] } },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is a budget?", "prompt": "A budget is...", "config": {"options": [{"icon": "📝", "label": "A plan for your money", "correct": true}, {"icon": "🧁", "label": "A kind of cupcake", "correct": false}, {"icon": "🎲", "label": "A game of luck", "correct": false}], "explanation": "A budget helps you decide before you spend."}},
+            {"type": "match", "title": "Give every coin a job", "prompt": "Match Jordan's coins to their job.", "config": {"pairs": [{"left": "5 coins", "right": "Save"}, {"left": "3 coins", "right": "Spend"}, {"left": "2 coins", "right": "Share"}], "explanation": "Save, spend, share: every coin has a job."}},
+            {"type": "choose_illustration", "title": "Sharing", "prompt": "Which is a way to share money?", "config": {"options": [{"icon": "🫙", "label": "Hiding it in a jar forever", "correct": false}, {"icon": "🎮", "label": "Buying a game for yourself", "correct": false}, {"icon": "💝", "label": "Giving some to help others", "correct": true}], "explanation": "Sharing means using some money to help others."}},
+            {"type": "order_steps", "title": "Making a budget", "prompt": "Put the steps in order.", "config": {"steps": ["Count your money", "Decide how much to save, spend and share", "Put each part in its place", "Spend only the spend part"], "explanation": "A budget is a plan you make before you spend."}}
+          ]
         },
         {
           "slug": "spending-wisely", "title": "Spending Wisely", "summary": "Think before you buy.", "minutes": 6,
@@ -110,7 +146,13 @@
             { "icon": "⏳", "label": "Waiting a day before buying", "correct": false },
             { "icon": "💸", "label": "Spending all your coins on the first thing you see", "correct": true },
             { "icon": "🔎", "label": "Comparing two choices", "correct": false }
-          ], "explanation": "Thinking before you buy helps your money go further." } }
+          ], "explanation": "Thinking before you buy helps your money go further." } },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Before you buy", "prompt": "What is a good question to ask before buying something?", "config": {"options": [{"icon": "🙈", "label": "Can I hide it?", "correct": false}, {"icon": "🏃", "label": "How fast can I buy it?", "correct": false}, {"icon": "🤔", "label": "Do I need it?", "correct": true}], "explanation": "Ask: Do I need it? Can I wait? Is there a better choice?"}},
+            {"type": "choose_illustration", "title": "Sofia waits", "prompt": "Sofia waited a day before buying the toy. What happened?", "config": {"options": [{"icon": "🎨", "label": "She decided to save for art supplies", "correct": true}, {"icon": "😢", "label": "She cried all day", "correct": false}, {"icon": "🧸", "label": "She bought three toys", "correct": false}], "explanation": "Waiting helped Sofia make a better choice."}},
+            {"type": "true_false", "title": "Think first", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Waiting a day can help you change your mind.", "answer": true, "explanation": "Sometimes we don't really want it after all."}, {"text": "You should always buy the first thing you see.", "answer": false, "explanation": "Think first, then decide."}, {"text": "Comparing two choices is smart.", "answer": true, "explanation": "It helps you find the better one."}]}},
+            {"type": "order_steps", "title": "Three smart questions", "prompt": "Put Ms. Grace's questions in order.", "config": {"steps": ["Do I need it?", "Can I wait?", "Is there a better choice?"], "explanation": "These three questions help you spend wisely."}}
+          ]
         }
       ]
     },
@@ -130,7 +172,13 @@
           "quiz": { "type": "true_false", "title": "Bank basics", "prompt": "Tap True or False for each one.", "config": { "statements": [
             { "text": "A bank keeps money safe for people.", "answer": true, "explanation": "That's one of a bank's main jobs." },
             { "text": "Keeping a lot of money under your bed is the safest choice.", "answer": false, "explanation": "A bank is much safer for large amounts." }
-          ] } }
+          ] } },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What does a bank do?", "prompt": "A bank is a business that...", "config": {"options": [{"icon": "🍔", "label": "Sells hamburgers", "correct": false}, {"icon": "🐶", "label": "Takes care of pets", "correct": false}, {"icon": "🏦", "label": "Keeps money safe for people", "correct": true}], "explanation": "Banks help keep money safe."}},
+            {"type": "choose_illustration", "title": "Who can help?", "prompt": "A child wants a savings account. Who should help?", "config": {"options": [{"icon": "🐱", "label": "The cat", "correct": false}, {"icon": "🕵️", "label": "A stranger online", "correct": false}, {"icon": "🧑‍🧑‍🧒", "label": "A grown-up from their family", "correct": true}], "explanation": "Children open savings accounts with a grown-up."}},
+            {"type": "match", "title": "Money places", "prompt": "Match each place to what it is good for.", "config": {"pairs": [{"left": "A bank", "right": "Keeping a lot of money safe"}, {"left": "A piggy bank", "right": "A few coins at home"}, {"left": "A wallet", "right": "Money you carry with you"}], "explanation": "Each place has its job."}},
+            {"type": "true_false", "title": "Taking money out", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Grown-ups can take money out of the bank when they need it.", "answer": true, "explanation": "It's still their money."}, {"text": "Once money goes in a bank, it's gone forever.", "answer": false, "explanation": "You can take it out again."}]}}
+          ]
         },
         {
           "slug": "interest", "title": "Money That Grows", "summary": "Interest is extra money a bank pays you for saving.", "minutes": 6,
@@ -144,7 +192,13 @@
             { "icon": "🌱", "label": "Extra money a bank pays you for saving", "correct": true },
             { "icon": "😴", "label": "Feeling bored about money", "correct": false },
             { "icon": "🎁", "label": "A free toy from the store", "correct": false }
-          ], "explanation": "Interest helps savings grow, like a little plant." } }
+          ], "explanation": "Interest helps savings grow, like a little plant." } },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is interest?", "prompt": "Why does a bank pay interest?", "config": {"options": [{"icon": "🏆", "label": "For winning a race", "correct": false}, {"icon": "🙏", "label": "As a thank-you for keeping your money there", "correct": true}, {"icon": "🎂", "label": "Because it's your birthday", "correct": false}], "explanation": "Interest is a thank-you for letting the bank keep your money."}},
+            {"type": "true_false", "title": "Interest adds up", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "The longer you save, the more interest can add up.", "answer": true, "explanation": "Time helps savings grow."}, {"text": "Interest is money you have to pay for a toy.", "answer": false, "explanation": "Interest is extra money the bank pays you for saving."}]}},
+            {"type": "choose_illustration", "title": "Saving early", "prompt": "Why is saving early a smart habit?", "config": {"options": [{"icon": "⏳", "label": "Interest has more time to add up", "correct": true}, {"icon": "🎈", "label": "Coins float away", "correct": false}, {"icon": "🐢", "label": "Money gets tired", "correct": false}], "explanation": "The earlier you start, the more time your money has to grow."}},
+            {"type": "order_steps", "title": "How savings grow", "prompt": "Put these in order.", "config": {"steps": ["Put savings in the bank", "The bank keeps it safe", "The bank adds a little interest", "Your savings grow"], "explanation": "That's how money grows over time."}}
+          ]
         },
         {
           "slug": "recognizing-scams", "title": "Spotting Money Tricks", "summary": "Some people try to trick others out of their money.", "minutes": 7,
@@ -156,7 +210,13 @@
           ],
           "quiz": { "type": "order_steps", "title": "Too good to be true", "prompt": "Put the safe steps in order.", "config": { "steps": [
             "Stop and don't click", "Don't share any passwords or numbers", "Tell a trusted grown-up", "Let the grown-up decide what to do"
-          ], "explanation": "Stop, don't share, and tell a grown-up." } }
+          ], "explanation": "Stop, don't share, and tell a grown-up." } },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "A pop-up prize", "prompt": "A game says: You won 1,000 free coins! Enter a card number! What is it?", "config": {"options": [{"icon": "🎁", "label": "A real prize", "correct": false}, {"icon": "🦄", "label": "Magic", "correct": false}, {"icon": "🎣", "label": "A trick to get money", "correct": true}], "explanation": "If something sounds too good to be true, it usually is."}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which kid made a risky choice?", "config": {"options": [{"icon": "🗣️", "label": "Leo tells a grown-up", "correct": false}, {"icon": "🛑", "label": "Mia stops and doesn't click", "correct": false}, {"icon": "🔢", "label": "Kai types in his grown-up's card number", "correct": true}], "explanation": "Never share a card number or password. Tell a grown-up instead."}},
+            {"type": "true_false", "title": "Stay safe", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "It's okay to share your password with a new online friend.", "answer": false, "explanation": "Passwords stay private, always."}, {"text": "Telling a trusted grown-up is a smart move.", "answer": true, "explanation": "They can help you decide what to do."}]}},
+            {"type": "choose_illustration", "title": "What to keep private", "prompt": "Which one should you never share online?", "config": {"options": [{"icon": "😊", "label": "A smile", "correct": false}, {"icon": "🌈", "label": "Your favorite color with your class", "correct": false}, {"icon": "🔑", "label": "Passwords and card numbers", "correct": true}], "explanation": "Private information stays private."}}
+          ]
         }
       ]
     }

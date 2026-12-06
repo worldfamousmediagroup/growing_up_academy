@@ -44,7 +44,13 @@
               ],
               "explanation": "Wet, soap, scrub, rinse, dry."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "How long?", "prompt": "How long should you scrub with soap?", "config": {"options": [{"icon": "🕰️", "label": "One hour", "correct": false}, {"icon": "⚡", "label": "One second", "correct": false}, {"icon": "🎂", "label": "Sing \"Happy Birthday\" twice", "correct": true}], "explanation": "That's about twenty seconds."}},
+            {"type": "true_false", "title": "When to wash", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Wash your hands before eating.", "answer": true, "explanation": "Germs are sneaky!"}, {"text": "Wash after playing outside.", "answer": true, "explanation": "And after the bathroom and sneezing."}, {"text": "Water alone for one second is enough.", "answer": false, "explanation": "Use soap and scrub."}]}},
+            {"type": "choose_illustration", "title": "Why wash?", "prompt": "Why do we wash our hands with soap?", "config": {"options": [{"icon": "🎨", "label": "To change their color", "correct": false}, {"icon": "🧊", "label": "To make them cold", "correct": false}, {"icon": "🦠", "label": "To stop germs from making us sick", "correct": true}], "explanation": "Soap helps wash germs away."}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which kid forgot an important step?", "config": {"options": [{"icon": "🍕", "label": "Cal eats lunch right after the bathroom without washing", "correct": true}, {"icon": "🧼", "label": "Ana uses soap", "correct": false}, {"icon": "🎂", "label": "Ben sings Happy Birthday twice", "correct": false}], "explanation": "Always wash after the bathroom and before eating."}}
+          ]
         },
         {
           "slug": "brush-your-teeth",
@@ -92,7 +98,13 @@
                 }
               ]
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "How many times?", "prompt": "How many times a day should you brush?", "config": {"options": [{"icon": "1️⃣", "label": "Once a week", "correct": false}, {"icon": "2️⃣", "label": "Twice", "correct": true}, {"icon": "🔟", "label": "Ten times", "correct": false}], "explanation": "Morning and night."}},
+            {"type": "choose_illustration", "title": "Sofia's helper", "prompt": "What helped Sofia brush long enough?", "config": {"options": [{"icon": "📺", "label": "A TV show", "correct": false}, {"icon": "🎵", "label": "A two-minute song", "correct": true}, {"icon": "🍭", "label": "A lollipop", "correct": false}], "explanation": "She brushes until the song ends."}},
+            {"type": "order_steps", "title": "Brushing well", "prompt": "Put the steps in order.", "config": {"steps": ["Put toothpaste on your brush", "Brush the tops", "Brush the fronts", "Brush the backs", "Rinse"], "explanation": "Every tooth, every side."}},
+            {"type": "match", "title": "Why brush?", "prompt": "Match each part to why it helps.", "config": {"pairs": [{"left": "Two minutes", "right": "Time to reach every tooth"}, {"left": "Twice a day", "right": "Morning and night clean"}, {"left": "A grown-up check", "right": "Makes sure you got every tooth"}], "explanation": "Strong teeth and fresh breath!"}}
+          ]
         },
         {
           "slug": "staying-fresh",
@@ -141,7 +153,13 @@
               ],
               "explanation": "Elbow sneezes keep germs off hands and friends."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Jordan after soccer", "prompt": "What did Jordan do with his muddy clothes?", "config": {"options": [{"icon": "🛏️", "label": "Left them on the bed", "correct": false}, {"icon": "🧺", "label": "Put them in the laundry basket", "correct": true}, {"icon": "🚪", "label": "Wore them to dinner", "correct": false}], "explanation": "Clean clothes, muddy ones in the basket."}},
+            {"type": "true_false", "title": "Fresh habits", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Keeping clean helps keep germs away.", "answer": true, "explanation": "And helps you feel good."}, {"text": "Sneezing into your hand is best.", "answer": false, "explanation": "Sneeze into your elbow."}, {"text": "Wearing clean clothes is a fresh habit.", "answer": true, "explanation": "Like Jordan after soccer."}]}},
+            {"type": "order_steps", "title": "After a muddy game", "prompt": "Put Jordan's steps in order.", "config": {"steps": ["Take off the muddy clothes", "Put them in the basket", "Take a bath", "Put on clean clothes"], "explanation": "Fresh and clean!"}},
+            {"type": "choose_illustration", "title": "Cough smart", "prompt": "Where should a cough go?", "config": {"options": [{"icon": "🧑", "label": "Toward a friend", "correct": false}, {"icon": "🤚", "label": "Into your hand", "correct": false}, {"icon": "💪", "label": "Into your elbow", "correct": true}], "explanation": "Your elbow catches the germs."}}
+          ]
         }
       ]
     },
@@ -198,7 +216,13 @@
               ],
               "explanation": "Eating different colors helps your body get what it needs."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Maya's rainbow", "prompt": "What did Maya call her dinner?", "config": {"options": [{"icon": "🌧️", "label": "A rainstorm", "correct": false}, {"icon": "🎪", "label": "A circus", "correct": false}, {"icon": "🌈", "label": "A rainbow", "correct": true}], "explanation": "Different colors give her body different things."}},
+            {"type": "true_false", "title": "Many foods", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Our bodies need many kinds of food.", "answer": true, "explanation": "Fruits, vegetables, grains and proteins."}, {"text": "Eating only one color is best.", "answer": false, "explanation": "Try lots of colors."}, {"text": "Beans and eggs are proteins.", "answer": true, "explanation": "So are fish and meat."}]}},
+            {"type": "choose_illustration", "title": "Which is a protein?", "prompt": "Which one is a protein?", "config": {"options": [{"icon": "🥚", "label": "An egg", "correct": true}, {"icon": "🥕", "label": "A carrot", "correct": false}, {"icon": "🍎", "label": "An apple", "correct": false}], "explanation": "Proteins help you grow."}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which plate is missing the rainbow?", "config": {"options": [{"icon": "🍓", "label": "Berries, yogurt and toast", "correct": false}, {"icon": "🍟", "label": "Only fries, nothing else", "correct": true}, {"icon": "🥗", "label": "Carrots, peas, rice and chicken", "correct": false}], "explanation": "A rainbow plate has lots of colors."}}
+          ]
         },
         {
           "slug": "water-power",
@@ -247,7 +271,13 @@
               ],
               "explanation": "Water is the best drink for active bodies."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Cameron at recess", "prompt": "How did Cameron feel after water?", "config": {"options": [{"icon": "😴", "label": "Sleepier", "correct": false}, {"icon": "💪", "label": "Ready for class", "correct": true}, {"icon": "😠", "label": "Grumpier", "correct": false}], "explanation": "A few sips and he felt better."}},
+            {"type": "true_false", "title": "Water facts", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Your body needs water to think.", "answer": true, "explanation": "And to move and stay cool."}, {"text": "You only need water once a week.", "answer": false, "explanation": "Sip throughout the day."}, {"text": "Drink more when it's hot.", "answer": true, "explanation": "Hot days make you thirsty."}]}},
+            {"type": "choose_illustration", "title": "Water bottle", "prompt": "Where should your water bottle be?", "config": {"options": [{"icon": "🌍", "label": "Far away at home", "correct": false}, {"icon": "🔒", "label": "Locked away", "correct": false}, {"icon": "🧴", "label": "Nearby, so you can sip often", "correct": true}], "explanation": "Keep it nearby and sip often."}},
+            {"type": "match", "title": "When to sip", "prompt": "Match each moment to what to do.", "config": {"pairs": [{"left": "After running", "right": "Drink some water"}, {"left": "A hot day", "right": "Sip more often"}, {"left": "Feeling tired and grumpy", "right": "Try a few sips"}], "explanation": "Water helps your body and brain."}}
+          ]
         },
         {
           "slug": "everyday-and-sometimes-foods",
@@ -296,7 +326,13 @@
               ],
               "explanation": "Fruit is an everyday food. Treats are for sometimes."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Sofia at the party", "prompt": "What did Sofia do at the party?", "config": {"options": [{"icon": "🧁", "label": "Had a cupcake, then fruit and water", "correct": true}, {"icon": "🙅", "label": "Ate nothing", "correct": false}, {"icon": "🍬", "label": "Ate only sweets", "correct": false}], "explanation": "Treats are fine sometimes."}},
+            {"type": "true_false", "title": "Balance", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "No food is bad. It's about balance.", "answer": true, "explanation": "Treats are fun now and then."}, {"text": "Everyday foods give steady energy.", "answer": true, "explanation": "Like fruits and grains."}, {"text": "Chips are an everyday food.", "answer": false, "explanation": "They're a sometimes food."}]}},
+            {"type": "match", "title": "Everyday or sometimes?", "prompt": "Match each food.", "config": {"pairs": [{"left": "Banana", "right": "Everyday"}, {"left": "Candy", "right": "Sometimes"}, {"left": "Rice", "right": "Everyday"}, {"left": "Chips", "right": "Sometimes"}], "explanation": "Every day: rainbow foods. Sometimes: treats."}},
+            {"type": "choose_illustration", "title": "A treat", "prompt": "Which is a sometimes food?", "config": {"options": [{"icon": "🍩", "label": "A doughnut", "correct": true}, {"icon": "🥦", "label": "Broccoli", "correct": false}, {"icon": "🍌", "label": "A banana", "correct": false}], "explanation": "Treats are for now and then."}}
+          ]
         }
       ]
     },
@@ -352,7 +388,13 @@
               ],
               "explanation": "Any movement counts, even indoors!"
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Rainy day", "prompt": "It was raining. What did the Crew do?", "config": {"options": [{"icon": "😴", "label": "Slept", "correct": false}, {"icon": "📺", "label": "Watched TV all day", "correct": false}, {"icon": "💃", "label": "Had a dance party inside", "correct": true}], "explanation": "Any movement counts."}},
+            {"type": "true_false", "title": "Moving", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Moving makes your heart strong.", "answer": true, "explanation": "And muscles and bones."}, {"text": "Only sports count as moving.", "answer": false, "explanation": "Dancing and playing count too."}, {"text": "Moving can help you feel happy.", "answer": true, "explanation": "Bodies love to move."}]}},
+            {"type": "choose_illustration", "title": "Which counts?", "prompt": "Which one counts as moving your body?", "config": {"options": [{"icon": "🛋️", "label": "Lying on the sofa", "correct": false}, {"icon": "🚲", "label": "Riding a bike", "correct": true}, {"icon": "📱", "label": "Scrolling a tablet", "correct": false}], "explanation": "Biking, dancing, jumping all count."}},
+            {"type": "match", "title": "Move like...", "prompt": "Match each move to where you can do it.", "config": {"pairs": [{"left": "Swimming", "right": "Pool"}, {"left": "Dancing", "right": "Living room"}, {"left": "Biking", "right": "Park path"}], "explanation": "Find a way to move that feels like play."}}
+          ]
         },
         {
           "slug": "sleep-superpower",
@@ -400,7 +442,13 @@
                 }
               ]
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Elijah's late night", "prompt": "How did Elijah feel after staying up late?", "config": {"options": [{"icon": "🤩", "label": "Full of energy", "correct": false}, {"icon": "🧠", "label": "Super smart", "correct": false}, {"icon": "😫", "label": "Cranky and couldn't concentrate", "correct": true}], "explanation": "Sleep is a superpower."}},
+            {"type": "choose_illustration", "title": "What happens in sleep?", "prompt": "While you sleep, your body...", "config": {"options": [{"icon": "🛑", "label": "Stops working", "correct": false}, {"icon": "🌱", "label": "Grows", "correct": true}, {"icon": "🎮", "label": "Plays games", "correct": false}], "explanation": "And your brain stores what you learned."}},
+            {"type": "order_steps", "title": "A good night", "prompt": "Put the steps in order.", "config": {"steps": ["Go to bed on time", "Sleep all night", "Wake up at the same time", "Feel great"], "explanation": "Same bedtime, same wake-up time."}},
+            {"type": "match", "title": "Sleep helps", "prompt": "Match each to what sleep does.", "config": {"pairs": [{"left": "Body", "right": "Grows"}, {"left": "Brain", "right": "Stores what you learned"}, {"left": "Mood", "right": "Feels your best"}], "explanation": "That's why sleep matters."}}
+          ]
         },
         {
           "slug": "wind-down-routine",
@@ -440,7 +488,13 @@
               ],
               "explanation": "Calm steps tell your body it's time to sleep."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "First step", "prompt": "What's the first step in Sofia's wind-down routine?", "config": {"options": [{"icon": "💡", "label": "Lights out", "correct": false}, {"icon": "📵", "label": "Screens off", "correct": true}, {"icon": "📖", "label": "Story", "correct": false}], "explanation": "Screens off first helps the brain get sleepy."}},
+            {"type": "true_false", "title": "Bedtime", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Bright screens can keep brains awake.", "answer": true, "explanation": "That's why screens go off first."}, {"text": "A calm routine tells your body it's time to sleep.", "answer": true, "explanation": "Sofia was yawning by the end."}, {"text": "Jumping on the bed helps you fall asleep.", "answer": false, "explanation": "Calm steps help."}]}},
+            {"type": "choose_illustration", "title": "Calm or not?", "prompt": "Which is a calm bedtime step?", "config": {"options": [{"icon": "🥤", "label": "A fizzy drink", "correct": false}, {"icon": "📖", "label": "Reading a story", "correct": true}, {"icon": "🎮", "label": "A loud video game", "correct": false}], "explanation": "Calm steps before bed."}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which one does NOT belong in a wind-down routine?", "config": {"options": [{"icon": "🪥", "label": "Brushing teeth", "correct": false}, {"icon": "📱", "label": "Watching videos in bed", "correct": true}, {"icon": "🛁", "label": "Bath", "correct": false}], "explanation": "Screens off, calm steps, lights out."}}
+          ]
         },
         {
           "slug": "feeling-unwell",
@@ -489,7 +543,13 @@
               ],
               "explanation": "Only a trusted grown-up gives medicine."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What Cameron did", "prompt": "Cameron's tummy hurt. What did he do?", "config": {"options": [{"icon": "💊", "label": "Took medicine alone", "correct": false}, {"icon": "🗣️", "label": "Told his mom", "correct": true}, {"icon": "🤐", "label": "Kept it to himself", "correct": false}], "explanation": "Feel unwell? Tell a grown-up right away."}},
+            {"type": "true_false", "title": "Medicine", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Only a grown-up should give you medicine.", "answer": true, "explanation": "Never by yourself."}, {"text": "Vitamins are okay to take by yourself.", "answer": false, "explanation": "Vitamins come from a grown-up too."}, {"text": "If you feel hurt, tell a trusted grown-up.", "answer": true, "explanation": "Always."}]}},
+            {"type": "order_steps", "title": "When I feel unwell", "prompt": "Put the steps in order.", "config": {"steps": ["Notice you feel unwell", "Tell a trusted grown-up", "Let them check on you", "Rest"], "explanation": "A grown-up decides what to do."}},
+            {"type": "choose_illustration", "title": "Who to tell", "prompt": "Who can you tell at school if you feel sick?", "config": {"options": [{"icon": "🐦", "label": "A bird", "correct": false}, {"icon": "🙅", "label": "Nobody", "correct": false}, {"icon": "👩‍🏫", "label": "Your teacher or the school nurse", "correct": true}], "explanation": "Trusted grown-ups are there to help."}}
+          ]
         }
       ]
     }

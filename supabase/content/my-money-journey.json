@@ -96,7 +96,13 @@
        ],
        "explanation": "Notes, or bills, are made of paper."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Coins", "prompt": "Coins are...", "config": {"options": [{"icon": "📄", "label": "Made of paper", "correct": false}, {"icon": "🪙", "label": "Round and made of metal", "correct": true}, {"icon": "🍪", "label": "Made of cookie", "correct": false}], "explanation": "Coins are round and metal."}},
+       {"type": "choose_illustration", "title": "Notes", "prompt": "Notes (bills) are made of...", "config": {"options": [{"icon": "🧊", "label": "Ice", "correct": false}, {"icon": "📄", "label": "Paper", "correct": true}, {"icon": "🪨", "label": "Stone", "correct": false}], "explanation": "Notes are paper money."}},
+       {"type": "true_false", "title": "The number", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "The number on money tells how much it is worth.", "answer": true, "explanation": "Look for the number."}, {"text": "In this course we use real money.", "answer": false, "explanation": "We only use pretend money."}]}},
+       {"type": "match", "title": "Money match", "prompt": "Match each one.", "config": {"pairs": [{"left": "Round and metal", "right": "Coin"}, {"left": "Flat and paper", "right": "Note"}], "explanation": "Money comes in coins and notes."}}
+     ]
     },
     {
      "slug": "counting-money",
@@ -182,7 +188,13 @@
        ],
        "explanation": "Three coins worth 1 each make 3."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Add them", "prompt": "1 coin plus 1 coin is...", "config": {"options": [{"icon": "1️⃣", "label": "1", "correct": false}, {"icon": "5️⃣", "label": "5", "correct": false}, {"icon": "2️⃣", "label": "2", "correct": true}], "explanation": "1 plus 1 is 2."}},
+       {"type": "true_false", "title": "Counting tools", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "A number line is a good counting tool.", "answer": true, "explanation": "So is a counting chart."}, {"text": "You must count very fast.", "answer": false, "explanation": "Counting slowly is great."}]}},
+       {"type": "order_steps", "title": "Counting coins", "prompt": "Put the steps in order.", "config": {"steps": ["Touch the first coin", "Say 1", "Touch the next coin", "Say 2"], "explanation": "One at a time."}},
+       {"type": "choose_illustration", "title": "Four coins", "prompt": "How many coins? 🪙🪙🪙🪙", "config": {"options": [{"icon": "🔟", "label": "10", "correct": false}, {"icon": "2️⃣", "label": "2", "correct": false}, {"icon": "4️⃣", "label": "4", "correct": true}], "explanation": "Touch each coin: 1, 2, 3, 4."}}
+     ]
     },
     {
      "slug": "prices-and-paying",
@@ -272,7 +284,13 @@
        ],
        "explanation": "Look, check, pay, change!"
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "What is a price?", "prompt": "A price tells you...", "config": {"options": [{"icon": "🌦️", "label": "The weather", "correct": false}, {"icon": "🏷️", "label": "How much something costs", "correct": true}, {"icon": "🕐", "label": "What time it is", "correct": false}], "explanation": "Look at the price tag."}},
+       {"type": "choose_illustration", "title": "Who gets the money?", "prompt": "Who do I give the money to?", "config": {"options": [{"icon": "🧍", "label": "Anyone in the shop", "correct": false}, {"icon": "🧑‍💼", "label": "The cashier", "correct": true}, {"icon": "🐦", "label": "A bird", "correct": false}], "explanation": "The cashier takes the money."}},
+       {"type": "true_false", "title": "Ways to pay", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "It is okay to pay with a card reader.", "answer": true, "explanation": "Or a phone, or with help."}, {"text": "Check your change with a grown-up.", "answer": true, "explanation": "That helps you know it is right."}]}},
+       {"type": "match", "title": "Shop words", "prompt": "Match each word to what it is.", "config": {"pairs": [{"left": "Price tag", "right": "Shows the cost"}, {"left": "Change", "right": "Money you get back"}, {"left": "Receipt", "right": "The paper slip"}], "explanation": "Shop words help you pay."}}
+     ]
     }
    ]
   },
@@ -365,7 +383,13 @@
        ],
        "explanation": "Water is a need. We can't live without it."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Needs first", "prompt": "What comes first?", "config": {"options": [{"icon": "🍞", "label": "Needs", "correct": true}, {"icon": "🎈", "label": "Balloons", "correct": false}, {"icon": "🎮", "label": "Wants", "correct": false}], "explanation": "Needs come first."}},
+       {"type": "match", "title": "Sort them", "prompt": "Match each thing to need or want.", "config": {"pairs": [{"left": "Food", "right": "Need"}, {"left": "A new game", "right": "Want"}, {"left": "A home", "right": "Need"}, {"left": "A new toy", "right": "Want"}], "explanation": "Needs and wants."}},
+       {"type": "true_false", "title": "Wants are okay", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Wants are bad.", "answer": false, "explanation": "Wants are not bad."}, {"text": "Food is a need.", "answer": true, "explanation": "We must have food."}]}},
+       {"type": "choose_illustration", "title": "A need", "prompt": "Which one is a need?", "config": {"options": [{"icon": "🏠", "label": "A home", "correct": true}, {"icon": "🧸", "label": "A teddy bear", "correct": false}, {"icon": "🎮", "label": "A game", "correct": false}], "explanation": "A home is a need."}}
+     ]
     },
     {
      "slug": "saving-up",
@@ -456,7 +480,13 @@
        ],
        "explanation": "Saving a little at a time gets you there."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "What is saving?", "prompt": "Saving means...", "config": {"options": [{"icon": "🫙", "label": "Keeping money to use later", "correct": true}, {"icon": "🗑️", "label": "Throwing it away", "correct": false}, {"icon": "🛍️", "label": "Spending it all now", "correct": false}], "explanation": "Watch it grow."}},
+       {"type": "order_steps", "title": "Saving steps", "prompt": "Put the steps in order.", "config": {"steps": ["Put some coins in a save jar", "Add a little each week", "Watch it grow", "Use it for something special"], "explanation": "Saving works!"}},
+       {"type": "true_false", "title": "Money Lab", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "I can practice saving in the Money Lab.", "answer": true, "explanation": "With pretend coins."}, {"text": "Savings shrink when you add more.", "answer": false, "explanation": "They grow!"}]}},
+       {"type": "choose_illustration", "title": "Where coins go", "prompt": "Where do I put coins to save them?", "config": {"options": [{"icon": "🌳", "label": "A tree", "correct": false}, {"icon": "🛝", "label": "The slide", "correct": false}, {"icon": "🫙", "label": "A save jar", "correct": true}], "explanation": "A save jar keeps them."}}
+     ]
     },
     {
      "slug": "keeping-money-safe",
@@ -547,7 +577,13 @@
        ],
        "explanation": "Never share money information. Ask a grown-up."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "What is a scam?", "prompt": "A scam is when someone tries to...", "config": {"options": [{"icon": "🎣", "label": "Trick people to get their money", "correct": true}, {"icon": "🎁", "label": "Give a real present", "correct": false}, {"icon": "🎨", "label": "Paint a picture", "correct": false}], "explanation": "It is a trick."}},
+       {"type": "true_false", "title": "Secret numbers", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Keep your PIN and passwords secret.", "answer": true, "explanation": "Always."}, {"text": "Share card numbers on the phone with anyone who asks.", "answer": false, "explanation": "Never share them."}]}},
+       {"type": "choose_illustration", "title": "A prize message", "prompt": "\"You won a prize! Send money!\" is...", "config": {"options": [{"icon": "🏆", "label": "A real prize", "correct": false}, {"icon": "💌", "label": "A friend", "correct": false}, {"icon": "🎣", "label": "A trick", "correct": true}], "explanation": "Ask a grown-up if you are unsure."}},
+       {"type": "order_steps", "title": "Safe steps", "prompt": "Put the steps in order.", "config": {"steps": ["See a strange message", "Do not reply", "Show a trusted grown-up"], "explanation": "It is always okay to say no."}}
+     ]
     }
    ]
   }

@@ -101,7 +101,13 @@
        ],
        "explanation": "Everyone has strengths, including you."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "What is a strength?", "prompt": "A strength is...", "config": {"options": [{"icon": "⭐", "label": "Something you do well or love to do", "correct": true}, {"icon": "🪨", "label": "A heavy rock", "correct": false}, {"icon": "🙈", "label": "Something to hide", "correct": false}], "explanation": "Everyone has strengths."}},
+       {"type": "match", "title": "Strength match", "prompt": "Match each kid to their strength.", "config": {"pairs": [{"left": "Loves to draw", "right": "Creative"}, {"left": "Helps friends", "right": "Kind"}, {"left": "Solves puzzles", "right": "Good at puzzles"}], "explanation": "Everyone has things they are good at."}},
+       {"type": "true_false", "title": "Everyone", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Everyone has strengths.", "answer": true, "explanation": "You do too!"}, {"text": "You can ask someone what they think you are good at.", "answer": true, "explanation": "They might notice things you don't."}]}},
+       {"type": "choose_illustration", "title": "Ask someone", "prompt": "What can I ask to find my strengths?", "config": {"options": [{"icon": "💬", "label": "\"What do you think I'm good at?\"", "correct": true}, {"icon": "😞", "label": "\"Why am I bad?\"", "correct": false}, {"icon": "🙅", "label": "Nothing", "correct": false}], "explanation": "Ask someone who knows you."}}
+     ]
     },
     {
      "slug": "everyone-learns-differently",
@@ -202,7 +208,13 @@
        ],
        "explanation": "Every way of learning counts."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Every brain", "prompt": "Every brain is...", "config": {"options": [{"icon": "❌", "label": "Wrong", "correct": false}, {"icon": "🔁", "label": "Exactly the same", "correct": false}, {"icon": "🌈", "label": "Different, and that's okay", "correct": true}], "explanation": "Different brains, different ways."}},
+       {"type": "match", "title": "Ways to learn", "prompt": "Match each way to how you learn.", "config": {"pairs": [{"left": "Seeing", "right": "Watch it"}, {"left": "Hearing", "right": "Listen to it"}, {"left": "Doing", "right": "Try it out"}], "explanation": "Every way is a good way."}},
+       {"type": "true_false", "title": "Faster?", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "People who learn faster are better.", "answer": false, "explanation": "We all grow at our own pace."}, {"text": "Talkers and hearing aids are good tools for learning.", "answer": true, "explanation": "Every way is a real way."}]}},
+       {"type": "choose_illustration", "title": "My pace", "prompt": "We all grow...", "config": {"options": [{"icon": "🛑", "label": "Not at all", "correct": false}, {"icon": "🐢", "label": "At our own pace", "correct": true}, {"icon": "🏎️", "label": "At the same speed", "correct": false}], "explanation": "Your pace is the right pace."}}
+     ]
     },
     {
      "slug": "celebrate-me",
@@ -283,7 +295,13 @@
        ],
        "explanation": "It counts! Help is part of learning."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "What to celebrate", "prompt": "What is worth celebrating?", "config": {"options": [{"icon": "🎉", "label": "Learning something new or trying something hard", "correct": true}, {"icon": "😶", "label": "Nothing", "correct": false}, {"icon": "🙅", "label": "Only winning", "correct": false}], "explanation": "Celebrate trying, not only winning."}},
+       {"type": "choose_illustration", "title": "Compare with", "prompt": "Who should I compare myself with?", "config": {"options": [{"icon": "🪞", "label": "Me from before", "correct": true}, {"icon": "🦸", "label": "Superheroes", "correct": false}, {"icon": "👥", "label": "Other kids", "correct": false}], "explanation": "Only you from before."}},
+       {"type": "match", "title": "Ways to celebrate", "prompt": "Match each way to what you do.", "config": {"pairs": [{"left": "A dance", "right": "Move to music"}, {"left": "A sticker", "right": "Put it on your chart"}, {"left": "Telling someone", "right": "Share the good news"}], "explanation": "Pick your way to celebrate."}},
+       {"type": "true_false", "title": "Help still counts", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Learning with help still counts.", "answer": true, "explanation": "It is still your progress."}, {"text": "Only big things are worth celebrating.", "answer": false, "explanation": "Small steps count too."}]}}
+     ]
     }
    ]
   },
@@ -386,7 +404,13 @@
        ],
        "explanation": "Asking for what helps is a great skill."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "What are accommodations?", "prompt": "Things that help you learn or join in are called...", "config": {"options": [{"icon": "🚀", "label": "Rockets", "correct": false}, {"icon": "🍝", "label": "Noodles", "correct": false}, {"icon": "🧰", "label": "Accommodations", "correct": true}], "explanation": "You can ask for them."}},
+       {"type": "match", "title": "What helps when", "prompt": "Match each problem to what helps.", "config": {"pairs": [{"left": "Noisy room", "right": "Headphones"}, {"left": "Need more time", "right": "Extra time"}, {"left": "Hard to see", "right": "A seat near the front"}], "explanation": "You can ask for what helps."}},
+       {"type": "true_false", "title": "Asking", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Asking for what helps is a strength.", "answer": true, "explanation": "Grown-ups want to know."}, {"text": "You can only ask by speaking.", "answer": false, "explanation": "You can say, write, sign or show it."}]}},
+       {"type": "choose_illustration", "title": "What to say", "prompt": "What can I say, sign or show?", "config": {"options": [{"icon": "😠", "label": "\"Go away.\"", "correct": false}, {"icon": "😶", "label": "Nothing", "correct": false}, {"icon": "💬", "label": "\"This would help me.\"", "correct": true}], "explanation": "Tell grown-ups what helps you."}}
+     ]
     },
     {
      "slug": "making-choices",
@@ -482,7 +506,13 @@
        ],
        "explanation": "Every way of choosing is a good way."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "My choices", "prompt": "Do my choices and preferences matter?", "config": {"options": [{"icon": "🤷", "label": "Only on Sundays", "correct": false}, {"icon": "✅", "label": "Yes", "correct": true}, {"icon": "🚫", "label": "No", "correct": false}], "explanation": "Your preferences matter."}},
+       {"type": "order_steps", "title": "Making a choice", "prompt": "Put the steps in order.", "config": {"steps": ["Look at the choices", "Think: which do I like best?", "Show your choice"], "explanation": "Point, say, sign or tap."}},
+       {"type": "true_false", "title": "Changing my mind", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "It is okay to change your mind sometimes.", "answer": true, "explanation": "That's okay."}, {"text": "If there are too many choices, ask for just two.", "answer": true, "explanation": "Two is easier."}]}},
+       {"type": "choose_illustration", "title": "Too many choices", "prompt": "There are too many choices. What can I do?", "config": {"options": [{"icon": "✌️", "label": "Ask for just two", "correct": true}, {"icon": "😠", "label": "Throw them all", "correct": false}, {"icon": "🙈", "label": "Give up", "correct": false}], "explanation": "Ask for just two."}}
+     ]
     },
     {
      "slug": "oops-mistakes",
@@ -578,7 +608,13 @@
        ],
        "explanation": "Clean up, try again. That's how we learn."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Everyone", "prompt": "Who makes mistakes?", "config": {"options": [{"icon": "🙅", "label": "Nobody", "correct": false}, {"icon": "👶", "label": "Only babies", "correct": false}, {"icon": "🌍", "label": "Everyone", "correct": true}], "explanation": "Mistakes show us what to try next."}},
+       {"type": "order_steps", "title": "Oops steps", "prompt": "Put the steps in order.", "config": {"steps": ["Oops! A mistake happened", "Take a breath", "Look at what happened", "Try again a new way"], "explanation": "Every try makes your brain stronger."}},
+       {"type": "true_false", "title": "Feeling okay", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "You can say \"I made a mistake\" without feeling bad about yourself.", "answer": true, "explanation": "Mistakes are part of learning."}, {"text": "Mistakes make your brain weaker.", "answer": false, "explanation": "Every try makes it stronger."}]}},
+       {"type": "choose_illustration", "title": "First thing", "prompt": "Oops! What do I do first?", "config": {"options": [{"icon": "😡", "label": "Get cross", "correct": false}, {"icon": "🌬️", "label": "Take a breath", "correct": true}, {"icon": "🏃", "label": "Run away", "correct": false}], "explanation": "Breathe first, then look and try again."}}
+     ]
     }
    ]
   }

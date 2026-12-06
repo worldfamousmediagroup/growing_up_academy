@@ -111,7 +111,13 @@
        ],
        "explanation": "Waving, signing, speaking and using a device are all real ways to say hello."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Why say hello?", "prompt": "Saying hello lets someone know...", "config": {"options": [{"icon": "😴", "label": "You are sleepy", "correct": false}, {"icon": "😊", "label": "You are friendly", "correct": true}, {"icon": "🏃", "label": "You want to run away", "correct": false}], "explanation": "Hello means I see you and I am friendly."}},
+       {"type": "true_false", "title": "Eyes", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "You must look into someone's eyes to be friendly.", "answer": false, "explanation": "You can look at their face, shoulder or nearby."}, {"text": "A thumbs up can say hello.", "answer": true, "explanation": "So can a smile or a nod."}]}},
+       {"type": "match", "title": "Hello ways", "prompt": "Match each hello to how you do it.", "config": {"pairs": [{"left": "Wave", "right": "Move your hand"}, {"left": "Sign", "right": "Sign hello with your hands"}, {"left": "Talker", "right": "Press the hello button"}], "explanation": "Every way is a good way."}},
+       {"type": "choose_illustration", "title": "Pick a hello", "prompt": "Which one is a good way to say hello?", "config": {"options": [{"icon": "👍", "label": "A thumbs up", "correct": true}, {"icon": "🙈", "label": "Hiding behind a door", "correct": false}, {"icon": "🦶", "label": "Stomping feet", "correct": false}], "explanation": "Many ways are good ways."}}
+     ]
     },
     {
      "slug": "taking-turns",
@@ -207,7 +213,13 @@
        ],
        "explanation": "There are lots of ways to wait. Pick the one that helps you."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "What is taking turns?", "prompt": "Taking turns means...", "config": {"options": [{"icon": "🔁", "label": "Everyone gets a go", "correct": true}, {"icon": "🏃", "label": "Running away", "correct": false}, {"icon": "🙅", "label": "Only I play", "correct": false}], "explanation": "Your turn, my turn."}},
+       {"type": "choose_illustration", "title": "Whose turn?", "prompt": "Maya rolled the dice. Whose turn is next?", "config": {"options": [{"icon": "👧", "label": "Maya's again", "correct": false}, {"icon": "🐶", "label": "The dog's", "correct": false}, {"icon": "🧒", "label": "Cameron's", "correct": true}], "explanation": "Now it is Cameron's turn!"}},
+       {"type": "true_false", "title": "Waiting", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Waiting can feel hard.", "answer": true, "explanation": "That is okay."}, {"text": "A turn card can make waiting easier.", "answer": true, "explanation": "It shows whose turn it is."}]}},
+       {"type": "order_steps", "title": "A turn", "prompt": "Put the steps in order.", "config": {"steps": ["Maya takes her turn", "Cameron waits", "Maya says \"Your turn!\"", "Cameron takes his turn"], "explanation": "Taking turns means everyone plays."}}
+     ]
     },
     {
      "slug": "asking-first",
@@ -303,7 +315,13 @@
        ],
        "explanation": "Asking first shows respect."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Personal space", "prompt": "Personal space is like...", "config": {"options": [{"icon": "🫧", "label": "A bubble around you", "correct": true}, {"icon": "🚌", "label": "A bus", "correct": false}, {"icon": "🏠", "label": "A big house", "correct": false}], "explanation": "Everyone has a space around their body."}},
+       {"type": "choose_illustration", "title": "Ask first", "prompt": "What do we say before we hug or borrow?", "config": {"options": [{"icon": "❓", "label": "\"Can I?\"", "correct": true}, {"icon": "🙅", "label": "Nothing", "correct": false}, {"icon": "📣", "label": "\"Mine!\"", "correct": false}], "explanation": "Ask first."}},
+       {"type": "true_false", "title": "If they say no", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "If they say no, we say \"Okay\" and do something else.", "answer": true, "explanation": "That is okay too."}, {"text": "It is okay to touch someone's wheelchair without asking.", "answer": false, "explanation": "We ask first."}]}},
+       {"type": "match", "title": "Answers", "prompt": "Match each answer to what we do.", "config": {"pairs": [{"left": "They say yes", "right": "Great, go ahead"}, {"left": "They say no", "right": "Say \"Okay\" and do something else"}], "explanation": "We ask, then listen."}}
+     ]
     }
    ]
   },
@@ -413,7 +431,13 @@
        ],
        "explanation": "Asking for what you need is a great skill. A grown-up at school can help."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Feelings", "prompt": "New things can feel exciting, worrying or both. Are those feelings okay?", "config": {"options": [{"icon": "🤷", "label": "Only happy ones", "correct": false}, {"icon": "✅", "label": "Yes, all are okay", "correct": true}, {"icon": "🚫", "label": "No", "correct": false}], "explanation": "All of those feelings are okay."}},
+       {"type": "choose_illustration", "title": "The plan", "prompt": "What helps me know what comes next?", "config": {"options": [{"icon": "🎈", "label": "A balloon", "correct": false}, {"icon": "🍪", "label": "A cookie", "correct": false}, {"icon": "📋", "label": "The plan for the day", "correct": true}], "explanation": "The teacher shows the plan."}},
+       {"type": "order_steps", "title": "First day", "prompt": "Put the steps in order.", "config": {"steps": ["My grown-up takes me to school", "My teacher says hello", "I find my spot", "My grown-up picks me up"], "explanation": "I can tell them about my day."}},
+       {"type": "true_false", "title": "My spot", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "My seat may have my name on it.", "answer": true, "explanation": "That helps me find it."}, {"text": "I can say hello to my teacher in my own way.", "answer": true, "explanation": "Any way is fine."}]}}
+     ]
     },
     {
      "slug": "meeting-someone-new",
@@ -506,7 +530,13 @@
        ],
        "explanation": "There are lots of friendly ways to ask."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "First, hello", "prompt": "When I meet someone new, I can first...", "config": {"options": [{"icon": "🙈", "label": "Hide", "correct": false}, {"icon": "👋", "label": "Say hello in my way", "correct": true}, {"icon": "🏃", "label": "Run away", "correct": false}], "explanation": "Words, a wave, a sign or my talker."}},
+       {"type": "true_false", "title": "Names", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "I can tell them my name.", "answer": true, "explanation": "And ask theirs."}, {"text": "If they say \"not right now,\" I did something wrong.", "answer": false, "explanation": "That is okay. I can try another day."}]}},
+       {"type": "choose_illustration", "title": "If they say no", "prompt": "They say no. What can I do?", "config": {"options": [{"icon": "😠", "label": "Shout", "correct": false}, {"icon": "🛝", "label": "Play with someone else", "correct": true}, {"icon": "🙅", "label": "Never play again", "correct": false}], "explanation": "I can try again another day."}},
+       {"type": "order_steps", "title": "Making a friend", "prompt": "Put the steps in order.", "config": {"steps": ["Say hello", "Tell my name", "Ask \"Do you want to play?\"", "Play together"], "explanation": "Making a new friend!"}}
+     ]
     },
     {
      "slug": "going-to-a-birthday-party",
@@ -604,7 +634,13 @@
        ],
        "explanation": "Your comfort matters. Any of these is a good choice."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "What to bring", "prompt": "What can I bring to a birthday party?", "config": {"options": [{"icon": "🧹", "label": "A broom", "correct": false}, {"icon": "🪣", "label": "A bucket of water", "correct": false}, {"icon": "🎁", "label": "A card or a present", "correct": true}], "explanation": "For the birthday child."}},
+       {"type": "choose_illustration", "title": "No cake?", "prompt": "I do not want cake. What can I say?", "config": {"options": [{"icon": "🙅", "label": "Throw it", "correct": false}, {"icon": "🙏", "label": "\"No, thank you.\"", "correct": true}, {"icon": "😠", "label": "\"Yuck!\"", "correct": false}], "explanation": "\"No, thank you\" is polite."}},
+       {"type": "true_false", "title": "Singing", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "I can clap or just watch when people sing.", "answer": true, "explanation": "Any of those is okay."}, {"text": "It might be loud at a party.", "answer": true, "explanation": "I can take a break if I need one."}]}},
+       {"type": "order_steps", "title": "Party time", "prompt": "Put the steps in order.", "config": {"steps": ["Give the card", "Play and have fun", "Sing or clap for the birthday child", "Say thank you and goodbye"], "explanation": "What a fun party!"}}
+     ]
     }
    ]
   }

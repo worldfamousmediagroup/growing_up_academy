@@ -44,7 +44,13 @@
               ],
               "explanation": "Small steps start big friendships."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Elijah's question", "prompt": "What did Elijah ask the boy with the sandcastle?", "config": {"options": [{"icon": "🏰", "label": "\"Can I help with the tower?\"", "correct": true}, {"icon": "🙅", "label": "Nothing", "correct": false}, {"icon": "😒", "label": "\"Why are you alone?\"", "correct": false}], "explanation": "A question is a great way to start a friendship."}},
+            {"type": "true_false", "title": "New friends", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Making a friend often starts small.", "answer": true, "explanation": "A hello and a question."}, {"text": "Every hello becomes a friendship.", "answer": false, "explanation": "Not every one does, and that's okay."}, {"text": "Finding something you both like helps.", "answer": true, "explanation": "Like building sandcastles."}]}},
+            {"type": "choose_illustration", "title": "Something in common", "prompt": "Which is finding something in common?", "config": {"options": [{"icon": "🎨", "label": "\"You like drawing? Me too!\"", "correct": true}, {"icon": "🙄", "label": "\"Your game is boring.\"", "correct": false}, {"icon": "🚶", "label": "Walking away", "correct": false}], "explanation": "Something you both enjoy helps a friendship grow."}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which is NOT a friendly way to start?", "config": {"options": [{"icon": "👋", "label": "Smiling and saying hi", "correct": false}, {"icon": "❓", "label": "Asking a question", "correct": false}, {"icon": "😝", "label": "Making fun of their game", "correct": true}], "explanation": "Kindness starts friendships."}}
+          ]
         },
         {
           "slug": "being-a-good-friend",
@@ -93,7 +99,13 @@
               ],
               "explanation": "Good friends show up when things are hard."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Sofia's idea", "prompt": "What did Sofia offer Maya?", "config": {"options": [{"icon": "🏃", "label": "Nothing, she left", "correct": false}, {"icon": "🖍️", "label": "\"Want to make a new one together?\"", "correct": true}, {"icon": "🤷", "label": "\"Too bad.\"", "correct": false}], "explanation": "Good friends listen and help."}},
+            {"type": "true_false", "title": "Secrets", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Good friends keep unsafe secrets.", "answer": false, "explanation": "Never keep unsafe secrets. Tell a grown-up."}, {"text": "Good friends take turns.", "answer": true, "explanation": "And share."}, {"text": "Cheering for your friend is part of being a good friend.", "answer": true, "explanation": "Celebrate each other!"}]}},
+            {"type": "match", "title": "Friend skills", "prompt": "Match each friend move to an example.", "config": {"pairs": [{"left": "Listen", "right": "Let them finish talking"}, {"left": "Share", "right": "Offer half your crayons"}, {"left": "Cheer", "right": "\"Great job!\""}], "explanation": "Listen, share, cheer, care."}},
+            {"type": "choose_illustration", "title": "Keeping friends", "prompt": "Being a good friend is how you...", "config": {"options": [{"icon": "🤝", "label": "Keep good friends", "correct": true}, {"icon": "💰", "label": "Get money", "correct": false}, {"icon": "🏆", "label": "Win games", "correct": false}], "explanation": "Good friends stay friends."}}
+          ]
         },
         {
           "slug": "including-others",
@@ -142,7 +154,13 @@
               ],
               "explanation": "Inviting someone in can make their whole day."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Jordan notices", "prompt": "Who did Jordan notice during tag?", "config": {"options": [{"icon": "🚗", "label": "A car", "correct": false}, {"icon": "🪑", "label": "A girl watching from the bench", "correct": true}, {"icon": "🐦", "label": "A bird", "correct": false}], "explanation": "He noticed who was left out."}},
+            {"type": "true_false", "title": "Including others", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Including others makes the group stronger.", "answer": true, "explanation": "Everyone gets to belong."}, {"text": "Everyone knows how it feels to be left out.", "answer": true, "explanation": "That helps us notice others."}, {"text": "Games are better when you leave people out.", "answer": false, "explanation": "Invite them in!"}]}},
+            {"type": "order_steps", "title": "Inviting someone in", "prompt": "Put the steps in order.", "config": {"steps": ["Look for someone on the edge", "Walk over", "Say \"Want to play?\"", "Show them how to join"], "explanation": "Look, walk, invite."}},
+            {"type": "choose_illustration", "title": "What to say", "prompt": "Which words include someone?", "config": {"options": [{"icon": "🚫", "label": "\"This game is full.\"", "correct": false}, {"icon": "🙈", "label": "Saying nothing", "correct": false}, {"icon": "💬", "label": "\"You can be on our team!\"", "correct": true}], "explanation": "Inviting words make people feel welcome."}}
+          ]
         }
       ]
     },
@@ -197,7 +215,13 @@
                 }
               ]
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What Maya did", "prompt": "Maya felt confused and sad. Who did she talk to?", "config": {"options": [{"icon": "👩", "label": "Her mom", "correct": true}, {"icon": "🙊", "label": "Nobody", "correct": false}, {"icon": "🐶", "label": "Her dog only", "correct": false}], "explanation": "Her mom helped her understand."}},
+            {"type": "choose_illustration", "title": "A real friend", "prompt": "A real friend...", "config": {"options": [{"icon": "🔒", "label": "Says you can only play with them", "correct": false}, {"icon": "😠", "label": "Makes you feel small", "correct": false}, {"icon": "💛", "label": "Wants you to have other friends too", "correct": true}], "explanation": "Real friends don't make rules like that."}},
+            {"type": "match", "title": "Kind or not kind?", "prompt": "Match each friend action.", "config": {"pairs": [{"left": "Makes you laugh", "right": "Kind"}, {"left": "Says \"Only play with me!\"", "right": "Not kind"}, {"left": "Listens to you", "right": "Kind"}], "explanation": "Kind friendships feel safe."}},
+            {"type": "order_steps", "title": "When a friendship feels wrong", "prompt": "Put the steps in order.", "config": {"steps": ["Notice the bad feeling", "Remember real friends are kind", "Talk to a trusted grown-up"], "explanation": "You don't have to figure it out alone."}}
+          ]
         },
         {
           "slug": "saying-no-to-pressure",
@@ -246,7 +270,13 @@
               ],
               "explanation": "Saying no to something wrong is brave."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is peer pressure?", "prompt": "Peer pressure is when...", "config": {"options": [{"icon": "🧃", "label": "You squeeze juice", "correct": false}, {"icon": "👥", "label": "Others push you to do something you don't want to", "correct": true}, {"icon": "🎈", "label": "You blow up balloons", "correct": false}], "explanation": "You can always say no."}},
+            {"type": "choose_illustration", "title": "Cameron's words", "prompt": "What did Cameron say to the dare?", "config": {"options": [{"icon": "👍", "label": "\"Okay, I'll do it.\"", "correct": false}, {"icon": "🙅", "label": "\"No way. I'm going home.\"", "correct": true}, {"icon": "🤫", "label": "\"Let's keep it secret.\"", "correct": false}], "explanation": "He said no, walked away and told his dad."}},
+            {"type": "true_false", "title": "Your no", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Real friends respect your no.", "answer": true, "explanation": "They won't push."}, {"text": "\"Everyone's doing it\" makes it okay.", "answer": false, "explanation": "Wrong is still wrong."}, {"text": "A funny feeling in your tummy can be a warning.", "answer": true, "explanation": "Listen to it."}]}},
+            {"type": "order_steps", "title": "When friends push", "prompt": "Put the steps in order.", "config": {"steps": ["Say no clearly", "Walk away", "Tell a trusted grown-up"], "explanation": "Say no, walk away, tell."}}
+          ]
         },
         {
           "slug": "my-boundaries",
@@ -295,7 +325,13 @@
               ],
               "explanation": "Never keep secrets about touches. Always tell a trusted grown-up."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is a boundary?", "prompt": "A boundary is...", "config": {"options": [{"icon": "🧱", "label": "A brick wall", "correct": false}, {"icon": "⚽", "label": "A soccer goal", "correct": false}, {"icon": "🛡️", "label": "A line that helps you feel safe and comfortable", "correct": true}], "explanation": "Your body belongs to you."}},
+            {"type": "choose_illustration", "title": "Sofia's choice", "prompt": "What did Sofia do instead of a hug?", "config": {"options": [{"icon": "😠", "label": "She shouted", "correct": false}, {"icon": "🏃", "label": "She ran outside", "correct": false}, {"icon": "👋", "label": "A big wave", "correct": true}], "explanation": "A wave or high five is always okay."}},
+            {"type": "true_false", "title": "My body", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "You can say no to tickles you don't want.", "answer": true, "explanation": "Even from people you know."}, {"text": "It's your fault if a touch feels wrong.", "answer": false, "explanation": "It is never your fault."}, {"text": "Tell a trusted grown-up if someone asks you to keep a touch secret.", "answer": true, "explanation": "Right away."}]}},
+            {"type": "match", "title": "Okay ways to say hello", "prompt": "Match each greeting to how it works.", "config": {"pairs": [{"left": "Wave", "right": "No touching"}, {"left": "High five", "right": "A quick hand tap"}, {"left": "Hug", "right": "Only if you want to"}], "explanation": "You choose."}}
+          ]
         },
         {
           "slug": "respecting-others",
@@ -344,7 +380,13 @@
               ],
               "explanation": "Asking first shows respect."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Elijah's choice", "prompt": "Jordan asked \"Hug or high five?\" What did Elijah pick?", "config": {"options": [{"icon": "✋", "label": "High five", "correct": true}, {"icon": "🙅", "label": "Neither", "correct": false}, {"icon": "🤗", "label": "Hug", "correct": false}], "explanation": "Asking first let Elijah choose."}},
+            {"type": "true_false", "title": "Stop means stop", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Everyone has boundaries.", "answer": true, "explanation": "Just like you do."}, {"text": "Stop means stop.", "answer": true, "explanation": "Listen right away."}, {"text": "It's okay to borrow things without asking.", "answer": false, "explanation": "Ask before borrowing."}]}},
+            {"type": "choose_illustration", "title": "Clue for space", "prompt": "Elijah stepped back when Jordan ran at him. That clue means...", "config": {"options": [{"icon": "🏃", "label": "He wanted to race", "correct": false}, {"icon": "🙅", "label": "He wanted space", "correct": true}, {"icon": "🤗", "label": "He wanted a bear hug", "correct": false}], "explanation": "Stepping back is a clue to give space."}},
+            {"type": "order_steps", "title": "Before a hug", "prompt": "Put the steps in order.", "config": {"steps": ["Notice your friend", "Ask \"Hug or high five?\"", "Listen to the answer", "Do what they choose"], "explanation": "Ask first and listen."}}
+          ]
         }
       ]
     },
@@ -390,7 +432,13 @@
               ],
               "explanation": "Arguments can end in stronger friendships."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Even best friends", "prompt": "Do best friends argue sometimes?", "config": {"options": [{"icon": "💔", "label": "Only if they stop being friends", "correct": false}, {"icon": "🚫", "label": "Never", "correct": false}, {"icon": "✅", "label": "Yes, sometimes", "correct": true}], "explanation": "What matters is how you make up."}},
+            {"type": "choose_illustration", "title": "The fix", "prompt": "What did Maya and Sofia decide?", "config": {"options": [{"icon": "🔁", "label": "To take turns choosing", "correct": true}, {"icon": "🙅", "label": "To never play again", "correct": false}, {"icon": "🎲", "label": "To flip a coin forever", "correct": false}], "explanation": "Taking turns was fair."}},
+            {"type": "true_false", "title": "Sorry for my part", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Say sorry for your part.", "answer": true, "explanation": "Each friend has a part."}, {"text": "Staying angry forever is best.", "answer": false, "explanation": "Cool down and talk."}, {"text": "Listening to each other helps.", "answer": true, "explanation": "Then you can move on."}]}},
+            {"type": "match", "title": "Making-up steps", "prompt": "Match each step to what it sounds like.", "config": {"pairs": [{"left": "Cool down", "right": "Take some breaths"}, {"left": "Talk", "right": "\"Here's what happened for me\""}, {"left": "Sorry", "right": "\"I'm sorry I stomped off\""}], "explanation": "Cool down, talk, sorry, move on."}}
+          ]
         },
         {
           "slug": "unkind-behavior",
@@ -439,7 +487,13 @@
               ],
               "explanation": "Telling a trusted grown-up is the right thing to do."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is bullying?", "prompt": "Bullying is when someone...", "config": {"options": [{"icon": "🎲", "label": "Wins a game", "correct": false}, {"icon": "🙃", "label": "Makes one mistake", "correct": false}, {"icon": "🔁", "label": "Is unkind to you again and again on purpose", "correct": true}], "explanation": "It is never your fault."}},
+            {"type": "true_false", "title": "Telling", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "It's tattling to tell about bullying.", "answer": false, "explanation": "It's getting help."}, {"text": "Keep telling until someone helps.", "answer": true, "explanation": "Don't give up."}, {"text": "If you see someone else bullied, tell a grown-up.", "answer": true, "explanation": "You can help them too."}]}},
+            {"type": "choose_illustration", "title": "Elijah's feeling", "prompt": "How did Elijah feel about the boy on the bus?", "config": {"options": [{"icon": "😄", "label": "Happy", "correct": false}, {"icon": "😨", "label": "Scared", "correct": true}, {"icon": "😴", "label": "Sleepy", "correct": false}], "explanation": "Feeling scared is a sign to get help."}},
+            {"type": "order_steps", "title": "Keep telling", "prompt": "Put the steps in order.", "config": {"steps": ["Notice it keeps happening", "Tell a trusted grown-up", "Tell another if needed", "Grown-ups help make it stop"], "explanation": "It is never your fault."}}
+          ]
         },
         {
           "slug": "my-trusted-grown-ups",
@@ -487,7 +541,13 @@
                 }
               ]
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is a trusted grown-up?", "prompt": "A trusted grown-up is an adult who...", "config": {"options": [{"icon": "🚗", "label": "Has a car", "correct": false}, {"icon": "🍭", "label": "Gives you candy", "correct": false}, {"icon": "🛡️", "label": "Keeps you safe, listens and helps", "correct": true}], "explanation": "You should have several."}},
+            {"type": "choose_illustration", "title": "The helping hand", "prompt": "How many trusted grown-ups go on a helping hand?", "config": {"options": [{"icon": "🔟", "label": "Ten", "correct": false}, {"icon": "1️⃣", "label": "Just one", "correct": false}, {"icon": "🖐️", "label": "One on each finger, five", "correct": true}], "explanation": "Many grown-ups means there's always someone to tell."}},
+            {"type": "match", "title": "Where are they?", "prompt": "Match each trusted grown-up to where you see them.", "config": {"pairs": [{"left": "Ms. Grace", "right": "School"}, {"left": "Coach Lee", "right": "Practice"}, {"left": "Grandpa", "right": "Home"}], "explanation": "Trusted grown-ups at home and at school."}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which is NOT a trusted grown-up?", "config": {"options": [{"icon": "🕵️", "label": "A stranger online", "correct": true}, {"icon": "👩‍🏫", "label": "Your teacher", "correct": false}, {"icon": "👩", "label": "Mom", "correct": false}], "explanation": "Trusted grown-ups are people you know who keep you safe."}}
+          ]
         }
       ]
     }

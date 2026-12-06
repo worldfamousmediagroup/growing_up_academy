@@ -21,18 +21,25 @@ export function QuizList({ quizzes, record, solvedIds = [] }: { quizzes: Quiz[];
         {solved.size} of {quizzes.length} games finished {solved.size === quizzes.length && quizzes.length > 0 ? "🎉 Amazing work!" : ""}
       </p>
       {quizzes.map((q, i) => (
-        <section key={q.id} aria-labelledby={`quiz-${q.id}`} className="space-y-4 rounded-3xl bg-white p-5 shadow-card sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 id={`quiz-${q.id}`} className="font-display text-2xl text-ink">
-              {i + 1}. {q.title} {solved.has(q.id) && <span aria-label="finished">⭐</span>}
-            </h2>
-            {q.isSample && <span className="rounded-full bg-sun/30 px-3 py-1 text-xs font-bold">Sample activity</span>}
-          </div>
-          <p className="text-lg">{q.prompt}</p>
-          <QuizBody quiz={q} onResult={(ok) => onResult(q.id, ok)} />
-        </section>
+        <QuizCard key={q.id} quiz={q} number={i + 1} solved={solved.has(q.id)} onResult={(ok) => onResult(q.id, ok)} />
       ))}
     </div>
+  );
+}
+
+/** One quiz question in its card. Used by the quiz games page and the end-of-lesson quiz. */
+export function QuizCard({ quiz: q, number, solved, onResult }: { quiz: Quiz; number: number; solved: boolean; onResult: (ok: boolean) => void }) {
+  return (
+    <section aria-labelledby={`quiz-${q.id}`} className="space-y-4 rounded-3xl bg-white p-5 shadow-card sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 id={`quiz-${q.id}`} className="font-display text-2xl text-ink">
+          {number}. {q.title} {solved && <span aria-label="finished">⭐</span>}
+        </h2>
+        {q.isSample && <span className="rounded-full bg-sun/30 px-3 py-1 text-xs font-bold">Sample activity</span>}
+      </div>
+      <p className="text-lg">{q.prompt}</p>
+      <QuizBody quiz={q} onResult={onResult} />
+    </section>
   );
 }
 

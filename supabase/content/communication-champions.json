@@ -116,7 +116,13 @@
        ],
        "explanation": "Every way of communicating counts."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "What matters most", "prompt": "What matters most when we communicate?", "config": {"options": [{"icon": "🤝", "label": "Being understood", "correct": true}, {"icon": "📢", "label": "Being loud", "correct": false}, {"icon": "🏃", "label": "Being fast", "correct": false}], "explanation": "Every way is real and important."}},
+       {"type": "match", "title": "Ways to talk", "prompt": "Match each way to how it works.", "config": {"pairs": [{"left": "Signing", "right": "Using hands"}, {"left": "AAC", "right": "A talker or app"}, {"left": "Symbols", "right": "Pointing to pictures"}], "explanation": "Many ways to talk."}},
+       {"type": "true_false", "title": "Every way", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Speaking is better than signing.", "answer": false, "explanation": "Speaking is not better than other ways."}, {"text": "Faces and gestures can communicate too.", "answer": true, "explanation": "They can show a lot."}]}},
+       {"type": "choose_illustration", "title": "Typing", "prompt": "Is writing or typing a way to communicate?", "config": {"options": [{"icon": "✅", "label": "Yes", "correct": true}, {"icon": "🚫", "label": "No", "correct": false}, {"icon": "🤷", "label": "Only for grown-ups", "correct": false}], "explanation": "Writing and typing are real ways too."}}
+     ]
     },
     {
      "slug": "telling-what-i-need",
@@ -217,7 +223,13 @@
        ],
        "explanation": "Every way of telling counts."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Why tell?", "prompt": "Telling people what I need helps them...", "config": {"options": [{"icon": "🏃", "label": "Run away", "correct": false}, {"icon": "🙌", "label": "Help me", "correct": true}, {"icon": "😴", "label": "Fall asleep", "correct": false}], "explanation": "Share your needs."}},
+       {"type": "match", "title": "Needs match", "prompt": "Match each feeling to what to tell.", "config": {"pairs": [{"left": "My tummy is empty", "right": "\"I'm hungry.\""}, {"left": "I want a drink", "right": "\"I'm thirsty.\""}, {"left": "I'm stuck", "right": "\"Help, please.\""}], "explanation": "Tell people what you need."}},
+       {"type": "true_false", "title": "Any way", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "I can use a card to tell a need.", "answer": true, "explanation": "Words, signs, a card, a talker or pointing."}, {"text": "Waiting and hoping is the best way.", "answer": false, "explanation": "Telling helps people help you."}]}},
+       {"type": "choose_illustration", "title": "Too much", "prompt": "Everything is too much. What can I tell?", "config": {"options": [{"icon": "🛑", "label": "\"I need a break.\"", "correct": true}, {"icon": "🍰", "label": "\"More cake!\"", "correct": false}, {"icon": "🎉", "label": "\"Let's party!\"", "correct": false}], "explanation": "You can always ask for a break."}}
+     ]
     },
     {
      "slug": "yes-no-and-maybe",
@@ -308,7 +320,13 @@
        ],
        "explanation": "Thumbs down can mean no."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Show yes", "prompt": "Which one shows yes?", "config": {"options": [{"icon": "👎", "label": "Thumbs down", "correct": false}, {"icon": "✋", "label": "Hand up", "correct": false}, {"icon": "👍", "label": "Thumbs up", "correct": true}], "explanation": "Nod, thumbs up or tap yes."}},
+       {"type": "true_false", "title": "My right", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "I have the right to say no.", "answer": true, "explanation": "Yes and no are powerful words."}, {"text": "I must always say yes.", "answer": false, "explanation": "You can say both."}]}},
+       {"type": "match", "title": "Show it", "prompt": "Match each word to a way to show it.", "config": {"pairs": [{"left": "Yes", "right": "Nod"}, {"left": "No", "right": "Shake head"}, {"left": "Not sure", "right": "Shrug"}, {"left": "Stop", "right": "Hand up"}], "explanation": "Clear ways to show it."}},
+       {"type": "choose_illustration", "title": "Not sure", "prompt": "I don't know yet. What can I do?", "config": {"options": [{"icon": "🤷", "label": "Shrug or say \"I don't know yet.\"", "correct": true}, {"icon": "👍", "label": "Say yes anyway", "correct": false}, {"icon": "🙈", "label": "Hide", "correct": false}], "explanation": "\"Not sure\" is a real answer."}}
+     ]
     }
    ]
   },
@@ -411,7 +429,13 @@
        ],
        "explanation": "Where asks about a place."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "match", "title": "Question words", "prompt": "Match each question word to what it asks about.", "config": {"pairs": [{"left": "Who", "right": "A person"}, {"left": "Where", "right": "A place"}, {"left": "When", "right": "A time"}, {"left": "Why", "right": "A reason"}], "explanation": "Questions help us learn."}},
+       {"type": "choose_illustration", "title": "What asks", "prompt": "Which question word asks about a thing?", "config": {"options": [{"icon": "🕐", "label": "When", "correct": false}, {"icon": "🧑", "label": "Who", "correct": false}, {"icon": "❓", "label": "What", "correct": true}], "explanation": "\"What?\" asks about a thing."}},
+       {"type": "true_false", "title": "Ways to ask", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "I can ask a question with a question card.", "answer": true, "explanation": "Or words, signs or a talker."}, {"text": "Questions are only for teachers.", "answer": false, "explanation": "Everyone can ask questions."}]}},
+       {"type": "choose_illustration", "title": "Why", "prompt": "Which question word asks for a reason?", "config": {"options": [{"icon": "🤔", "label": "Why", "correct": true}, {"icon": "🧑", "label": "Who", "correct": false}, {"icon": "📍", "label": "Where", "correct": false}], "explanation": "\"Why?\" asks for a reason."}}
+     ]
     },
     {
      "slug": "taking-turns-talking",
@@ -507,7 +531,13 @@
        ],
        "explanation": "Waiting shows respect for every way of talking."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Like a game", "prompt": "A conversation is like a game of...", "config": {"options": [{"icon": "🛌", "label": "Sleeping", "correct": false}, {"icon": "⚾", "label": "Catch", "correct": true}, {"icon": "🎹", "label": "Piano alone", "correct": false}], "explanation": "Back and forth."}},
+       {"type": "order_steps", "title": "Talking turns", "prompt": "Put the steps in order.", "config": {"steps": ["One person shares", "The other listens or watches", "They swap", "The other person shares"], "explanation": "Back and forth."}},
+       {"type": "true_false", "title": "More time", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Some people need more time to answer.", "answer": true, "explanation": "We wait kindly."}, {"text": "Waiting while someone builds a message on a talker is part of the conversation.", "answer": true, "explanation": "That's part of talking."}]}},
+       {"type": "choose_illustration", "title": "While they talk", "prompt": "My friend is talking. What do I do?", "config": {"options": [{"icon": "📢", "label": "Talk over them", "correct": false}, {"icon": "👂", "label": "Listen or watch", "correct": true}, {"icon": "🚶", "label": "Walk away", "correct": false}], "explanation": "Then it is my turn."}}
+     ]
     },
     {
      "slug": "talking-to-trusted-adults",
@@ -598,7 +628,13 @@
        ],
        "explanation": "Important things should be told. Keep trying."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Who is trusted?", "prompt": "A trusted grown-up...", "config": {"options": [{"icon": "🛡️", "label": "Keeps me safe and listens", "correct": true}, {"icon": "🕵️", "label": "Is a stranger online", "correct": false}, {"icon": "🙉", "label": "Never listens", "correct": false}], "explanation": "Parents, teachers or helpers."}},
+       {"type": "order_steps", "title": "Telling something important", "prompt": "Put the steps in order.", "config": {"steps": ["Find a trusted grown-up", "Say \"I need to tell you something.\"", "Tell them in your way"], "explanation": "You deserve to be heard."}},
+       {"type": "true_false", "title": "Keep telling", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "If they don't understand, try another way or another grown-up.", "answer": true, "explanation": "Keep telling."}, {"text": "If one grown-up doesn't listen, give up.", "answer": false, "explanation": "Keep telling until someone listens."}]}},
+       {"type": "choose_illustration", "title": "Getting attention", "prompt": "What can I say to get attention?", "config": {"options": [{"icon": "💬", "label": "\"I need to tell you something.\"", "correct": true}, {"icon": "🙊", "label": "Nothing", "correct": false}, {"icon": "🎵", "label": "Sing a song", "correct": false}], "explanation": "That tells them it is important."}}
+     ]
     }
    ]
   }

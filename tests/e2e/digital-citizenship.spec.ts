@@ -22,10 +22,12 @@ test("a premium child learns to stay safe online", async ({ page }) => {
 
   await page.getByRole("link", { name: /People You Meet Online/ }).click();
   await expect(page.getByText(/^SAMPLE LESSON\./)).toBeVisible();
+  // The lesson is taught first; its five-question quiz comes after.
+  await page.getByRole("button", { name: "I'm ready for the quiz!" }).click();
   await page.getByRole("button", { name: /Tell them his address/ }).click();
   await expect(page.getByText("Not quite. Have another try!")).toBeVisible();
   await page.getByRole("button", { name: /Leave the chat and tell a grown-up/ }).click();
-  await expect(page.getByText("1 of 1 games finished")).toBeVisible();
+  await expect(page.getByText(/1 star so far/)).toBeVisible();
   await page.getByRole("link", { name: "← Back" }).click();
 
   await expect(page.getByText("The Digital Citizenship Badge")).toBeVisible();

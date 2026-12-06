@@ -55,7 +55,13 @@
               ],
               "explanation": "Faces give us clues about feelings."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Elijah's feeling", "prompt": "What was Elijah's twisty tummy feeling called?", "config": {"options": [{"icon": "😄", "label": "Happy", "correct": false}, {"icon": "😟", "label": "Worried", "correct": true}, {"icon": "😴", "label": "Sleepy", "correct": false}], "explanation": "Naming it \"worried\" made Elijah feel a tiny bit better."}},
+            {"type": "true_false", "title": "Naming feelings", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Naming a feeling can help it feel smaller.", "answer": true, "explanation": "That's what happened for Elijah."}, {"text": "Feelings are like weather inside us.", "answer": true, "explanation": "They come and go."}, {"text": "Only grown-ups have feelings.", "answer": false, "explanation": "Everyone has feelings."}]}},
+            {"type": "choose_illustration", "title": "Finish the sentence", "prompt": "Which sentence names a feeling?", "config": {"options": [{"icon": "🗣️", "label": "\"I feel excited because it's my birthday.\"", "correct": true}, {"icon": "🚗", "label": "\"The car is blue.\"", "correct": false}, {"icon": "🍌", "label": "\"I like bananas.\"", "correct": false}], "explanation": "\"I feel ___ because ___\" helps you name it."}},
+            {"type": "order_steps", "title": "Understanding a feeling", "prompt": "Put the steps in order.", "config": {"steps": ["Notice the feeling", "Name it", "Understand why", "Choose what to do next"], "explanation": "When we name feelings, we can choose what to do."}}
+          ]
         },
         {
           "slug": "body-clues",
@@ -104,7 +110,13 @@
               ],
               "explanation": "A hot face and tight fists are common clues for anger."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Cameron's clues", "prompt": "Cameron's face got hot and his hands made fists. What was he feeling?", "config": {"options": [{"icon": "😠", "label": "Angry", "correct": true}, {"icon": "😊", "label": "Calm", "correct": false}, {"icon": "😂", "label": "Silly", "correct": false}], "explanation": "Hot face and fists are body clues for anger."}},
+            {"type": "match", "title": "Where do I feel it?", "prompt": "Match the body clue to a feeling it can show.", "config": {"pairs": [{"left": "A twisty tummy", "right": "Worried"}, {"left": "Hot face and fists", "right": "Angry"}, {"left": "Tears in my eyes", "right": "Sad"}], "explanation": "Our bodies give us clues."}},
+            {"type": "true_false", "title": "Body clues", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Every feeling shows up somewhere in the body.", "answer": true, "explanation": "Head, chest, tummy or hands."}, {"text": "Noticing a clue early gives you time to choose a calm way.", "answer": true, "explanation": "Early is best."}, {"text": "Body clues are silly and don't mean anything.", "answer": false, "explanation": "They are messages about how we feel."}]}},
+            {"type": "choose_illustration", "title": "A good question", "prompt": "What should you ask yourself to find a body clue?", "config": {"options": [{"icon": "🕐", "label": "What time is it?", "correct": false}, {"icon": "🔎", "label": "Where do I feel it?", "correct": true}, {"icon": "🍕", "label": "What's for lunch?", "correct": false}], "explanation": "Head, chest, tummy or hands?"}}
+          ]
         },
         {
           "slug": "all-feelings-are-okay",
@@ -152,7 +164,13 @@
                 }
               ]
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What Ms. Grace said", "prompt": "What did Ms. Grace tell Maya about feeling jealous?", "config": {"options": [{"icon": "🚫", "label": "\"Never feel jealous.\"", "correct": false}, {"icon": "💬", "label": "\"All feelings are okay. It's what we do with them that matters.\"", "correct": true}, {"icon": "🤫", "label": "\"Keep it a secret.\"", "correct": false}], "explanation": "Feelings are allowed. Our actions are our choice."}},
+            {"type": "order_steps", "title": "Feel it, name it", "prompt": "Put the steps in order.", "config": {"steps": ["Feel it", "Name it", "Choose a kind action"], "explanation": "Feel it, name it, then choose a kind action."}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which kid made an unkind choice with a big feeling?", "config": {"options": [{"icon": "👊", "label": "Cal hits his brother when he's mad", "correct": true}, {"icon": "😢", "label": "Ana tells her mom she feels sad", "correct": false}, {"icon": "😠", "label": "Ben says \"I'm angry\" in a calm voice", "correct": false}], "explanation": "We can feel angry without hitting."}},
+            {"type": "choose_illustration", "title": "When feelings are too big", "prompt": "A feeling is really big and lasts a long time. What should you do?", "config": {"options": [{"icon": "🙈", "label": "Hide it forever", "correct": false}, {"icon": "😤", "label": "Get mad at a friend", "correct": false}, {"icon": "🧑‍🏫", "label": "Tell a trusted grown-up", "correct": true}], "explanation": "Trusted grown-ups can help with big feelings."}}
+          ]
         }
       ]
     },
@@ -197,7 +215,13 @@
               ],
               "explanation": "Stop, breathe, say it, ask. That's how anger cools down."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Jordan's words", "prompt": "What did Jordan say to his brother?", "config": {"options": [{"icon": "🗣️", "label": "\"I'm angry that my tower fell. Please ask before you play with it.\"", "correct": true}, {"icon": "😡", "label": "He shouted and threw blocks", "correct": false}, {"icon": "🤐", "label": "Nothing, he stomped away", "correct": false}], "explanation": "Jordan used words instead of hands."}},
+            {"type": "true_false", "title": "Anger", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Anger is a normal feeling.", "answer": true, "explanation": "Everyone feels angry sometimes."}, {"text": "When you're angry it's okay to hurt something.", "answer": false, "explanation": "Slow down and use words instead."}, {"text": "Slowing down helps before we act.", "answer": true, "explanation": "Stop and breathe first."}]}},
+            {"type": "choose_illustration", "title": "First step", "prompt": "What's the first thing to do when anger feels big?", "config": {"options": [{"icon": "📣", "label": "Shout", "correct": false}, {"icon": "🛑", "label": "Stop", "correct": true}, {"icon": "🏃", "label": "Run away", "correct": false}], "explanation": "Stop, breathe, say how you feel, ask for what you need."}},
+            {"type": "match", "title": "Anger helpers", "prompt": "Match each step to what it sounds like.", "config": {"pairs": [{"left": "Stop", "right": "Pause before acting"}, {"left": "Breathe", "right": "Three slow breaths"}, {"left": "Say it", "right": "\"I feel angry because...\""}], "explanation": "These steps help anger cool down."}}
+          ]
         },
         {
           "slug": "handling-frustration",
@@ -246,7 +270,13 @@
               ],
               "explanation": "Throwing things can hurt someone. A break or help works better."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is frustration?", "prompt": "Frustration is the feeling of...", "config": {"options": [{"icon": "😴", "label": "Being sleepy", "correct": false}, {"icon": "🎉", "label": "A party", "correct": false}, {"icon": "🧱", "label": "Being stuck", "correct": true}], "explanation": "Frustration means something is tricky."}},
+            {"type": "choose_illustration", "title": "Sofia's shoelaces", "prompt": "What did Sofia do when her bow wouldn't work?", "config": {"options": [{"icon": "👟", "label": "Threw the shoe", "correct": false}, {"icon": "💧", "label": "Took a break and got some water", "correct": true}, {"icon": "😭", "label": "Gave up forever", "correct": false}], "explanation": "A short break helps our brains reset."}},
+            {"type": "true_false", "title": "Taking a break", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "A short break can help your brain reset.", "answer": true, "explanation": "Then you can try again."}, {"text": "Asking for help is cheating.", "answer": false, "explanation": "Asking for help is smart."}, {"text": "Trying a different way can help.", "answer": true, "explanation": "That's what Sofia did."}]}},
+            {"type": "order_steps", "title": "When I'm stuck", "prompt": "Put the steps in order.", "config": {"steps": ["Take a break", "Breathe", "Try a new way", "Ask for help if you still need it"], "explanation": "Break, breathe, try a new way, or ask for help."}}
+          ]
         },
         {
           "slug": "calm-down-toolbox",
@@ -295,7 +325,13 @@
               ],
               "explanation": "Slow breathing is a calm-down tool you can use anywhere."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is the toolbox?", "prompt": "Ms. Grace's calm-down toolbox is...", "config": {"options": [{"icon": "🍪", "label": "A box of cookies", "correct": false}, {"icon": "🔨", "label": "A box of hammers", "correct": false}, {"icon": "🧰", "label": "A set of calm-down tricks", "correct": true}], "explanation": "It isn't a real box. It's tricks you always carry."}},
+            {"type": "order_steps", "title": "Flower and candle", "prompt": "Put the breathing steps in order.", "config": {"steps": ["Smell the flower (breathe in)", "Blow out the candle (breathe out)", "Do it again", "Do it a third time"], "explanation": "Do it three times."}},
+            {"type": "true_false", "title": "Calm tools", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Different tools work for different people.", "answer": true, "explanation": "Try them all to find favorites."}, {"text": "Counting to ten is a calm-down tool.", "answer": true, "explanation": "It gives your body time to calm."}, {"text": "You can only use calm tools at home.", "answer": false, "explanation": "You can carry them everywhere."}]}},
+            {"type": "match", "title": "Tool names", "prompt": "Match each calm tool to how you do it.", "config": {"pairs": [{"left": "Count", "right": "Count slowly to ten"}, {"left": "Squeeze", "right": "Squeeze your hands and let go"}, {"left": "Hug", "right": "Ask someone you trust for a hug"}], "explanation": "These tools are ready when a big feeling comes."}}
+          ]
         }
       ]
     },
@@ -351,7 +387,13 @@
               ],
               "explanation": "Empathy turns into kindness when we act on it."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What is empathy?", "prompt": "Empathy means...", "config": {"options": [{"icon": "🏃", "label": "Running fast", "correct": false}, {"icon": "🤗", "label": "Imagining how someone else feels", "correct": true}, {"icon": "👟", "label": "Wearing someone's shoes", "correct": false}], "explanation": "Empathy is imagining how someone else feels."}},
+            {"type": "choose_illustration", "title": "Cameron's question", "prompt": "What did Cameron ask the new girl?", "config": {"options": [{"icon": "🤐", "label": "Nothing", "correct": false}, {"icon": "🙄", "label": "\"Why are you here?\"", "correct": false}, {"icon": "🪑", "label": "\"Want to sit with us?\"", "correct": true}], "explanation": "Cameron remembered his first day and was kind."}},
+            {"type": "true_false", "title": "Empathy", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Empathy can guide what we do.", "answer": true, "explanation": "Cameron walked over and invited her."}, {"text": "A new kid probably feels great alone at lunch.", "answer": false, "explanation": "Cameron guessed she felt nervous and lonely."}, {"text": "Empathy is one of the kindest things a person can do.", "answer": true, "explanation": "It helps people feel cared for."}]}},
+            {"type": "choose_illustration", "title": "The empathy question", "prompt": "What question helps you show empathy?", "config": {"options": [{"icon": "💭", "label": "How would I feel if that were me?", "correct": true}, {"icon": "🏆", "label": "How can I win?", "correct": false}, {"icon": "😴", "label": "When is nap time?", "correct": false}], "explanation": "Imagine you're in their shoes."}}
+          ]
         },
         {
           "slug": "reading-faces",
@@ -397,7 +439,13 @@
               ],
               "explanation": "Bodies and voices are feeling clues."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Elijah notices", "prompt": "Elijah's friend said \"I'm fine\" but his head was down. What did Elijah do?", "config": {"options": [{"icon": "😂", "label": "Laughed at him", "correct": false}, {"icon": "💬", "label": "Asked gently, \"Do you want to talk?\"", "correct": true}, {"icon": "🏃", "label": "Ran off to play", "correct": false}], "explanation": "Elijah noticed the clues and cared."}},
+            {"type": "true_false", "title": "Clues", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "People always say exactly how they feel.", "answer": false, "explanation": "Sometimes we have to look for clues."}, {"text": "A quiet voice can be a clue.", "answer": true, "explanation": "Voices give clues too."}, {"text": "Faces, bodies and voices give clues.", "answer": true, "explanation": "Look at all three."}]}},
+            {"type": "choose_illustration", "title": "Tired clues", "prompt": "Which clue might mean someone is tired?", "config": {"options": [{"icon": "😃", "label": "Big smile and laughing", "correct": false}, {"icon": "🤸", "label": "Doing cartwheels", "correct": false}, {"icon": "🥱", "label": "Yawning and rubbing eyes", "correct": true}], "explanation": "Yawning is a body clue for tired."}},
+            {"type": "order_steps", "title": "Being a feeling detective", "prompt": "Put the steps in order.", "config": {"steps": ["Look at the face", "Look at the body", "Listen to the voice", "Ask gently how they feel"], "explanation": "Faces, bodies and voices help us be good friends."}}
+          ]
         },
         {
           "slug": "working-it-out",
@@ -435,7 +483,13 @@
               ],
               "explanation": "Calm, talk, listen, plan."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "The swing plan", "prompt": "What fair plan did Maya and Sofia make?", "config": {"options": [{"icon": "🔢", "label": "Count to fifty each", "correct": true}, {"icon": "🚫", "label": "Nobody gets the swing", "correct": false}, {"icon": "🥊", "label": "Fight for it", "correct": false}], "explanation": "Taking turns felt fair to both of them."}},
+            {"type": "true_false", "title": "Disagreements", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Disagreements happen to every friend.", "answer": true, "explanation": "It's normal."}, {"text": "Shouting louder is the fair way to win.", "answer": false, "explanation": "Calm voices help everyone feel respected."}, {"text": "Listening is part of working it out.", "answer": true, "explanation": "Take turns talking and listening."}]}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which kid isn't working it out?", "config": {"options": [{"icon": "🗣️", "label": "Mia says what she wants calmly", "correct": false}, {"icon": "👂", "label": "Jo listens to her friend", "correct": false}, {"icon": "🙉", "label": "Kai covers his ears and yells", "correct": true}], "explanation": "Kai forgot to listen."}},
+            {"type": "choose_illustration", "title": "Fair plans", "prompt": "Two friends want the same book. Which is a fair plan?", "config": {"options": [{"icon": "🗑️", "label": "Throw it away", "correct": false}, {"icon": "📖", "label": "Read it together or take turns", "correct": true}, {"icon": "😤", "label": "Grab it and run", "correct": false}], "explanation": "Fair plans help everyone feel respected."}}
+          ]
         },
         {
           "slug": "making-it-right",
@@ -484,7 +538,13 @@
               ],
               "explanation": "A real apology doesn't blame the other person."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Jordan's apology", "prompt": "What did Jordan offer after smudging the drawing?", "config": {"options": [{"icon": "🙄", "label": "Nothing", "correct": false}, {"icon": "🖍️", "label": "To help fix it", "correct": true}, {"icon": "🏃", "label": "To run away", "correct": false}], "explanation": "A real apology offers to make it right."}},
+            {"type": "order_steps", "title": "Four parts of sorry", "prompt": "Put the parts in order.", "config": {"steps": ["Say what happened", "Say sorry", "Say what you'll do next time", "Offer to help"], "explanation": "\"I'm sorry I ___. Next time I'll ___. Can I help?\""}},
+            {"type": "true_false", "title": "Apologies", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "A real apology says what happened.", "answer": true, "explanation": "Name it, so they know you understand."}, {"text": "\"Sorry, but it's your fault\" is a real apology.", "answer": false, "explanation": "Blaming isn't saying sorry."}, {"text": "A real apology helps the other person feel cared for.", "answer": true, "explanation": "It helps the friendship too."}]}},
+            {"type": "choose_illustration", "title": "Accidents", "prompt": "Jordan's bump was an accident. Should he still say sorry?", "config": {"options": [{"icon": "🤷", "label": "Only if someone saw", "correct": false}, {"icon": "💛", "label": "Yes, it still hurt Cameron's drawing", "correct": true}, {"icon": "🚫", "label": "No, accidents don't count", "correct": false}], "explanation": "Even accidents deserve a real apology."}}
+          ]
         }
       ]
     }

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { familyWithChild, finishCharmSchool, serviceClient } from "./helpers";
+import { familyWithChild, finishCharmSchool, serviceClient, answerLessonQuiz } from "./helpers";
 
 const nick = (prefix: string) => `${prefix}${Date.now().toString().slice(-5)}`.replace(/\d/g, (d) => "abcdefghij"[Number(d)]);
 
@@ -31,14 +31,11 @@ test("a premium child learns about money and plays the Coin Jar Challenge", asyn
   await page.getByRole("link", { name: /Needs and Wants/ }).click();
   await expect(page.getByRole("heading", { name: "Needs and Wants", level: 1 })).toBeVisible();
   await expect(page.getByText(/^SAMPLE LESSON\./)).toBeVisible();
-  for (const [left, right] of [["Healthy food", "Need"], ["A new video game", "Want"], ["A warm coat in winter", "Need"], ["A giant lollipop", "Want"]]) {
-    await page.getByLabel(new RegExp(`Answer for: .*${left}`)).selectOption(right);
-  }
-  await page.getByRole("button", { name: "Check my matches" }).click();
-  await expect(page.getByText(/^Yes!/)).toBeVisible();
-  await expect(page.getByText("1 of 1 games finished")).toBeVisible();
+  // The lesson is taught first. Finish waits until its five-question quiz is done.
+  await expect(page.getByRole("button", { name: "I finished this lesson" })).toHaveCount(0);
+  await answerLessonQuiz(page);
   await page.getByRole("button", { name: "I finished this lesson" }).click();
-  await expect(page.getByText("You finished this lesson.")).toBeVisible();
+  await expect(page.getByText("You finished this lesson and its quiz.")).toBeVisible();
   await page.getByRole("link", { name: "Choose another lesson" }).click();
   await expect(page).toHaveURL(/\/student\/place\/money-lab$/);
 

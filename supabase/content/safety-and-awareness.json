@@ -54,7 +54,13 @@
               ],
               "explanation": "Parents with kids, police officers and store workers are safe helpers."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Jordan at the park", "prompt": "Jordan couldn't find his dad. What did he say to the safe helper?", "config": {"options": [{"icon": "🍦", "label": "\"Can I have ice cream?\"", "correct": false}, {"icon": "🤐", "label": "Nothing", "correct": false}, {"icon": "🗣️", "label": "\"I can't find my dad.\"", "correct": true}], "explanation": "He found a safe helper and asked for help."}},
+            {"type": "match", "title": "Safe helpers", "prompt": "Match each place to a safe helper you could ask.", "config": {"pairs": [{"left": "A store", "right": "A worker at the counter"}, {"left": "The street", "right": "A police officer"}, {"left": "A playground", "right": "A parent with kids"}], "explanation": "Out and need help? Look for these helpers."}},
+            {"type": "true_false", "title": "Trusted grown-ups", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Trusted grown-ups keep you safe at home and school.", "answer": true, "explanation": "They're your helpers."}, {"text": "A stranger in a car calling you over is a safe helper.", "answer": false, "explanation": "Never go to a car."}, {"text": "You can make a list of your trusted grown-ups.", "answer": true, "explanation": "That helps you remember."}]}},
+            {"type": "choose_illustration", "title": "Which helper?", "prompt": "You need help in a store. Who is the safest to ask?", "config": {"options": [{"icon": "🙈", "label": "Nobody", "correct": false}, {"icon": "🧑‍💼", "label": "A worker at the counter", "correct": true}, {"icon": "🚗", "label": "Someone in the parking lot", "correct": false}], "explanation": "Workers at the counter are safe helpers."}}
+          ]
         },
         {
           "slug": "tricky-situations",
@@ -92,7 +98,13 @@
               ],
               "explanation": "No, go, tell. You will never be in trouble for this."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Maya's choice", "prompt": "A stranger asked Maya to help find a puppy. What did she do?", "config": {"options": [{"icon": "🍬", "label": "Took the candy", "correct": false}, {"icon": "🐶", "label": "Went to help", "correct": false}, {"icon": "📢", "label": "Said \"No!\", ran to her mom and told her", "correct": true}], "explanation": "Say no, get away, tell a grown-up."}},
+            {"type": "true_false", "title": "Warning signs", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Safe grown-ups ask kids to help find puppies.", "answer": false, "explanation": "That's a warning sign."}, {"text": "Most people are kind.", "answer": true, "explanation": "But some situations are tricky."}, {"text": "You will never be in trouble for telling.", "answer": true, "explanation": "Always tell."}]}},
+            {"type": "spot_the_mistake", "title": "Spot the warning sign", "prompt": "Which one is a warning sign?", "config": {"options": [{"icon": "🚗", "label": "A stranger offers you a ride", "correct": true}, {"icon": "👨‍👧", "label": "Your dad picks you up", "correct": false}, {"icon": "👩‍🏫", "label": "Your teacher says it's time for lunch", "correct": false}], "explanation": "Rides only with your grown-up's OK."}},
+            {"type": "match", "title": "Three safety words", "prompt": "Match each step to what to do.", "config": {"pairs": [{"left": "No", "right": "Say it in a loud voice"}, {"left": "Go", "right": "Get away fast"}, {"left": "Tell", "right": "Find your trusted grown-up"}], "explanation": "You can always say no."}}
+          ]
         },
         {
           "slug": "surprises-and-secrets",
@@ -142,7 +154,13 @@
               ],
               "explanation": "Surprises are happy. Scary secrets always get told."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Sofia's surprise", "prompt": "What was Sofia's happy surprise?", "config": {"options": [{"icon": "😟", "label": "A scary secret", "correct": false}, {"icon": "🎁", "label": "Her mom's birthday present", "correct": true}, {"icon": "🤐", "label": "Something bad", "correct": false}], "explanation": "Surprises are happy and end soon."}},
+            {"type": "true_false", "title": "Surprise or secret?", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "A surprise will be shared soon.", "answer": true, "explanation": "Like a party or a gift."}, {"text": "You should keep a secret that makes you scared.", "answer": false, "explanation": "Always tell a trusted grown-up."}, {"text": "\"Don't tell or else\" is a secret to tell.", "answer": true, "explanation": "Sofia knew to tell."}]}},
+            {"type": "choose_illustration", "title": "Feelings clue", "prompt": "How does an unsafe secret make you feel?", "config": {"options": [{"icon": "😟", "label": "Worried or scared", "correct": true}, {"icon": "🎉", "label": "Excited and happy", "correct": false}, {"icon": "😂", "label": "Silly", "correct": false}], "explanation": "Bad-feeling secrets get told."}},
+            {"type": "order_steps", "title": "Unsafe secret", "prompt": "Put the steps in order.", "config": {"steps": ["Notice the bad feeling", "Find a trusted grown-up", "Tell them, even if someone said not to"], "explanation": "You'll never be in trouble for telling."}}
+          ]
         }
       ]
     },
@@ -188,7 +206,13 @@
               ],
               "explanation": "Stop, hold, look, listen, cross."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "The rolling ball", "prompt": "Cameron's ball rolled toward the street. What did he do?", "config": {"options": [{"icon": "🏃", "label": "Ran after it", "correct": false}, {"icon": "🙈", "label": "Closed his eyes", "correct": false}, {"icon": "🛑", "label": "Stopped at the curb and waited for Grandpa", "correct": true}], "explanation": "Never run into the street after a ball."}},
+            {"type": "true_false", "title": "Street safety", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Drivers can always see children.", "answer": false, "explanation": "Drivers can't always see kids."}, {"text": "Use crosswalks.", "answer": true, "explanation": "They're safer places to cross."}, {"text": "Listen for cars before crossing.", "answer": true, "explanation": "Look and listen."}]}},
+            {"type": "choose_illustration", "title": "Look which way?", "prompt": "Which way do you look before crossing?", "config": {"options": [{"icon": "👀", "label": "Just straight ahead", "correct": false}, {"icon": "↔️", "label": "Left, right, then left again", "correct": true}, {"icon": "⬆️", "label": "Only up", "correct": false}], "explanation": "Left, right, left again."}},
+            {"type": "match", "title": "Street words", "prompt": "Match each word to what it is.", "config": {"pairs": [{"left": "Curb", "right": "The edge where you stop"}, {"left": "Crosswalk", "right": "Stripes where you cross"}, {"left": "Grown-up's hand", "right": "What you hold"}], "explanation": "Stop, look, listen, hold hands."}}
+          ]
         },
         {
           "slug": "if-you-get-lost",
@@ -237,7 +261,13 @@
               ],
               "explanation": "Stay inside and ask a worker at the counter for help."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "First thing", "prompt": "You get lost in a big store. What do you do first?", "config": {"options": [{"icon": "🚪", "label": "Run outside", "correct": false}, {"icon": "🚗", "label": "Go to the parking lot", "correct": false}, {"icon": "🛑", "label": "Stop and stay inside", "correct": true}], "explanation": "Stop, stay, find a helper at the counter."}},
+            {"type": "true_false", "title": "Lost and found", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Knowing your grown-up's phone number helps.", "answer": true, "explanation": "A helper can call them."}, {"text": "Leave the store to find your grown-up.", "answer": false, "explanation": "Stay inside."}, {"text": "Elijah felt scared, but he stayed in the store.", "answer": true, "explanation": "That was smart."}]}},
+            {"type": "choose_illustration", "title": "How Elijah's mom came", "prompt": "How did the worker find Elijah's mom?", "config": {"options": [{"icon": "🚓", "label": "Drove around town", "correct": false}, {"icon": "🐦", "label": "Sent a bird", "correct": false}, {"icon": "📢", "label": "Called her on the speaker", "correct": true}], "explanation": "Workers can help in a big way."}},
+            {"type": "order_steps", "title": "Stop and stay", "prompt": "Put the steps in order.", "config": {"steps": ["Stop", "Stay inside", "Go to the counter", "Tell the worker your name"], "explanation": "Stop, stay, find a helper."}}
+          ]
         },
         {
           "slug": "car-and-bike-safety",
@@ -285,7 +315,13 @@
                 }
               ]
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Before the car moves", "prompt": "When do you click your seat belt?", "config": {"options": [{"icon": "🚗", "label": "Before the car moves", "correct": true}, {"icon": "🙅", "label": "Never", "correct": false}, {"icon": "🏁", "label": "When you arrive", "correct": false}], "explanation": "Click it before the car moves."}},
+            {"type": "choose_illustration", "title": "What protects your head?", "prompt": "What protects your head on a scooter?", "config": {"options": [{"icon": "🧢", "label": "A baseball cap", "correct": false}, {"icon": "🎀", "label": "A hair bow", "correct": false}, {"icon": "⛑️", "label": "A helmet", "correct": true}], "explanation": "Helmet on before wheels roll."}},
+            {"type": "match", "title": "What to wear", "prompt": "Match each ride to what keeps you safe.", "config": {"pairs": [{"left": "Car", "right": "Seat belt or car seat"}, {"left": "Bike", "right": "Helmet"}, {"left": "Scooter", "right": "Helmet"}], "explanation": "Wear them every single time."}},
+            {"type": "order_steps", "title": "Bike-ride ready", "prompt": "Put the steps in order.", "config": {"steps": ["Put on your helmet", "Buckle the strap", "Ask a grown-up to check it fits", "Ride"], "explanation": "Safe before wheels roll."}}
+          ]
         }
       ]
     },
@@ -341,7 +377,13 @@
               ],
               "explanation": "A lost toy is sad, but it's not an emergency."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Which is an emergency?", "prompt": "Which one is an emergency?", "config": {"options": [{"icon": "🔥", "label": "There's a fire", "correct": true}, {"icon": "🍪", "label": "You want a cookie", "correct": false}, {"icon": "🧸", "label": "You can't find your toy", "correct": false}], "explanation": "Big danger = emergency."}},
+            {"type": "true_false", "title": "Emergencies", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "A lost toy is an emergency.", "answer": false, "explanation": "It's frustrating, but not an emergency."}, {"text": "Someone badly hurt is an emergency.", "answer": true, "explanation": "Get a grown-up right away."}, {"text": "Call 911 if no grown-up can help.", "answer": true, "explanation": "Only for real emergencies."}]}},
+            {"type": "choose_illustration", "title": "What to do", "prompt": "In an emergency, what do you do first?", "config": {"options": [{"icon": "🙈", "label": "Hide", "correct": false}, {"icon": "🧑", "label": "Get a grown-up right away", "correct": true}, {"icon": "📺", "label": "Keep watching TV", "correct": false}], "explanation": "Get a grown-up, or call 911 if none can help."}},
+            {"type": "match", "title": "Big danger or not?", "prompt": "Match each one.", "config": {"pairs": [{"left": "Someone won't wake up", "right": "Emergency"}, {"left": "A broken crayon", "right": "Not an emergency"}, {"left": "Smoke in the house", "right": "Emergency"}], "explanation": "Big danger = emergency."}}
+          ]
         },
         {
           "slug": "calling-911",
@@ -380,7 +422,13 @@
               ],
               "explanation": "Calm, clear and stay on the line."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "What to say", "prompt": "What two things do you tell the 911 helper first?", "config": {"options": [{"icon": "🎂", "label": "Your birthday and age", "correct": false}, {"icon": "📍", "label": "What happened and where you are", "correct": true}, {"icon": "🎨", "label": "Your favorite color", "correct": false}], "explanation": "What happened, where you are, stay on the line."}},
+            {"type": "true_false", "title": "911 rules", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Only call 911 for real emergencies.", "answer": true, "explanation": "It's for big danger."}, {"text": "Practise with the real phone.", "answer": false, "explanation": "Practise with a toy phone."}, {"text": "Stay on the phone until they say you can hang up.", "answer": true, "explanation": "Don't hang up early."}]}},
+            {"type": "choose_illustration", "title": "Why know your address?", "prompt": "Why is knowing your address important for 911?", "config": {"options": [{"icon": "🚑", "label": "So helpers know where to come", "correct": true}, {"icon": "🎁", "label": "For presents", "correct": false}, {"icon": "📬", "label": "To get mail faster", "correct": false}], "explanation": "Helpers need to know where you are."}},
+            {"type": "spot_the_mistake", "title": "Spot the mistake", "prompt": "Which one is NOT right when calling 911?", "config": {"options": [{"icon": "📴", "label": "Hang up right away", "correct": true}, {"icon": "📍", "label": "Say where you are", "correct": false}, {"icon": "🗣️", "label": "Say what happened", "correct": false}], "explanation": "Stay on the phone until they say you can hang up."}}
+          ]
         },
         {
           "slug": "know-your-information",
@@ -429,7 +477,13 @@
               ],
               "explanation": "Share your information only with safe helpers or 911."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Three things", "prompt": "Which three things should you know by heart?", "config": {"options": [{"icon": "🐶", "label": "Your pet's favorite toy", "correct": false}, {"icon": "🎮", "label": "Your game passwords for friends", "correct": false}, {"icon": "📇", "label": "Full name, address, grown-up's phone number", "correct": true}], "explanation": "Practise until you know them."}},
+            {"type": "true_false", "title": "Sharing information", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Share your address with 911 helpers.", "answer": true, "explanation": "They help you."}, {"text": "Share your phone number in online games.", "answer": false, "explanation": "Never online."}, {"text": "Cameron practised until he knew it without looking.", "answer": true, "explanation": "Practice helps."}]}},
+            {"type": "match", "title": "Who can know?", "prompt": "Match each person to whether you can tell them your information.", "config": {"pairs": [{"left": "A police officer helping you", "right": "Yes"}, {"left": "Someone in an online game", "right": "No"}, {"left": "A 911 helper", "right": "Yes"}], "explanation": "Safe helpers in person or 911 only."}},
+            {"type": "order_steps", "title": "Practising", "prompt": "Put the steps in order.", "config": {"steps": ["Say your full name", "Say your address", "Say your grown-up's phone number", "Practise again without looking"], "explanation": "Practise until you know them by heart."}}
+          ]
         },
         {
           "slug": "fire-safety",
@@ -478,7 +532,13 @@
               ],
               "explanation": "Never go back inside. Toys can be replaced; you can't."
             }
-          }
+          },
+          "more_quizzes": [
+            {"type": "choose_illustration", "title": "Elijah's meeting place", "prompt": "Where was Elijah's family meeting place?", "config": {"options": [{"icon": "🛏️", "label": "Under his bed", "correct": false}, {"icon": "🌳", "label": "The big tree by the mailbox", "correct": true}, {"icon": "🚗", "label": "In the car", "correct": false}], "explanation": "Get out, stay out, meet at the meeting place."}},
+            {"type": "choose_illustration", "title": "Clothes on fire", "prompt": "If your clothes catch fire, you...", "config": {"options": [{"icon": "🛑", "label": "Stop, drop and roll", "correct": true}, {"icon": "💨", "label": "Blow on it", "correct": false}, {"icon": "🏃", "label": "Run fast", "correct": false}], "explanation": "Stop, drop and roll."}},
+            {"type": "true_false", "title": "Fire rules", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Hide under the bed if there's a fire.", "answer": false, "explanation": "Never hide. Get out."}, {"text": "Stay low under smoke.", "answer": true, "explanation": "Crawl low."}, {"text": "Never play with matches or lighters.", "answer": true, "explanation": "They're for grown-ups only."}]}},
+            {"type": "order_steps", "title": "Fire drill", "prompt": "Put the steps in order.", "config": {"steps": ["Hear the smoke alarm", "Crawl low under smoke", "Go out the door", "Run to the meeting place", "A grown-up calls 911"], "explanation": "Get out, stay out."}}
+          ]
         }
       ]
     }

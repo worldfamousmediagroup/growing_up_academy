@@ -106,7 +106,13 @@
        ],
        "explanation": "She might feel sad. Feeling sad is okay."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Feelings are okay", "prompt": "Are all feelings okay to have?", "config": {"options": [{"icon": "🚫", "label": "No", "correct": false}, {"icon": "🤷", "label": "Only happy ones", "correct": false}, {"icon": "✅", "label": "Yes", "correct": true}], "explanation": "All feelings are okay."}},
+       {"type": "match", "title": "Feeling clues", "prompt": "Match the clue to the feeling.", "config": {"pairs": [{"left": "Smiling and jumping", "right": "Happy"}, {"left": "Body feels hot and tight", "right": "Angry"}, {"left": "Tummy feels funny", "right": "Worried"}], "explanation": "People show feelings in different ways."}},
+       {"type": "choose_illustration", "title": "Calm", "prompt": "How does my body feel when I am calm?", "config": {"options": [{"icon": "😌", "label": "Relaxed", "correct": true}, {"icon": "🔥", "label": "Hot and tight", "correct": false}, {"icon": "🌀", "label": "Shaky", "correct": false}], "explanation": "Calm feels relaxed."}},
+       {"type": "true_false", "title": "My way", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Your way of showing feelings is okay.", "answer": true, "explanation": "Everyone is different."}, {"text": "You can point to a card to say how you feel.", "answer": true, "explanation": "Cards help."}]}}
+     ]
     },
     {
      "slug": "my-feelings-scale",
@@ -202,7 +208,13 @@
        ],
        "explanation": "At a 4, a break or a grown-up's help is a great idea."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Number 1", "prompt": "What does number 1 mean?", "config": {"options": [{"icon": "😢", "label": "Very upset", "correct": false}, {"icon": "😡", "label": "Too big", "correct": false}, {"icon": "😌", "label": "Calm and ready", "correct": true}], "explanation": "1 is calm and ready."}},
+       {"type": "choose_illustration", "title": "Number 5", "prompt": "At number 5, what do I need?", "config": {"options": [{"icon": "🎉", "label": "A loud party", "correct": false}, {"icon": "🧑", "label": "A safe, quiet place and a grown-up", "correct": true}, {"icon": "🏃", "label": "To run away alone", "correct": false}], "explanation": "5 is too big. Get a grown-up."}},
+       {"type": "order_steps", "title": "Small to big", "prompt": "Put the scale in order, small to big.", "config": {"steps": ["Calm and ready", "A little bit bothered", "Getting upset", "Very upset", "Too big"], "explanation": "1, 2, 3, 4, 5."}},
+       {"type": "true_false", "title": "Showing my number", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Big feelings are bad.", "answer": false, "explanation": "Big feelings are not bad."}, {"text": "Showing my number helps grown-ups help me.", "answer": true, "explanation": "That is why we use it."}]}}
+     ]
     },
     {
      "slug": "how-others-feel",
@@ -289,7 +301,13 @@
        ],
        "explanation": "Asking, being nearby and getting a grown-up are all kind choices."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Best way", "prompt": "What is the best way to know how someone feels?", "config": {"options": [{"icon": "🙈", "label": "Guess and walk away", "correct": false}, {"icon": "🤐", "label": "Say nothing", "correct": false}, {"icon": "❓", "label": "Ask them", "correct": true}], "explanation": "Ask, then listen."}},
+       {"type": "true_false", "title": "Clues", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Clues are always right.", "answer": false, "explanation": "Some people show feelings differently."}, {"text": "A face or a voice can be a clue.", "answer": true, "explanation": "So can what is happening."}]}},
+       {"type": "choose_illustration", "title": "What to ask", "prompt": "What can I ask a friend?", "config": {"options": [{"icon": "😝", "label": "\"Why are you weird?\"", "correct": false}, {"icon": "💬", "label": "\"Are you okay?\"", "correct": true}, {"icon": "🙉", "label": "Nothing", "correct": false}], "explanation": "\"Are you okay?\" or \"How do you feel?\""}},
+       {"type": "order_steps", "title": "Look, ask, listen", "prompt": "Put the steps in order.", "config": {"steps": ["Notice a clue", "Ask \"How do you feel?\"", "Listen to the answer"], "explanation": "We look, ask and listen."}}
+     ]
     }
    ]
   },
@@ -397,7 +415,13 @@
        ],
        "explanation": "Every way you ask is a good way."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Asking for a break is...", "prompt": "Asking for a break is...", "config": {"options": [{"icon": "🙅", "label": "Not allowed", "correct": false}, {"icon": "😞", "label": "A punishment", "correct": false}, {"icon": "🦁", "label": "Smart and brave", "correct": true}], "explanation": "A break is a good way to look after yourself."}},
+       {"type": "true_false", "title": "Breaks", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Taking a break is a punishment.", "answer": false, "explanation": "It is never a punishment."}, {"text": "When I feel ready, I come back.", "answer": true, "explanation": "No rush."}]}},
+       {"type": "choose_illustration", "title": "In the app", "prompt": "Where can I go in the app for a break?", "config": {"options": [{"icon": "🌙", "label": "The Calm Corner", "correct": true}, {"icon": "🎮", "label": "A loud game", "correct": false}, {"icon": "🛒", "label": "The shop", "correct": false}], "explanation": "You can always tap Take a break."}},
+       {"type": "match", "title": "Break ways", "prompt": "Match each way to how it works.", "config": {"pairs": [{"left": "Words", "right": "\"I need a break, please.\""}, {"left": "Card", "right": "Show a break card"}, {"left": "Talker", "right": "Press break"}], "explanation": "Any way is a good way."}}
+     ]
     },
     {
      "slug": "when-plans-change",
@@ -495,7 +519,13 @@
        ],
        "explanation": "It's okay to feel upset about a change. These ideas can help."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "The rain", "prompt": "We were going to the park, but it rained. What changed?", "config": {"options": [{"icon": "🌧️", "label": "The plan", "correct": true}, {"icon": "🐶", "label": "My pet", "correct": false}, {"icon": "🏠", "label": "My house", "correct": false}], "explanation": "Sometimes plans change."}},
+       {"type": "true_false", "title": "Feelings about change", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "I might feel cross when plans change.", "answer": true, "explanation": "That is okay."}, {"text": "The park can never happen again.", "answer": false, "explanation": "It can happen another day."}]}},
+       {"type": "order_steps", "title": "Steps for a change", "prompt": "Put the steps in order.", "config": {"steps": ["The plan changes", "I take slow breaths", "I tell my grown-up how I feel", "We look at the new plan"], "explanation": "Change is okay."}},
+       {"type": "choose_illustration", "title": "Something different", "prompt": "What did we do instead of the park?", "config": {"options": [{"icon": "🌊", "label": "Swim in the rain", "correct": false}, {"icon": "😴", "label": "Nothing ever again", "correct": false}, {"icon": "🧩", "label": "A puzzle inside", "correct": true}], "explanation": "We found something different to do."}}
+     ]
     },
     {
      "slug": "when-i-feel-overwhelmed",
@@ -588,7 +618,13 @@
        ],
        "explanation": "What helps is different for everyone. These are all good ideas."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "What overwhelmed means", "prompt": "Overwhelmed means...", "config": {"options": [{"icon": "🍰", "label": "Too much cake only", "correct": false}, {"icon": "🌪️", "label": "Too much noise, light or busy-ness", "correct": true}, {"icon": "😴", "label": "Very sleepy", "correct": false}], "explanation": "Sometimes there is too much."}},
+       {"type": "true_false", "title": "There is no rush", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "When I feel ready, I can come back.", "answer": true, "explanation": "There is no rush."}, {"text": "Rocking or squeezing can help my body feel calm.", "answer": true, "explanation": "Whatever helps is okay."}]}},
+       {"type": "choose_illustration", "title": "Quieter place", "prompt": "Where can I go?", "config": {"options": [{"icon": "📢", "label": "A louder place", "correct": false}, {"icon": "🎆", "label": "Somewhere with fireworks", "correct": false}, {"icon": "🤫", "label": "A quieter place", "correct": true}], "explanation": "With my grown-up if I need them."}},
+       {"type": "match", "title": "Helpers", "prompt": "Match each helper to what it helps.", "config": {"pairs": [{"left": "Headphones", "right": "Too loud"}, {"left": "Sunglasses", "right": "Too bright"}, {"left": "A soft toy", "right": "Feeling shaky"}], "explanation": "Things that help my body feel calm."}}
+     ]
     }
    ]
   }

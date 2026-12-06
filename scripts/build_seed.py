@@ -224,6 +224,16 @@ for i, (slug, title, summary, kind, body) in enumerate(lessons):
         f"select c.id, {q(slug)}, {q(title)}, {q(summary)}, {q(kind)}, {q(json.dumps(body))}::jsonb, {i}, true, 'published' "
         "from public.courses c where c.slug = 'first-impressions';"
     )
+# Every lesson ends with a five-question quiz.
+fi_quizzes = json.loads((Path(__file__).resolve().parent.parent / "supabase" / "content" / "first-impressions-quizzes.json").read_text())["lessons"]
+for slug, *_ in lessons:
+    for qi, quiz in enumerate(fi_quizzes[slug], start=1):
+        out.append(
+            "insert into public.activities (lesson_id, type, title, prompt, config, sort_order, status, is_sample) "
+            f"select l.id, {q(quiz['type'])}, {q(quiz['title'])}, {q(quiz['prompt'])}, {q(json.dumps(quiz['config']))}::jsonb, {qi}, 'published', true "
+            "from public.lessons l join public.courses c on c.id = l.course_id "
+            f"where c.slug = 'first-impressions' and l.slug = {q(slug)};"
+        )
 
 # The Official Achievement Handbook: 10 badges x 10 challenges (approved brief copy).
 out.append(
@@ -475,12 +485,13 @@ for program_file in ["money-masters", "confidence-academy", "emotional-intellige
                 f"select c.id, {q(lesson['slug'])}, {q(lesson['title'])}, {q(lesson['summary'])}, 'reading', {q(json.dumps(lesson['body']))}::jsonb, "
                 f"{lesson['minutes']}, {li}, true, 'published' from public.courses c where c.slug = {q(course['slug'])};"
             )
-            quiz = lesson["quiz"]
-            out.append(
-                "insert into public.activities (lesson_id, type, title, prompt, config, sort_order, status, is_sample) "
-                f"select l.id, {q(quiz['type'])}, {q(quiz['title'])}, {q(quiz['prompt'])}, {q(json.dumps(quiz['config']))}::jsonb, 1, 'published', true "
-                f"from public.lessons l join public.courses c on c.id = l.course_id where c.slug = {q(course['slug'])} and l.slug = {q(lesson['slug'])};"
-            )
+            # Every lesson ends with a five-question quiz: the first question plus four more.
+            for qi, quiz in enumerate([lesson["quiz"], *lesson.get("more_quizzes", [])], start=1):
+                out.append(
+                    "insert into public.activities (lesson_id, type, title, prompt, config, sort_order, status, is_sample) "
+                    f"select l.id, {q(quiz['type'])}, {q(quiz['title'])}, {q(quiz['prompt'])}, {q(json.dumps(quiz['config']))}::jsonb, {qi}, 'published', true "
+                    f"from public.lessons l join public.courses c on c.id = l.course_id where c.slug = {q(course['slug'])} and l.slug = {q(lesson['slug'])};"
+                )
     pb = prog["badge"]
     out.append(
         "insert into public.achievement_programs (slug, name, description, program_id) "
@@ -521,11 +532,11 @@ for slug in ["my-everyday-life", "social-stars", "understanding-my-feelings",
                 "insert into public.lesson_variants (lesson_id, level, body, is_sample, status, updated_by) "
                 f"select l.id, 'simplified', {q(json.dumps(lesson['simple']))}::jsonb, true, 'published', null {sel};"
             )
-            quiz = lesson["quiz"]
-            out.append(
-                "insert into public.activities (lesson_id, type, title, prompt, config, sort_order, status, is_sample) "
-                f"select l.id, {q(quiz['type'])}, {q(quiz['title'])}, {q(quiz['prompt'])}, {q(json.dumps(quiz['config']))}::jsonb, 1, 'published', true {sel};"
-            )
+            for qi, quiz in enumerate([lesson["quiz"], *lesson.get("more_quizzes", [])], start=1):
+                out.append(
+                    "insert into public.activities (lesson_id, type, title, prompt, config, sort_order, status, is_sample) "
+                    f"select l.id, {q(quiz['type'])}, {q(quiz['title'])}, {q(quiz['prompt'])}, {q(json.dumps(quiz['config']))}::jsonb, {qi}, 'published', true {sel};"
+                )
 hb = json.loads((content_dir / "every-ability-handbook.json").read_text())
 out.append(
     "insert into public.achievement_programs (slug, name, description) "
