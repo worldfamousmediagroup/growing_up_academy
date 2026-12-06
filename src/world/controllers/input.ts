@@ -100,3 +100,59 @@ export function steerAround(from: [number, number], to: [number, number], obstac
   }
   return best;
 }
+
+/**
+ * Tap-to-move memory for one walk. A detour point, once chosen, is kept until
+ * the child reaches it, so the walk never flips between "straight on" and
+ * "go around" every frame (that flipping looked like the avatar shaking in
+ * place next to a Crew kid). The walk also gives up when it stops getting
+ * closer, so a goal that can't be reached never leaves the avatar bouncing.
+ */
+export type WalkState = { goal: [number, number] | null; detour: [number, number] | null; best: number; stuck: number };
+
+export function createWalk(): WalkState {
+  return { goal: null, detour: null, best: Infinity, stuck: 0 };
+}
+
+/** Arrived when this close to the goal (meters). */
+export const ARRIVE = 0.35;
+/** Give up after this long (seconds) without getting this much closer (meters). */
+const STUCK_SECONDS = 1.2;
+const PROGRESS = 0.15;
+
+/**
+ * The point to walk toward this frame, or null when the walk is over
+ * (arrived or stuck). `dt` is the frame time in seconds.
+ */
+export function walkStep(w: WalkState, from: [number, number], goal: [number, number], obstacles: RoundObstacle[], dt: number): [number, number] | null {
+  if (w.goal !== goal) {
+    // A new walk (each tap or "Go to" sets a fresh target).
+    w.goal = goal;
+    w.detour = null;
+    w.best = Infinity;
+    w.stuck = 0;
+  }
+  if (Math.hypot(goal[0] - from[0], goal[1] - from[1]) < ARRIVE) return null;
+  if (w.detour && Math.hypot(w.detour[0] - from[0], w.detour[1] - from[1]) < ARRIVE + 0.25) {
+    w.detour = null;
+    w.best = Infinity;
+  }
+  if (!w.detour) {
+    const next = steerAround(from, goal, obstacles);
+    if (next[0] !== goal[0] || next[1] !== goal[1]) {
+      w.detour = next;
+      w.best = Infinity;
+    }
+  }
+  const aim = w.detour ?? goal;
+  // Progress is measured toward the point being walked to right now.
+  const dist = Math.hypot(aim[0] - from[0], aim[1] - from[1]);
+  if (dist < w.best - PROGRESS) {
+    w.best = dist;
+    w.stuck = 0;
+  } else {
+    w.stuck += dt;
+    if (w.stuck > STUCK_SECONDS) return null;
+  }
+  return aim;
+}
