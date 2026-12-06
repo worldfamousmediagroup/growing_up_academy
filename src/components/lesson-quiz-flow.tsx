@@ -79,6 +79,7 @@ export function LessonQuizFlow({
           if (ok) setSolved((s) => new Set(s).add(quiz.id));
         }}
       />
+      {!solved.has(quiz.id) && <p className="mx-auto w-fit rounded-full bg-white/90 px-5 py-2 text-center text-lg font-bold shadow-card">Find the right answer to go on. You can try as many times as you like!</p>}
       <div className="flex flex-wrap items-center justify-between gap-3">
         {current > 0 ? (
           <AcademyActionButton type="button" tone="white" size="sm" onClick={() => setCurrent(current - 1)}>← Previous question</AcademyActionButton>
@@ -91,7 +92,6 @@ export function LessonQuizFlow({
           </AcademyActionButton>
         )}
       </div>
-      {!solved.has(quiz.id) && <p className="text-center text-lg text-ink-soft">Find the right answer to go on. You can try as many times as you like!</p>}
       {isLast && allDone && (
         <div className="space-y-3">
           <p className="text-center font-display text-3xl text-royal">🎉 You answered every question!</p>

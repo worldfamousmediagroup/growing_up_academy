@@ -77,3 +77,54 @@ export async function finishCharmSchool(nickname: string) {
   expect(rows.length).toBeGreaterThan(0);
   expect((await db.from("lesson_progress").upsert(rows)).error).toBeNull();
 }
+
+type QuizRow = { type: string; config: Record<string, unknown> };
+
+/**
+ * Every lesson ends with a five-question quiz before Finish. This answers it on
+ * screen with the right answers from the database, one question at a time.
+ */
+export async function answerLessonQuiz(page: Page) {
+  await page.waitForURL(/\/student\/lesson\/[0-9a-f-]{36}/);
+  const lessonId = new URL(page.url()).pathname.split("/").pop()!;
+  const { data } = await serviceClient().from("activities").select("type, config").eq("lesson_id", lessonId).order("sort_order");
+  const quizzes = (data ?? []) as QuizRow[];
+  expect(quizzes.length).toBe(5);
+  await page.getByRole("button", { name: "I'm ready for the quiz!" }).filter({ visible: true }).click();
+  const quiz = page.getByRole("region", { name: "Lesson quiz" }).filter({ visible: true });
+  for (const [i, q] of quizzes.entries()) {
+    await expect(quiz.getByText(`Question ${i + 1} of 5`)).toBeVisible();
+    const c = q.config as never as {
+      options?: { label: string; correct?: boolean; good?: boolean }[];
+      statements?: { text: string; answer: boolean }[];
+      steps?: string[];
+      pairs?: { left: string; right: string }[];
+    };
+    if (q.type === "choose_illustration" || q.type === "spot_the_mistake") {
+      await quiz.getByRole("button", { name: c.options!.find((o) => o.correct)!.label, exact: true }).click();
+    } else if (q.type === "scenario") {
+      await quiz.getByRole("button", { name: c.options!.find((o) => o.good)!.label, exact: true }).click();
+    } else if (q.type === "true_false") {
+      for (const s of c.statements!) {
+        await quiz.getByRole("listitem").filter({ hasText: s.text }).getByRole("button", { name: s.answer ? "✔ True" : "✖ False" }).click();
+      }
+    } else if (q.type === "match") {
+      for (const p of c.pairs!) await quiz.getByLabel(`Answer for: ${p.left}`, { exact: true }).selectOption(p.right);
+      await quiz.getByRole("button", { name: "Check my matches" }).click();
+    } else if (q.type === "order_steps") {
+      const steps = c.steps!;
+      for (let target = 0; target < steps.length; target++) {
+        const now = await quiz.locator("ol > li").allInnerTexts();
+        let at = now.findIndex((t) => t.split("\n").map((x) => x.trim()).includes(steps[target]));
+        while (at > target) {
+          await quiz.getByRole("button", { name: `Move "${steps[target]}" up` }).click();
+          at--;
+        }
+      }
+      await quiz.getByRole("button", { name: "Check my order" }).click();
+    }
+    await expect(quiz.getByLabel("finished")).toBeVisible();
+    if (i < quizzes.length - 1) await quiz.getByRole("button", { name: "Next question →" }).click();
+  }
+  await expect(quiz.getByText("You answered every question!")).toBeVisible();
+}

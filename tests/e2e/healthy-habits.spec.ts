@@ -22,10 +22,12 @@ test("a premium child learns healthy habits", async ({ page }) => {
 
   await page.getByRole("link", { name: /Water Power/ }).click();
   await expect(page.getByText(/^SAMPLE LESSON\./)).toBeVisible();
+  // The lesson is taught first; its five-question quiz comes after.
+  await page.getByRole("button", { name: "I'm ready for the quiz!" }).click();
   await page.getByRole("button", { name: /A big fizzy soda/ }).click();
   await expect(page.getByText("Not quite. Have another try!")).toBeVisible();
   await page.getByRole("button", { name: /^💧 Water$|Water$/ }).click();
-  await expect(page.getByText("1 of 1 games finished")).toBeVisible();
+  await expect(page.getByText(/1 star so far/)).toBeVisible();
   await page.getByRole("link", { name: "← Back" }).click();
 
   await expect(page.getByText("The Healthy Habits Badge")).toBeVisible();

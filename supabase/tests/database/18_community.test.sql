@@ -12,7 +12,7 @@ select (select id from public.households where created_by = 'dadadada-dddd-dddd-
        (select id from public.households where created_by = 'eaeaeaea-eeee-eeee-eeee-eeeeeeeeeeee') as premium_house,
        (select id from public.divisions where slug = 'junior') as junior,
        (select a.id from public.achievements a join public.badges b on b.id = a.badge_id where b.slug = 'community-and-compassion' and a.number = 1) as challenge,
-       (select a.id from public.activities a join public.lessons l on l.id = a.lesson_id where l.slug = 'reduce-reuse-recycle') as quiz;
+       (select a.id from public.activities a join public.lessons l on l.id = a.lesson_id where l.slug = 'reduce-reuse-recycle' and a.sort_order = 1) as quiz;
 grant select on t to anon, authenticated;
 
 insert into public.subscriptions (household_id, plan_id, status)

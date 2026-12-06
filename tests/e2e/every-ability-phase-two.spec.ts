@@ -66,6 +66,7 @@ test("a parent builds a routine and picks a story; the child ticks steps and rea
   await expect(page.getByText("Ask your grown-up about this one.").first()).toBeVisible();
   await page.getByRole("link", { name: /My First Day at School/ }).click();
   await expect(page.getByText(/use my headphones/).first()).toBeVisible();
+  await page.getByRole("button", { name: "I'm ready for the quiz!" }).click();
   await page.getByRole("button", { name: /Use headphones/ }).click();
   await expect(page.getByText(/Asking for what you need is a great skill/)).toBeVisible();
   await page.getByRole("button", { name: /Leave school by yourself/ }).click();

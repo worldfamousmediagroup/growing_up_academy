@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { answerLessonQuiz } from "./helpers";
 
 /**
  * The core family journey: a parent signs up, gives consent, adds a child,
@@ -49,6 +50,7 @@ test("parent sign-up to child lesson and back", async ({ page }) => {
   await page.getByRole("link", { name: /^(My Learning|Learn)$/ }).first().click();
   await page.getByRole("link", { name: /Charm School\s*Open/ }).click();
   await page.getByRole("link", { name: /Hello and Welcome/ }).click();
+  await answerLessonQuiz(page);
   await page.getByRole("button", { name: "I finished this lesson" }).click();
   await expect(page.getByText("Well done, Ava!")).toBeVisible();
 

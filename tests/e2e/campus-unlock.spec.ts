@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { familyWithChild, serviceClient } from "./helpers";
+import { familyWithChild, serviceClient, answerLessonQuiz } from "./helpers";
 
 const nick = (prefix: string) => `${prefix}${Date.now().toString().slice(-5)}`.replace(/\d/g, (d) => "abcdefghij"[Number(d)]);
 
@@ -45,8 +45,9 @@ test("other buildings open after the child finishes a Charm School course", asyn
   for (const title of ["Hello and Welcome", "The Magic Words", "Introducing Yourself"]) {
     // Next keeps the previous page hidden in the page after moving on, so only look at what is visible.
     await page.getByRole("link", { name: new RegExp(title) }).filter({ visible: true }).first().click();
+    await answerLessonQuiz(page);
     await page.getByRole("button", { name: "I finished this lesson" }).filter({ visible: true }).click();
-    await expect(page.getByText("You finished this lesson.").filter({ visible: true })).toBeVisible();
+    await expect(page.getByText("You finished this lesson and its quiz.").filter({ visible: true })).toBeVisible();
     await page.goto("/student/place/charm-school");
   }
 

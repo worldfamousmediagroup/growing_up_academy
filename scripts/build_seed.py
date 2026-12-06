@@ -224,6 +224,16 @@ for i, (slug, title, summary, kind, body) in enumerate(lessons):
         f"select c.id, {q(slug)}, {q(title)}, {q(summary)}, {q(kind)}, {q(json.dumps(body))}::jsonb, {i}, true, 'published' "
         "from public.courses c where c.slug = 'first-impressions';"
     )
+# Every lesson ends with a five-question quiz.
+fi_quizzes = json.loads((Path(__file__).resolve().parent.parent / "supabase" / "content" / "first-impressions-quizzes.json").read_text())["lessons"]
+for slug, *_ in lessons:
+    for qi, quiz in enumerate(fi_quizzes[slug], start=1):
+        out.append(
+            "insert into public.activities (lesson_id, type, title, prompt, config, sort_order, status, is_sample) "
+            f"select l.id, {q(quiz['type'])}, {q(quiz['title'])}, {q(quiz['prompt'])}, {q(json.dumps(quiz['config']))}::jsonb, {qi}, 'published', true "
+            "from public.lessons l join public.courses c on c.id = l.course_id "
+            f"where c.slug = 'first-impressions' and l.slug = {q(slug)};"
+        )
 
 # The Official Achievement Handbook: 10 badges x 10 challenges (approved brief copy).
 out.append(
