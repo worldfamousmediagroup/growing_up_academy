@@ -18,6 +18,8 @@ export const LIMITS = {
   childExitDevice: { max: 5, windowSeconds: 15 * 60 },
   previewAccessIp: { max: 10, windowSeconds: 15 * 60 },
   inviteUser: { max: 20, windowSeconds: 60 * 60 },
+  kidFamilyIp: { max: 20, windowSeconds: 60 * 60 },
+  kidSignInIp: { max: 30, windowSeconds: 15 * 60 },
 } as const;
 
 export type LimitName = keyof typeof LIMITS;

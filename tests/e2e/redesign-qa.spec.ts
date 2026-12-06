@@ -26,7 +26,7 @@ async function check(page: Page, url: string) {
   }
 }
 
-const PUBLIC = ["/", "/programs", "/programs/charm-school", "/how-it-works", "/parents", "/pricing", "/books", "/handbook", "/badges", "/charm-crew", "/charm-school-kids", "/divisions", "/free-activities", "/faq", "/about", "/schools", "/contact", "/privacy", "/childrens-privacy", "/terms", "/sign-in", "/get-started"];
+const PUBLIC = ["/", "/programs", "/programs/charm-school", "/how-it-works", "/parents", "/pricing", "/books", "/handbook", "/badges", "/charm-crew", "/charm-school-kids", "/divisions", "/free-activities", "/faq", "/about", "/schools", "/contact", "/privacy", "/childrens-privacy", "/terms", "/sign-in", "/kids", "/get-started"];
 
 test("public pages: accessible and no sideways scrolling", async ({ page }) => {
   test.setTimeout(180_000);

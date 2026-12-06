@@ -24,7 +24,7 @@ export default async function StudentSettingsPage() {
             <li><span className="font-extrabold">The Calm Corner</span> is always one tap away, whenever you need a quiet break.</li>
             <li>Bigger text, reading help and other settings are saved by your grown-up.</li>
           </ul>
-          <Link href="/student/grown-up" className="gua-btn gua-btn-white gua-btn-sm mt-5">Grown-ups</Link>
+          <Link href="/student/grown-up" className="gua-btn gua-btn-white gua-btn-sm mt-5">Grown-ups / sign out</Link>
         </GlassCard>
       </div>
     </div>
