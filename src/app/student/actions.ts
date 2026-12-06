@@ -7,6 +7,7 @@ import { revalidatePath } from "next/cache";
 import { getChildToken, requireChild } from "@/lib/auth";
 import { CHILD_COOKIE } from "@/lib/child-session";
 import { parseSimState } from "@/lib/money-sim";
+import { parseQuiz } from "@/lib/storybook";
 import { RATE_LIMITED_MESSAGE, allow } from "@/lib/rate-limit";
 import { createClient, createPublicClient, createServiceClient } from "@/lib/supabase/server";
 
@@ -19,7 +20,16 @@ import { createClient, createPublicClient, createServiceClient } from "@/lib/sup
 export async function completeLesson(form: FormData) {
   const { token } = await requireChild();
   const lessonId = String(form.get("lessonId"));
-  await createPublicClient().rpc("child_mark_lesson", { token, lesson: lessonId, finished: true });
+  if (!uuid.test(lessonId)) return;
+  const supabase = createPublicClient();
+  // Every lesson ends with its quiz: it counts as finished once each question has been answered right.
+  const [{ data: activities }, { data: results }] = await Promise.all([
+    supabase.from("activities").select("id, type, title, prompt, config, is_sample").eq("lesson_id", lessonId),
+    supabase.rpc("child_activity_results", { token }),
+  ]);
+  const solved = new Set(((results ?? []) as { activity_id: string; solved: boolean }[]).filter((r) => r.solved).map((r) => r.activity_id));
+  if ((activities ?? []).map(parseQuiz).some((a) => a !== null && !solved.has(a.id))) redirect(`/student/lesson/${lessonId}?quiz=1`);
+  await supabase.rpc("child_mark_lesson", { token, lesson: lessonId, finished: true });
   revalidatePath("/student", "layout");
   redirect(`/student/lesson/${lessonId}?done=1`);
 }
