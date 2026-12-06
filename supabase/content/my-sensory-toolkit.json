@@ -106,7 +106,13 @@
        ],
        "explanation": "We hear with our ears."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "How many?", "prompt": "How many senses are in this lesson?", "config": {"options": [{"icon": "5️⃣", "label": "Five", "correct": true}, {"icon": "🔟", "label": "Ten", "correct": false}, {"icon": "2️⃣", "label": "Two", "correct": false}], "explanation": "Seeing, hearing, touching, tasting, smelling."}},
+       {"type": "match", "title": "Body and sense", "prompt": "Match each body part to its sense.", "config": {"pairs": [{"left": "Eyes", "right": "Seeing"}, {"left": "Ears", "right": "Hearing"}, {"left": "Nose", "right": "Smelling"}, {"left": "Tongue", "right": "Tasting"}], "explanation": "Our senses tell us about the world."}},
+       {"type": "true_false", "title": "Different senses", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Everyone's senses are the same.", "answer": false, "explanation": "Everyone's senses are different."}, {"text": "There is no right or wrong way for senses to feel.", "answer": true, "explanation": "Your way is okay."}]}},
+       {"type": "choose_illustration", "title": "Touching", "prompt": "Which sense do I use to feel a soft blanket?", "config": {"options": [{"icon": "👃", "label": "Smelling", "correct": false}, {"icon": "👂", "label": "Hearing", "correct": false}, {"icon": "✋", "label": "Touching", "correct": true}], "explanation": "Touch tells me how things feel."}}
+     ]
     },
     {
      "slug": "sounds-and-lights",
@@ -207,7 +213,13 @@
        ],
        "explanation": "You can ask for what helps your senses."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Too loud", "prompt": "Which one can feel too loud?", "config": {"options": [{"icon": "🌀", "label": "A hand dryer", "correct": true}, {"icon": "🤫", "label": "A quiet room", "correct": false}, {"icon": "🎵", "label": "Soft music", "correct": false}], "explanation": "Some sounds can feel too loud."}},
+       {"type": "match", "title": "What helps", "prompt": "Match each problem to what helps.", "config": {"pairs": [{"left": "Too loud", "right": "Headphones"}, {"left": "Too bright", "right": "Sunglasses or a cap"}], "explanation": "You can always ask."}},
+       {"type": "true_false", "title": "Telling", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "I can tell my grown-up which lights feel too much.", "answer": true, "explanation": "Tell them what feels okay."}, {"text": "Soft light, like a lamp, is always too bright.", "answer": false, "explanation": "Soft light often feels nice."}]}},
+       {"type": "choose_illustration", "title": "Soft light", "prompt": "Which is soft light?", "config": {"options": [{"icon": "☀️", "label": "A very sunny day", "correct": false}, {"icon": "💡", "label": "A lamp", "correct": true}, {"icon": "🔦", "label": "A bright flashlight in my eyes", "correct": false}], "explanation": "A lamp gives soft light."}}
+     ]
     },
     {
      "slug": "textures",
@@ -303,7 +315,13 @@
        ],
        "explanation": "Teddy bears are soft."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "What is texture?", "prompt": "Texture is...", "config": {"options": [{"icon": "🎵", "label": "How something sounds", "correct": false}, {"icon": "✋", "label": "How something feels", "correct": true}, {"icon": "🌈", "label": "A color", "correct": false}], "explanation": "Soft, rough, smooth, sticky."}},
+       {"type": "match", "title": "Texture match", "prompt": "Match each thing to its texture.", "config": {"pairs": [{"left": "Teddy", "right": "Soft"}, {"left": "Rock", "right": "Rough"}, {"left": "Mirror", "right": "Smooth"}, {"left": "Honey", "right": "Sticky"}], "explanation": "Textures are how things feel."}},
+       {"type": "true_false", "title": "My choice", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "I never have to touch a texture that feels bad.", "answer": true, "explanation": "You can learn without touching."}, {"text": "I can say when clothes feel uncomfortable.", "answer": true, "explanation": "You can say so."}]}},
+       {"type": "choose_illustration", "title": "Sticky", "prompt": "Which one is sticky?", "config": {"options": [{"icon": "🍯", "label": "Honey", "correct": true}, {"icon": "🧸", "label": "A teddy", "correct": false}, {"icon": "🪞", "label": "A mirror", "correct": false}], "explanation": "Honey is sticky."}}
+     ]
     }
    ]
   },
@@ -406,7 +424,13 @@
        ],
        "explanation": "What helps is different for everyone."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "When?", "prompt": "A sensory break helps when my senses feel...", "config": {"options": [{"icon": "😴", "label": "Asleep", "correct": false}, {"icon": "🎉", "label": "Happy and calm", "correct": false}, {"icon": "🫙", "label": "Full", "correct": true}], "explanation": "A break helps them reset."}},
+       {"type": "match", "title": "Break kinds", "prompt": "Match each break to what it is.", "config": {"pairs": [{"left": "Quiet time", "right": "Somewhere calm"}, {"left": "Squeeze", "right": "A soft toy or fidget"}, {"left": "Move", "right": "Jumping or rocking"}], "explanation": "Different breaks help different people."}},
+       {"type": "true_false", "title": "Heavy blanket", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Deep pressure, like a heavy blanket, can help some people.", "answer": true, "explanation": "If you like it."}, {"text": "Everyone likes the same breaks.", "answer": false, "explanation": "Find the ones that help you."}]}},
+       {"type": "choose_illustration", "title": "My list", "prompt": "Who can help me make a list of breaks that help?", "config": {"options": [{"icon": "🙅", "label": "Nobody", "correct": false}, {"icon": "🦖", "label": "A dinosaur", "correct": false}, {"icon": "🧑", "label": "My grown-up", "correct": true}], "explanation": "Make a list together."}}
+     ]
     },
     {
      "slug": "asking-for-quiet",
@@ -491,7 +515,13 @@
        ],
        "explanation": "Notice, ask, go, come back."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "How to ask", "prompt": "What can I say?", "config": {"options": [{"icon": "🙊", "label": "Nothing", "correct": false}, {"icon": "🤫", "label": "\"Can I go somewhere quiet?\"", "correct": true}, {"icon": "📢", "label": "\"Make it louder!\"", "correct": false}], "explanation": "You can ask for it."}},
+       {"type": "true_false", "title": "Ways to ask", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "I can show a quiet card.", "answer": true, "explanation": "Or use my talker."}, {"text": "I have to stay where it is too much.", "answer": false, "explanation": "You can ask for a quiet space."}]}},
+       {"type": "choose_illustration", "title": "Who can come?", "prompt": "Who can go with me to the quiet space?", "config": {"options": [{"icon": "🕵️", "label": "A stranger", "correct": false}, {"icon": "🐻", "label": "A real bear", "correct": false}, {"icon": "🧑", "label": "A grown-up, if I need", "correct": true}], "explanation": "Go with a grown-up if you need."}},
+       {"type": "match", "title": "Asking for quiet", "prompt": "Match each step to what I do.", "config": {"pairs": [{"left": "Notice", "right": "It's too much"}, {"left": "Ask", "right": "\"Can I go somewhere quiet?\""}, {"left": "Come back", "right": "When I feel ready"}], "explanation": "You can always ask."}}
+     ]
     },
     {
      "slug": "visiting-a-new-place",
@@ -589,7 +619,13 @@
        ],
        "explanation": "Bring what helps you feel comfortable."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Before I go", "prompt": "What can I look at before I go?", "config": {"options": [{"icon": "🌙", "label": "The moon", "correct": false}, {"icon": "🖼️", "label": "Pictures of the place", "correct": true}, {"icon": "🐠", "label": "A fish tank", "correct": false}], "explanation": "Pictures help me know what to expect."}},
+       {"type": "order_steps", "title": "New place", "prompt": "Put the steps in order.", "config": {"steps": ["Look at pictures", "Pack things that help", "Stay with my grown-up", "Go home and rest"], "explanation": "New places can be fun."}},
+       {"type": "true_false", "title": "Too much", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "If it feels too much, I can ask for a break.", "answer": true, "explanation": "Always."}, {"text": "I should walk away from my grown-up.", "answer": false, "explanation": "I stay with my grown-up."}]}},
+       {"type": "choose_illustration", "title": "New things", "prompt": "What might be new in a new place?", "config": {"options": [{"icon": "🏠", "label": "My own bed", "correct": false}, {"icon": "🧑", "label": "My own grown-up", "correct": false}, {"icon": "👂", "label": "Sounds, lights and smells", "correct": true}], "explanation": "New places have new things."}}
+     ]
     }
    ]
   }

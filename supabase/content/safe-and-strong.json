@@ -101,7 +101,13 @@
        ],
        "explanation": "Your trusted grown-ups help keep you safe."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Trusted grown-ups", "prompt": "Trusted grown-ups help keep me...", "config": {"options": [{"icon": "🛡️", "label": "Safe", "correct": true}, {"icon": "😢", "label": "Sad", "correct": false}, {"icon": "😴", "label": "Sleepy", "correct": false}], "explanation": "You can go to them for help."}},
+       {"type": "match", "title": "Where they are", "prompt": "Match each trusted grown-up to where you see them.", "config": {"pairs": [{"left": "Parent", "right": "Home"}, {"left": "Teacher", "right": "School"}, {"left": "Firefighter", "right": "Fire station"}], "explanation": "Your safety team."}},
+       {"type": "true_false", "title": "My hand", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "I can count five trusted grown-ups on my hand.", "answer": true, "explanation": "One on each finger."}, {"text": "A stranger online is a trusted grown-up.", "answer": false, "explanation": "Trusted grown-ups are people who keep you safe in real life."}]}},
+       {"type": "choose_illustration", "title": "Picture list", "prompt": "Who can help me make a picture list of my trusted grown-ups?", "config": {"options": [{"icon": "🕵️", "label": "A stranger", "correct": false}, {"icon": "👨‍👩‍👧", "label": "My family", "correct": true}, {"icon": "🤖", "label": "A game", "correct": false}], "explanation": "Make it with your family."}}
+     ]
     },
     {
      "slug": "my-body-my-rules",
@@ -197,7 +203,13 @@
        ],
        "explanation": "You decide. Another way to say hello is fine."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Who decides?", "prompt": "Who decides who can touch my body?", "config": {"options": [{"icon": "🙋", "label": "Me", "correct": true}, {"icon": "🧍", "label": "Anyone", "correct": false}, {"icon": "🐶", "label": "The dog", "correct": false}], "explanation": "Your body belongs to you."}},
+       {"type": "true_false", "title": "You decide", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "I can say no to touch I don't want, even from grown-ups I know.", "answer": true, "explanation": "You decide."}, {"text": "I will be in trouble for telling.", "answer": false, "explanation": "You will never be in trouble for telling."}]}},
+       {"type": "choose_illustration", "title": "Doctor", "prompt": "When is touch for health okay?", "config": {"options": [{"icon": "🕵️", "label": "A stranger in the park", "correct": false}, {"icon": "🙈", "label": "A secret touch", "correct": false}, {"icon": "🩺", "label": "A doctor with my grown-up there", "correct": true}], "explanation": "Some touch is for health, with your grown-up there."}},
+       {"type": "order_steps", "title": "If it feels wrong", "prompt": "Put the steps in order.", "config": {"steps": ["A touch feels wrong", "Say no", "Tell a trusted grown-up"], "explanation": "You will never be in trouble for telling."}}
+     ]
     },
     {
      "slug": "saying-no-and-getting-help",
@@ -276,7 +288,13 @@
        ],
        "explanation": "No, Go, Tell!"
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "match", "title": "No, Go, Tell", "prompt": "Match each word to what to do.", "config": {"pairs": [{"left": "No", "right": "Say, sign or show no"}, {"left": "Go", "right": "Move to a safe place"}, {"left": "Tell", "right": "Tell a trusted grown-up"}], "explanation": "No, Go, Tell."}},
+       {"type": "true_false", "title": "Bad secrets", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Secrets that make me feel worried are okay to keep.", "answer": false, "explanation": "Never keep them. Tell."}, {"text": "I can say no, even to a grown-up.", "answer": true, "explanation": "When something feels unsafe."}]}},
+       {"type": "choose_illustration", "title": "Keep telling", "prompt": "The first grown-up didn't help. What do I do?", "config": {"options": [{"icon": "🤐", "label": "Stop telling", "correct": false}, {"icon": "🙈", "label": "Hide", "correct": false}, {"icon": "🔁", "label": "Tell another grown-up", "correct": true}], "explanation": "Keep telling until someone helps."}},
+       {"type": "choose_illustration", "title": "Go where?", "prompt": "Where do I go?", "config": {"options": [{"icon": "🌲", "label": "A dark forest", "correct": false}, {"icon": "🚗", "label": "A stranger's car", "correct": false}, {"icon": "🏠", "label": "A safe place", "correct": true}], "explanation": "Go to a safe place."}}
+     ]
     }
    ]
   },
@@ -380,7 +398,13 @@
        ],
        "explanation": "Stop, find a helper and show your card."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Feeling scared", "prompt": "I get lost and feel scared. Is that okay?", "config": {"options": [{"icon": "🚫", "label": "No", "correct": false}, {"icon": "🤷", "label": "Only for babies", "correct": false}, {"icon": "✅", "label": "Yes, that's okay", "correct": true}], "explanation": "Feeling scared is okay."}},
+       {"type": "choose_illustration", "title": "First step", "prompt": "What do I do first?", "config": {"options": [{"icon": "🛑", "label": "Stop and stay where I am", "correct": true}, {"icon": "🏃", "label": "Run around", "correct": false}, {"icon": "🚪", "label": "Go outside", "correct": false}], "explanation": "Stop and stay."}},
+       {"type": "match", "title": "Helpers", "prompt": "Match each helper to how to spot them.", "config": {"pairs": [{"left": "Shop worker", "right": "Name badge"}, {"left": "Parent", "right": "Has children with them"}], "explanation": "Look for a helper."}},
+       {"type": "order_steps", "title": "Getting found", "prompt": "Put the steps in order.", "config": {"steps": ["Stop and stay", "Find a helper", "Show my ID card", "The helper finds my grown-up"], "explanation": "The helper helps my grown-up find me."}}
+     ]
     },
     {
      "slug": "crossing-the-road",
@@ -465,7 +489,13 @@
        ],
        "explanation": "Stop, look, listen, cross!"
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Why careful?", "prompt": "Why do we cross roads carefully?", "config": {"options": [{"icon": "🦆", "label": "Roads have ducks", "correct": false}, {"icon": "🍦", "label": "Roads have ice cream", "correct": false}, {"icon": "🚗", "label": "Roads have cars", "correct": true}], "explanation": "We cross carefully."}},
+       {"type": "choose_illustration", "title": "Who holds my hand?", "prompt": "Who do I hold hands with?", "config": {"options": [{"icon": "🧑", "label": "A grown-up", "correct": true}, {"icon": "🙅", "label": "Nobody", "correct": false}, {"icon": "🐕", "label": "A dog", "correct": false}], "explanation": "Hold hands or stay close."}},
+       {"type": "true_false", "title": "Grown-up help", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "A grown-up can be my eyes or ears when crossing.", "answer": true, "explanation": "That's okay."}, {"text": "I cross before the signal says go.", "answer": false, "explanation": "Wait for the signal."}]}},
+       {"type": "match", "title": "Road words", "prompt": "Match each word to what it means.", "config": {"pairs": [{"left": "Curb", "right": "Where I stop"}, {"left": "Crossing", "right": "Where I cross"}, {"left": "Signal", "right": "Tells me when to go"}], "explanation": "Stop, look, listen and cross."}}
+     ]
     },
     {
      "slug": "staying-safe-on-screens",
@@ -551,7 +581,13 @@
        ],
        "explanation": "Your address is private. Ask a grown-up."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Private", "prompt": "Which one do I keep private online?", "config": {"options": [{"icon": "🏠", "label": "My address", "correct": true}, {"icon": "🌈", "label": "My favorite color", "correct": false}, {"icon": "🐶", "label": "That I like dogs", "correct": false}], "explanation": "Keep your address private."}},
+       {"type": "true_false", "title": "Photos", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "I share photos without my grown-up.", "answer": false, "explanation": "Only with my grown-up."}, {"text": "I can always close the screen and get a grown-up.", "answer": true, "explanation": "Always."}]}},
+       {"type": "choose_illustration", "title": "Something strange", "prompt": "Something online feels strange. What do I do?", "config": {"options": [{"icon": "🧑", "label": "Tell a trusted grown-up", "correct": true}, {"icon": "🔁", "label": "Keep watching", "correct": false}, {"icon": "🤫", "label": "Keep it secret", "correct": false}], "explanation": "Close the screen and get a grown-up."}},
+       {"type": "match", "title": "Keep it private", "prompt": "Match each thing to keep private or okay to share.", "config": {"pairs": [{"left": "School name", "right": "Keep private"}, {"left": "Address", "right": "Keep private"}, {"left": "Favorite animal", "right": "Okay to share"}], "explanation": "Some things stay private."}}
+     ]
     }
    ]
   }
