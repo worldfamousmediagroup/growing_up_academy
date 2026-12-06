@@ -109,7 +109,7 @@ function FamilyCodeForm() {
     <form action={action} className="space-y-4">
       <label className="block space-y-2">
         <span className="font-[family-name:var(--font-gua-display)] text-3xl font-bold text-gua-academy">What&apos;s your family code?</span>
-        <span className="block text-lg text-gua-academy-soft">Your grown-up can find it in Settings. It looks like SUNNY-4821.</span>
+        <span className="block text-lg text-gua-academy-soft">Ask your grown-up for it. It looks like SUNNY-4821.</span>
         <input
           name="code"
           autoComplete="off"
