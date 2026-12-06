@@ -12,7 +12,7 @@ Status on 4 December 2026. The approved logo is the only finished artwork. Every
 | --- | --- | --- |
 | Sticker logo, transparent | `public/brand/growing-up-academy-logo-sticker.png` | Approved. Never alter |
 | Kids logo on white | `public/brand/growing-up-academy-logo-kids.png` | Approved, link previews |
-| Charm Crew (6) | `src/components/crew.tsx` | Code-drawn draft in the app. Painted character sheets approved by the owner 5 December 2026: `design/art/drafts/crew-sheets-v1/` |
+| Charm Crew (6) | `public/art/crew/*.webp` via `CrewCharacter` in `src/components/crew.tsx` | Painted, approved by the owner 5 December 2026. Front views cut from the approved sheets in `design/art/drafts/crew-sheets-v1/` (no new spend). Code-drawn figures stay as fallback (`painted={false}`). Posed versions (wave, cheer) still to make. |
 | Avatar parts | `src/components/avatar.tsx` | Code-drawn, working |
 | Icons (16) | `src/components/gua/icons.tsx` | 11 painted (`public/art/icons/`, from `design/art/drafts/dashboard-v1/`); wave, check, lock, play and mountain still drawn |
 | Academy, meadow, dining room | `src/components/gua/scenery.tsx` | Painted versions on the student dashboard and shell (`public/art/scenes/`); drawn versions still used on public pages |

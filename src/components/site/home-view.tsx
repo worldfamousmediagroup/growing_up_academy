@@ -66,15 +66,14 @@ export function HomeView({ data }: { data: HomeViewData }) {
               <Link href="/how-it-works" className="gua-btn gua-btn-white">Learn More</Link>
             </div>
           </div>
-          <div className="relative flex min-w-0 justify-center pb-24 md:pb-32">
+          <div className="relative flex min-w-0 justify-center pb-44 md:pb-64">
             <p className="gua-card absolute -top-2 left-1/2 w-[92%] max-w-md -translate-x-1/2 px-4 py-2 text-center text-lg">
               Hi! We&apos;re the Charm Crew. Come learn with us!
             </p>
             <div className="mt-16 tab:hidden"><CrewLineup size={100} /></div>
-            <div className="mt-16 hidden tab:block"><CrewLineup size={180} /></div>
+            <div className="mt-16 hidden tab:block"><CrewLineup size={160} /></div>
           </div>
         </Container>
-        <p className="absolute bottom-2 right-3 rounded-full bg-white/85 px-2.5 py-0.5 text-xs font-bold">Draft character art</p>
       </section>
 
       {/* How it works */}

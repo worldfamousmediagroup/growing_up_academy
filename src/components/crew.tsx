@@ -8,6 +8,8 @@
  * looks are proposals for the owner to approve or replace.
  */
 
+import { useId } from "react";
+
 export type CrewSlug = "jordan" | "maya" | "cameron" | "sofia" | "elijah" | "ms-grace";
 
 /**
@@ -425,6 +427,19 @@ function Hand({ x, y, kind, fill, dir }: { x: number; y: number; kind: HandKind;
  * when the device or the family's settings ask for reduced motion.
  * `size` is the height in pixels. `wave` raises an arm. Decorative unless `label` is given.
  */
+/**
+ * Painted Crew (approved character sheets, 2026-12-05): front views cut from
+ * design/art/drafts/crew-sheets-v1 into public/art/crew. Width at 800px tall.
+ */
+const PAINTED_CREW: Partial<Record<AnyCrewSlug, number>> = {
+  jordan: 241,
+  maya: 216,
+  cameron: 225,
+  sofia: 216,
+  elijah: 212,
+  "ms-grace": 203,
+};
+
 export function CrewCharacter({
   slug,
   size = 160,
@@ -432,6 +447,7 @@ export function CrewCharacter({
   wave = false,
   label,
   className = "",
+  painted = true,
 }: {
   slug: AnyCrewSlug;
   size?: number;
@@ -439,9 +455,29 @@ export function CrewCharacter({
   wave?: boolean;
   label?: string;
   className?: string;
+  /** false keeps the code-drawn figure (for example the staff comparison page). */
+  painted?: boolean;
 }) {
+  const uid = useId();
+  const paintedWidth = painted ? PAINTED_CREW[slug] : undefined;
+  if (paintedWidth) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={`/art/crew/${slug}.webp`}
+        alt={label ?? ""}
+        aria-hidden={label ? undefined : true}
+        height={size}
+        width={Math.round((size * paintedWidth) / 800)}
+        draggable={false}
+        className={`select-none drop-shadow-[0_6px_8px_rgba(16,45,128,0.18)] ${className}`}
+      />
+    );
+  }
   const look = lookFor(slug);
-  const id = `crew-${slug}`;
+  // Unique per drawing: the same Crew member can be on a page twice (phone and
+  // tablet lineups), and a gradient inside a hidden copy paints nothing.
+  const id = `crew-${slug}-${uid.replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const device = look.device;
   const dc = look.deviceColor ?? "#102D80";
   const adult = !!look.adult;
@@ -619,8 +655,9 @@ export function CrewLineup({ size = 150, className = "", withGrace = true }: { s
   return (
     <div className={`flex items-end justify-center ${className}`} aria-hidden="true">
       {order.map((c, i) => (
-        <div key={c.slug} className="crew-bob -mx-1 sm:-mx-0.5" style={{ animationDelay: `${i * 0.18}s` }}>
-          <CrewCharacter slug={c.slug} size={c.slug === "ms-grace" ? size * 1.12 : size * (c.slug === "elijah" ? 0.9 : 1)} wave={c.wave} mood={c.mood} />
+        <div key={c.slug} className="crew-bob -mx-0.5" style={{ animationDelay: `${i * 0.18}s` }}>
+          {/* Painted figures are slimmer than the old drawings, so they stand a little taller. */}
+          <CrewCharacter slug={c.slug} size={1.4 * (c.slug === "ms-grace" ? size * 1.1 : size * (c.slug === "elijah" ? 0.9 : 1))} wave={c.wave} mood={c.mood} />
         </div>
       ))}
     </div>
