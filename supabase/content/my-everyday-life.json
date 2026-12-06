@@ -106,7 +106,13 @@
        ],
        "explanation": "Water, soap, rub, rinse, dry. You did it!"
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "First step", "prompt": "What is the first step?", "config": {"options": [{"icon": "🍎", "label": "Eat a snack", "correct": false}, {"icon": "🧻", "label": "Dry your hands", "correct": false}, {"icon": "🚰", "label": "Turn on the water", "correct": true}], "explanation": "First, turn on the water."}},
+       {"type": "choose_illustration", "title": "Soap", "prompt": "What goes on your hands next?", "config": {"options": [{"icon": "🥫", "label": "Paint", "correct": false}, {"icon": "🍯", "label": "Honey", "correct": false}, {"icon": "🧼", "label": "Soap", "correct": true}], "explanation": "Soap helps keep germs away."}},
+       {"type": "true_false", "title": "Clean hands", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "Rub the backs of your hands too.", "answer": true, "explanation": "Fronts, backs and between fingers."}, {"text": "You can count to twenty while you rub.", "answer": true, "explanation": "Or sing a short song."}]}},
+       {"type": "choose_illustration", "title": "When to wash", "prompt": "When do we wash our hands?", "config": {"options": [{"icon": "🍽️", "label": "Before eating", "correct": true}, {"icon": "🌙", "label": "Only at night", "correct": false}, {"icon": "🛝", "label": "Only on the slide", "correct": false}], "explanation": "Before eating and after the bathroom."}}
+     ]
     },
     {
      "slug": "brushing-my-teeth",
@@ -212,7 +218,13 @@
        ],
        "explanation": "A small dot is just right."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "When to brush", "prompt": "When do we brush our teeth?", "config": {"options": [{"icon": "🙅", "label": "Never", "correct": false}, {"icon": "🎂", "label": "Only on birthdays", "correct": false}, {"icon": "🌅", "label": "Morning and night", "correct": true}], "explanation": "Morning and night."}},
+       {"type": "choose_illustration", "title": "Front teeth", "prompt": "How do we brush the front teeth?", "config": {"options": [{"icon": "🙅", "label": "We skip them", "correct": false}, {"icon": "⭕", "label": "Small circles", "correct": true}, {"icon": "🔨", "label": "Hard bangs", "correct": false}], "explanation": "Small, gentle circles."}},
+       {"type": "order_steps", "title": "After brushing", "prompt": "Put the last steps in order.", "config": {"steps": ["Brush your teeth", "Spit out the toothpaste", "Rinse your toothbrush", "Put it away"], "explanation": "All done!"}},
+       {"type": "true_false", "title": "Getting help", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "You can tell a grown-up if the toothbrush feels uncomfortable.", "answer": true, "explanation": "There are softer brushes."}, {"text": "Needing help means you are doing it wrong.", "answer": false, "explanation": "Helping is part of learning."}]}}
+     ]
     },
     {
      "slug": "getting-dressed",
@@ -303,7 +315,13 @@
        ],
        "explanation": "A warm coat keeps you cozy in the snow."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Look first", "prompt": "What do we look at first?", "config": {"options": [{"icon": "🌦️", "label": "The weather", "correct": true}, {"icon": "🧸", "label": "A toy", "correct": false}, {"icon": "📺", "label": "The TV", "correct": false}], "explanation": "Hot, cold or rainy?"}},
+       {"type": "choose_illustration", "title": "What goes on first?", "prompt": "Which clothes go on first?", "config": {"options": [{"icon": "🧢", "label": "A hat", "correct": false}, {"icon": "🧦", "label": "Underwear and socks", "correct": true}, {"icon": "🧥", "label": "A coat", "correct": false}], "explanation": "Underwear and socks go on first."}},
+       {"type": "match", "title": "Weather clothes", "prompt": "Match the weather to the clothes.", "config": {"pairs": [{"left": "Cold", "right": "A warm sweater"}, {"left": "Rainy", "right": "A raincoat"}, {"left": "Hot", "right": "A T-shirt"}], "explanation": "Clothes for the weather."}},
+       {"type": "true_false", "title": "Comfy clothes", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "You can tell your grown-up if a tag bothers you.", "answer": true, "explanation": "Comfortable clothes are a good choice."}, {"text": "Sitting down can help you get dressed.", "answer": true, "explanation": "One thing at a time."}]}}
+     ]
     }
    ]
   },
@@ -406,7 +424,13 @@
        ],
        "explanation": "That's a great morning plan!"
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "What is a routine?", "prompt": "A routine is...", "config": {"options": [{"icon": "😴", "label": "Only sleeping", "correct": false}, {"icon": "🔁", "label": "The same steps in the same order", "correct": true}, {"icon": "🎲", "label": "Something new every day", "correct": false}], "explanation": "It helps you know what comes next."}},
+       {"type": "choose_illustration", "title": "First thing", "prompt": "What is the first step of the morning?", "config": {"options": [{"icon": "⏰", "label": "Wake up", "correct": true}, {"icon": "🥣", "label": "Eat breakfast", "correct": false}, {"icon": "🎒", "label": "Get your bag", "correct": false}], "explanation": "First, wake up."}},
+       {"type": "true_false", "title": "Routine card", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "You can tick each step on your routine card.", "answer": true, "explanation": "Tick, tick, tick!"}, {"text": "If you need help with a step, it does not count.", "answer": false, "explanation": "It still counts."}]}},
+       {"type": "choose_illustration", "title": "Last step", "prompt": "What is the last step before you go?", "config": {"options": [{"icon": "⏰", "label": "Wake up", "correct": false}, {"icon": "🎒", "label": "Get your bag ready", "correct": true}, {"icon": "🪥", "label": "Brush your teeth", "correct": false}], "explanation": "Bag ready, time to go!"}}
+     ]
     },
     {
      "slug": "my-bedtime-routine",
@@ -517,7 +541,13 @@
        ],
        "explanation": "Quiet, calm things help your body get ready to rest. You know best which ones work for you."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Why a bedtime routine?", "prompt": "A bedtime routine helps your body know...", "config": {"options": [{"icon": "🎉", "label": "It is a party", "correct": false}, {"icon": "🌙", "label": "It is time to rest", "correct": true}, {"icon": "🏃", "label": "It is time to run", "correct": false}], "explanation": "Calm steps for the end of the day."}},
+       {"type": "order_steps", "title": "Bedtime steps", "prompt": "Put the steps in order.", "config": {"steps": ["Put your things away", "Brush your teeth", "Put on pajamas", "Lights down and rest"], "explanation": "Good night!"}},
+       {"type": "choose_illustration", "title": "Pajamas", "prompt": "What do you put on at bedtime?", "config": {"options": [{"icon": "🧥", "label": "A winter coat", "correct": false}, {"icon": "🥾", "label": "Boots", "correct": false}, {"icon": "👕", "label": "Pajamas", "correct": true}], "explanation": "Pajamas are for bedtime."}},
+       {"type": "scenario", "title": "What helps me rest?", "prompt": "Tap the things that can help you rest.", "config": {"options": [{"icon": "🎵", "label": "Quiet sounds", "good": true}, {"icon": "🥁", "label": "Loud drums", "good": false}, {"icon": "💡", "label": "A night light", "good": true}, {"icon": "🛏️", "label": "A soft blanket", "good": true}], "explanation": "Tell your grown-up what helps you rest."}}
+     ]
     },
     {
      "slug": "visiting-the-dentist",
@@ -620,7 +650,13 @@
        ],
        "explanation": "Every way of asking for a break is a good way. The dentist will stop and wait."
       }
-     }
+     },
+     "more_quizzes": [
+       {"type": "choose_illustration", "title": "Who helps?", "prompt": "Who keeps my teeth healthy?", "config": {"options": [{"icon": "🧑‍🍳", "label": "A chef", "correct": false}, {"icon": "🧑‍🚒", "label": "A firefighter", "correct": false}, {"icon": "🦷", "label": "The dentist", "correct": true}], "explanation": "The dentist helps my teeth."}},
+       {"type": "choose_illustration", "title": "Bright light", "prompt": "The light is too bright. What can I wear?", "config": {"options": [{"icon": "🧤", "label": "Gloves", "correct": false}, {"icon": "🕶️", "label": "Sunglasses", "correct": true}, {"icon": "🎩", "label": "A tall hat", "correct": false}], "explanation": "Sunglasses can help."}},
+       {"type": "true_false", "title": "The big chair", "prompt": "Tap True or False for each one.", "config": {"statements": [{"text": "The chair might move or lean back.", "answer": true, "explanation": "That is okay."}, {"text": "Some tools make buzzing sounds.", "answer": true, "explanation": "That is okay too."}]}},
+       {"type": "order_steps", "title": "Dentist visit steps", "prompt": "Put the steps in order.", "config": {"steps": ["Wait with my grown-up", "Sit in the big chair", "The dentist cleans my teeth", "Say goodbye"], "explanation": "My teeth feel clean!"}}
+     ]
     }
    ]
   }
