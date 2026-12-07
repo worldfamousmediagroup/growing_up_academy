@@ -14,7 +14,7 @@ import {
 } from "@/app/parent/actions";
 import { Avatar } from "@/components/avatar";
 import { Button, Field, Notice, inputClass } from "@/components/ui";
-import { accessoriesFor, AVATAR_OPTIONS, DEFAULT_AVATAR, hairFor, INTERESTS, OPTION_LABELS, switchLook, type AvatarChoice, type Look } from "@/lib/avatars";
+import { accessoriesFor, AVATAR_OPTIONS, DEFAULT_AVATAR, hairFor, INTERESTS, MAX_INTERESTS, OPTION_LABELS, switchLook, type AvatarChoice, type Look } from "@/lib/avatars";
 
 const initial: ActionState = { message: "" };
 
@@ -83,6 +83,8 @@ export function ChildForm({ child, years }: { child?: ChildInitial; years: numbe
   const [state, action, pending] = useActionState(child ? updateChild : createChild, initial);
   const [avatar, setAvatar] = useState<AvatarChoice>(child?.avatar ?? DEFAULT_AVATAR);
   const set = (key: keyof AvatarChoice) => (v: string) => setAvatar((a) => ({ ...a, [key]: v }));
+  const [picked, setPicked] = useState<string[]>(() => (state.values?.interests as string[] | undefined) ?? child?.interests ?? []);
+  const togglePick = (i: string, on: boolean) => setPicked((p) => (on ? [...p, i] : p.filter((x) => x !== i)));
   return (
     <form action={action} className="space-y-6" noValidate>
       <Result state={state} />
@@ -103,6 +105,7 @@ export function ChildForm({ child, years }: { child?: ChildInitial; years: numbe
       <div className="grid gap-6 rounded-2xl bg-ivory p-5 md:grid-cols-[auto_1fr]">
         <div className="justify-self-center"><Avatar avatar={avatar} size={140} label="Avatar preview" /></div>
         <div className="space-y-4">
+          {state.errors?.avatar && <p className="font-bold text-red-700" role="alert">{state.errors.avatar}</p>}
           <Swatches name="look" label="Boy or girl" values={AVATAR_OPTIONS.look} value={avatar.look} onChange={(v) => setAvatar((a) => switchLook(a, v as Look))} />
           <Swatches name="skin" label="Skin" values={AVATAR_OPTIONS.skin} value={avatar.skin} onChange={set("skin")} />
           <Swatches name="hair" label="Hair" values={hairFor(avatar.look)} value={avatar.hair} onChange={set("hair")} />
@@ -112,14 +115,20 @@ export function ChildForm({ child, years }: { child?: ChildInitial; years: numbe
         </div>
       </div>
       <fieldset>
-        <legend className="font-bold">Interests (optional, up to 6)</legend>
+        <legend className="font-bold">Interests (optional, up to {MAX_INTERESTS})</legend>
+        {picked.length >= MAX_INTERESTS && <p className="mt-1 text-sm text-ink-soft" aria-live="polite">That&apos;s {MAX_INTERESTS}. Tap one to swap it for another.</p>}
+        {state.errors?.interests && <p className="mt-1 font-bold text-red-700" role="alert">{state.errors.interests}</p>}
         <div className="mt-2 flex flex-wrap gap-2">
-          {INTERESTS.map((i) => (
-            <label key={i} className="cursor-pointer">
-              <input type="checkbox" name="interests" value={i} defaultChecked={((state.values?.interests as string[] | undefined) ?? child?.interests ?? []).includes(i)} className="peer sr-only" />
+          {INTERESTS.map((i) => {
+            const on = picked.includes(i);
+            const full = !on && picked.length >= MAX_INTERESTS;
+            return (
+            <label key={i} className={full ? "cursor-not-allowed opacity-50" : "cursor-pointer"}>
+              <input type="checkbox" name="interests" value={i} checked={on} disabled={full} onChange={(e) => togglePick(i, e.target.checked)} className="peer sr-only" />
               <span className="block min-h-11 rounded-full bg-white px-4 py-2.5 ring-1 ring-navy/15 peer-checked:bg-teal peer-checked:text-white peer-focus-visible:ring-sky">{i}</span>
             </label>
-          ))}
+            );
+          })}
         </div>
       </fieldset>
       <Button type="submit" variant="gold" disabled={pending}>
