@@ -29,6 +29,17 @@ test("parent sign-up to child lesson and back", async ({ page }) => {
   await page.getByRole("button", { name: "Add child" }).click();
   await expect(page.getByText("Start with a letter")).toBeVisible();
 
+  // A nickname problem never shows up as a birth-year problem.
+  await expect(page.getByText("Choose your child's birth year.")).toHaveCount(0);
+
+  // Up to 6 interests: the rest are switched off until one is unpicked.
+  for (const interest of ["Animals", "Art", "Building", "Cooking", "Dance", "Music"]) {
+    await page.getByText(interest, { exact: true }).click();
+  }
+  await expect(page.getByRole("checkbox", { name: "Nature" })).toBeDisabled();
+  await page.getByText("Music", { exact: true }).click();
+  await expect(page.getByRole("checkbox", { name: "Nature" })).toBeEnabled();
+
   await page.getByLabel("First name or nickname").fill("Ava");
   await page.getByRole("button", { name: "Add child" }).click();
   // A new child goes straight to the My Growth Journey welcome, which can be done later.

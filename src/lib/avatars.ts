@@ -154,3 +154,5 @@ export function readAvatar(value: unknown): AvatarChoice {
 }
 
 export const INTERESTS = ["Animals", "Art", "Building", "Cooking", "Dance", "Music", "Nature", "Reading", "Science", "Sports", "Stories", "Space"] as const;
+/** A child can pick up to this many interests. */
+export const MAX_INTERESTS = 6;

@@ -12,7 +12,7 @@ import { CONSENT_NOTICE_VERSION } from "@/lib/brand";
 import { CHILD_COOKIE, CHILD_SESSION_HOURS, encodeChildSession } from "@/lib/child-session";
 import { validateNickname } from "@/lib/nickname";
 import { approximateAge, divisionForAge } from "@/lib/divisions";
-import { avatarSchema, INTERESTS } from "@/lib/avatars";
+import { avatarSchema, INTERESTS, MAX_INTERESTS } from "@/lib/avatars";
 
 export type ActionState = { ok?: boolean; message: string; errors?: Record<string, string>; values?: Record<string, string | string[]> };
 
@@ -59,7 +59,7 @@ export async function revokeConsent(form: FormData) {
 const childSchema = z.object({
   birthYear: z.coerce.number().int(),
   avatar: avatarSchema,
-  interests: z.array(z.enum(INTERESTS)).max(6),
+  interests: z.array(z.enum(INTERESTS)).max(MAX_INTERESTS),
 });
 
 function readChildForm(form: FormData) {
@@ -96,13 +96,30 @@ function validYear(year: number) {
   return age >= 5 && age <= 18;
 }
 
+/**
+ * One message per field, so a problem with the avatar or the interests is never
+ * reported as a birth-year problem (Jay saw "Choose your child's birth year"
+ * after picking a valid year).
+ */
+function childFormErrors(form: FormData, parsed: ReturnType<typeof childSchema.safeParse>) {
+  const errors: Record<string, string> = {};
+  const year = Number(form.get("birthYear"));
+  if (!Number.isInteger(year) || !validYear(year)) errors.birthYear = "Choose your child's birth year.";
+  if (!parsed.success) {
+    const fields = new Set(parsed.error.issues.map((i) => String(i.path[0])));
+    if (fields.has("interests")) errors.interests = `Choose up to ${MAX_INTERESTS} interests.`;
+    if (fields.has("avatar")) errors.avatar = "Please choose the avatar again.";
+  }
+  return errors;
+}
+
 export async function createChild(_prev: ActionState, form: FormData): Promise<ActionState> {
   const adult = await requireParent();
   const { nickname, parsed } = readChildForm(form);
   const name = validateNickname(nickname);
   const errors: Record<string, string> = {};
   if (!name.ok) errors.nickname = name.reason;
-  if (!parsed.success || !validYear(parsed.data.birthYear)) errors.birthYear = "Choose your child's birth year.";
+  Object.assign(errors, childFormErrors(form, parsed));
   if (Object.keys(errors).length || !name.ok || !parsed.success) return { message: "Please check the highlighted fields.", errors, values: childValues(form) };
 
   const division = await pickDivision(parsed.data.birthYear);
@@ -139,7 +156,7 @@ export async function updateChild(_prev: ActionState, form: FormData): Promise<A
   const name = validateNickname(nickname);
   const errors: Record<string, string> = {};
   if (!name.ok) errors.nickname = name.reason;
-  if (!parsed.success || !validYear(parsed.data.birthYear)) errors.birthYear = "Choose your child's birth year.";
+  Object.assign(errors, childFormErrors(form, parsed));
   if (Object.keys(errors).length || !name.ok || !parsed.success) return { message: "Please check the highlighted fields.", errors, values: childValues(form) };
   const division = await pickDivision(parsed.data.birthYear);
   const supabase = await createClient();
