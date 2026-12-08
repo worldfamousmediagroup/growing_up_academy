@@ -629,6 +629,29 @@ out.append(
     f"'{{{','.join(str(x) for x in r['goal_rank_factor'])}}}'::numeric[], {r['max_programs']}, {r['max_lessons_7_days']}, {r['max_challenges_30_days']};"
 )
 
+# Animation Studio Season One (migration 20261208000200): link episodes to their programs.
+STUDIO_PROGRAMS = [
+    ("The Power of Sharing", "charm-school"), ("Manners Matter", "charm-school"), ("A Seat at the Table", "charm-school"),
+    ("The Little Lie That Got Bigger", "emotional-intelligence"), ("My First Business", "young-entrepreneurs"),
+    ("Where Did My Money Go?", "money-masters"), ("Learning to Control My Anger", "emotional-intelligence"),
+    ("The Power of Saying No", "safety-and-awareness"), ("Being a Good Friend", "friendships-and-relationships"),
+    ("A True Leader", "leadership-academy"), ("Being Thankful", "community-and-compassion"), ("The Road to Graduation", "charm-school"),
+]
+out.append(
+    "update public.studio_episodes e set program_id = p.id from public.programs p, (values "
+    + ", ".join(f"({q(t)}, {q(s)})" for t, s in STUDIO_PROGRAMS)
+    + ") as m(title, slug) where e.title = m.title and p.slug = m.slug and e.program_id is null;"
+)
+
+out.append(
+    "update public.studio_series set cast_character_ids = (select array_agg(id order by sort_order) from public.characters "
+    "where slug in ('jordan', 'maya', 'cameron', 'sofia', 'elijah', 'ms-grace')) where slug = 'the-charm-crew' and cardinality(cast_character_ids) = 0;"
+)
+out.append(
+    "update public.studio_episodes set cast_character_ids = (select array_agg(id order by sort_order) from public.characters "
+    "where slug in ('jordan', 'maya', 'cameron', 'sofia', 'ms-grace')) where title = 'The Power of Sharing' and cardinality(cast_character_ids) = 0;"
+)
+
 out.append("commit;")
 Path(__file__).resolve().parent.parent.joinpath("supabase", "seed.sql").write_text("\n".join(out) + "\n")
 print(f"wrote {len(out)} statements")

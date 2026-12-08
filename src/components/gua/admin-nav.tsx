@@ -12,6 +12,7 @@ export const ADMIN_NAV: { href: string; label: string; icon: IconName }[] = [
   { href: "/admin/campus", label: "Campus", icon: "mountain" },
   { href: "/admin/characters", label: "Characters", icon: "family" },
   { href: "/admin/media", label: "Media queue", icon: "play" },
+  { href: "/admin/studio", label: "Animation Studio", icon: "controller" },
   { href: "/admin/brand", label: "Brand assets", icon: "star" },
   { href: "/admin/design-system", label: "Design system", icon: "storybook" },
   { href: "/admin/qr", label: "QR codes", icon: "check" },
