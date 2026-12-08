@@ -496,3 +496,12 @@ h1, h2, h3, .font-display {
 .gua-btn-xs { min-height: 2.5rem; font-size: 1rem; padding: 0 1.1rem; }
 .gua-btn-blue.gua-btn-xs { box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.6), 0 3px 0 #0c6fb0; }
 .gua-admin-nav .gua-nav-item { font-size: 1.02rem; min-height: 2.6rem; gap: 0.6rem; padding: 0.25rem 0.8rem; }
+
+/* Animation Studio: a dark professional workspace for judging video (master
+   prompt section 34). Headings are white on the dark surface, in the calmer
+   body font rather than the children's display face. */
+[data-studio-root] :is(h1, h2, h3) {
+  color: #fff;
+  font-family: var(--font-gua-body);
+  letter-spacing: 0;
+}

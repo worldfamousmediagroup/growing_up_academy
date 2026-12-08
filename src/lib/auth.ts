@@ -6,7 +6,7 @@ import { createClient, createPublicClient } from "@/lib/supabase/server";
 import { serverEnv } from "@/lib/env";
 import { CHILD_COOKIE, decodeChildSession } from "@/lib/child-session";
 
-export type StaffRole = "owner" | "content_editor" | "content_reviewer" | "support";
+export type StaffRole = "owner" | "content_editor" | "content_reviewer" | "support" | "producer";
 
 export type Adult = {
   id: string;
@@ -88,7 +88,10 @@ export async function requireStaff(allowed: StaffRole[] = ["owner", "content_edi
   if (mine.length === 0) redirect("/parent");
   const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
   if (aal?.currentLevel !== "aal2") redirect("/admin/mfa");
-  if (!mine.includes("owner") && !mine.some((r) => allowed.includes(r))) redirect("/admin");
+  if (!mine.includes("owner") && !mine.some((r) => allowed.includes(r))) {
+    // A producer works only in the Animation Studio; anywhere else sends them there.
+    redirect(mine.every((r) => r === "producer") ? "/admin/studio" : "/admin");
+  }
   return { adult, roles: mine, supabase };
 }
 
