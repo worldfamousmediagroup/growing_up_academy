@@ -24,7 +24,9 @@ async function staffSignIn(page: Page, role: "owner" | "producer", next = "/admi
   await page.getByLabel("6-digit code").fill(totp(secret));
   await page.getByRole("button", { name: "Verify" }).click();
   // The owner lands on the admin overview; a producer is sent on to the Studio.
-  if (!STUDIO_PAUSED) await expect(page).toHaveURL(/\/admin(\/studio)?$/);
+  // While paused, a producer is sent to the parent area instead.
+  await expect(page).toHaveURL(STUDIO_PAUSED ? /\/(admin|parent)/ : /\/admin(\/studio)?$/);
+  await expect(page).not.toHaveURL(/\/admin\/mfa/);
   return created.user!.id;
 }
 

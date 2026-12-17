@@ -9,9 +9,9 @@ import { STUDIO_PAUSED } from "./constants";
  * owner or producer role, and the animation_studio switch on.
  */
 export async function requireStudio() {
+  const staff = await requireStaff(["producer"]);
   // Paused by Jay: the Studio is gone for everyone until STUDIO_PAUSED is false.
   if (STUDIO_PAUSED) notFound();
-  const staff = await requireStaff(["producer"]);
   const { data: flag } = await staff.supabase.from("feature_flags").select("enabled").eq("key", "animation_studio").maybeSingle();
   if (flag?.enabled !== true) notFound();
   return { ...staff, isOwner: staff.roles.includes("owner") };
