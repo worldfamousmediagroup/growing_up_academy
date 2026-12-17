@@ -12,7 +12,7 @@ All Growing Up Academy pages, components, features, and future development must 
 
 ## Growing Up Academy Animation Studio and Growing Up Academy TV
 
-Read `docs/studio/GUA_ANIMATION_STUDIO.md` before touching `src/app/admin/studio/`, `src/lib/studio/` or `src/components/studio/`.
+**Paused by Jay on 2026-12-17** (`STUDIO_PAUSED` in `src/lib/studio/constants.ts`): hidden and not found for everyone; do not switch it back on without Jay. Read `docs/studio/GUA_ANIMATION_STUDIO.md` before touching `src/app/admin/studio/`, `src/lib/studio/` or `src/components/studio/`.
 
 - Growing Up Academy already exists. The Animation Studio is an additional private staff feature (owner and `producer` only, two-step sign-in), not a rebuild.
 - The interactive 3D Academy World must stay intact. Growing Up Academy TV is cinematic animated storytelling viewed as ordinary video, with its own cinematic-quality assets.

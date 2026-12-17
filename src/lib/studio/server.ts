@@ -2,6 +2,7 @@ import "server-only";
 import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
 import { periodStarts, type BudgetSettings, type Spent } from "./budget";
+import { STUDIO_PAUSED } from "./constants";
 
 /**
  * Every Studio page and action starts here: a two-step staff session with the
@@ -9,6 +10,8 @@ import { periodStarts, type BudgetSettings, type Spent } from "./budget";
  */
 export async function requireStudio() {
   const staff = await requireStaff(["producer"]);
+  // Paused by Jay: the Studio is gone for everyone until STUDIO_PAUSED is false.
+  if (STUDIO_PAUSED) notFound();
   const { data: flag } = await staff.supabase.from("feature_flags").select("enabled").eq("key", "animation_studio").maybeSingle();
   if (flag?.enabled !== true) notFound();
   return { ...staff, isOwner: staff.roles.includes("owner") };
