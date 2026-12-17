@@ -42,8 +42,10 @@ test.describe("while the Studio is paused", () => {
     await expect(page).toHaveURL(/\/admin$/);
     await expect(page.getByRole("navigation", { name: "Admin" }).getByRole("link", { name: "Animation Studio" })).toHaveCount(0);
     for (const path of ["/admin/studio", "/admin/studio/series", "/admin/studio/costs", "/admin/studio/director"]) {
-      const res = await page.goto(path);
-      expect(res?.status()).toBe(404);
+      // The admin layout streams first, so the not-found page can arrive with a 200 status: check what shows.
+      await page.goto(path);
+      await expect(page.getByText("This page could not be found.")).toBeVisible();
+      await expect(page.getByText("Animation Studio", { exact: true })).toHaveCount(0);
     }
   });
 
@@ -130,5 +132,6 @@ test("producer: kept inside the Studio, no final approval, no limit changes", as
 
 test("a parent cannot open the Studio", async ({ page }) => {
   await page.goto("/admin/studio");
-  await expect(page).not.toHaveURL(/\/admin\/studio/);
+  if (STUDIO_PAUSED) await expect(page.getByText("This page could not be found.")).toBeVisible();
+  else await expect(page).not.toHaveURL(/\/admin\/studio/);
 });
