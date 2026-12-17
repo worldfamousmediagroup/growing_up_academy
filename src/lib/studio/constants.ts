@@ -1,5 +1,13 @@
 /** Animation Studio shared constants. Safe for client and server. */
 
+/**
+ * Jay paused the Animation Studio on 2026-12-17 ("let's get rid of the animation
+ * studio for now"). While true, the Studio is hidden from the admin menu and every
+ * /admin/studio page answers "not found" for everyone, owner included. All code,
+ * docs and Studio data are kept. Set to false to bring it back.
+ */
+export const STUDIO_PAUSED = true;
+
 export const EPISODE_STATUSES = [
   ["concept", "Concept"],
   ["script_development", "Script Development"],

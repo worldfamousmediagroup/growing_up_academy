@@ -1,5 +1,7 @@
 # Growing Up Academy Animation Studio
 
+> **Paused on 2026-12-17.** Jay asked to "get rid of the animation studio for now". `STUDIO_PAUSED` in `src/lib/studio/constants.ts` is `true`: the Studio link is gone from the admin menu, every `/admin/studio` page answers "not found" for everyone (owner included), and a producer-only account is sent to the parent area. Code, docs, migrations and Studio data are all kept. To bring it back, set `STUDIO_PAUSED` to `false` (with Jay's OK).
+
 The Animation Studio is a **private staff feature** for producing **Growing Up Academy TV**, our original animated series. It lives at `/admin/studio`. Growing Up Academy already exists; the Studio is an addition and changes nothing for students, parents, the 3D Academy World, pricing or permissions.
 
 Approved plan: Claude Doc "Animation Studio and Growing Up Academy TV: audit and proposal" (2026-12-08). Jay approved all 12 recommendations on 2026-12-08.

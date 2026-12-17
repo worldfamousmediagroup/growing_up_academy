@@ -5,6 +5,7 @@ import { io } from "next/cache";
 import { createClient, createPublicClient } from "@/lib/supabase/server";
 import { serverEnv } from "@/lib/env";
 import { CHILD_COOKIE, decodeChildSession } from "@/lib/child-session";
+import { STUDIO_PAUSED } from "@/lib/studio/constants";
 
 export type StaffRole = "owner" | "content_editor" | "content_reviewer" | "support" | "producer";
 
@@ -90,7 +91,8 @@ export async function requireStaff(allowed: StaffRole[] = ["owner", "content_edi
   if (aal?.currentLevel !== "aal2") redirect("/admin/mfa");
   if (!mine.includes("owner") && !mine.some((r) => allowed.includes(r))) {
     // A producer works only in the Animation Studio; anywhere else sends them there.
-    redirect(mine.every((r) => r === "producer") ? "/admin/studio" : "/admin");
+    // While the Studio is paused, a producer-only account goes back to the parent area.
+    redirect(mine.every((r) => r === "producer") ? (STUDIO_PAUSED ? "/parent" : "/admin/studio") : "/admin");
   }
   return { adult, roles: mine, supabase };
 }

@@ -1,19 +1,20 @@
 import { expect, test, type Page } from "@playwright/test";
 import { serviceClient, totp } from "./helpers";
+import { STUDIO_PAUSED } from "../../src/lib/studio/constants";
 
 /**
  * Animation Studio (Phase 2): private to the owner and producers, behind
  * two-step sign-in. The owner runs a production; a producer is kept inside
  * the Studio; nothing can be published by hand.
  */
-async function staffSignIn(page: Page, role: "owner" | "producer") {
+async function staffSignIn(page: Page, role: "owner" | "producer", next = "/admin/studio") {
   const db = serviceClient();
   const email = `${role}.${Date.now()}@example.test`;
   const password = "correct-horse-battery";
   const { data: created, error } = await db.auth.admin.createUser({ email, password, email_confirm: true, user_metadata: { display_name: role } });
   expect(error).toBeNull();
   await db.from("staff_roles").insert({ user_id: created.user!.id, role });
-  await page.goto("/sign-in?next=/admin/studio");
+  await page.goto(`/sign-in?next=${next}`);
   await page.getByLabel("Email").first().fill(email);
   await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Sign in" }).click();
@@ -23,9 +24,36 @@ async function staffSignIn(page: Page, role: "owner" | "producer") {
   await page.getByLabel("6-digit code").fill(totp(secret));
   await page.getByRole("button", { name: "Verify" }).click();
   // The owner lands on the admin overview; a producer is sent on to the Studio.
-  await expect(page).toHaveURL(/\/admin(\/studio)?$/);
+  if (!STUDIO_PAUSED) await expect(page).toHaveURL(/\/admin(\/studio)?$/);
   return created.user!.id;
 }
+
+/**
+ * Jay paused the Studio on 2026-12-17. While STUDIO_PAUSED is true it is gone
+ * for everyone: these checks run instead of the full Studio tests below.
+ */
+test.describe("while the Studio is paused", () => {
+  test.skip(!STUDIO_PAUSED, "The Studio is switched on.");
+
+  test("owner: no Studio link, and every Studio page is not found", async ({ page }) => {
+    await staffSignIn(page, "owner", "/admin");
+    await expect(page).toHaveURL(/\/admin$/);
+    await expect(page.getByRole("navigation", { name: "Admin" }).getByRole("link", { name: "Animation Studio" })).toHaveCount(0);
+    for (const path of ["/admin/studio", "/admin/studio/series", "/admin/studio/costs", "/admin/studio/director"]) {
+      const res = await page.goto(path);
+      expect(res?.status()).toBe(404);
+    }
+  });
+
+  test("producer: sent back to the parent area", async ({ page }) => {
+    await staffSignIn(page, "producer", "/admin");
+    await page.goto("/admin");
+    await expect(page).toHaveURL(/\/parent/);
+  });
+});
+
+test.describe("while the Studio is on", () => {
+test.skip(STUDIO_PAUSED, "Jay paused the Animation Studio on 2026-12-17.");
 
 test("owner: Studio dashboard, Season One, episode edit, limits and the AI Director switch", async ({ page }) => {
   const db = serviceClient();
@@ -95,6 +123,7 @@ test("producer: kept inside the Studio, no final approval, no limit changes", as
   await page.goto("/admin/studio/costs");
   await expect(page.getByText("Only the owner changes limits.")).toBeVisible();
   await expect(page.getByLabel("Per month ($)")).toBeDisabled();
+});
 });
 
 test("a parent cannot open the Studio", async ({ page }) => {
