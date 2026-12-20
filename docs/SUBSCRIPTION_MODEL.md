@@ -31,6 +31,10 @@ The child-profile limit is enforced by the database (`check_child_limit`). Premi
 - Child mode cannot reach billing routes, and children never see prices.
 - Card data never touches our servers.
 
+## Status
+
+- 2026-12-20: test mode is on in the preview (Growing Up Academy Stripe sandbox, webhook and customer portal set up). See "Stripe test mode" in `DEPLOYMENT_GUIDE.md`.
+
 ## Not yet done
 
 - Creating Stripe products and prices and linking `stripe_price_id` (at activation).
