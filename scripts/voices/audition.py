@@ -67,8 +67,19 @@ def search(key, brief):
     return found
 
 
-def design(key, description, text):
-    """Voice Design: returns (generated_voice_id, mp3 bytes) previews for a described voice."""
+DESIGN_EXTRA = {
+    "jordan": "Okay, team, here is the plan, and everybody gets a turn to share an idea.",
+    "maya": "I used every color in the box, and I even drew the whole Crew at the picnic.",
+    "cameron": "Wait, is that a snack table? Okay, I will say please and thank you first. Promise!",
+    "sofia": "Tell me everything, from the very beginning. I really want to hear your whole idea.",
+    "elijah": "I can pass out the napkins, and I can save a seat for anyone who wants one."
+}
+
+
+def design(key, description, text, ch=""):
+    """Voice Design: returns (generated_voice_id, mp3 bytes) previews for a described voice (text must be 100+ characters)."""
+    if len(text) < 100:
+        text = f"{text} {DESIGN_EXTRA.get(ch, '')}".strip()
     out = call("POST", "/v1/text-to-voice/design", key, body={"voice_description": description, "text": text, "model_id": "eleven_multilingual_ttv_v2"})
     return [(p["generated_voice_id"], base64.b64decode(p["audio_base_64"])) for p in out.get("previews", [])]
 
@@ -85,6 +96,7 @@ def speak(key, voice_id, text):
 
 
 EXCLUDE = set()
+DESIGN_ONLY = os.environ.get("AUDITION_DESIGN_ONLY") == "1"
 
 
 def main():
@@ -100,7 +112,7 @@ def main():
         brief = AUDITIONS[ch]
         os.makedirs(os.path.join(OUT, ch), exist_ok=True)
         takes = []
-        for v in search(key, brief):
+        for v in ([] if DESIGN_ONLY else search(key, brief)):
             if len(takes) == PER_CHARACTER:
                 break
             vid = v["voice_id"]
@@ -132,7 +144,7 @@ def main():
                 takes.append({**t, "option": len(takes) + 1, "file": os.path.relpath(dest, ROOT), "pitch": "+3 semitones"})
             if brief.get("design"):
                 try:
-                    for gid, audio in design(key, brief["design"], brief["line"])[:2]:
+                    for gid, audio in design(key, brief["design"], brief["line"], ch)[:3]:
                         n = len(takes) + 1
                         path = os.path.join(OUT, ch, f"{n}-designed.mp3")
                         with open(path, "wb") as fh:

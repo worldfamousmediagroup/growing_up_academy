@@ -8,5 +8,6 @@
     "sofia",
     "elijah"
   ],
-  "round": 2
+  "round": 3,
+  "design_only": true
 }
