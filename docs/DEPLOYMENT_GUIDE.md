@@ -52,7 +52,7 @@ The accounts must be the owner's, so these steps are done by the owner (about 20
    - `CHILD_MODE_SECRET`: 48 random characters (a password manager's generator works).
    - `PREVIEW_PASSWORD`: the password testers will type to see the site.
    - `NEXT_PUBLIC_SITE_URL`: the site's Netlify address (for example `https://growing-up-academy-preview.netlify.app`). Rename the site under Project configuration if you want a nicer address, then redeploy.
-   - Leave all Stripe settings and `ALLOW_LIVE_BILLING` unset. Checkout stays off in the preview.
+   - Leave `ALLOW_LIVE_BILLING` unset. Stripe test keys were added later (see "Stripe test mode" below).
 7. **Deploy and check.** Press Deploy. When it finishes, open the address: you should see the preview password page. Enter the password, create a parent account, add a child and open the academy.
 8. **Make yourself the owner.** In Supabase, open the SQL editor and run `insert into public.staff_roles (user_id, role) select id, 'owner' from auth.users where email = '<your email>';`, then set up two-step sign-in at `/admin`.
 
@@ -64,6 +64,18 @@ Netlify then rebuilds the preview automatically whenever a change is merged into
 - DNS lives at GoDaddy (the domains' registrar). For each domain: an `A` record for `@` pointing at Netlify's load balancer `75.2.60.5`, and a `CNAME` for `www` pointing at `growing-up-academy.netlify.app`. Netlify issues the free HTTPS certificates once DNS reaches it.
 - Supabase Auth: the redirect URL allow list holds `/auth/confirm` on the `.com`, the `www.com` and the old `netlify.app` address. Once HTTPS works on the `.com`, set the Supabase Site URL and Netlify's `NEXT_PUBLIC_SITE_URL` to `https://growingupacademy.com` and redeploy, so sign-in and password reset emails link to the new address.
 - The preview password gate and `robots: noindex` work the same on every domain, so the site stays private until launch is approved.
+
+## Stripe test mode (turned on 2026-12-20)
+
+The owner asked to turn on payments. The preview now takes **test payments only** (fake cards, nobody is charged).
+
+- **Stripe account:** "Growing Up Academy" is its own Stripe account, separate from the owner's other businesses. All work uses its **sandbox** ("Growing Up Academy sandbox"). The live account is not connected to the site.
+- **Webhook:** sandbox event destination `growing-up-academy-site` sends `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted` and `invoice.payment_failed` to `https://growingupacademy.com/api/stripe/webhook`.
+- **Customer portal:** saved in the sandbox with Stripe's defaults (update card, invoices, cancel at the end of the billing period).
+- **Netlify:** `STRIPE_SECRET_KEY` (an `sk_test_` key) and `STRIPE_WEBHOOK_SECRET` (the destination's signing secret) are set, entered by the owner. `ALLOW_LIVE_BILLING` stays unset, so a live key would be refused.
+- **Netlify visibility:** Netlify's own "Team protection" sent every request, Stripe's included, to a Netlify sign-in page, so webhooks could never arrive. With the owner's approval it now applies to **Deploy Previews only**. The production site is still behind the app's own `PREVIEW_PASSWORD` gate, which lets only the signed Stripe webhook and static files through.
+- **Prices:** no Stripe products yet. Checkout uses the prices in `plan_prices` (inline test pricing). Create products and link `stripe_price_id` before going live.
+- **Going live** needs the owner's explicit authorization: live keys, a live webhook destination and portal, products, then `ALLOW_LIVE_BILLING=yes`.
 
 ## Steps (once authorized)
 
