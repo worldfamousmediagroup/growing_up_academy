@@ -9,13 +9,15 @@ export type WorldInput = {
   target: [number, number] | null;
   /** "Go there" from the map: jump straight to this spot (x, z) and face this way. */
   teleport: { to: [number, number]; facing: number } | null;
+  /** First person: once the walk ends, turn to look at this spot (x, z), e.g. the friend you walked to. */
+  faceAt: [number, number] | null;
   /** Camera turn around the player, in radians. */
   cameraYaw: number;
   keys: Set<string>;
 };
 
 export function createInput(): WorldInput {
-  return { move: { x: 0, y: 0 }, target: null, teleport: null, cameraYaw: 0, keys: new Set() };
+  return { move: { x: 0, y: 0 }, target: null, teleport: null, faceAt: null, cameraYaw: 0, keys: new Set() };
 }
 
 const KEYMAP: Record<string, [number, number]> = {

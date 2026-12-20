@@ -7,10 +7,10 @@ Every Academy World mission can be finished without moving through 3D space, and
 | Need | How |
 | --- | --- |
 | No steering | "Go to ..." buttons walk the avatar there; tap the ground to walk; every place has a big "Look" button when near |
-| Keyboard | Arrows or WASD to walk, E or Enter to use, Q and R to turn the camera, Escape closes panels |
+| Keyboard | Up/down (W/S) walk, left/right (A/D) turn in the first-person view, E or Enter to use, Q and R to turn, Escape closes panels |
 | Touch | Large joystick on touch screens (optional on others), tap-to-move, drag to turn |
-| Calm | Reduced motion (camera snaps, no floating stars, no bobbing), calm colors, fixed camera that never turns |
-| Seeing | Bigger buttons, guided path footprints to the next place, camera distance near, middle or far |
+| Calm | First-person view at a child's eye level with no head bob, eased turning and a steady center dot; reduced motion (camera snaps, no floating stars, no bobbing), calm colors; "Keep the camera still" gives a fixed view from above that never turns |
+| Seeing | Bigger buttons, guided path footprints to the next place, camera distance near, middle or far (for the view from above) |
 | Screen readers | The 3D canvas is hidden from them; every action is a real button and every message a labeled dialog |
 | Leaving | Home, Exit World and Calm Corner are always on screen |
 | Devices | Classic Learning offered automatically when 3D cannot run or runs too slowly |

@@ -149,8 +149,9 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
   const moveStick = useCallback((x: number, y: number) => {
     input.current.move = { x, y };
   }, []);
-  const walkTo = useCallback((x: number, z: number) => {
+  const walkTo = useCallback((x: number, z: number, faceAt: [number, number] | null = null) => {
     input.current.target = [x, z];
+    input.current.faceAt = faceAt;
   }, []);
 
   const places = useMemo(() => Object.fromEntries(campus.map((p) => [p.slug, p])), [campus]);
@@ -158,6 +159,7 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
 
   const go = useCallback((to: SceneId) => {
     input.current.target = null;
+    input.current.faceAt = null;
     input.current.cameraYaw = 0;
     position.current.set(...spawnOf(to));
     setNearest(null);
@@ -322,6 +324,8 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
   const crewTarget = panel?.kind === "talk" && panel.spot.kind === "crew" ? CAMPUS_SPOTS.find((s) => s.place === panel.spot.place) ?? null : null;
   const missionOpen = panel?.kind === "mission";
   const studioOpen = panel?.kind === "avatar";
+  // Through the child's own eyes, unless "Keep the camera still" asks for the calm view from above.
+  const firstPerson = !comfort.fixedCamera;
 
   return (
     <div className="fixed inset-0 z-50 select-none bg-[#8FCBFF]" data-testid="academy-world" data-quality={quality} data-scene={scene}>
@@ -368,6 +372,7 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
               <Player
                 avatar={look}
                 faceCamera={studioOpen}
+                firstPerson={firstPerson}
                 input={input}
                 comfort={comfort}
                 paused={!!panel}
@@ -378,11 +383,11 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
                 position={position}
                 onNearest={setNearest}
               />
-              <CameraRig comfort={comfort} input={input} target={position} view={missionOpen ? MISSION_VIEWS[scene] ?? null : null} closeUp={studioOpen} />
+              <CameraRig comfort={comfort} input={input} target={position} view={missionOpen ? MISSION_VIEWS[scene] ?? null : null} closeUp={studioOpen} firstPerson={firstPerson} />
             </Physics>
             {scene === "courtyard" && <CrewMembers player={position} reducedMotion={comfort.reducedMotion} />}
             {scene === "restaurant" && graceAt && <MsGrace position={graceAt} player={position} gesture={gesture} reducedMotion={comfort.reducedMotion} />}
-            {scene === "grocery" && cameronAt && <Character asset="crew_cameron" position={cameronAt} player={position} gesture={gesture} reducedMotion={comfort.reducedMotion} />}
+            {scene === "grocery" && cameronAt && <Character asset="crew_cameron_meshy" position={cameronAt} player={position} gesture={gesture} reducedMotion={comfort.reducedMotion} />}
             {scene === "restaurant" && <PlaceSetting scene={SCENES.restaurant.data} placements={placements} />}
             {!missionOpen && <SpotMarkers spots={sceneSpots} comfort={comfort} next={nextSpot?.id ?? null} />}
             {comfort.guidedPath && !panel && <GuidedPath from={position} to={nextSpot} />}
@@ -390,6 +395,10 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
           </Suspense>
         </Canvas>
       </div>
+      {firstPerson && !panel && (
+        // A small, steady dot in the middle of the screen: it gives eyes a fixed point, which eases motion sickness.
+        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/90 shadow-[0_0_0_2px_rgba(11,58,126,0.55)]" data-testid="world-center-dot" />
+      )}
       <Suspense>
         <Loading />
       </Suspense>
@@ -441,7 +450,7 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
               key={s.id}
               type="button"
               className="pointer-events-auto min-h-12 rounded-full border-2 border-white bg-white/85 px-4 text-left text-base font-bold text-navy shadow hover:bg-white"
-              onClick={() => walkTo(...approachPoint(s))}
+              onClick={() => walkTo(...approachPoint(s), [s.position[0], s.position[2]])}
             >
               Go to {lines[s.id]?.title ?? s.label}
             </button>
@@ -635,17 +644,17 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
                       ))}
                     </div>
                   </fieldset>
-                  <fieldset>
+                  {comfort.fixedCamera && <fieldset>
                     <legend className="font-bold">Camera distance</legend>
                     <div className="mt-2 flex flex-wrap gap-2">
                       {CAMERA_DISTANCES.map((d) => (
                         <button key={d} type="button" aria-pressed={comfort.cameraDistance === d} className={`min-h-12 rounded-full border-2 px-4 font-bold capitalize ${comfort.cameraDistance === d ? "border-royal bg-royal text-white" : "border-sky/40 bg-white"}`} onClick={() => change({ cameraDistance: d })}>{d}</button>
                       ))}
                     </div>
-                  </fieldset>
+                  </fieldset>}
                   {(
                     [
-                      ["fixedCamera", "Keep the camera still"],
+                      ["fixedCamera", "Keep the camera still (view from above)"],
                       ["reducedMotion", "Less movement"],
                       ["calmVisuals", "Calm colors"],
                       ["largeTargets", "Bigger buttons"],
