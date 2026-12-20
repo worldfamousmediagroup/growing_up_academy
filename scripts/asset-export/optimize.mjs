@@ -70,6 +70,18 @@ for (const [slug, name] of [["jordan", "Jordan"], ["maya", "Maya"], ["cameron", 
   };
 }
 
+// Trial characters made in Meshy (meshy.ai) from the approved painted Crew art,
+// slimmed by scripts/blender/import_meshy.py. The license depends on the Meshy
+// plan they were made on: free = CC BY 4.0 (credit Meshy), paid = private license.
+DEFAULTS.crew_jordan_meshy = {
+  name: "Jordan (Meshy trial character)",
+  category: "character",
+  program: null,
+  license: "Made in Meshy (meshy.ai) from the approved painted Jordan art. Free plan: CC BY 4.0, credit Meshy. Remake on a paid plan before launch.",
+  approval: "draft",
+  buildScript: "scripts/blender/import_meshy.py",
+};
+
 const round = (n) => Math.round(n * 1000) / 1000;
 
 function localBounds(mesh) {
