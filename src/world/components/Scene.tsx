@@ -4,7 +4,7 @@ import { useAnimations, useGLTF, useTexture } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import { CapsuleCollider, CuboidCollider, CylinderCollider, RigidBody, useRapier, type RapierCollider, type RapierRigidBody } from "@react-three/rapier";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CanvasTexture, LoopOnce, MathUtils, SRGBColorSpace, Vector3, type Group, type Mesh } from "three";
+import { CanvasTexture, LoopOnce, MathUtils, SRGBColorSpace, Vector3, type Group, type Mesh, type PerspectiveCamera } from "three";
 import type { AvatarChoice } from "@/lib/avatars";
 import type { WorldComfort } from "../accessibility/comfort";
 import { DraftAvatar } from "../characters/DraftAvatar";
@@ -15,6 +15,11 @@ import { assetUrl, COURTYARD, SCENES, type SceneData, type SceneId, type SignSpo
 const WALK_SPEED = 3.2; // meters per second: a calm walking pace
 const TURN_SPEED = 10;
 const REACH = 2.6; // how close a child must be to use a spot
+/** First-person view: the child sees the world through their own eyes (Jay's choice, 2026-12-20). */
+const EYE_HEIGHT = 1.25; // meters: a 9 to 12 year old's eye level
+const LOOK_DOWN = 0.12; // radians: a gentle downward tilt so the ground and spot markers stay in view
+const STICK_TURN = 1.6; // radians per second at full joystick: an unhurried turn
+const AUTO_TURN = 2.5; // how quickly tap-to-move turns the view toward where the child is walking
 const CAMERA: Record<WorldComfort["cameraDistance"], { distance: number; height: number }> = {
   near: { distance: 5.5, height: 2.6 },
   middle: { distance: 7.5, height: 3.4 },
@@ -224,12 +229,14 @@ type PlayerProps = {
   obstacles?: RoundObstacle[];
   /** Avatar Studio: turn to face the camera. */
   faceCamera?: boolean;
+  /** Through the child's own eyes: the avatar is hidden and the joystick turns instead of side-stepping. */
+  firstPerson?: boolean;
   /** Shared with the camera and the guided path. */
   position: React.RefObject<Vector3>;
   onNearest: (spot: Spot | null) => void;
 };
 
-export function Player({ avatar, input: inputRef, comfort, paused, spawn, facing: startFacing, spots, obstacles = [], faceCamera = false, position, onNearest }: PlayerProps) {
+export function Player({ avatar, input: inputRef, comfort, paused, spawn, facing: startFacing, spots, obstacles = [], faceCamera = false, firstPerson = false, position, onNearest }: PlayerProps) {
   const body = useRef<RapierRigidBody>(null);
   const collider = useRef<RapierCollider>(null);
   const look = useRef<Group>(null);
@@ -276,7 +283,12 @@ export function Player({ avatar, input: inputRef, comfort, paused, spawn, facing
     if (!paused) {
       const keys = keyDirection(input.keys);
       const stick = Math.hypot(input.move.x, input.move.y) > 0.1 ? input.move : keys;
-      if (stick.x || stick.y) {
+      if (firstPerson && (stick.x || stick.y)) {
+        // Through their own eyes: left and right turn the view, up and down walk.
+        input.target = null;
+        input.cameraYaw -= stick.x * STICK_TURN * dt;
+        if (Math.abs(stick.y) > 0.15) dir = toWorld({ x: 0, y: Math.sign(stick.y) }, input.cameraYaw);
+      } else if (stick.x || stick.y) {
         input.target = null; // steering by hand cancels tap-to-move
         dir = toWorld(stick, input.cameraYaw);
       } else if (input.target) {
@@ -286,6 +298,12 @@ export function Player({ avatar, input: inputRef, comfort, paused, spawn, facing
         else {
           const d = Math.hypot(aim[0] - t.x, aim[1] - t.z) || 1;
           dir = [(aim[0] - t.x) / d, (aim[1] - t.z) / d];
+          if (firstPerson) {
+            // Turn the view gently toward where the child is walking.
+            let diff = Math.atan2(-dir[0], -dir[1]) - input.cameraYaw;
+            diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+            input.cameraYaw += comfort.reducedMotion ? diff : diff * Math.min(1, AUTO_TURN * dt);
+          }
         }
       }
     }
@@ -338,19 +356,28 @@ export function Player({ avatar, input: inputRef, comfort, paused, spawn, facing
       <RigidBody ref={body} type="kinematicPosition" colliders={false} position={spawn}>
         <CapsuleCollider ref={collider} args={[0.4, 0.38]} position={[0, 0.8, 0]} />
       </RigidBody>
-      <DraftAvatar ref={look} avatar={avatar} />
+      <group visible={!firstPerson || faceCamera}>
+        <DraftAvatar ref={look} avatar={avatar} />
+      </group>
     </>
   );
 }
 
-/** Third-person camera that follows the player and never goes through walls. */
-export function CameraRig({ comfort, input, target, view, closeUp = false }: { comfort: WorldComfort; input: React.RefObject<WorldInput>; target: React.RefObject<Vector3>; view: CameraView | null; closeUp?: boolean }) {
+/**
+ * The camera. Normally first person: the child's own eyes, at a child's eye
+ * level, with no head bob and a slow, eased turn. "Keep the camera still"
+ * keeps the calm, fixed view from above and behind; the Avatar Studio uses a
+ * close view of the child's avatar; a mission uses a fixed view of the table.
+ * The third-person camera never goes through walls.
+ */
+export function CameraRig({ comfort, input, target, view, closeUp = false, firstPerson = false }: { comfort: WorldComfort; input: React.RefObject<WorldInput>; target: React.RefObject<Vector3>; view: CameraView | null; closeUp?: boolean; firstPerson?: boolean }) {
   const { camera, size } = useThree();
   const { world, rapier } = useRapier();
   const desired = useMemo(() => new Vector3(), []);
   const focus = useMemo(() => new Vector3(), []);
   const lookAt = useMemo(() => new Vector3(), []);
-  useFrame((_, dt) => {
+  const smoothYaw = useRef(0);
+  useFrame((state, dt) => {
     const ease = comfort.reducedMotion ? 1 : 1 - Math.exp(-dt * 5);
     if (view) {
       // A calm, fixed view of the table while a mission is open.
@@ -361,6 +388,26 @@ export function CameraRig({ comfort, input, target, view, closeUp = false }: { c
       return;
     }
     const p = target.current;
+    const eyes = firstPerson && !closeUp;
+    const fov = eyes ? 70 : 50;
+    const lens = state.camera as PerspectiveCamera;
+    if (lens.fov !== fov) {
+      lens.fov = fov;
+      lens.updateProjectionMatrix();
+    }
+    if (eyes) {
+      // Through the child's own eyes. The view turns smoothly (never snaps) unless "Less movement" is on.
+      let diff = input.current.cameraYaw - smoothYaw.current;
+      diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+      smoothYaw.current += comfort.reducedMotion ? diff : diff * Math.min(1, dt * 8);
+      const yaw = smoothYaw.current;
+      desired.set(p.x, p.y + EYE_HEIGHT, p.z);
+      camera.position.copy(desired);
+      lookAt.set(p.x - Math.sin(yaw) * Math.cos(LOOK_DOWN), p.y + EYE_HEIGHT - Math.sin(LOOK_DOWN), p.z - Math.cos(yaw) * Math.cos(LOOK_DOWN));
+      camera.lookAt(lookAt);
+      return;
+    }
+    smoothYaw.current = input.current.cameraYaw;
     const { distance, height } = CAMERA[comfort.cameraDistance];
     // Fixed camera: a calm, higher view that never turns.
     const yaw = comfort.fixedCamera ? 0 : input.current.cameraYaw;

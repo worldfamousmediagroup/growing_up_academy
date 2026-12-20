@@ -322,6 +322,8 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
   const crewTarget = panel?.kind === "talk" && panel.spot.kind === "crew" ? CAMPUS_SPOTS.find((s) => s.place === panel.spot.place) ?? null : null;
   const missionOpen = panel?.kind === "mission";
   const studioOpen = panel?.kind === "avatar";
+  // Through the child's own eyes, unless "Keep the camera still" asks for the calm view from above.
+  const firstPerson = !comfort.fixedCamera;
 
   return (
     <div className="fixed inset-0 z-50 select-none bg-[#8FCBFF]" data-testid="academy-world" data-quality={quality} data-scene={scene}>
@@ -368,6 +370,7 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
               <Player
                 avatar={look}
                 faceCamera={studioOpen}
+                firstPerson={firstPerson}
                 input={input}
                 comfort={comfort}
                 paused={!!panel}
@@ -378,7 +381,7 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
                 position={position}
                 onNearest={setNearest}
               />
-              <CameraRig comfort={comfort} input={input} target={position} view={missionOpen ? MISSION_VIEWS[scene] ?? null : null} closeUp={studioOpen} />
+              <CameraRig comfort={comfort} input={input} target={position} view={missionOpen ? MISSION_VIEWS[scene] ?? null : null} closeUp={studioOpen} firstPerson={firstPerson} />
             </Physics>
             {scene === "courtyard" && <CrewMembers player={position} reducedMotion={comfort.reducedMotion} />}
             {scene === "restaurant" && graceAt && <MsGrace position={graceAt} player={position} gesture={gesture} reducedMotion={comfort.reducedMotion} />}
@@ -390,6 +393,10 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
           </Suspense>
         </Canvas>
       </div>
+      {firstPerson && !panel && (
+        // A small, steady dot in the middle of the screen: it gives eyes a fixed point, which eases motion sickness.
+        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/90 shadow-[0_0_0_2px_rgba(11,58,126,0.55)]" data-testid="world-center-dot" />
+      )}
       <Suspense>
         <Loading />
       </Suspense>
@@ -635,17 +642,17 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
                       ))}
                     </div>
                   </fieldset>
-                  <fieldset>
+                  {comfort.fixedCamera && <fieldset>
                     <legend className="font-bold">Camera distance</legend>
                     <div className="mt-2 flex flex-wrap gap-2">
                       {CAMERA_DISTANCES.map((d) => (
                         <button key={d} type="button" aria-pressed={comfort.cameraDistance === d} className={`min-h-12 rounded-full border-2 px-4 font-bold capitalize ${comfort.cameraDistance === d ? "border-royal bg-royal text-white" : "border-sky/40 bg-white"}`} onClick={() => change({ cameraDistance: d })}>{d}</button>
                       ))}
                     </div>
-                  </fieldset>
+                  </fieldset>}
                   {(
                     [
-                      ["fixedCamera", "Keep the camera still"],
+                      ["fixedCamera", "Keep the camera still (view from above)"],
                       ["reducedMotion", "Less movement"],
                       ["calmVisuals", "Calm colors"],
                       ["largeTargets", "Bigger buttons"],
