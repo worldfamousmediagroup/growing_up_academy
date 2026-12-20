@@ -26,7 +26,7 @@ jobs:
           action=$(jq -r .action scripts/voices/request.json)
           only=$(jq -r '.only | join(" ")' scripts/voices/request.json)
           if [ "$action" = "audition" ]; then
-            python3 scripts/voices/audition.py $only
+            AUDITION_ROUND=$(jq -r '.round // 1' scripts/voices/request.json) python3 scripts/voices/audition.py $only
           elif [ "$action" = "record" ]; then
             python3 scripts/voices/generate_voices.py --list --elevenlabs ${only:+--only $only}
           else

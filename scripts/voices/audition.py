@@ -8,10 +8,12 @@ read the character's sample line, and saves the takes to
 design/voices/auditions/<character>/ with auditions.json (voice ids, names,
 descriptions) so Jay can listen and pick. Only fictional sample lines are sent.
 """
-import json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+import base64, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-OUT = os.path.join(ROOT, "design", "voices", "auditions")
+ROUND = os.environ.get("AUDITION_ROUND", "1")
+OUT = os.path.join(ROOT, "design", "voices", "auditions" if ROUND == "1" else f"auditions-{ROUND}")
+PREVIOUS = os.path.join(ROOT, "design", "voices", "auditions", "auditions.json")
 API = "https://api.elevenlabs.io"
 PER_CHARACTER = 3
 
@@ -19,15 +21,15 @@ PER_CHARACTER = 3
 AUDITIONS = {
     "ms-grace": {"gender": "female", "age": "middle_aged", "search": ["warm", "friendly", "storyteller"],
                  "line": "True charm isn't about how you look, what you wear, or how much you have. It's about how you carry yourself, and how you treat others."},
-    "jordan": {"gender": "male", "age": "young", "search": ["confident", "energetic", "animation"],
+    "jordan": {"design": "A confident, upbeat young teenage boy, about 13, with a bright, clear voice. Friendly cartoon hero energy, American accent.", "gender": "male", "age": "young", "search": ["confident", "energetic", "animation"],
                "line": "Alright, Crew, let's go! I've got a plan. But first... what do you all think?"},
-    "maya": {"gender": "female", "age": "young", "search": ["soft", "thoughtful", "animation"],
+    "maya": {"design": "A gentle, thoughtful young teenage girl, about 12, with a soft, bright, clear voice. Warm and a little shy, American accent, cartoon character.", "gender": "female", "age": "young", "search": ["soft", "thoughtful", "animation"],
              "line": "I drew something for the fair. It's not perfect... but you know what? I'm proud of it."},
-    "cameron": {"gender": "male", "age": "young", "search": ["playful", "cartoon", "energetic"],
+    "cameron": {"design": "A funny, bouncy, high-energy young boy cartoon character voice, high-pitched and playful, American accent.", "gender": "male", "age": "young", "search": ["playful", "cartoon", "energetic"],
                 "line": "Whoa, this is the best day ever! Okay, okay. I'll wait my turn. Probably!"},
-    "sofia": {"gender": "female", "age": "young", "search": ["confident", "expressive", "bright"],
+    "sofia": {"design": "A bold, expressive young teenage girl, about 13, with a bright, lively, clear voice. Cartoon heroine, American accent.", "gender": "female", "age": "young", "search": ["confident", "expressive", "bright"],
               "line": "Oh, I have an idea! Wait, sorry, you go first. I'm listening."},
-    "elijah": {"gender": "male", "age": "young", "search": ["gentle", "soft", "shy"],
+    "elijah": {"design": "A soft-spoken, kind, slightly shy young boy cartoon character voice, light and high-pitched, American accent.", "gender": "male", "age": "young", "search": ["gentle", "soft", "shy"],
                "line": "Um... can I help too? I'm really good at sharing."},
 }
 
@@ -52,10 +54,12 @@ def search(key, brief):
     seen, found = set(), []
     for term in brief["search"] + [""]:
         q = {"page_size": 30, "gender": brief["gender"], "age": brief["age"], "language": "en", "accent": "american", "sort": "usage_character_count_1y"}
+        if ROUND != "1":
+            q["use_cases"] = "characters_animation"
         if term:
             q["search"] = term
         for v in call("GET", "/v1/shared-voices", key, query=q).get("voices", []):
-            if v["voice_id"] not in seen:
+            if v["voice_id"] not in seen and v["voice_id"] not in EXCLUDE and not re.search(r"sultry|sexy|seductive|flirt", (v.get("name", "") + v.get("description", "")).lower()):
                 seen.add(v["voice_id"])
                 found.append(v)
         if len(found) >= PER_CHARACTER * 3:
@@ -63,9 +67,24 @@ def search(key, brief):
     return found
 
 
+def design(key, description, text):
+    """Voice Design: returns (generated_voice_id, mp3 bytes) previews for a described voice."""
+    out = call("POST", "/v1/text-to-voice/design", key, body={"voice_description": description, "text": text, "model_id": "eleven_multilingual_ttv_v2"})
+    return [(p["generated_voice_id"], base64.b64decode(p["audio_base_64"])) for p in out.get("previews", [])]
+
+
+def younger(src, dest, semitones=3):
+    """A copy raised a few semitones, so a young adult voice sounds more like a kid."""
+    r = 2 ** (semitones / 12)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-af", f"rubberband=pitch={r:.5f}:formant=shifted", "-b:a", "128k", dest], check=True)
+
+
 def speak(key, voice_id, text):
     return call("POST", f"/v1/text-to-speech/{voice_id}", key, raw=True, query={"output_format": "mp3_44100_128"},
                 body={"text": text, "model_id": "eleven_multilingual_v2", "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.3}})
+
+
+EXCLUDE = set()
 
 
 def main():
@@ -73,6 +92,9 @@ def main():
     if not key:
         sys.exit("ELEVENLABS_API_KEY is not set.")
     only = sys.argv[1:] or list(AUDITIONS)
+    if ROUND != "1" and os.path.exists(PREVIOUS):
+        for v in json.load(open(PREVIOUS)).values():
+            EXCLUDE.update(t["voice_id"] for t in v["takes"])
     results = {}
     for ch in only:
         brief = AUDITIONS[ch]
@@ -102,6 +124,23 @@ def main():
                           "description": (v.get("description") or "")[:300], "accent": v.get("accent"), "age": v.get("age"),
                           "gender": v.get("gender"), "use_case": v.get("use_case")})
             print(f"{ch}: option {n} = {v['name']}")
+        if ROUND != "1" and ch != "ms-grace":
+            for t in list(takes):
+                src = os.path.join(ROOT, t["file"])
+                dest = src[:-4] + "-younger.mp3"
+                younger(src, dest)
+                takes.append({**t, "option": len(takes) + 1, "file": os.path.relpath(dest, ROOT), "pitch": "+3 semitones"})
+            if brief.get("design"):
+                try:
+                    for gid, audio in design(key, brief["design"], brief["line"])[:2]:
+                        n = len(takes) + 1
+                        path = os.path.join(OUT, ch, f"{n}-designed.mp3")
+                        with open(path, "wb") as fh:
+                            fh.write(audio)
+                        takes.append({"option": n, "file": os.path.relpath(path, ROOT), "generated_voice_id": gid, "name": "Designed voice", "description": brief["design"]})
+                        print(f"{ch}: option {n} = designed voice")
+                except RuntimeError as e:
+                    print(f"{ch}: voice design refused or failed: {e}")
         results[ch] = {"line": brief["line"], "takes": takes}
     path = os.path.join(OUT, "auditions.json")
     old = json.load(open(path)) if os.path.exists(path) else {}
