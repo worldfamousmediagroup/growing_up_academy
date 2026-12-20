@@ -1,0 +1,57 @@
+{
+  "_note": "Who voices each Crew character. Jay chose ElevenLabs (2026-12-20). Until each character's ElevenLabs voice is picked and approved (elevenlabs_voice = its voice id), free Kokoro stand-ins (Apache-2.0) are used. semitones raises a stand-in adult voice so it sounds younger. See docs/VOICES.md.",
+  "ms-grace": {
+    "source": "Kokoro af_heart (free stand-in until the ElevenLabs voice is picked)",
+    "status": "stand-in",
+    "license": "Apache-2.0",
+    "voice": "af_heart",
+    "speed": 0.92,
+    "semitones": 0,
+    "elevenlabs_voice": null
+  },
+  "jordan": {
+    "source": "Kokoro am_puck, raised 2 semitones (free stand-in until the ElevenLabs voice is picked)",
+    "status": "stand-in",
+    "license": "Apache-2.0",
+    "voice": "am_puck",
+    "speed": 1.0,
+    "semitones": 2,
+    "elevenlabs_voice": null
+  },
+  "maya": {
+    "source": "Kokoro af_nicole, raised 2 semitones (free stand-in until the ElevenLabs voice is picked)",
+    "status": "stand-in",
+    "license": "Apache-2.0",
+    "voice": "af_nicole",
+    "speed": 0.95,
+    "semitones": 2,
+    "elevenlabs_voice": null
+  },
+  "cameron": {
+    "source": "Kokoro am_echo, raised 3 semitones (free stand-in until the ElevenLabs voice is picked)",
+    "status": "stand-in",
+    "license": "Apache-2.0",
+    "voice": "am_echo",
+    "speed": 1.12,
+    "semitones": 3,
+    "elevenlabs_voice": null
+  },
+  "sofia": {
+    "source": "Kokoro af_bella, raised 2 semitones (free stand-in until the ElevenLabs voice is picked)",
+    "status": "stand-in",
+    "license": "Apache-2.0",
+    "voice": "af_bella",
+    "speed": 1.05,
+    "semitones": 2,
+    "elevenlabs_voice": null
+  },
+  "elijah": {
+    "source": "Kokoro am_michael, raised 4 semitones (free stand-in until the ElevenLabs voice is picked)",
+    "status": "stand-in",
+    "license": "Apache-2.0",
+    "voice": "am_michael",
+    "speed": 0.95,
+    "semitones": 4,
+    "elevenlabs_voice": null
+  }
+}
