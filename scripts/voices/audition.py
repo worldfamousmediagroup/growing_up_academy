@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""Find and audition ElevenLabs voices for each Crew character (docs/VOICES.md).
+
+Runs in GitHub Actions (.github/workflows/voices.yml) with the
+ELEVENLABS_API_KEY repository secret. For each character it searches the
+ElevenLabs Voice Library with the brief in AUDITIONS, has the top few voices
+read the character's sample line, and saves the takes to
+design/voices/auditions/<character>/ with auditions.json (voice ids, names,
+descriptions) so Jay can listen and pick. Only fictional sample lines are sent.
+"""
+import json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+OUT = os.path.join(ROOT, "design", "voices", "auditions")
+API = "https://api.elevenlabs.io"
+PER_CHARACTER = 3
+
+# ElevenLabs does not offer child voices, so the kids get young-sounding voices.
+AUDITIONS = {
+    "ms-grace": {"gender": "female", "age": "middle_aged", "search": ["warm", "friendly", "storyteller"],
+                 "line": "True charm isn't about how you look, what you wear, or how much you have. It's about how you carry yourself, and how you treat others."},
+    "jordan": {"gender": "male", "age": "young", "search": ["confident", "energetic", "animation"],
+               "line": "Alright, Crew, let's go! I've got a plan. But first... what do you all think?"},
+    "maya": {"gender": "female", "age": "young", "search": ["soft", "thoughtful", "animation"],
+             "line": "I drew something for the fair. It's not perfect... but you know what? I'm proud of it."},
+    "cameron": {"gender": "male", "age": "young", "search": ["playful", "cartoon", "energetic"],
+                "line": "Whoa, this is the best day ever! Okay, okay. I'll wait my turn. Probably!"},
+    "sofia": {"gender": "female", "age": "young", "search": ["confident", "expressive", "bright"],
+              "line": "Oh, I have an idea! Wait, sorry, you go first. I'm listening."},
+    "elijah": {"gender": "male", "age": "young", "search": ["gentle", "soft", "shy"],
+               "line": "Um... can I help too? I'm really good at sharing."},
+}
+
+
+def call(method, path, key, body=None, query=None, raw=False):
+    url = API + path + ("?" + urllib.parse.urlencode(query) if query else "")
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(url, data=data, method=method, headers={"xi-api-key": key, "Content-Type": "application/json"})
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                out = r.read()
+                return out if raw else json.loads(out or b"{}")
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503) and attempt < 3:
+                time.sleep(3 * 2 ** attempt)
+                continue
+            raise RuntimeError(f"{method} {path}: {e.code} {e.read()[:300]!r}") from None
+
+
+def search(key, brief):
+    seen, found = set(), []
+    for term in brief["search"] + [""]:
+        q = {"page_size": 30, "gender": brief["gender"], "age": brief["age"], "language": "en", "accent": "american", "sort": "usage_character_count_1y"}
+        if term:
+            q["search"] = term
+        for v in call("GET", "/v1/shared-voices", key, query=q).get("voices", []):
+            if v["voice_id"] not in seen:
+                seen.add(v["voice_id"])
+                found.append(v)
+        if len(found) >= PER_CHARACTER * 3:
+            break
+    return found
+
+
+def speak(key, voice_id, text):
+    return call("POST", f"/v1/text-to-speech/{voice_id}", key, raw=True, query={"output_format": "mp3_44100_128"},
+                body={"text": text, "model_id": "eleven_multilingual_v2", "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.3}})
+
+
+def main():
+    key = os.environ.get("ELEVENLABS_API_KEY")
+    if not key:
+        sys.exit("ELEVENLABS_API_KEY is not set.")
+    only = sys.argv[1:] or list(AUDITIONS)
+    results = {}
+    for ch in only:
+        brief = AUDITIONS[ch]
+        os.makedirs(os.path.join(OUT, ch), exist_ok=True)
+        takes = []
+        for v in search(key, brief):
+            if len(takes) == PER_CHARACTER:
+                break
+            vid = v["voice_id"]
+            try:
+                audio = speak(key, vid, brief["line"])
+            except RuntimeError:
+                # A library voice has to be added to the account before it can speak.
+                try:
+                    added = call("POST", f"/v1/voices/add/{v['public_owner_id']}/{vid}", key, body={"new_name": f"GUA {ch} audition {v['name']}"[:60]})
+                    vid = added.get("voice_id", vid)
+                    audio = speak(key, vid, brief["line"])
+                except RuntimeError as e:
+                    print(f"skip {v['name']}: {e}")
+                    continue
+            n = len(takes) + 1
+            slug = re.sub(r"[^a-z0-9]+", "-", v["name"].lower()).strip("-")[:30]
+            path = os.path.join(OUT, ch, f"{n}-{slug}.mp3")
+            with open(path, "wb") as fh:
+                fh.write(audio)
+            takes.append({"option": n, "file": os.path.relpath(path, ROOT), "voice_id": vid, "name": v["name"],
+                          "description": (v.get("description") or "")[:300], "accent": v.get("accent"), "age": v.get("age"),
+                          "gender": v.get("gender"), "use_case": v.get("use_case")})
+            print(f"{ch}: option {n} = {v['name']}")
+        results[ch] = {"line": brief["line"], "takes": takes}
+    path = os.path.join(OUT, "auditions.json")
+    old = json.load(open(path)) if os.path.exists(path) else {}
+    old.update(results)
+    with open(path, "w") as fh:
+        json.dump(old, fh, indent=2)
+        fh.write("\n")
+
+
+if __name__ == "__main__":
+    main()

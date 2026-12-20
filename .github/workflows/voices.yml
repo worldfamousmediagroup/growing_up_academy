@@ -1,0 +1,41 @@
+name: Crew voices
+# Runs when scripts/voices/request.json changes on a branch named voices/...
+# Uses the ELEVENLABS_API_KEY repository secret to audition voices or record
+# the Crew's lines (docs/VOICES.md), then commits the audio back to the same
+# branch for review. Only fictional lines are sent. Nothing goes live from here.
+on:
+  push:
+    branches: ["voices/**"]
+    paths: ["scripts/voices/request.json"]
+permissions:
+  contents: write
+concurrency:
+  group: voices-${{ github.ref }}
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - name: Make the voices
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          action=$(jq -r .action scripts/voices/request.json)
+          only=$(jq -r '.only | join(" ")' scripts/voices/request.json)
+          if [ "$action" = "audition" ]; then
+            python3 scripts/voices/audition.py $only
+          elif [ "$action" = "record" ]; then
+            python3 scripts/voices/generate_voices.py --list --elevenlabs ${only:+--only $only}
+          else
+            echo "Unknown action: $action" && exit 1
+          fi
+      - name: Commit the audio to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add design/voices public/voices scripts/voices/lines
+          git diff --cached --quiet || git commit -m "Crew voices from ElevenLabs ($(jq -r .action scripts/voices/request.json), not approved)"
+          git push
