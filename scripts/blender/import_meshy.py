@@ -6,15 +6,16 @@ Its files are far too heavy for an iPad, so this script slims one down to the
 character budget (docs/world/WORLD_PERFORMANCE_BUDGETS.md) and writes the raw
 file that scripts/asset-export/optimize.mjs finishes:
 
-    .venv-blender/bin/python scripts/blender/import_meshy.py crew_jordan_meshy 1.5 \\
-        idle=path/to/Jordan_Idle.glb wave=path/to/Jordan_Wave.glb walk=path/to/Jordan_Walk.glb
+    .venv-blender/bin/python scripts/blender/import_meshy.py crew_jordan_meshy 1.35 \\
+        idle=Jordan_animate.glb:Idle wave=Jordan_animate.glb:Wave_One_Hand
+    # or, one Meshy download per animation:
+    #   idle=Jordan_Idle.glb wave=Jordan_Wave.glb
     node scripts/asset-export/optimize.mjs
 
 Arguments: the asset id, the character's height in metres (feet to top of
-hair), then one clip=file pair per Meshy download. Meshy downloads one GLB per
-animation, each holding the same character and skeleton: the first file gives
-the character, every file gives its animation, renamed to the clip name the
-world plays (idle, wave, nod, walk).
+hair), then one clip=file[:MeshyAnimationName] per clip. The first file gives
+the character; each clip is renamed to the name the world plays (idle, wave,
+nod, walk), and every other animation is dropped.
 
 What it does:
 1. Joins the body into one mesh and one material (one draw call).
@@ -28,7 +29,8 @@ What it does:
    paths working.
 
 The original Meshy files are never changed and are not kept in the repository:
-only the slimmed result is.
+only the slimmed result is. The source of truth is the character in the Meshy
+account; download it again to rebuild.
 """
 
 from __future__ import annotations
@@ -66,9 +68,9 @@ def triangles(obj: bpy.types.Object) -> int:
     return len(obj.data.loop_triangles)
 
 
-def main(asset_id: str, height: float, clips: list[tuple[str, str]]) -> None:
+def main(asset_id: str, height: float, clips: list[tuple[str, str, str]]) -> None:
     reset()
-    first_clip, first_file = clips[0]
+    first_file = clips[0][1]
     objs = import_glb(first_file)
     arm = next((o for o in objs if o.type == "ARMATURE"), None)
     # The glTF importer adds a bone-shape mesh in "glTF_not_exported": skip it.
@@ -76,30 +78,31 @@ def main(asset_id: str, height: float, clips: list[tuple[str, str]]) -> None:
     if not meshes:
         sys.exit(f"{first_file} has no mesh")
 
-    # --- Animations: one per file, renamed to the world's clip names. ---
+    # --- Animations, renamed to the world's clip names (idle, wave, nod, walk). ---
+    # Meshy can put every animation in one file ("All added, single file") or one per file.
     actions: dict[str, bpy.types.Action] = {}
-
-    def take_action(clip: str, armature: bpy.types.Object | None) -> None:
-        ad = armature.animation_data if armature else None
-        act = ad.action if ad and ad.action else None
-        if act is None and ad:
-            for track in ad.nla_tracks:
-                for strip in track.strips:
-                    act = act or strip.action
-        if act is None:
-            print(f"  {clip}: no animation found, skipped")
-            return
-        act.name = clip
-        act.use_fake_user = True
-        actions[clip] = act
-
-    take_action(first_clip, arm)
-    for clip, path in clips[1:]:
-        extra = import_glb(path)
-        extra_arm = next((o for o in extra if o.type == "ARMATURE"), None)
-        take_action(clip, extra_arm)
-        for o in extra:
-            bpy.data.objects.remove(o, do_unlink=True)
+    for clip, path, source in clips:
+        if path != first_file:
+            extra = import_glb(path)
+        found = [a for a in bpy.data.actions if a.name not in [x.name for x in actions.values()]]
+        pick = None
+        if source:
+            pick = next((a for a in found if a.name == source), None) or next((a for a in found if source.lower() in a.name.lower()), None)
+        elif found:
+            pick = found[-1]
+        if path != first_file:
+            for o in extra:
+                bpy.data.objects.remove(o, do_unlink=True)
+        if pick is None:
+            print(f"  {clip}: no animation {source or ''} found, skipped")
+            continue
+        pick.name = clip
+        pick.use_fake_user = True
+        actions[clip] = pick
+    # Drop the clips the world does not use (Meshy adds running and walking by itself).
+    for a in list(bpy.data.actions):
+        if a not in actions.values():
+            bpy.data.actions.remove(a)
 
     # --- Mesh: one object, one material, about 14k triangles. ---
     bpy.ops.object.select_all(action="DESELECT")
@@ -212,9 +215,7 @@ def main(asset_id: str, height: float, clips: list[tuple[str, str]]) -> None:
     stats = {"blender": bpy.app.version_string, "triangles": after, "clips": list(actions)}
     with open(os.path.join(ROOT, "assets/3d/build", f"{asset_id}.stats.json"), "w") as f:
         json.dump(stats, f, indent=2)
-    blend = os.path.join(ROOT, "assets/3d/source/blender", f"{asset_id}.blend")
-    os.makedirs(os.path.dirname(blend), exist_ok=True)
-    bpy.ops.wm.save_as_mainfile(filepath=blend, compress=True)
+    # No .blend is kept: the source is the character in Meshy, and the Meshy file rebuilds this.
     print(f"wrote {out}: {after} triangles, clips {', '.join(actions)}")
 
 
@@ -234,5 +235,12 @@ if __name__ == "__main__":
     if len(args) < 3:
         sys.exit(__doc__)
     asset_id, height = args[0], float(args[1])
-    pairs = [tuple(a.split("=", 1)) for a in args[2:]]
-    main(asset_id, height, [(c, os.path.abspath(p)) for c, p in pairs])
+    # Each clip is clip=file.glb (one animation per file) or clip=file.glb:MeshyName
+    # (pick that animation from a file that holds several).
+    clips = []
+    for a in args[2:]:
+        clip, rest = a.split("=", 1)
+        path, _, source = rest.partition(".glb:")
+        path = path if path.endswith(".glb") else path + ".glb"
+        clips.append((clip, os.path.abspath(path), source))
+    main(asset_id, height, clips)

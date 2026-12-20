@@ -60,6 +60,17 @@ Ms. Grace (`build_ms_grace.py`) is built from parts (body, head, arms) under one
 - Put each object's origin at the floor (`ground_origin`) or it sinks into the floor.
 - Indoor rooms have no ceiling; walls between the camera and the child fade out.
 
+## Characters from Meshy (trial, 2026-12-20)
+
+Meshy (meshy.ai) can turn approved painted Crew art into a textured, rigged, animated character. The first trial is Jordan (`crew_jordan_meshy`), standing beside the draft Jordan in the plaza.
+
+1. In Meshy: Image to 3D from the cut front, side and back pictures (`assets/3d/source/meshy/jordan/`), Multi-view on, Pose A-Pose, License Private (paid plan).
+2. Animate, Rig: remesh to 10K triangles first, then Humanoid. Add Idle and Wave One Hand.
+3. Download: glb, Mixamo skeleton, All Added, Single file.
+4. `.venv-blender/bin/python scripts/blender/import_meshy.py crew_jordan_meshy 1.35 idle=FILE.glb:Idle wave=FILE.glb:Wave_One_Hand`, then `node scripts/asset-export/optimize.mjs`. The script keeps one mesh and one material, shrinks textures to 1024 px, drops metal/roughness, names everything GUA_* and keeps only the clips the world plays. Result: 783 KB, 10,000 triangles, 1 draw call.
+
+The Meshy files are not kept in the repository; the character lives in the Meshy account.
+
 ## Not yet
 
 Textures and KTX2 compression (everything uses colors only), baked lighting and bone rigs arrive with the first textured assets and the artist's Ms. Grace.

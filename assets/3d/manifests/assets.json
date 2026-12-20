@@ -93,6 +93,29 @@
       "builtAt": "2026-12-05"
     },
     {
+      "id": "crew_jordan_meshy",
+      "name": "Jordan (Meshy trial character)",
+      "category": "character",
+      "program": null,
+      "license": "Made in Meshy (meshy.ai) on Jay's paid plan with the Private license (Growing Up Academy owns it), from the approved painted Jordan art.",
+      "approval": "draft",
+      "buildScript": "scripts/blender/import_meshy.py",
+      "source": "Meshy (meshy.ai), Jay's account: \"Star Hoodie Smile\", made 2026-12-20, remeshed to 10K, rigged, Idle + Wave One Hand",
+      "file": "/world/models/crew_jordan_meshy.glb",
+      "thumbnail": null,
+      "version": "3fe8341ee540",
+      "bytes": 802080,
+      "triangles": 10000,
+      "drawCalls": 1,
+      "maxTextureSize": 1024,
+      "animations": [
+        "idle",
+        "wave"
+      ],
+      "blender": "5.3.0",
+      "builtAt": "2026-12-20"
+    },
+    {
       "id": "crew_maya",
       "name": "Maya (draft character)",
       "category": "character",

@@ -30,6 +30,7 @@ The device check picks a start: no WebGL 2 means Classic Learning; software GPUs
 | Restaurant (Phase Two) | 323 KB | 27,220 | 36 | 30 |
 | Academy Market (Phase Four) | 369 KB | 38,036 | 32 | 12 |
 | Ms. Grace (Phase Two) | 77 KB | 5,316 | 4 | 0 |
+| Jordan from Meshy (trial, 1024 px textures) | 783 KB | 10,000 | 1 | 0 |
 
 Real frame rates need a real iPad: Jay tests the first playable on his iPad in Phase Two.
 

@@ -9,7 +9,7 @@ import type { AvatarChoice } from "@/lib/avatars";
 import type { WorldComfort } from "../accessibility/comfort";
 import { DraftAvatar } from "../characters/DraftAvatar";
 import { createWalk, keyDirection, toWorld, walkStep, type RoundObstacle, type WorldInput } from "../controllers/input";
-import { CREW_COLLIDERS, CREW_MEMBERS, crewPosition } from "../crew";
+import { CREW_COLLIDERS, CREW_MEMBERS, crewPosition, MESHY_TRIAL, MESHY_TRIAL_POSITION } from "../crew";
 import { assetUrl, COURTYARD, SCENES, type SceneData, type SceneId, type SignSpot, type Spot } from "../scenes";
 
 const WALK_SPEED = 3.2; // meters per second: a calm walking pace
@@ -561,6 +561,7 @@ export function CrewMembers({ player, reducedMotion }: { player: React.RefObject
       {CREW_MEMBERS.map((m) => (
         <Character key={m.slug} asset={m.asset} position={crewPosition(m)} player={player} greet reducedMotion={reducedMotion} />
       ))}
+      <Character asset={MESHY_TRIAL.asset} position={MESHY_TRIAL_POSITION} player={player} greet reducedMotion={reducedMotion} />
     </>
   );
 }
@@ -631,3 +632,4 @@ export function PlaceSetting({ scene, placements }: { scene: SceneData; placemen
 for (const s of Object.values(SCENES)) useGLTF.preload(assetUrl(s.asset), false, true);
 useGLTF.preload(assetUrl("ms_grace"), false, true);
 for (const m of CREW_MEMBERS) useGLTF.preload(assetUrl(m.asset), false, true);
+useGLTF.preload(assetUrl(MESHY_TRIAL.asset), false, true);
