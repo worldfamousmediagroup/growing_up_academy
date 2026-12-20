@@ -70,19 +70,37 @@ for (const [slug, name] of [["jordan", "Jordan"], ["maya", "Maya"], ["cameron", 
   };
 }
 
-// Trial characters made in Meshy (meshy.ai) from the approved painted Crew art,
+// Characters made in Meshy (meshy.ai) from the approved painted Crew art,
 // slimmed by scripts/blender/import_meshy.py. The license depends on the Meshy
 // plan they were made on: free = CC BY 4.0 (credit Meshy), paid = private license.
 // Make them on a paid plan with the Private license.
 DEFAULTS.crew_jordan_meshy = {
-  name: "Jordan (Meshy trial character)",
+  name: "Jordan (Meshy character)",
   category: "character",
   program: null,
   license: "Made in Meshy (meshy.ai) on Jay's paid plan with the Private license (Growing Up Academy owns it), from the approved painted Jordan art.",
   approval: "draft",
   buildScript: "scripts/blender/import_meshy.py",
-  source: "Meshy (meshy.ai), Jay's account: \"Star Hoodie Smile\", made 2026-12-20, remeshed to 10K, rigged, Idle + Wave One Hand",
+  source: "Meshy (meshy.ai), Jay's account: \"Star Hoodie Smile\", made 2026-12-20, remeshed to 10K, rigged, Idle + Wave One Hand (nod = Agree Gesture from Sofia's file, same Meshy rig)",
 };
+
+for (const [id, who, meshyName] of [
+  ["crew_maya_meshy", "Maya", "Sunny Backpack Smile"],
+  ["crew_cameron_meshy", "Cameron", "Backpack Buddy"],
+  ["crew_sofia_meshy", "Sofia", "Sunny Day Smile"],
+  ["crew_elijah_meshy", "Elijah", "Bright Young Scholar"],
+  ["ms_grace_meshy", "Ms. Grace", "Golden Confidence"],
+]) {
+  DEFAULTS[id] = {
+    name: `${who} (Meshy character)`,
+    category: "character",
+    program: null,
+    license: `Made in Meshy (meshy.ai) on Jay's paid plan with the Private license (Growing Up Academy owns it), from the approved painted ${who} art.`,
+    approval: "draft",
+    buildScript: "scripts/blender/import_meshy.py",
+    source: `Meshy (meshy.ai), Jay's account: "${meshyName}", made 2026-12-20, remeshed to 10K, rigged, Idle + Wave One Hand + Agree Gesture`,
+  };
+}
 
 const round = (n) => Math.round(n * 1000) / 1000;
 

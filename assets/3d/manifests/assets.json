@@ -45,6 +45,30 @@
       "builtAt": "2026-12-05"
     },
     {
+      "id": "crew_cameron_meshy",
+      "name": "Cameron (Meshy character)",
+      "category": "character",
+      "program": null,
+      "license": "Made in Meshy (meshy.ai) on Jay's paid plan with the Private license (Growing Up Academy owns it), from the approved painted Cameron art.",
+      "approval": "draft",
+      "buildScript": "scripts/blender/import_meshy.py",
+      "source": "Meshy (meshy.ai), Jay's account: \"Backpack Buddy\", made 2026-12-20, remeshed to 10K, rigged, Idle + Wave One Hand + Agree Gesture",
+      "file": "/world/models/crew_cameron_meshy.glb",
+      "thumbnail": null,
+      "version": "ad72c3fd8bc8",
+      "bytes": 1061020,
+      "triangles": 10000,
+      "drawCalls": 1,
+      "maxTextureSize": 1024,
+      "animations": [
+        "idle",
+        "wave",
+        "nod"
+      ],
+      "blender": "5.3.0",
+      "builtAt": "2026-12-20"
+    },
+    {
       "id": "crew_elijah",
       "name": "Elijah (draft character)",
       "category": "character",
@@ -67,6 +91,30 @@
       ],
       "blender": "5.3.0",
       "builtAt": "2026-12-05"
+    },
+    {
+      "id": "crew_elijah_meshy",
+      "name": "Elijah (Meshy character)",
+      "category": "character",
+      "program": null,
+      "license": "Made in Meshy (meshy.ai) on Jay's paid plan with the Private license (Growing Up Academy owns it), from the approved painted Elijah art.",
+      "approval": "draft",
+      "buildScript": "scripts/blender/import_meshy.py",
+      "source": "Meshy (meshy.ai), Jay's account: \"Bright Young Scholar\", made 2026-12-20, remeshed to 10K, rigged, Idle + Wave One Hand + Agree Gesture",
+      "file": "/world/models/crew_elijah_meshy.glb",
+      "thumbnail": null,
+      "version": "6993bc50cea6",
+      "bytes": 1173340,
+      "triangles": 10395,
+      "drawCalls": 1,
+      "maxTextureSize": 1024,
+      "animations": [
+        "idle",
+        "wave",
+        "nod"
+      ],
+      "blender": "5.3.0",
+      "builtAt": "2026-12-20"
     },
     {
       "id": "crew_jordan",
@@ -94,23 +142,24 @@
     },
     {
       "id": "crew_jordan_meshy",
-      "name": "Jordan (Meshy trial character)",
+      "name": "Jordan (Meshy character)",
       "category": "character",
       "program": null,
       "license": "Made in Meshy (meshy.ai) on Jay's paid plan with the Private license (Growing Up Academy owns it), from the approved painted Jordan art.",
       "approval": "draft",
       "buildScript": "scripts/blender/import_meshy.py",
-      "source": "Meshy (meshy.ai), Jay's account: \"Star Hoodie Smile\", made 2026-12-20, remeshed to 10K, rigged, Idle + Wave One Hand",
+      "source": "Meshy (meshy.ai), Jay's account: \"Star Hoodie Smile\", made 2026-12-20, remeshed to 10K, rigged, Idle + Wave One Hand (nod = Agree Gesture from Sofia's file, same Meshy rig)",
       "file": "/world/models/crew_jordan_meshy.glb",
       "thumbnail": null,
-      "version": "3fe8341ee540",
-      "bytes": 802080,
+      "version": "a44a6371946f",
+      "bytes": 905136,
       "triangles": 10000,
       "drawCalls": 1,
       "maxTextureSize": 1024,
       "animations": [
         "idle",
-        "wave"
+        "wave",
+        "nod"
       ],
       "blender": "5.3.0",
       "builtAt": "2026-12-20"
@@ -140,6 +189,30 @@
       "builtAt": "2026-12-05"
     },
     {
+      "id": "crew_maya_meshy",
+      "name": "Maya (Meshy character)",
+      "category": "character",
+      "program": null,
+      "license": "Made in Meshy (meshy.ai) on Jay's paid plan with the Private license (Growing Up Academy owns it), from the approved painted Maya art.",
+      "approval": "draft",
+      "buildScript": "scripts/blender/import_meshy.py",
+      "source": "Meshy (meshy.ai), Jay's account: \"Sunny Backpack Smile\", made 2026-12-20, remeshed to 10K, rigged, Idle + Wave One Hand + Agree Gesture",
+      "file": "/world/models/crew_maya_meshy.glb",
+      "thumbnail": null,
+      "version": "4f6f3fc6a740",
+      "bytes": 1249052,
+      "triangles": 10000,
+      "drawCalls": 1,
+      "maxTextureSize": 1024,
+      "animations": [
+        "idle",
+        "wave",
+        "nod"
+      ],
+      "blender": "5.3.0",
+      "builtAt": "2026-12-20"
+    },
+    {
       "id": "crew_sofia",
       "name": "Sofia (draft character)",
       "category": "character",
@@ -162,6 +235,30 @@
       ],
       "blender": "5.3.0",
       "builtAt": "2026-12-05"
+    },
+    {
+      "id": "crew_sofia_meshy",
+      "name": "Sofia (Meshy character)",
+      "category": "character",
+      "program": null,
+      "license": "Made in Meshy (meshy.ai) on Jay's paid plan with the Private license (Growing Up Academy owns it), from the approved painted Sofia art.",
+      "approval": "draft",
+      "buildScript": "scripts/blender/import_meshy.py",
+      "source": "Meshy (meshy.ai), Jay's account: \"Sunny Day Smile\", made 2026-12-20, remeshed to 10K, rigged, Idle + Wave One Hand + Agree Gesture",
+      "file": "/world/models/crew_sofia_meshy.glb",
+      "thumbnail": null,
+      "version": "d31460fb59db",
+      "bytes": 849132,
+      "triangles": 10000,
+      "drawCalls": 1,
+      "maxTextureSize": 1024,
+      "animations": [
+        "idle",
+        "wave",
+        "nod"
+      ],
+      "blender": "5.3.0",
+      "builtAt": "2026-12-20"
     },
     {
       "id": "grocery",
@@ -206,6 +303,30 @@
       ],
       "blender": "5.3.0",
       "builtAt": "2026-12-04"
+    },
+    {
+      "id": "ms_grace_meshy",
+      "name": "Ms. Grace (Meshy character)",
+      "category": "character",
+      "program": null,
+      "license": "Made in Meshy (meshy.ai) on Jay's paid plan with the Private license (Growing Up Academy owns it), from the approved painted Ms. Grace art.",
+      "approval": "draft",
+      "buildScript": "scripts/blender/import_meshy.py",
+      "source": "Meshy (meshy.ai), Jay's account: \"Golden Confidence\", made 2026-12-20, remeshed to 10K, rigged, Idle + Wave One Hand + Agree Gesture",
+      "file": "/world/models/ms_grace_meshy.glb",
+      "thumbnail": null,
+      "version": "e1a1d354917e",
+      "bytes": 925956,
+      "triangles": 10000,
+      "drawCalls": 1,
+      "maxTextureSize": 1024,
+      "animations": [
+        "idle",
+        "wave",
+        "nod"
+      ],
+      "blender": "5.3.0",
+      "builtAt": "2026-12-20"
     },
     {
       "id": "restaurant",

@@ -31,7 +31,7 @@ export const CREW_MEMBERS: CrewMember[] = [
     slug: "jordan",
     name: "Jordan",
     age: 12,
-    asset: "crew_jordan",
+    asset: "crew_jordan_meshy",
     angle: 305,
     radius: 6.8,
     place: "leadership-hall",
@@ -45,7 +45,7 @@ export const CREW_MEMBERS: CrewMember[] = [
     slug: "maya",
     name: "Maya",
     age: 11,
-    asset: "crew_maya",
+    asset: "crew_maya_meshy",
     angle: 235,
     radius: 6.8,
     place: "confidence-center",
@@ -59,7 +59,7 @@ export const CREW_MEMBERS: CrewMember[] = [
     slug: "cameron",
     name: "Cameron",
     age: 10,
-    asset: "crew_cameron",
+    asset: "crew_cameron_meshy",
     angle: 25,
     radius: 6.8,
     place: "friendship-lounge",
@@ -73,7 +73,7 @@ export const CREW_MEMBERS: CrewMember[] = [
     slug: "sofia",
     name: "Sofia",
     age: 12,
-    asset: "crew_sofia",
+    asset: "crew_sofia_meshy",
     angle: 155,
     radius: 6.8,
     place: "emotional-intelligence-center",
@@ -87,7 +87,7 @@ export const CREW_MEMBERS: CrewMember[] = [
     slug: "elijah",
     name: "Elijah",
     age: 9,
-    asset: "crew_elijah",
+    asset: "crew_elijah_meshy",
     angle: 120,
     radius: 6.8,
     place: "storybook-library",
@@ -108,15 +108,6 @@ export function crewPosition(m: CrewMember): [number, number, number] {
   const round = (n: number) => Math.round(n * 1000) / 1000;
   return [round(Math.cos(a) * m.radius), 0, round(-Math.sin(a) * m.radius)];
 }
-
-/**
- * TRIAL (2026-12-20): Jordan made in Meshy from the approved painted art,
- * standing just beside the draft Jordan so Jay can compare the two looks.
- * Remove this (and its asset) once Jay picks one. No collider, so it never
- * changes how children walk around the plaza.
- */
-export const MESHY_TRIAL = { asset: "crew_jordan_meshy", angle: 290, radius: 6.8 } as const;
-export const MESHY_TRIAL_POSITION: [number, number, number] = crewPosition({ ...CREW_MEMBERS[0], ...MESHY_TRIAL });
 
 /** Each kid is a place to visit in the plaza, so the nearest button and the list reach them. */
 export const CREW_SPOTS: Spot[] = CREW_MEMBERS.map((m) => ({

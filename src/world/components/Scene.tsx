@@ -3,13 +3,13 @@
 import { useAnimations, useGLTF, useTexture } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import { CapsuleCollider, CuboidCollider, CylinderCollider, RigidBody, useRapier, type RapierCollider, type RapierRigidBody } from "@react-three/rapier";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { CanvasTexture, LoopOnce, MathUtils, SRGBColorSpace, Vector3, type Group, type Mesh, type PerspectiveCamera } from "three";
 import type { AvatarChoice } from "@/lib/avatars";
 import type { WorldComfort } from "../accessibility/comfort";
 import { DraftAvatar } from "../characters/DraftAvatar";
 import { createWalk, keyDirection, toWorld, walkStep, type RoundObstacle, type WorldInput } from "../controllers/input";
-import { CREW_COLLIDERS, CREW_MEMBERS, crewPosition, MESHY_TRIAL, MESHY_TRIAL_POSITION } from "../crew";
+import { CREW_COLLIDERS, CREW_MEMBERS, crewPosition } from "../crew";
 import { assetUrl, COURTYARD, SCENES, type SceneData, type SceneId, type SignSpot, type Spot } from "../scenes";
 
 const WALK_SPEED = 3.2; // meters per second: a calm walking pace
@@ -286,10 +286,12 @@ export function Player({ avatar, input: inputRef, comfort, paused, spawn, facing
       if (firstPerson && (stick.x || stick.y)) {
         // Through their own eyes: left and right turn the view, up and down walk.
         input.target = null;
+        input.faceAt = null;
         input.cameraYaw -= stick.x * STICK_TURN * dt;
         if (Math.abs(stick.y) > 0.15) dir = toWorld({ x: 0, y: Math.sign(stick.y) }, input.cameraYaw);
       } else if (stick.x || stick.y) {
         input.target = null; // steering by hand cancels tap-to-move
+        input.faceAt = null;
         dir = toWorld(stick, input.cameraYaw);
       } else if (input.target) {
         const t = b.translation();
@@ -306,6 +308,16 @@ export function Player({ avatar, input: inputRef, comfort, paused, spawn, facing
           }
         }
       }
+    }
+    if (!paused && firstPerson && !input.target && input.faceAt) {
+      // Arrived beside a friend or a place: turn to look at it.
+      const t = b.translation();
+      let diff = Math.atan2(-(input.faceAt[0] - t.x), -(input.faceAt[1] - t.z)) - input.cameraYaw;
+      diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+      if (comfort.reducedMotion || Math.abs(diff) < 0.01) {
+        input.cameraYaw += diff;
+        input.faceAt = null;
+      } else input.cameraYaw += diff * Math.min(1, AUTO_TURN * dt);
     }
     const speed = Math.hypot(dir[0], dir[1]) > 0 ? WALK_SPEED : 0;
     controller.computeColliderMovement(col, { x: dir[0] * speed * dt, y: 0, z: dir[1] * speed * dt });
@@ -487,7 +499,18 @@ export function TapFloor({ radius, onTap }: { radius: number; onTap: (x: number,
  * greet on, they wave once when the child first comes close. With "Less
  * movement" on they stand still and only turn.
  */
-export function Character({ asset, position, player, gesture = null, greet = false, reducedMotion }: { asset: string; position: [number, number, number]; player: React.RefObject<Vector3>; gesture?: { name: "wave" | "nod"; n: number } | null; greet?: boolean; reducedMotion: boolean }) {
+type CharacterProps = { asset: string; position: [number, number, number]; player: React.RefObject<Vector3>; gesture?: { name: "wave" | "nod"; n: number } | null; greet?: boolean; reducedMotion: boolean };
+
+/** A character loads on its own (about 1 MB each), so the scene shows first and each character appears when ready. */
+export function Character(props: CharacterProps) {
+  return (
+    <Suspense fallback={null}>
+      <CharacterModel {...props} />
+    </Suspense>
+  );
+}
+
+function CharacterModel({ asset, position, player, gesture = null, greet = false, reducedMotion }: CharacterProps) {
   const group = useRef<Group>(null);
   const { scene, animations } = useGLTF(assetUrl(asset), false, true);
   const { actions, mixer } = useAnimations(animations, group);
@@ -549,9 +572,9 @@ export function Character({ asset, position, player, gesture = null, greet = fal
   );
 }
 
-/** Ms. Grace (draft 3D character) in the restaurant. */
+/** Ms. Grace (draft Meshy character) in the restaurant. */
 export function MsGrace(props: { position: [number, number, number]; player: React.RefObject<Vector3>; gesture: { name: "wave" | "nod"; n: number } | null; reducedMotion: boolean }) {
-  return <Character asset="ms_grace" {...props} />;
+  return <Character asset="ms_grace_meshy" {...props} />;
 }
 
 /** The Charm Crew kids standing around the Welcome Plaza. */
@@ -561,7 +584,6 @@ export function CrewMembers({ player, reducedMotion }: { player: React.RefObject
       {CREW_MEMBERS.map((m) => (
         <Character key={m.slug} asset={m.asset} position={crewPosition(m)} player={player} greet reducedMotion={reducedMotion} />
       ))}
-      <Character asset={MESHY_TRIAL.asset} position={MESHY_TRIAL_POSITION} player={player} greet reducedMotion={reducedMotion} />
     </>
   );
 }
@@ -630,6 +652,4 @@ export function PlaceSetting({ scene, placements }: { scene: SceneData; placemen
 }
 
 for (const s of Object.values(SCENES)) useGLTF.preload(assetUrl(s.asset), false, true);
-useGLTF.preload(assetUrl("ms_grace"), false, true);
-for (const m of CREW_MEMBERS) useGLTF.preload(assetUrl(m.asset), false, true);
-useGLTF.preload(assetUrl(MESHY_TRIAL.asset), false, true);
+// Characters (about 1 MB each) load when their scene first shows them, not up front.

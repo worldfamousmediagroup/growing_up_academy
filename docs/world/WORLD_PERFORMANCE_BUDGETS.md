@@ -30,7 +30,12 @@ The device check picks a start: no WebGL 2 means Classic Learning; software GPUs
 | Restaurant (Phase Two) | 323 KB | 27,220 | 36 | 30 |
 | Academy Market (Phase Four) | 369 KB | 38,036 | 32 | 12 |
 | Ms. Grace (Phase Two) | 77 KB | 5,316 | 4 | 0 |
-| Jordan from Meshy (trial, 1024 px textures) | 783 KB | 10,000 | 1 | 0 |
+| Jordan from Meshy (1024 px textures) | 884 KB | 10,000 | 1 | 0 |
+| Maya from Meshy | 1,220 KB | 10,000 | 1 | 0 |
+| Cameron from Meshy | 1,036 KB | 10,000 | 1 | 0 |
+| Sofia from Meshy | 829 KB | 10,000 | 1 | 0 |
+| Elijah from Meshy | 1,146 KB | 10,395 | 1 | 0 |
+| Ms. Grace from Meshy | 904 KB | 10,000 | 1 | 0 |
 
 Real frame rates need a real iPad: Jay tests the first playable on his iPad in Phase Two.
 
@@ -38,4 +43,5 @@ Real frame rates need a real iPad: Jay tests the first playable on his iPad in P
 
 - The 3D code is a separate bundle that loads only on `/student/world` (`WorldLoader` uses `next/dynamic` with `ssr: false`). The dashboard never downloads it.
 - One scene at a time; leaving a scene frees it.
+- Characters (about 1 MB each from Meshy) load on their own after the scene, so the plaza shows first and each friend appears when ready.
 - File URLs carry a content version (`?v=`), so browsers cache them until they change.

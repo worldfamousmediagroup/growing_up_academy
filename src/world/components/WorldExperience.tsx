@@ -149,8 +149,9 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
   const moveStick = useCallback((x: number, y: number) => {
     input.current.move = { x, y };
   }, []);
-  const walkTo = useCallback((x: number, z: number) => {
+  const walkTo = useCallback((x: number, z: number, faceAt: [number, number] | null = null) => {
     input.current.target = [x, z];
+    input.current.faceAt = faceAt;
   }, []);
 
   const places = useMemo(() => Object.fromEntries(campus.map((p) => [p.slug, p])), [campus]);
@@ -158,6 +159,7 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
 
   const go = useCallback((to: SceneId) => {
     input.current.target = null;
+    input.current.faceAt = null;
     input.current.cameraYaw = 0;
     position.current.set(...spawnOf(to));
     setNearest(null);
@@ -385,7 +387,7 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
             </Physics>
             {scene === "courtyard" && <CrewMembers player={position} reducedMotion={comfort.reducedMotion} />}
             {scene === "restaurant" && graceAt && <MsGrace position={graceAt} player={position} gesture={gesture} reducedMotion={comfort.reducedMotion} />}
-            {scene === "grocery" && cameronAt && <Character asset="crew_cameron" position={cameronAt} player={position} gesture={gesture} reducedMotion={comfort.reducedMotion} />}
+            {scene === "grocery" && cameronAt && <Character asset="crew_cameron_meshy" position={cameronAt} player={position} gesture={gesture} reducedMotion={comfort.reducedMotion} />}
             {scene === "restaurant" && <PlaceSetting scene={SCENES.restaurant.data} placements={placements} />}
             {!missionOpen && <SpotMarkers spots={sceneSpots} comfort={comfort} next={nextSpot?.id ?? null} />}
             {comfort.guidedPath && !panel && <GuidedPath from={position} to={nextSpot} />}
@@ -448,7 +450,7 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
               key={s.id}
               type="button"
               className="pointer-events-auto min-h-12 rounded-full border-2 border-white bg-white/85 px-4 text-left text-base font-bold text-navy shadow hover:bg-white"
-              onClick={() => walkTo(...approachPoint(s))}
+              onClick={() => walkTo(...approachPoint(s), [s.position[0], s.position[2]])}
             >
               Go to {lines[s.id]?.title ?? s.label}
             </button>
