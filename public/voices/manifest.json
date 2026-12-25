@@ -1,29 +1,29 @@
 {
  "cast": {
   "ms-grace": {
-   "source": "Kokoro af_heart (free stand-in until the ElevenLabs voice is picked)",
-   "status": "stand-in",
-   "license": "Apache-2.0"
+   "source": "ElevenLabs voice Victoria (picked by Jay 2026-12-20/25)",
+   "status": "approved",
+   "license": "ElevenLabs paid plan (Creator) commercial license"
   },
   "jordan": {
-   "source": "Kokoro am_puck, raised 2 semitones (free stand-in until the ElevenLabs voice is picked)",
-   "status": "stand-in",
-   "license": "Apache-2.0"
+   "source": "ElevenLabs voice Lukas (picked by Jay 2026-12-20/25)",
+   "status": "approved",
+   "license": "ElevenLabs paid plan (Creator) commercial license"
   },
   "maya": {
-   "source": "Kokoro af_nicole, raised 2 semitones (free stand-in until the ElevenLabs voice is picked)",
-   "status": "stand-in",
-   "license": "Apache-2.0"
+   "source": "ElevenLabs voice Lily (picked by Jay 2026-12-20/25)",
+   "status": "approved",
+   "license": "ElevenLabs paid plan (Creator) commercial license"
   },
   "cameron": {
-   "source": "Kokoro am_echo, raised 3 semitones (free stand-in until the ElevenLabs voice is picked)",
-   "status": "stand-in",
-   "license": "Apache-2.0"
+   "source": "ElevenLabs voice Valf (picked by Jay 2026-12-25)",
+   "status": "approved",
+   "license": "ElevenLabs paid plan (Creator) commercial license"
   },
   "sofia": {
-   "source": "Kokoro af_bella, raised 2 semitones (free stand-in until the ElevenLabs voice is picked)",
-   "status": "stand-in",
-   "license": "Apache-2.0"
+   "source": "ElevenLabs voice Yuria, raised 3 semitones (picked by Jay 2026-12-20/25)",
+   "status": "approved",
+   "license": "ElevenLabs paid plan (Creator) commercial license"
   },
   "elijah": {
    "source": "Kokoro am_michael, raised 4 semitones (free stand-in until the ElevenLabs voice is picked)",
