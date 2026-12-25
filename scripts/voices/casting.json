@@ -51,12 +51,13 @@
     "elevenlabs_semitones": 3
   },
   "elijah": {
-    "source": "Kokoro am_michael, raised 4 semitones (free stand-in until the ElevenLabs voice is picked)",
-    "status": "stand-in",
-    "license": "Apache-2.0",
+    "source": "ElevenLabs voice Austin (picked by Jay 2026-12-25)",
+    "status": "approved",
+    "license": "ElevenLabs paid plan (Creator) commercial license",
     "voice": "am_michael",
     "speed": 0.95,
     "semitones": 4,
-    "elevenlabs_voice": null
+    "elevenlabs_voice": "Xb3zeLrTi6F4ziIcXdwk",
+    "elevenlabs_semitones": 0
   }
 }
