@@ -26,9 +26,9 @@
    "license": "ElevenLabs paid plan (Creator) commercial license"
   },
   "elijah": {
-   "source": "Kokoro am_michael, raised 4 semitones (free stand-in until the ElevenLabs voice is picked)",
-   "status": "stand-in",
-   "license": "Apache-2.0"
+   "source": "ElevenLabs voice Austin (picked by Jay 2026-12-25)",
+   "status": "approved",
+   "license": "ElevenLabs paid plan (Creator) commercial license"
   }
  },
  "clips": [
