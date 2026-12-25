@@ -12,14 +12,15 @@ Each Crew character speaks in their own recorded voice. Jay chose ElevenLabs for
 
 ## Voices today
 
-All six are **free stand-ins** (Kokoro, Apache-2.0, commercial use allowed; kids are adult voices raised a few semitones) until each ElevenLabs voice is picked and approved.
+Picked by Jay from ElevenLabs auditions (`design/voices/auditions*/`): Ms. Grace = Victoria, Jordan = Lukas, Maya = Lily, Cameron = Valf, Sofia = Yuria raised 3 semitones. Elijah keeps a free stand-in until his voice is picked. ElevenLabs does not offer child voices, so the kids use young cartoon voices, some raised a few semitones to sound younger. Each character's source, status and license are in `scripts/voices/casting.json` and `public/voices/manifest.json`.
 
-## Switching to ElevenLabs
+## Making recordings (GitHub Actions)
 
-1. Jay chooses a paid plan (commercial use needs a paid plan; Starter covers today's ~9,800 characters) and creates an API key.
-2. Jay picks and approves one voice per character in the ElevenLabs Voice Library or Voice Design. ElevenLabs does not allow child or child-like voices, so the kids will be young-sounding adult or teen voices.
-3. Put each voice id in `scripts/voices/casting.json` (`elevenlabs_voice`), update `source`, set `status` to `approved` and `license` to the plan's terms.
-4. `ELEVENLABS_API_KEY=... python3 scripts/voices/generate_voices.py --list --elevenlabs` (or `--only maya elijah`). It prints the characters used and the cost (about $0.08 per 1,000 characters).
-5. Listen, commit `public/voices/`, open a PR.
+The ElevenLabs key is the `ELEVENLABS_API_KEY` repository secret (Jay's existing ElevenLabs Creator account). `.github/workflows/voices.yml` runs when `scripts/voices/request.json` changes on a branch named `voices/...`, and commits the audio back to that branch:
 
-`--list` also writes `scripts/voices/lines/<character>.md`, the full script for each character with each line's file name; `--import DIR` brings in recordings made elsewhere (for example a voice actor) named `<character>/<id>.wav`.
+- `{"action": "audition", "round": 2, "only": ["elijah"], "per_character": 4, "search": ["gentle", "boy"]}` tries new Voice Library voices (never one offered before) plus younger-sounding copies, into `design/voices/auditions-<round>/`.
+- `{"action": "record", "only": [...]}` records every line of those characters with the voice in `casting.json` (`elevenlabs_voice`, `elevenlabs_semitones`) and prints the cost (about $0.08 per 1,000 characters; all 214 lines are about 9,800).
+
+Then listen, and merge the branch into a PR. Locally the same scripts run with `ELEVENLABS_API_KEY=... python3 scripts/voices/generate_voices.py --list --elevenlabs`.
+
+`--list` also writes `scripts/voices/lines/<character>.md`, the full script for each character with each line's file name; `--import DIR` brings in recordings made elsewhere (for example a voice actor) named `<character>/<id>.wav`. The API key has no Voice Design permission, so designed voices are not used.
