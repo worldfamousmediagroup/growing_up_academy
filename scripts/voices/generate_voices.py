@@ -151,7 +151,7 @@ def elevenlabs(lines, cast, only=None):
             raw = os.path.join(tmp, "line.mp3")
             with open(raw, "wb") as fh:
                 fh.write(audio)
-            to_mp3(raw, os.path.join(OUT, ch, f"{cid}.mp3"))
+            to_mp3(raw, os.path.join(OUT, ch, f"{cid}.mp3"), c.get("elevenlabs_semitones", 0))
             made += 1
             chars += len(text)
     print(f"recorded {made} lines with ElevenLabs ({chars} characters, about ${chars * 0.08 / 1000:.2f})")
