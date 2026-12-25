@@ -8,14 +8,14 @@ read the character's sample line, and saves the takes to
 design/voices/auditions/<character>/ with auditions.json (voice ids, names,
 descriptions) so Jay can listen and pick. Only fictional sample lines are sent.
 """
-import base64, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
+import base64, glob, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 ROUND = os.environ.get("AUDITION_ROUND", "1")
 OUT = os.path.join(ROOT, "design", "voices", "auditions" if ROUND == "1" else f"auditions-{ROUND}")
 PREVIOUS = os.path.join(ROOT, "design", "voices", "auditions", "auditions.json")
 API = "https://api.elevenlabs.io"
-PER_CHARACTER = 3
+PER_CHARACTER = int(os.environ.get("AUDITION_PER_CHARACTER", "3"))
 
 # ElevenLabs does not offer child voices, so the kids get young-sounding voices.
 AUDITIONS = {
@@ -59,7 +59,7 @@ def search(key, brief):
         if term:
             q["search"] = term
         for v in call("GET", "/v1/shared-voices", key, query=q).get("voices", []):
-            if v["voice_id"] not in seen and v["voice_id"] not in EXCLUDE and not re.search(r"sultry|sexy|seductive|flirt", (v.get("name", "") + v.get("description", "")).lower()):
+            if v["voice_id"] not in seen and v["voice_id"] not in EXCLUDE and not re.search(r"sultry|sexy|seductive|flirt|romantic|inspired by", (v.get("name", "") + v.get("description", "")).lower()):
                 seen.add(v["voice_id"])
                 found.append(v)
         if len(found) >= PER_CHARACTER * 3:
@@ -104,12 +104,17 @@ def main():
     if not key:
         sys.exit("ELEVENLABS_API_KEY is not set.")
     only = sys.argv[1:] or list(AUDITIONS)
-    if ROUND != "1" and os.path.exists(PREVIOUS):
-        for v in json.load(open(PREVIOUS)).values():
-            EXCLUDE.update(t["voice_id"] for t in v["takes"])
+    if ROUND != "1":
+        # Never offer a voice from an earlier round again.
+        for prev in glob.glob(os.path.join(ROOT, "design", "voices", "auditions*", "auditions.json")):
+            for v in json.load(open(prev)).values():
+                EXCLUDE.update(t["voice_id"] for t in v["takes"] if t.get("voice_id"))
+    extra_terms = [t for t in os.environ.get("AUDITION_SEARCH", "").split(",") if t]
     results = {}
     for ch in only:
-        brief = AUDITIONS[ch]
+        brief = dict(AUDITIONS[ch])
+        if extra_terms:
+            brief["search"] = extra_terms
         os.makedirs(os.path.join(OUT, ch), exist_ok=True)
         takes = []
         for v in ([] if DESIGN_ONLY else search(key, brief)):
