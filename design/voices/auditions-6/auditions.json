@@ -1,0 +1,62 @@
+{
+  "narrator": {
+    "line": "A boy in a blue cap came down the hill like a dropped marble. He was not late. He was nineteen minutes early. His watch had been wrong since Thursday.",
+    "takes": [
+      {
+        "option": 1,
+        "file": "design/voices/auditions-6/narrator/1-jon-warm-grounded-storyteller.mp3",
+        "voice_id": "MFZUKuGQUsGJPQjTS4wC",
+        "name": "Jon - Warm & Grounded Storyteller",
+        "description": "A warm, trustworthy American voice with a mature and grounded tone. Ideal for narration and commercials. It carries an intelligent and calm presence, making it perfect for delivering messages with clarity.",
+        "accent": "american",
+        "age": "middle_aged",
+        "gender": "male",
+        "use_case": "narrative_story"
+      },
+      {
+        "option": 2,
+        "file": "design/voices/auditions-6/narrator/2-roland-rodriguez-smooth-storyt.mp3",
+        "voice_id": "iZURAYccQtQd12U8kEcq",
+        "name": "Roland Rodriguez - Smooth Storyteller",
+        "description": "Middle-aged male voice. Suitable for Narrations & Storytelling.",
+        "accent": "american",
+        "age": "middle_aged",
+        "gender": "male",
+        "use_case": "narrative_story"
+      },
+      {
+        "option": 3,
+        "file": "design/voices/auditions-6/narrator/3-michael-c-vincent-suspenseful-.mp3",
+        "voice_id": "n1PvBOwxb8X6m7tahp2h",
+        "name": "Michael C. Vincent - Suspenseful Storyteller",
+        "description": "A cinematic voice built for suspense, horror, and mystery, theatrical in delivery and precise in emotion. Deep warmth and sharp clarity bring every dramatic story to life with gravitas and tension, perfect for film narration, audiobooks, and immersive storytelling.",
+        "accent": "american",
+        "age": "middle_aged",
+        "gender": "male",
+        "use_case": "narrative_story"
+      },
+      {
+        "option": 4,
+        "file": "design/voices/auditions-6/narrator/4-kenneth-storyteller.mp3",
+        "voice_id": "8z82LG47qQ2qjeeQB8lk",
+        "name": "Kenneth - Storyteller",
+        "description": "A calm, low-pitched baritone voice, with a slow, measured pace and very clear diction. This deliberate delivery creates a soothing yet mysterious atmosphere, making it ideal for narrative storytelling.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "narrative_story"
+      },
+      {
+        "option": 5,
+        "file": "design/voices/auditions-6/narrator/5-clancy-viral-long-form-storyte.mp3",
+        "voice_id": "FLpz0UhC9a7CIfUSBo6S",
+        "name": "Clancy - Viral Long-Form Storyteller",
+        "description": "Clancy\u2019s voice thrives in the world of modern social content\u2014built for Social Media, and anywhere attention is currency. It carries confidence without sounding stiff, energy without sounding forced. Clancy delivers lines with sharp timing, clear emphasis, and a natural rhythm that makes hooks hit ha",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "narrative_story"
+      }
+    ]
+  }
+}
