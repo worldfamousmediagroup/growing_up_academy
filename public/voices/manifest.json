@@ -29,6 +29,11 @@
    "source": "ElevenLabs voice Austin (picked by Jay 2026-12-25)",
    "status": "approved",
    "license": "ElevenLabs paid plan (Creator) commercial license"
+  },
+  "narrator": {
+   "source": "ElevenLabs voice Kenneth (picked by Jay 2026-12-26)",
+   "status": "approved",
+   "license": "ElevenLabs paid plan (Creator) commercial license"
   }
  },
  "clips": [

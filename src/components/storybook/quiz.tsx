@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { useNarration } from "./use-narration";
 import { stableShuffle, type Picture, type Quiz } from "@/lib/storybook";
 import { BookPicture } from "./picture";
 
@@ -47,11 +48,21 @@ export function QuizCard({ quiz: q, number, solved, onResult, files = "" }: { qu
   );
 }
 
+/** In a book with Read to me on, the reading speed; answers' feedback is then read aloud too. */
+export const ReadAloud = createContext<number | null>(null);
+
 /** `text` explains the right answer; `response` is written for the exact choice, right or not. */
 function Feedback({ ok, text, response }: { ok: boolean; text: string; response?: string }) {
+  const said = response ?? (ok ? `Yes! ${text}` : "Not quite. Have another try! ");
+  const rate = useContext(ReadAloud);
+  const narration = useNarration(rate ?? 1);
+  const { available, speak } = narration;
+  useEffect(() => {
+    if (rate !== null && available) speak([{ speaker: null, speakerSlug: null, text: said }]);
+  }, [rate, available, speak, said]);
   return (
     <p role="status" className={`rounded-2xl p-4 text-lg font-bold ${ok ? "bg-leaf/20 text-green-900" : "bg-sun/20 text-ink"}`}>
-      {response ?? (ok ? `Yes! ${text}` : "Not quite. Have another try! ")}
+      {said}
     </p>
   );
 }

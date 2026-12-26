@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { clipUrl, loadVoiceClips, playVoiceClip, stopVoiceClip } from "@/lib/voices";
+import { clipUrl, loadVoiceClips, NARRATOR, playVoiceClip, stopVoiceClip } from "@/lib/voices";
 
 /**
  * Read-to-me narration. A Crew line that has a recording plays in that
@@ -99,7 +99,8 @@ export function useNarration(rate: number) {
         };
         // The character's own recorded voice, when this exact line has one.
         // A recording has no word timings, so the whole line is highlighted.
-        const url = part.clip ?? clipUrl(clips, part.speakerSlug, part.text);
+        // Words with no speaker are read by the narrator's recorded voice when there is one.
+        const url = part.clip ?? clipUrl(clips, part.speakerSlug ?? NARRATOR, part.text);
         if (url) {
           setPartIndex(i);
           setWordAt(null);
