@@ -21,7 +21,8 @@ const PHONE = { width: 390, height: 844 };
 const game = (page: Page) => page.locator("main").filter({ visible: true });
 /** Picture buttons add words like "Try another one" after a tap, so match the start of the name. */
 const tap = (page: Page, label: string) => game(page).getByRole("button").filter({ hasText: label }).click();
-const next = (page: Page, name: string | RegExp) => game(page).getByRole("button", { name }).click();
+/** Whole names only: an answer like "Finish chewing, then talk." must not pass for the Finish button. */
+const next = (page: Page, name: string | RegExp) => game(page).getByRole("button", { name, exact: true }).click();
 const texts = (page: Page) => game(page).innerText();
 
 async function check(page: Page, name: string) {

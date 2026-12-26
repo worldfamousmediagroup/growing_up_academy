@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { familyWithChild, finishCharmSchool, serviceClient } from "./helpers";
+import { expectPageButtonsInView, familyWithChild, finishCharmSchool, serviceClient } from "./helpers";
 
 /**
  * Phase Two: a child reads The First Class (sample), makes a decision with a
@@ -22,6 +22,7 @@ test("a child reads Book One, decides, resumes and plays the quiz", async ({ pag
   for (let i = 0; i < 4; i++) await page.getByRole("button", { name: "Next →" }).click();
   await expect(page.getByText("Page 5 of 33")).toBeVisible();
   await expect(page.getByRole("button", { name: "Next →" })).toBeDisabled();
+  await expectPageButtonsInView(page);
   await page.getByRole("button", { name: /B\. Laugh/ }).click();
   await expect(page.getByText("Try another choice!")).toBeVisible();
   await page.getByRole("button", { name: /C\. Say "Excuse me, I'm sorry,"/ }).click();
@@ -68,6 +69,7 @@ test("the reading options never sit under the stars and avatar", async ({ page }
   await expect(page).toHaveURL(/\/student$/);
   await page.goto("/student/book/the-first-class");
   await expect(page.getByText("Page 1 of 33")).toBeVisible();
+  await expectPageButtonsInView(page);
   for (const width of [390, 820, 1080, 1100, 1366, 1821]) {
     await page.setViewportSize({ width, height: 1000 });
     const header = (await page.locator("[data-student-root] header").filter({ visible: true }).boundingBox())!;
