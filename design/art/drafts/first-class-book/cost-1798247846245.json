@@ -1,0 +1,106 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "spent_usd": 2.4242,
+  "items": [
+    {
+      "slug": "page-27",
+      "cost_usd": 0.1409
+    },
+    {
+      "slug": "page-28",
+      "cost_usd": 0.1236
+    },
+    {
+      "slug": "page-30",
+      "cost_usd": 0.1494
+    },
+    {
+      "slug": "page-31",
+      "cost_usd": 0.1579
+    },
+    {
+      "slug": "page-32",
+      "cost_usd": 0.1492
+    },
+    {
+      "slug": "page-34",
+      "cost_usd": 0.1288
+    },
+    {
+      "slug": "p35-1",
+      "cost_usd": 0.0864
+    },
+    {
+      "slug": "p35-2",
+      "cost_usd": 0.0822
+    },
+    {
+      "slug": "p35-3",
+      "cost_usd": 0.0823
+    },
+    {
+      "slug": "p35-4",
+      "cost_usd": 0.0821
+    },
+    {
+      "slug": "p36-a",
+      "cost_usd": 0.0739
+    },
+    {
+      "slug": "p36-b",
+      "cost_usd": 0.0697
+    },
+    {
+      "slug": "p36-c",
+      "cost_usd": 0.0697
+    },
+    {
+      "slug": "page-37",
+      "cost_usd": 0.1025
+    },
+    {
+      "slug": "page-38",
+      "cost_usd": 0.073
+    },
+    {
+      "slug": "page-39",
+      "cost_usd": 0.1224
+    },
+    {
+      "slug": "page-40",
+      "cost_usd": 0.1976
+    },
+    {
+      "slug": "back-cover",
+      "cost_usd": 0.1659
+    },
+    {
+      "slug": "fix-13",
+      "cost_usd": 0.0524
+    },
+    {
+      "slug": "fix-21",
+      "cost_usd": 0.0525
+    },
+    {
+      "slug": "fix-19b",
+      "cost_usd": 0.0523
+    },
+    {
+      "slug": "fix-20b",
+      "cost_usd": 0.0523
+    },
+    {
+      "slug": "fix-21b",
+      "cost_usd": 0.0523
+    },
+    {
+      "slug": "fix-24b",
+      "cost_usd": 0.0523
+    },
+    {
+      "slug": "fix-25b",
+      "cost_usd": 0.0523
+    }
+  ]
+}
