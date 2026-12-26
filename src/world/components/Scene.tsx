@@ -8,8 +8,10 @@ import { CanvasTexture, LoopOnce, MathUtils, SRGBColorSpace, Vector3, type Group
 import type { AvatarChoice } from "@/lib/avatars";
 import type { WorldComfort } from "../accessibility/comfort";
 import { DraftAvatar } from "../characters/DraftAvatar";
+import { attachMouth, mouthAnchor } from "../characters/TalkingMouth";
 import { createWalk, keyDirection, toWorld, walkStep, type RoundObstacle, type WorldInput } from "../controllers/input";
 import { CREW_COLLIDERS, CREW_MEMBERS, crewPosition } from "../crew";
+import { mouthAt, speechStore, useSpeech } from "../speech";
 import { assetUrl, COURTYARD, onFloor, SCENES, type SceneData, type SceneId, type SignSpot, type Spot } from "../scenes";
 
 const WALK_SPEED = 3.2; // meters per second: a calm walking pace
@@ -510,9 +512,22 @@ export function Character(props: CharacterProps) {
   );
 }
 
+/** The voice id of a character asset: "crew_maya_meshy" is "maya", "ms_grace_meshy" is "ms-grace". */
+export function speakerOf(asset: string): string {
+  return asset.replace(/_meshy$/, "").replace(/^crew_/, "").replace(/_/g, "-");
+}
+
 function CharacterModel({ asset, position, player, gesture = null, greet = false, reducedMotion }: CharacterProps) {
   const group = useRef<Group>(null);
   const { scene, animations } = useGLTF(assetUrl(asset), false, true);
+  // Their mouth opens and closes in time with whatever line they are saying.
+  const mouth = useMemo(() => {
+    const anchor = mouthAnchor(asset);
+    return anchor ? attachMouth(scene, anchor) : null;
+  }, [asset, scene]);
+  const speaker = speakerOf(asset);
+  const talk = useSpeech();
+  const talking = !!talk && talk.character === speaker;
   const { actions, mixer } = useAnimations(animations, group);
   const [hello, setHello] = useState<{ name: "wave"; n: number } | null>(null);
   const greeted = useRef(false);
@@ -529,6 +544,17 @@ function CharacterModel({ asset, position, player, gesture = null, greet = false
       idle.fadeOut(0.2);
     };
   }, [actions, reducedMotion]);
+  // While they talk, they gesture with their hands and nod along (not with "Less movement").
+  useEffect(() => {
+    const loop = actions.talk;
+    if (!talking || !loop || reducedMotion) return;
+    actions.idle?.fadeOut(0.3);
+    loop.reset().fadeIn(0.3).play();
+    return () => {
+      loop.fadeOut(0.3);
+      actions.idle?.reset().fadeIn(0.3).play();
+    };
+  }, [talking, actions, reducedMotion]);
   const play = gesture ?? hello;
   useEffect(() => {
     if (!play || reducedMotion) return;
@@ -546,6 +572,10 @@ function CharacterModel({ asset, position, player, gesture = null, greet = false
     return () => mixer.removeEventListener("finished", back);
   }, [play, actions, mixer, reducedMotion]);
   useFrame((_, dt) => {
+    if (mouth) {
+      const talk = speechStore.get();
+      mouth.set(talk && talk.character === speaker ? mouthAt(talk, performance.now()) : "X");
+    }
     const g = group.current;
     const p = player.current;
     if (!g || !p) return;

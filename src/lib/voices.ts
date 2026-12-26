@@ -77,8 +77,9 @@ export function stopVoiceClip() {
 /**
  * Plays one recording. `onEnd` runs when it finishes; `onFail` runs instead
  * if it can't play (for example, offline), so the caller can use the device voice.
+ * Returns the playing audio, so a 3D character can move its mouth in time with it.
  */
-export function playVoiceClip(url: string, rate: number, onEnd: () => void, onFail: () => void) {
+export function playVoiceClip(url: string, rate: number, onEnd: () => void, onFail: () => void): HTMLAudioElement {
   stopVoiceClip();
   const audio = new Audio(url);
   audio.playbackRate = rate;
@@ -96,4 +97,22 @@ export function playVoiceClip(url: string, rate: number, onEnd: () => void, onFa
     playing = null;
     onFail();
   });
+  return audio;
+}
+
+export type MouthShapes = { fps: number; clips: Record<string, { shapes: string }> };
+
+let mouthsPromise: Promise<MouthShapes> | null = null;
+
+/**
+ * Mouth shapes for every recording (public/voices/mouths.json, made by
+ * scripts/voices/mouth_shapes.py): one letter per frame, X closed, B slightly
+ * open, C open, D wide, E rounded. Loaded once; an error means "no shapes".
+ */
+export function loadMouthShapes(): Promise<MouthShapes> {
+  if (typeof window === "undefined") return Promise.resolve({ fps: 30, clips: {} });
+  mouthsPromise ??= fetch("/voices/mouths.json")
+    .then((r) => (r.ok ? (r.json() as Promise<MouthShapes>) : { fps: 30, clips: {} }))
+    .catch(() => ({ fps: 30, clips: {} }));
+  return mouthsPromise;
 }
