@@ -8,32 +8,12 @@
   "style": "Premium 3D animated children's feature film still, soft rounded character shapes, expressive faces, natural body language, richly detailed warm environment, cinematic lighting with gentle depth of field, baby blue and sunshine yellow accents, clean professional composition, no text, no letters, no numbers on signs, no logos, no watermark.",
   "items": [
     {
-      "slug": "page-26",
-      "size": "2640x1760",
-      "references": [
-        "design/art/drafts/crew-sheets-v1/cameron.png",
-        "design/art/drafts/crew-sheets-v1/elijah.png",
-        "design/art/drafts/first-class-samples/sheet-mr-bell.png",
-        "design/art/drafts/crew-sheets-v1/ms-grace.png",
-        "design/art/drafts/first-class-samples/page-29.png"
-      ],
-      "prompt": "A sunny courtyard garden beside the school. Under a small leafy lemon tree heavy with bright lemons, Cameron stands bareheaded with his blue cap held in both hands, looking up honestly at Mr. Bell. Elijah stands close beside Cameron, shoulder to shoulder, supporting him. Mr. Bell, bareheaded, in his apron, one hand resting on a big basket of lemons, listens seriously and kindly. Behind them is the cream wall of the school with blue trim and a tall classroom window with yellow curtains, and through the glass, small, Ms. Grace watches over them. Early afternoon light through leaves. The last reference image only shows the style of the building's rooms. No backpacks. Reference image 1 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 2 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 3 is Mr. Bell (adult in their sixties, warm light brown skin; hair: short, wavy silver hair and a neat silver mustache; green and white checked shirt with rolled sleeves, denim blue work apron, brown trousers, brown boots). Reference image 4 is Ms. Grace (adult in their thirties, medium-deep brown skin; hair: dark brown, braided into a high bun; navy blazer with rolled striped cuffs, gold flower brooch on the lapel, golden yellow blouse, light blue wide-leg trousers with a belt, yellow heels). Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
-    },
-    {
-      "slug": "fix-34a",
+      "slug": "fix-cover",
       "size": "1024x1024",
       "references": [
-        "design/art/drafts/first-class-book/crops/34a.jpg"
+        "design/art/drafts/first-class-book/crops/cover.jpg"
       ],
-      "prompt": "This is a cropped piece of a finished picture. Return exactly the same picture with one change: the girl with the big curls and yellow bow does not wear a backpack: remove the light blue backpack and its straps from her shoulders, showing only her coral red T-shirt with ruffled sleeves and the room behind her. Everything else, people, faces, position, colors, light and framing stays identical."
-    },
-    {
-      "slug": "fix-34b",
-      "size": "1024x1024",
-      "references": [
-        "design/art/drafts/first-class-book/crops/34b.jpg"
-      ],
-      "prompt": "This is a cropped piece of a finished picture. Return exactly the same picture with one change: the boy's royal blue hoodie has only one small yellow star, on his chest: remove the other yellow star, leaving plain blue cloth. Everything else, people, faces, position, colors, light and framing stays identical."
+      "prompt": "This is a cropped piece of a finished picture. Return exactly the same picture with one change: the lower arm and hand of the boy in the green shirt, hanging at his side at the left, looks pale, faded and see-through. Paint that arm and hand solid and natural, in the same warm light golden skin as his neck, with clear soft fingers. Everything else, position, colors, light and framing stays identical."
     }
   ]
 }
