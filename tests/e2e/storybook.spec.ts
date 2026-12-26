@@ -61,6 +61,29 @@ test("a child reads Book One, decides, resumes and plays the quiz", async ({ pag
   await expect(page.getByText("Quiz games finished: 1.")).toBeVisible();
 });
 
+/** On desktop the shell's stars and avatar float top right; the reader's own buttons must stay clear of them. */
+test("the reading options never sit under the stars and avatar", async ({ page }) => {
+  await familyWithChild(page, "Wren");
+  await page.getByRole("button", { name: "Open the academy for Wren" }).click();
+  await expect(page).toHaveURL(/\/student$/);
+  await page.goto("/student/book/the-first-class");
+  await expect(page.getByText("Page 1 of 33")).toBeVisible();
+  for (const width of [390, 820, 1080, 1100, 1366, 1821]) {
+    await page.setViewportSize({ width, height: 1000 });
+    const header = (await page.locator("[data-student-root] header").filter({ visible: true }).boundingBox())!;
+    const controls = page.getByRole("toolbar", { name: "Reading options" }).filter({ visible: true }).locator("button, label");
+    const boxes = [
+      await page.getByRole("link", { name: "← Library" }).filter({ visible: true }).boundingBox(),
+      ...(await Promise.all((await controls.all()).map((c) => c.boundingBox()))),
+    ];
+    expect(boxes.length).toBe(8);
+    for (const b of boxes) {
+      const overlaps = b!.x < header.x + header.width && b!.x + b!.width > header.x && b!.y < header.y + header.height && b!.y + b!.height > header.y;
+      expect(overlaps, `a reader button is under the stars at ${width}px wide`).toBe(false);
+    }
+  }
+});
+
 test("the free companion page plays the same quizzes without an account", async ({ page }) => {
   await page.goto("/q/b1");
   await expect(page).toHaveURL(/\/books\/the-first-class\/companion/);

@@ -121,9 +121,11 @@ export function StoryReader({ title, isSample, pages, characters, startPage, qui
   const nextPart = () => partNo++;
 
   return (
-    <div ref={root} className="flex min-h-[calc(100dvh-6rem)] flex-col gap-4 bg-[var(--stage-bg,#FBF6EA)] p-1 [&:fullscreen]:p-6">
+    <div ref={root} className="group flex min-h-[calc(100dvh-6rem)] flex-col gap-4 bg-[var(--stage-bg,#FBF6EA)] p-1 [&:fullscreen]:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-3">
+        {/* On desktop the shell's stars and avatar float over the top right corner, so the title row
+            leaves room for them and the reading options go underneath. Full screen hides them. */}
+        <div className="flex items-center gap-3 desk:group-[:not(:fullscreen)]:min-h-[84px] desk:group-[:not(:fullscreen)]:w-full desk:group-[:not(:fullscreen)]:pr-[340px]">
           <Link href={exitHref} className="flex min-h-11 items-center rounded-full bg-white px-4 font-bold text-royal shadow-card">← Library</Link>
           <h1 className="font-display text-xl text-royal sm:text-2xl">{title}</h1>
           {isSample && <span className="rounded-full bg-sun/30 px-3 py-1 text-xs font-bold text-ink">Sample story</span>}
