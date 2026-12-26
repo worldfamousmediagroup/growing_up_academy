@@ -1,0 +1,14 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "spent_usd": 0.2344,
+  "items": [
+    {
+      "slug": "cover-final",
+      "cost_usd": 0.1496
+    },
+    {
+      "slug": "page-04-final",
+      "cost_usd": 0.0848
+    }
+  ]
+}
