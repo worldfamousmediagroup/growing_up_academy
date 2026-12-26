@@ -109,11 +109,11 @@ The same blue front door and the same view as the last reference image. Mr. Bell
 == page-34 | 2640x1760 | sofia, maya, jordan, kai, cameron, elijah | set-blue-room |
 A busy, bright, funny look-and-find picture of free time in the classroom, seen from slightly above so that each little group is clearly separate. 1: at the left Maya is speaking, and Sofia talks over her with her mouth wide open and a hand up. 2: at the round table Jordan stretches his arm right across in front of Kai to grab a marker, and Kai, with his talker on its strap, leans back, annoyed. 3: on the rug Cameron leans his whole weight on Elijah, who leans away uncomfortably. 4: in the foreground a light blue backpack stands on a chair, open, and the hand and arm of one extra child with short blond hair and a white T-shirt is reaching inside it. 5: at the right in the open blue doorway a new student, a girl with a dark blue headscarf, a lilac dress and a lunchbox, stands alone, unnoticed, waiting shyly. Everyone clearly visible.
 
-== p35-1 | 1024x1024 | cameron, elijah | set-gate |
-Close, simple picture. Cameron has stopped and stands still, looking with wide, sorry eyes at a wet open sketchbook lying on the cobblestones between scattered lemons. Elijah kneels beside it. The golden gate behind them.
+== p35-1 | 1024x1024 | cameron, elijah | set-gate | design/art/drafts/first-class-book/page-05.jpg
+Close, simple picture. Cameron has stopped and stands still, looking with wide, sorry eyes at a wet open sketchbook lying on the cobblestones between scattered lemons, its smudged page showing the friendly blue dragon drawing from the last reference image. Elijah kneels beside it. The golden gate behind them.
 
 == p35-2 | 1024x1024 | cameron, elijah | set-gate | design/art/drafts/first-class-book/p35-1.jpg
-Close, simple picture, same place as the last reference image. Cameron, wearing his cap, explains honestly what he did, pointing at himself with one hand and back along the path with the other. Elijah stands holding the wet sketchbook and listens.
+Close, simple picture, same place as the last reference image. Cameron, wearing his cap, explains honestly what he did, pointing at himself with one hand and back along the path with the other. Elijah stands holding the wet open sketchbook with the smudged blue dragon drawing and listens.
 
 == p35-3 | 1024x1024 | cameron, elijah | set-gate | design/art/drafts/first-class-book/p35-1.jpg
 Close, simple picture, same place as the last reference image. Cameron has taken off his blue cap and holds it against his chest with both hands, his messy ginger hair sticking up, looking Elijah in the eyes, sincerely sorry. Elijah looks back, softening, the sketchbook under his arm.
@@ -121,8 +121,8 @@ Close, simple picture, same place as the last reference image. Cameron has taken
 == p35-4 | 1024x1024 | cameron, elijah | set-gate | design/art/drafts/first-class-book/p35-1.jpg
 Close, simple picture, same place as the last reference image. Cameron and Elijah kneel side by side and gently pat the open sketchbook dry together with a white cloth, both smiling.
 
-== p36-a | 1024x1024 | maya, elijah | - |
-A sunny school garden path with sunflowers. Maya stands a comfortable step away from Elijah and gives him a big wave and a big smile. Elijah, wearing his yellow backpack, waves back happily.
+== p36-a | 1024x1024 | maya, elijah | - | design/art/drafts/dashboard-v1/sky-academy.png
+A sunny garden path with sunflowers in front of the school building in the last reference image: smooth cream walls, blue roofs, a blue door, no bricks. Maya stands a comfortable step away from Elijah and gives him a big wave and a big smile. Elijah, wearing his yellow backpack, waves back happily.
 
 == p36-b | 1024x1024 | maya, elijah | - | design/art/drafts/first-class-book/p36-a.jpg
 The same garden path as the last reference image. Maya, meaning well, hugs Elijah from behind as a surprise. Elijah, wearing his yellow backpack, jumps, startled, shoulders up and eyes wide. Innocent, comic, gentle.

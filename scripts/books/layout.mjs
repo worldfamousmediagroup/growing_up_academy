@@ -30,7 +30,8 @@ const BOOKS = {
     ],
     backNote: "Includes five activities, a real-world mission and a certificate.",
     // Words shown on props in the pictures, placed over the art so they stay editable.
-    overlays: { 21: '<div class="sign"><small>Welcome</small><span>Prepared by the Team of</span><b>JORDAN</b></div>' },
+    // data-at is left, top, width and height as shares of the whole picture.
+    overlays: { 21: '<div class="sign" data-at="0.074 0.512 0.402 0.122"><small>Welcome</small><span>Prepared by the Team of</span><b>JORDAN</b></div>' },
     // The printed order of the shuffled steps on an "order_steps" page.
     shuffle: [3, 1, 4, 2],
     draw: { 33: "Draw somebody you noticed and thanked.", 36: "Draw how you like to say hello." },
@@ -82,17 +83,17 @@ body{width:816px;font-family:Nunito;color:#102D80}
 .text .letter{white-space:pre-line}
 .text .boom{font:700 34px/1 Fredoka;color:#D63A30;letter-spacing:2px;margin:9px 0 10px}
 .num{position:absolute;right:30px;bottom:22px;width:38px;height:38px;border-radius:50%;background:#FFD629;font:600 17px/38px Fredoka;text-align:center}
-.sign{position:absolute;text-align:center;font-family:Fredoka;color:#1D5FC4;line-height:1;transform-origin:center}
-.sign small{display:block;font-size:11px}.sign span{display:block;font-size:13px;margin:2px 0}.sign b{display:block;font-size:92px;letter-spacing:6px}
+.sign{position:absolute;text-align:center;font-family:Fredoka;color:#1D5FC4;line-height:1;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.sign small{font-size:8px}.sign span{font-size:8px;margin:1px 0}.sign b{font-size:48px;line-height:.86;letter-spacing:5px}
 .cover{height:816px}
 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cover .series{position:absolute;top:30px;width:100%;text-align:center;font:600 25px Fredoka;letter-spacing:.5px}
-.cover h1{position:absolute;top:58px;width:100%;text-align:center;font:700 104px/1 Fredoka;color:#fff;-webkit-text-stroke:14px #102D80;paint-order:stroke fill;text-shadow:0 6px 0 #6f94c8}
+.cover h1{position:absolute;top:58px;width:100%;text-align:center;font:700 104px/1 Fredoka;color:#fff;-webkit-text-stroke:14px #102D80;paint-order:stroke fill}
 .cover .sub{position:absolute;top:174px;width:100%;text-align:center}
 .cover .sub span{display:inline-block;background:#FFD629;border-radius:99px;padding:7px 24px;font:600 21px Fredoka}
 .cover .logo{position:absolute;right:20px;bottom:16px;width:128px}
-.back .blurb{position:absolute;top:58px;left:78px;right:78px;text-align:center;font-size:20px;font-weight:700;line-height:1.42}
-.back .blurb p+p{margin-top:12px}.back .blurb p:first-child{font:600 34px/1.2 Fredoka}
+.back .blurb{position:absolute;top:44px;left:62px;right:62px;padding:22px 30px 20px;border-radius:26px;background:#FFFDF6EB;text-align:center;font-size:18.5px;font-weight:700;line-height:1.38}
+.back .blurb p+p{margin-top:9px}.back .blurb p:first-child{font:600 34px/1.2 Fredoka}
 .back .blurb .note{font-size:16px}
 .back .logo{position:absolute;left:24px;bottom:18px;width:128px}
 .act{height:816px;padding:34px 46px 30px;background:#EAF5FF;display:flex;flex-direction:column}
@@ -100,7 +101,7 @@ body{width:816px;font-family:Nunito;color:#102D80}
 .act h2{font:600 38px/1.1 Fredoka;margin:10px 0 6px}
 .act .ask{font-size:19px;font-weight:700;line-height:1.35}
 .act .big{flex:1;min-height:0;margin:14px 0;border-radius:22px;overflow:hidden}
-.act .big img{width:100%;height:100%;object-fit:cover;display:block}
+.act .big img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
 .card{background:#fff;border-radius:20px;overflow:hidden;border:3px solid #BFDDF8;font-size:17px;font-weight:700;line-height:1.35}
 .card img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
@@ -108,7 +109,7 @@ body{width:816px;font-family:Nunito;color:#102D80}
 .card b,.opts b{display:inline-block;width:30px;height:30px;border-radius:50%;background:#102D80;color:#fff;font:600 17px/30px Fredoka;text-align:center;margin-right:7px}
 .cards.four{grid-template-columns:repeat(2,1fr);gap:14px 18px;margin-top:14px}
 .four .card{display:grid;grid-template-rows:auto 1fr}
-.four .card img{aspect-ratio:1.75;object-position:50% 25%}
+.four .card img{aspect-ratio:1.75;object-position:50% 0}
 .four .card div{display:flex;align-items:center;gap:12px}
 .four .card .blank{flex:none;width:48px;height:48px;border-radius:14px;border:3px dashed #102D80;background:#FFFDF6;padding:0}
 .draw{flex:1;margin:18px 0 14px;border:3px dashed #8FBFEA;border-radius:20px;background:#fff;padding:10px 16px;font:500 17px Fredoka}
@@ -125,8 +126,8 @@ body{width:816px;font-family:Nunito;color:#102D80}
 .recap h2{font-size:23px;margin:0 0 5px}.recap .cols p+p{margin-top:4px}
 .recap .quote{margin:12px 60px 0 0;font:500 17px/1.35 Fredoka}
 .cert{height:816px;text-align:center}
-.cert .in{position:absolute;left:120px;right:120px;top:118px}
-.cert h2{font:600 40px/1.1 Fredoka}.cert .in p{font-size:19px;font-weight:700;margin-top:16px;line-height:1.4}
+.cert .in{position:absolute;left:110px;right:110px;top:92px}
+.cert h2{font:600 40px/1.1 Fredoka}.cert .in p{font-size:19px;font-weight:700;margin-top:12px;line-height:1.35}
 .cert .line{border-bottom:3px solid #102D80;height:46px;margin:0 40px}
 .cert .small{font-size:15px!important}
 .cert .ready{font:600 18px Fredoka!important}`;
@@ -211,6 +212,14 @@ const tight = await tab.evaluate(() => {
     for (let size = 18; text && size >= 16; size -= 0.5) {
       Object.assign(text.style, { fontSize: `${size}px`, paddingLeft: `${size * 4.4}px`, paddingRight: `${size * 4.4}px`, paddingBottom: size < 18 ? "24px" : "" });
       if (pic.offsetHeight >= 540) break;
+    }
+    const sign = sheet.querySelector(".sign");
+    if (sign) {
+      const img = pic.querySelector("img");
+      const scale = Math.max(pic.offsetWidth / img.naturalWidth, pic.offsetHeight / img.naturalHeight);
+      const [w, h] = [img.naturalWidth * scale, img.naturalHeight * scale];
+      const [x, y, sw, sh] = sign.dataset.at.split(" ").map(Number);
+      Object.assign(sign.style, { left: `${(pic.offsetWidth - w) / 2 + x * w}px`, top: `${(pic.offsetHeight - h) / 2 + y * h}px`, width: `${sw * w}px`, height: `${sh * h}px` });
     }
     const inner = sheet.firstElementChild;
     if ((pic && pic.offsetHeight < 400) || inner.scrollHeight > 817) out.push(`${sheet.id}: art ${pic?.offsetHeight ?? "-"} px, content ${inner.scrollHeight} px`);
