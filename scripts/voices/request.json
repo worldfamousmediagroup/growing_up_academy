@@ -1,9 +1,14 @@
 {
   "_note": "Push a change to this file on a voices/... branch to run .github/workflows/voices.yml. action: audition (try voices for each character) or record (record every line with the voices in casting.json). only: limit to some characters. round: audition round (2+ searches cartoon voices, adds younger-sounding copies and designed voices). missing: true records only lines that have no recording yet (keeps every existing take).",
-  "action": "audition",
-  "round": 7,
+  "action": "record",
   "only": [
-    "narrator-woman"
+    "narrator",
+    "jordan",
+    "maya",
+    "cameron",
+    "sofia",
+    "elijah",
+    "ms-grace"
   ],
-  "per_character": 5
+  "missing": true
 }
