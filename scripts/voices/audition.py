@@ -21,8 +21,10 @@ PER_CHARACTER = int(os.environ.get("AUDITION_PER_CHARACTER", "3"))
 AUDITIONS = {
     "ms-grace": {"gender": "female", "age": "middle_aged", "search": ["warm", "friendly", "storyteller"],
                  "line": "True charm isn't about how you look, what you wear, or how much you have. It's about how you carry yourself, and how you treat others."},
-    "narrator": {"gender": None, "age": None, "use_case": "narrative_story", "search": ["storyteller", "children's audiobook", "warm narrator", "bedtime story"],
+    "narrator": {"gender": "male", "age": None, "use_case": "narrative_story", "search": ["storyteller", "children's audiobook", "warm narrator", "bedtime story"],
                  "line": "A boy in a blue cap came down the hill like a dropped marble. He was not late. He was nineteen minutes early. His watch had been wrong since Thursday."},
+    "narrator-woman": {"gender": "female", "age": None, "use_case": "narrative_story", "search": ["children's storyteller", "warm narrator", "bedtime story", "audiobook"],
+                       "line": "A boy in a blue cap came down the hill like a dropped marble. He was not late. He was nineteen minutes early. His watch had been wrong since Thursday."},
     "jordan": {"design": "A confident, upbeat young teenage boy, about 13, with a bright, clear voice. Friendly cartoon hero energy, American accent.", "gender": "male", "age": "young", "search": ["confident", "energetic", "animation"],
                "line": "Alright, Crew, let's go! I've got a plan. But first... what do you all think?"},
     "maya": {"design": "A gentle, thoughtful young teenage girl, about 12, with a soft, bright, clear voice. Warm and a little shy, American accent, cartoon character.", "gender": "female", "age": "young", "search": ["soft", "thoughtful", "animation"],
