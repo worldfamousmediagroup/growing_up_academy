@@ -1,0 +1,106 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "spent_usd": 2.5768,
+  "items": [
+    {
+      "slug": "page-05",
+      "cost_usd": 0.0941
+    },
+    {
+      "slug": "page-06",
+      "cost_usd": 0.1025
+    },
+    {
+      "slug": "page-07",
+      "cost_usd": 0.094
+    },
+    {
+      "slug": "page-09",
+      "cost_usd": 0.1197
+    },
+    {
+      "slug": "page-10",
+      "cost_usd": 0.1111
+    },
+    {
+      "slug": "page-11",
+      "cost_usd": 0.1282
+    },
+    {
+      "slug": "page-12",
+      "cost_usd": 0.137
+    },
+    {
+      "slug": "page-13",
+      "cost_usd": 0.1368
+    },
+    {
+      "slug": "page-14",
+      "cost_usd": 0.1284
+    },
+    {
+      "slug": "page-16",
+      "cost_usd": 0.1112
+    },
+    {
+      "slug": "page-17",
+      "cost_usd": 0.0939
+    },
+    {
+      "slug": "page-18",
+      "cost_usd": 0.1027
+    },
+    {
+      "slug": "page-19",
+      "cost_usd": 0.1027
+    },
+    {
+      "slug": "page-20",
+      "cost_usd": 0.094
+    },
+    {
+      "slug": "page-21",
+      "cost_usd": 0.1283
+    },
+    {
+      "slug": "page-22",
+      "cost_usd": 0.1025
+    },
+    {
+      "slug": "page-23",
+      "cost_usd": 0.0939
+    },
+    {
+      "slug": "page-24",
+      "cost_usd": 0.1282
+    },
+    {
+      "slug": "page-25",
+      "cost_usd": 0.1408
+    },
+    {
+      "slug": "p33-b",
+      "cost_usd": 0.0698
+    },
+    {
+      "slug": "p33-c",
+      "cost_usd": 0.0698
+    },
+    {
+      "slug": "p35-1",
+      "cost_usd": 0.0739
+    },
+    {
+      "slug": "p35-2",
+      "cost_usd": 0.0822
+    },
+    {
+      "slug": "p36-a",
+      "cost_usd": 0.0614
+    },
+    {
+      "slug": "p36-b",
+      "cost_usd": 0.0697
+    }
+  ]
+}
