@@ -32,7 +32,8 @@ export function createPublicClient() {
 
 /**
  * Service-role client. Bypasses row-level security, so it is used only for
- * verified Stripe webhooks, account deletion and data export, never for
+ * verified Stripe webhooks, account deletion and data export, and to fetch a
+ * book file once storybook_file_allowed has said yes. Never use it for
  * anything a request parameter can steer to another family.
  */
 export function createServiceClient() {

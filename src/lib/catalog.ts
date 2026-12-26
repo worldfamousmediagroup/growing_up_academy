@@ -65,17 +65,40 @@ export async function getCharacters() {
   return data ?? [];
 }
 
+/** A live book as a shelf shows it. Which edition is live is decided by the database. */
+export type LibraryBook = {
+  id: string;
+  slug: string;
+  series: string;
+  book_number: number | null;
+  title: string;
+  subtitle: string;
+  summary: string;
+  objectives: string[];
+  is_sample: boolean;
+  age_min: number;
+  age_max: number;
+  program_slug: string | null;
+  related_programs: string[];
+  edition: number;
+  cover_file: string | null;
+  cover_alt: string;
+  access: "free" | "premium" | "family";
+  preview_pages: number;
+  page_count: number;
+  activity_count: number;
+  released_at: string | null;
+  amazon_url: string | null;
+};
+
 export async function getStorybooks() {
   "use cache";
   cacheLife("minutes");
   cacheTag("catalog");
   const db = createPublicClient();
-  const { data, error } = await db
-    .from("storybooks")
-    .select("slug, series, book_number, title, subtitle, summary, objectives, amazon_url, is_sample")
-    .order("book_number");
+  const { data, error } = await db.rpc("library_books");
   if (error) throw error;
-  return data ?? [];
+  return (data ?? []) as LibraryBook[];
 }
 
 export async function getPlans() {
@@ -118,32 +141,34 @@ export async function isFlagOn(key: string): Promise<boolean> {
 export type BookCharacter = { slug: string; name: string; color: string };
 
 /**
- * A published storybook with its pages, quizzes and the characters who appear,
- * or null. Pages and quizzes that do not match the content schema are left out.
+ * A published storybook with its quizzes and the characters who appear, or
+ * null. Quizzes that do not match the content schema are left out. The pages
+ * are not here: they depend on the family's plan (readBook in lib/library.ts).
+ * Passing the edition just read keeps the two in step the moment a scheduled
+ * edition opens, because it is part of the cache key.
  */
-export async function getBook(slug: string) {
+export async function getBook(slug: string, edition?: number) {
   "use cache";
   cacheLife("minutes");
   cacheTag("catalog");
   const { parsePages, parseQuiz } = await import("@/lib/storybook");
   const db = createPublicClient();
-  const { data: book } = await db
-    .from("storybooks")
-    .select("id, slug, title, subtitle, summary, book_number, is_sample")
-    .eq("slug", slug)
-    .maybeSingle();
-  if (!book) return null;
-  const [{ data: pages }, { data: quizzes }, { data: characters }, { data: challenge }] = await Promise.all([
-    db.from("storybook_pages").select("page_number, layout, content").eq("storybook_id", book.id).order("page_number"),
-    db.from("activities").select("id, type, title, prompt, config, is_sample").eq("storybook_id", book.id).order("sort_order"),
+  const { data: books } = await db.rpc("library_books");
+  const book = ((books ?? []) as LibraryBook[]).find((b) => b.slug === slug);
+  if (!book || (edition !== undefined && book.edition !== edition)) return null;
+  const [{ data: quizzes }, { data: characters }, { data: challenge }, { data: open }] = await Promise.all([
+    db.from("activities").select("id, type, title, prompt, config, is_sample").eq("storybook_id", book.id).eq("edition", book.edition).order("sort_order"),
     db.from("characters").select("slug, name, signature_color").order("sort_order"),
     db.from("achievements").select("id, title").eq("related_storybook_id", book.id).limit(1).maybeSingle(),
+    // What a visitor may read; the companion page shows the challenge from it.
+    db.rpc("read_storybook", { book_slug: slug }),
   ]);
+  const mission = parsePages((open as { pages: Parameters<typeof parsePages>[0] } | null)?.pages ?? []).find((p) => p.layout === "challenge")?.content;
   return {
     ...book,
-    pages: parsePages(pages ?? []),
     quizzes: (quizzes ?? []).map(parseQuiz).filter((q) => q !== null),
     characters: (characters ?? []).map((c) => ({ slug: c.slug, name: c.name, color: c.signature_color })) as BookCharacter[],
     challenge: challenge ?? null,
+    challengeText: mission?.narration || mission?.paras?.map((p) => p.map((r) => r.t).join("")).join("\n") || null,
   };
 }

@@ -18,9 +18,9 @@ export default async function CertificatesPage() {
   return (
     <Container className="max-w-4xl space-y-6 py-10">
       <h1 className="text-4xl">Certificates</h1>
-      <p className="text-ink-soft">A certificate appears here each time your child earns a badge or a level. Graduates also receive the Charm School Diploma.</p>
+      <p className="text-ink-soft">A certificate appears here each time your child earns a badge or a level, or reads an illustrated book to the end and tries all of its activities. Graduates also receive the Charm School Diploma.</p>
       {certs.length === 0 ? (
-        <Card><p>No certificates yet. They arrive when you approve enough challenges for a badge.</p></Card>
+        <Card><p>No certificates yet. They arrive when your child finishes an illustrated book, or when you approve enough challenges for a badge.</p></Card>
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2">
           {certs.map((c) => (

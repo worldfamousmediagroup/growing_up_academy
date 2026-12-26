@@ -49,7 +49,7 @@
 
 - Row-level security on every table; server-side checks on every action; input validated with zod.
 - Staff roles: owner, content editor, content reviewer, support. Staff powers require a session that completed two-step sign-in (TOTP, assurance level aal2), enforced inside the database.
-- The service-role key is used only for verified Stripe webhooks, account deletion and aggregate admin counts.
+- The service-role key is used only for verified Stripe webhooks, account deletion, aggregate admin counts and fetching a book file after the database has said this reader may have it.
 - Admin changes, consent, child and account events are written to an append-only audit log.
 
 ## Data rights

@@ -18,7 +18,7 @@ Every setting is listed in `.env.example`. Never commit real values.
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Netlify | The site's URL, used in email links and Stripe redirects |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Netlify | Safe for the browser; row-level security protects data |
-| `SUPABASE_SECRET_KEY` | Netlify (server only) | Bypasses row-level security; used only by the webhook, account deletion and admin counts |
+| `SUPABASE_SECRET_KEY` | Netlify (server only) | Bypasses row-level security; used only by the webhook, account deletion, admin counts and book files (after the access check) |
 | `CHILD_MODE_SECRET` | Netlify (server only) | 32+ random characters; signs the child-mode cookie. Rotating it ends child mode on every device |
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Netlify (server only) | Test keys (`sk_test_`) until live billing is authorized |
 | `ALLOW_LIVE_BILLING` | Netlify | Leave unset. Set to `yes` only with the owner's written authorization |

@@ -31,6 +31,16 @@ Roles are granted by the owner in the database (`staff_roles`); an admin screen 
 
 Editors can submit for review but cannot publish, and cannot change a live lesson without moving it back to draft.
 
+**Manage Books.** Every storybook and its editions.
+
+1. *Add a finished book*: choose the book's `.json` file. It loads as a private draft; families still see the edition that is live.
+2. *Add or replace files*: choose all the pictures at once (`cover.webp`, `page-01.webp` and so on), and later any narration (`page-01.mp3`), one PDF and one EPUB. A file with the same name takes the place of the old one.
+3. *Preview the book* shows the draft exactly as a child would read it. *Edit its pages* changes the words or picture description of a single page.
+4. Choose who can read it (everyone, Premium and Family plans, or Family plan), how many pages everyone else can preview, and a release date if it should wait.
+5. Tick **I have read this book and I approve it**, then **Approve and publish**. Nothing reaches families without this step.
+
+**Unpublish** takes the edition back at once; families return to the edition before it. The page also shows how many children started and finished, as totals only.
+
 **Campus.** Rename buildings, edit descriptions, move them on the map (percent across and down) and hide or show them.
 
 **Characters.** The Charm Crew with their growth areas. Only the owner can mark a character's appearance as approved.

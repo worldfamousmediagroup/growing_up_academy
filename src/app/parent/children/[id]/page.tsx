@@ -91,7 +91,10 @@ export default async function EditChildPage({ params }: { params: Promise<{ id: 
         </Card>
       )}
       <Card className="space-y-3">
-        <h2 className="text-2xl">Reading and quiz games</h2>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-2xl">Reading and quiz games</h2>
+          <Link href={`/parent/children/${child.id}/reading`} className="rounded-full bg-royal px-5 py-3 font-bold text-white">Open reading report</Link>
+        </div>
         {(reading ?? []).length === 0 ? (
           <p className="text-ink-soft">{child.nickname} has not opened a storybook yet.</p>
         ) : (
