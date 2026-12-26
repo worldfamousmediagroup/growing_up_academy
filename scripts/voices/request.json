@@ -2,15 +2,18 @@
   "_note": "Push a change to this file on a voices/... branch to run .github/workflows/voices.yml. action: audition (try voices for each character) or record (record every line with the voices in casting.json). only: limit to some characters. round: audition round (2+ searches cartoon voices, adds younger-sounding copies and designed voices). missing: true records only lines that have no recording yet (keeps every existing take).",
   "action": "audition",
   "only": [
-    "elijah"
+    "elijah",
+    "elijah-woman"
   ],
-  "round": 8,
+  "round": 9,
   "per_character": 4,
   "search": [
-    "kid",
     "young boy",
-    "boy",
-    "little boy",
-    "cartoon kid"
+    "sweet",
+    "shy",
+    "soft-spoken",
+    "innocent",
+    "kid",
+    "boy"
   ]
 }

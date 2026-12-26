@@ -35,6 +35,9 @@ AUDITIONS = {
               "line": "Oh, I have an idea! Wait, sorry, you go first. I'm listening."},
     "elijah": {"design": "A soft-spoken, kind, slightly shy young boy cartoon character voice, light and high-pitched, American accent.", "gender": "male", "age": "young", "search": ["gentle", "soft", "shy"],
                "line": "Um... can I help too? I'm really good at sharing."},
+    # Animation often casts women as young boys: young female voices that can play a 9-year-old boy.
+    "elijah-woman": {"gender": "female", "age": "young", "search": ["young boy", "boy", "kid", "tomboy"],
+                     "line": "Um... can I help too? I'm really good at sharing."},
 }
 
 
