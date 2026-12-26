@@ -22,7 +22,7 @@ jobs:
       - name: Generate images
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          ART_CAP_USD: "10"
+          ART_CAP_USD: "3"
         run: |
           for f in design/art/*.json; do node scripts/art/generate.mjs "$f"; done
       - name: Commit images to this branch

@@ -1,0 +1,716 @@
+# THE FIRST CLASS
+# Charm School Kids: The Art of Growing Up, Book One
+# Speakers are marked {name}"..." so each voice can be recorded; the build script removes the marks.
+
+== 1 | An Invitation | intro
+The letter came in a blue envelope, with a gold sunflower pressed into the flap.
+
+Dear New Student,
+Your first class begins Monday at nine o'clock, in the Blue Room.
+Come as you are.
+Bring your charm.
+Warmly, Ms. Grace
+
+Six children, in six different houses, read it at six different breakfast tables. And all six asked the very same question.
+
+Bring my WHAT?
+SHOWS | Morning light on a kitchen table. A pale blue envelope and an open letter lie beside a bowl of cereal and a glass of orange juice. Through the window, far up a green hill, stands the academy with its golden dome.
+CAST | none
+PLACE | Kitchen table, 7:30 a.m., clear gold morning
+SKILL | Curiosity: what is charm?
+
+== 2 | Meet the Charm Crew | intro
+Jordan, 12, packed his speech, his trophies, and a second speech in case the first one went well.
+Maya, 11, wore a bracelet with a tiny silver moon. That's a charm. It must count.
+Cameron, 10, brought his lucky spoon. Do not ask him about the spoon unless you have an hour.
+Sofia, 12, brought herself. She felt that was plenty.
+Kai, 9, brought forty-one jokes, saved on the talker he uses to speak.
+And Elijah, 9, looked in every pocket he owned, and found no charm at all.
+SHOWS | Six friendly portraits on a sky-blue page scattered with small gold stars. Jordan hugs a box of trophies, Maya holds up a charm bracelet, Cameron salutes with a big wooden spoon, Sofia spreads her arms, Kai grins over his talker, and Elijah turns out an empty pocket.
+CAST | jordan, maya, cameron, sofia, kai, elijah
+PLACE | Portrait page, plain sky background with gold stars
+SKILL | Meeting the characters
+
+== 3 | The Gate That Stuck | story
+At eight forty-one on Monday morning, Elijah stood outside the golden gate of Growing Up Academy and wished he were shorter. It is hard to hide behind a gate made mostly of holes.
+
+Jingle, jingle. A man in a green checked shirt came down the path, pushing a cart full of lemons. A ring of keys swung from his belt.
+
+{mr-bell}"First day?" he asked.
+
+Elijah nodded.
+
+The man leaned his shoulder on the gate until it groaned open. {mr-bell}"She sticks a bit on first days," he said. {mr-bell}"So do people. Give it a minute."
+
+{elijah}"Thank you," said Elijah, so softly that only his shoes heard.
+SHOWS | Elijah stands small in front of tall golden gates, hugging his books. On the other side, Mr. Bell leans his shoulder into the gate to open it, smiling, beside a wooden cart piled with lemons.
+CAST | elijah, mr-bell
+PLACE | Academy gate, 8:41 a.m., low gold sun, dew on the grass
+SKILL | First hellos; saying thank you so it can be heard
+
+== 4 | Nineteen Minutes Early | story
+{cameron}"I'm late! I'm late! I'm SO late!"
+
+A boy in a blue cap came down the hill like a dropped marble. He was not late. He was nineteen minutes early. His watch had been wrong since Thursday.
+
+{cameron}"Coming throoooough!"
+
+He did not come through. He came into.
+
+Into the cart. Into Elijah. Up went the books. Up went the lemons. Up, turning slowly in the sunshine, went one wooden spoon.
+
+For a second it was almost beautiful.
+
+Then it all came down.
+SHOWS | The moment of the crash. Cameron, arms flung wide and mouth open, bumps the lemon cart. Books, pencils, dozens of lemons and a wooden spoon hang in the air. Elijah leans back with wide eyes behind his round glasses. Mr. Bell reaches out to steady the cart.
+CAST | cameron, elijah, mr-bell
+PLACE | Academy gate, moments later, same light
+SKILL | Consequences of rushing
+
+== 5 | Not Funny Anymore | story
+{cameron}"That," said the boy, flat on his back with a lemon on his stomach, {cameron}"was AMAZING. Did you see the spoon? It did a flip!"
+
+He laughed. It was a good laugh, the kind that usually gets other people going.
+
+Nobody got going.
+
+The other boy was kneeling beside a puddle. In the puddle was a sketchbook, open in the middle. A blue dragon was slowly turning into a blue cloud.
+
+The laugh ran out, all by itself.
+SHOWS | Close and low. Elijah kneels by a puddle, lifting a dripping sketchbook in both hands. The ink of a blue dragon is running down the page. Behind him Cameron sits up among scattered lemons, his smile just fading.
+CAST | elijah, cameron
+PLACE | Academy gate, puddle on the path, same light
+SKILL | Noticing how somebody else feels
+
+== 6 | Sorry, Take Two | story
+{cameron}"Sorry," said the boy in the cap. {cameron}"But I was late, and your books were kind of in the way, so..."
+
+He stopped. Even he could hear it. That wasn't a sorry. That was a sorry wearing a disguise.
+
+He took off his cap and tried again.
+
+{cameron}"I was running and I didn't look. I wrecked your dragon. I'm really sorry. Can I help fix it?"
+
+{elijah}"He was a sea dragon anyway," said Elijah, after a moment. {elijah}"He's just... more sea now."
+
+{cameron}"I'm Cameron."
+
+{elijah}"Elijah."
+
+They dried the pages on Cameron's shirt and raced off to find the Blue Room. Only Elijah looked back. Behind them, the man was picking up the lemons, one by one, by himself.
+SHOWS | Cameron, cap in hand and hair sticking up, gently presses the wet sketchbook page against his teal shirt while Elijah gives a small, surprised smile. In the background Mr. Bell bends to gather lemons alone.
+CAST | cameron, elijah, mr-bell
+PLACE | Academy gate, 8:50 a.m., sun a little higher
+SKILL | A sincere apology: what I did, I'm sorry, how can I fix it?
+
+== 7 | First Impressions Are Everything | story
+Jordan had been practicing since six.
+
+{jordan}"First impressions," he told his speech cards, climbing the front steps with a box of trophies on his hip, {jordan}"are everything. People decide who you are in seven seconds."
+
+The big front door swung open. A man with a cart of lemons was holding it for him.
+
+Jordan walked straight through, eyes on his cards.
+
+{jordan}"People remember," he read, {jordan}"how you make them feel."
+
+Behind him, the door clicked shut. Jingle, jingle.
+SHOWS | Jordan strides through a tall blue front door, reading a speech card, with a box of gold trophies under one arm. Mr. Bell holds the door wide for him and looks after him with raised eyebrows. Jordan has not noticed.
+CAST | jordan, mr-bell
+PLACE | Academy front steps and entrance hall, 8:52 a.m., sun through the doorway
+SKILL | Noticing people who help us (the reader spots it first)
+
+== 8 | Wave, Shake or Bump | story
+A woman in a navy jacket waited outside the Blue Room. She had a gold flower on her lapel, and she looked as if she had been hoping for you in particular.
+
+{ms-grace}"Good morning. I'm Ms. Grace. I say hello three ways," she said. {ms-grace}"A wave, a handshake or an elbow bump. You choose."
+
+Jordan chose the handshake, and the speech.
+
+{jordan}"Good morning. I am Jordan. I am captain of three teams, and I have been described as a natural leader."
+
+{ms-grace}"I'm glad you're here, Jordan," said Ms. Grace, when he had quite finished. {ms-grace}"And who is this you've brought with you?"
+
+Jordan turned around. There was a girl behind him. She had been there since the stairs.
+SHOWS | Ms. Grace shakes Jordan's hand warmly outside a blue classroom door. A step behind him, half hidden by his trophy box, stands Maya, holding one strap of her backpack.
+CAST | ms-grace, jordan, maya
+PLACE | Hallway outside the Blue Room, 8:55 a.m., soft window light
+SKILL | Greetings, and choosing the greeting you like
+
+== 9 | Papaya | story
+{maya}"I'm Maya," said the girl, to the floor.
+
+{jordan}"Kaia?" said Jordan.
+
+{maya}"Maya," she told her shoes.
+
+Cameron skidded around the corner with Elijah behind him. {cameron}"Did she say Papaya? That is the best name I have ever heard."
+
+It started as a small snort. Then Maya was laughing, and it is very hard to laugh and look at the floor at the same time. So she looked up.
+
+{maya}"MAYA!" she said.
+
+It rang down the hall and came back. Maya... aya... aya.
+
+{ms-grace}"Maya," said Ms. Grace, as if the echo had introduced them properly. {ms-grace}"What a pleasure."
+SHOWS | Maya, head up at last, laughs with her eyes shut and one hand over her mouth. Cameron and Elijah have just skidded into view, both laughing with her. Jordan grins, embarrassed. Ms. Grace watches fondly.
+CAST | maya, cameron, elijah, jordan, ms-grace
+PLACE | Hallway, moments later, same light
+SKILL | Saying your name so people can hear it
+
+== 10 | More of a Waver | story
+{sofia}"There you all are! I'm Sofia! I've been here for ages, I've already met the fish, his name is Kevin, I named him, oh, I love your glasses!"
+
+And she hugged Cameron. And she hugged Maya. And she hugged Elijah, who went as stiff as an ironing board.
+
+Elijah's heart was thumping. He could have said nothing. He was very good at saying nothing.
+
+{elijah}"I'm," he said. {elijah}"I'm more of a waver."
+
+Sofia let go at once and took two big steps back.
+
+{sofia}"Oh! Good to know," she said. She waved with both hands, like someone landing an airplane.
+
+Elijah waved back. It was, he thought, the nicest hello he'd had all day.
+SHOWS | Sofia stands two big steps back from Elijah, waving both arms high with a huge smile. Elijah, shoulders just starting to relax, lifts one hand in a small wave. The empty space between them is clear and comfortable.
+CAST | sofia, elijah, cameron, maya
+PLACE | Doorway of the Blue Room, 8:58 a.m., a round fishbowl with one orange fish visible inside
+SKILL | Personal space: saying what you like, and listening the first time
+
+== 11 | Knock, Knock | story
+There was one more. A boy with spiky black hair sat at the round table, tapping the picture buttons on a tablet in a blue case.
+
+{kai}"Hello," said the tablet, in a clear, friendly voice. {kai}"I am Kai. This is my talker. I talk with it. Knock, knock."
+
+{sofia}"Who's there?" said five people at once.
+
+Kai grinned and began to tap. This one took a few buttons.
+
+{kai}"Interrupting," said the talker.
+
+{sofia}"Interrupting what?" said Sofia. {sofia}"Interrupting teacher? Interrupting fish? Is it Kevin?"
+
+The bell rang, and everyone ran for a chair. Kai looked at his talker, and then at the ceiling.
+
+{kai}"Later," it said.
+SHOWS | Kai sits at a round table with his talker propped in front of him, one finger raised in mid-joke. Sofia leans in, already guessing. Behind them the others hurry toward chairs. Kai's face says he is used to this.
+CAST | kai, sofia, jordan, maya, cameron, elijah
+PLACE | The Blue Room: pale blue walls, round table, tall windows, yellow curtains, fishbowl, wall clock at nine
+SKILL | Every way of talking is real talking; waiting for someone to finish
+
+== 12 | Show Me Your Charm | story
+{ms-grace}"So," said Ms. Grace. {ms-grace}"Did everyone bring their charm?"
+
+Cameron put his spoon on the table. {cameron}"It's lucky."
+
+Maya held up her bracelet. Jordan lined up his trophies by height. Sofia stood, turned around once, and sat down again. Kai pressed a button, and his talker played a drumroll.
+
+Then it was Elijah's turn.
+
+{elijah}"I looked," he said. {elijah}"I looked everywhere. I don't think I have any."
+
+It went quiet enough to hear Kevin swim.
+
+Ms. Grace did not say {ms-grace}"Of course you do." She did not say {ms-grace}"Never mind." She just wrote something on a small card and tucked it in her pocket.
+
+{ms-grace}"Thank you for telling us the truth," she said. {ms-grace}"That isn't easy on a first day."
+SHOWS | Around the table sit a wooden spoon, a silver bracelet and a row of trophies. Elijah's place is empty in front of him, and he looks down at his open hands. The others have turned toward him, kindly and unsure. Ms. Grace listens.
+CAST | elijah, ms-grace, jordan, maya, cameron, sofia, kai
+PLACE | The Blue Room, 9:10 a.m., bright morning light
+SKILL | Honesty; listening without laughing or fixing
+
+== 13 | Three O'Clock | story
+{ms-grace}"At three o'clock today," said Ms. Grace, {ms-grace}"someone very important is coming through that door."
+
+Six backs sat up straighter.
+
+{ms-grace}"I'd like you to welcome them. A sign. Some lemonade. A proper hello. I'll be right here if you need me, but the welcome belongs to you."
+
+{jordan}"How important?" asked Jordan.
+
+{ms-grace}"This academy could not open without them."
+
+{cameron}"Is it a duke?" said Cameron.
+
+{ms-grace}"What does this have to do with charm?" asked Ms. Grace, before anybody else could. She smiled. {ms-grace}"Tell me at three."
+SHOWS | Ms. Grace points to the blue door, one eyebrow raised, enjoying the secret. Six children lean toward it as if it might open right now. The wall clock reads ten past nine. A big bowl of lemons waits on the side counter.
+CAST | ms-grace, jordan, maya, cameron, sofia, elijah, kai
+PLACE | The Blue Room, 9:12 a.m.
+SKILL | Responsibility: a real job to do together
+
+== 14 | Everybody Talks, Nobody Hears | story
+{jordan}"I'll be in charge," said Jordan.
+
+{sofia}"It's an astronaut," said Sofia. {sofia}"Or a queen. Or an astronaut queen."
+
+{cameron}"Duke," said Cameron.
+
+{maya}"What if we..." said Maya.
+
+{jordan}"We need a red carpet!" said Jordan.
+
+{maya}"I was thinking we could..." said Maya.
+
+{sofia}"And a fountain!" said Sofia. {sofia}"Do we have a fountain?"
+
+{maya}"Maybe just..." said Maya.
+
+{cameron}"DUKE," said Cameron.
+
+Maya closed her mouth. It wasn't a very big idea anyway. She folded it up small and put it away.
+SHOWS | Jordan, Sofia and Cameron all talk at once, arms waving, leaning across the table. In the middle of the noise Maya has one finger half raised and is lowering it, looking at the tabletop. Only Kai is looking at her.
+CAST | jordan, sofia, cameron, maya, kai, elijah
+PLACE | The Blue Room, 9:30 a.m., paper and markers all over the table
+SKILL | What interrupting does to the person who gets interrupted
+
+== 15 | How to Be Charming, by Jordan | story
+{jordan}"Charm," said Jordan, {jordan}"is looking important. Watch me."
+
+So they practiced looking important.
+
+Cameron made a bow tie out of a curtain cord. Sofia said {sofia}"Good aaaafternoon" in an accent from no country at all. Elijah balanced a book on his head and walked into the fishbowl shelf. ("Sorry, Kevin.")
+
+{jordan}"Now everybody bow!" said Jordan.
+
+Everybody bowed. At the same time. Toward the middle.
+
+BONK.
+
+{kai}"Ow," said Kai's talker, politely.
+SHOWS | Slapstick. Six children bow inward in a circle and bump heads. Cameron wears a yellow curtain cord as a bow tie, and a book slides off Elijah's head. Little gold stars float above them. Kevin the fish stares through the bowl.
+CAST | jordan, cameron, sofia, elijah, maya, kai
+PLACE | The Blue Room, 10:15 a.m., a yellow curtain hanging loose
+SKILL | Looking polished is not the same as being kind
+
+== 16 | The Sketchbook | story
+Elijah's sketchbook lay open on the windowsill to dry. Maya only meant to walk past it.
+
+But there was a dragon on it, reading a newspaper. She turned the page. There was a dragon brushing its teeth. She turned another.
+
+{maya}"Oh, these are WONDERFUL," she said, and she held the book up high for everyone to see. {maya}"Look! Look what Elijah can do!"
+
+They all looked. Sofia clapped. Cameron whistled.
+
+Elijah wasn't smiling. He was the color of a person who has just discovered he is on a stage.
+SHOWS | Maya, glowing with excitement, holds Elijah's sketchbook up high, open to a funny dragon reading a newspaper. Sofia and Cameron crowd in to look. At the edge of the picture Elijah stands frozen, one hand reaching out.
+CAST | maya, elijah, sofia, cameron
+PLACE | The Blue Room by the tall window, 11:00 a.m.
+SKILL | A kind thought can still cross a line
+
+== 17 | The Last Page | story
+{elijah}"I didn't say you could look," said Elijah.
+
+He said it quietly, but it landed.
+
+Maya's face went hot. She thought of saying it was a compliment. It WAS a compliment. But that wasn't what he'd said.
+
+She closed the book and held it out with both hands.
+
+{maya}"You're right," she said. {maya}"It's yours, and I should have asked you first. I'm sorry."
+
+Elijah wiped the cover with his sleeve. He thought about it.
+
+{elijah}"You can see the dragon ones," he decided. {elijah}"Just not the last page."
+
+{maya}"Okay," said Maya. And though she was very, very curious, she never asked what was on it.
+SHOWS | Maya offers the closed sketchbook back with both hands, meeting Elijah's eyes. Elijah takes it, his face softening. Window light falls between them. The others give them room.
+CAST | maya, elijah
+PLACE | The Blue Room by the tall window, a moment later
+SKILL | Asking first; respecting a boundary without arguing
+
+== 18 | Sugar? Spoon? Soup? | story
+After lunch, Cameron squeezed lemons, Sofia stirred, and Kai read the recipe.
+
+{cameron}"White stuff next!" said Cameron, tipping up a jar.
+
+Kai's eyes went wide. He started tapping.
+
+{kai}"S," said the talker.
+
+{sofia}"Sugar!" said Sofia. {sofia}"Yes! He's putting it in."
+
+Kai shook his head and tapped faster.
+
+{sofia}"Spoon? Soup? Sofia? Superb? Thank you, Kai!"
+
+Cameron poured in the whole jar. Kai pressed the last button.
+
+{kai}"SALT," said the talker. {kai}"That is SALT."
+SHOWS | At the counter, Cameron cheerfully empties a jar into a glass pitcher of lemonade while Sofia stirs with the lucky spoon and talks over her shoulder. Kai points at the jar with one hand and at his talker with the other, eyes enormous.
+CAST | cameron, sofia, kai
+PLACE | Side counter in the Blue Room, 1:15 p.m., squeezed lemon halves everywhere
+SKILL | Finishing someone's sentence is not the same as listening
+
+== 19 | The Taste Test | story
+{cameron}"How bad can it be?" said Cameron, and he took a gulp.
+
+His face folded up like a paper bag. One eye went away completely.
+
+{cameron}"It's," he croaked. {cameron}"It's the sea."
+
+There were no more lemons. It was twenty to two.
+
+{sofia}"Kai!" said Sofia. {sofia}"Why didn't you tell us?"
+
+Kai began to tap. This time, nobody guessed. Nobody helped. The clock ticked eleven times.
+
+{kai}"I was telling you," said the talker. {kai}"You kept finishing my sentence. You finished it wrong."
+SHOWS | Cameron's face is scrunched into an impossible knot, a glass of cloudy lemonade in his hand. Beside him Sofia's hands have dropped to her sides as she looks at Kai, who looks steadily back at her over his talker.
+CAST | cameron, sofia, kai
+PLACE | Side counter, 1:40 p.m. on the wall clock, light turning warmer
+SKILL | Consequences; giving someone the time they need
+
+== 20 | Faster Isn't Better | story
+Sofia sat down next to Kai. For once, she let a whole minute go by with nothing in it.
+
+{sofia}"I thought I was helping," she said at last. {sofia}"I wasn't. I was just being fast. I'm sorry, Kai."
+
+Then she asked him something, which is different from telling.
+
+{sofia}"What should I do next time?"
+
+She put both hands flat on her knees and waited. It was much harder than it looked.
+
+{kai}"Wait for me," said the talker. Tap, tap, tap. {kai}"I am very funny."
+
+{sofia}"I believe you," said Sofia.
+SHOWS | Sofia sits on a low stool beside Kai, hands flat on her knees, lips pressed together with the effort of waiting, eyes warm. Kai taps his talker, taking his time, one corner of his mouth going up.
+CAST | sofia, kai
+PLACE | Quiet corner of the Blue Room by the fishbowl, 1:45 p.m.
+SKILL | Listening with patience; asking how to do better
+
+== 21 | The Sign | story
+{jordan}"Ta-da!" said Jordan, and he unrolled the sign.
+
+It said Welcome, in letters the size of peas. Under that it said Prepared by the Team of JORDAN, in letters the size of watermelons.
+
+Nobody spoke.
+
+{maya}"Your name is bigger than the welcome," said Maya.
+
+{jordan}"Somebody has to be in charge!" Jordan's voice cracked. {jordan}"We've got no lemonade, no carpet, nobody follows the plan, and I'm the only one who's even trying!"
+
+He grabbed his box of trophies and marched out. The door did not slam. That was only because it was the kind that closes slowly, which somehow made it worse.
+SHOWS | Jordan stands with his chin up and his eyes shiny, trophy box in his arms, halfway out of the blue door. Behind him a long paper banner droops from the table, with a tiny line of writing at the top and an enormous scribble of blue below it. The other five look on, startled and hurt.
+CAST | jordan, maya, sofia, cameron, elijah, kai
+PLACE | The Blue Room, 1:50 p.m.
+SKILL | Being in charge is not the same as leading; big feelings
+NOTE | The sign lettering is added as live text over the art, so it stays editable.
+
+== 22 | Heavy, All That | story
+Halfway down the hall, the bottom fell out of the box.
+
+Trophies went everywhere. Jordan knelt down to grab them, and found he couldn't see very well, and rubbed his eyes hard with his sleeve.
+
+Jingle, jingle.
+
+The man with the keys knelt down too. He didn't say a word about the sleeve. He took a roll of tape from his apron and fixed the box, one careful strip at a time.
+
+{mr-bell}"Heavy," he said, {mr-bell}"all that."
+
+{jordan}"Yeah," said Jordan. And then, {jordan}"Thank you. I'm Jordan."
+
+{mr-bell}"I know," said the man. {mr-bell}"It's on all the trophies."
+SHOWS | In a long sunny hallway, Jordan and Mr. Bell kneel among scattered trophies. Mr. Bell smooths tape along the box. Jordan holds a small trophy, red-eyed, with the beginning of a smile. Through the open classroom door down the hall, Ms. Grace keeps a quiet eye on them.
+CAST | jordan, mr-bell, ms-grace
+PLACE | Hallway, 1:55 p.m., long bars of afternoon light
+SKILL | Accepting help; noticing without embarrassing someone
+
+== 23 | A Question | story
+Jordan laughed before he could stop himself. Then he did something he hadn't done all day. He asked a question.
+
+{jordan}"What's your name?"
+
+{mr-bell}"Mr. Bell. I look after the place. Thirty-one years."
+
+Thirty-one years of doors, thought Jordan. And then he thought of one door in particular.
+
+{jordan}"This morning," he said slowly. {jordan}"You held the door for me. And I didn't say anything."
+
+{mr-bell}"You were busy practicing," said Mr. Bell.
+
+{jordan}"What was I practicing?"
+
+Mr. Bell's eyes crinkled. {mr-bell}"First impressions."
+
+Jordan put his face in both hands. {jordan}"Oh, no," he said.
+SHOWS | Jordan covers his face with both hands, peeking through his fingers, half horrified and half laughing. Mr. Bell sits back on his heels, chuckling kindly, the mended box between them.
+CAST | jordan, mr-bell
+PLACE | Hallway, a moment later
+SKILL | Being curious about others; owning a mistake
+
+== 24 | Maya's Idea | story
+The blue door opened slowly.
+
+{jordan}"I made a sign about me," said Jordan. {jordan}"I made the whole day about me. That wasn't leading. I'm sorry."
+
+He sat down. Not at the front. Just in a chair.
+
+{jordan}"Maya? You had an idea this morning. You had it three times."
+
+Everyone turned and waited. Maya unfolded the small idea she'd put away.
+
+{maya}"What if we stop guessing who it is," she said, {maya}"and think about how we'd want to feel if it was us, coming through that door?"
+
+Elijah thought of a tall gold gate, and a stomach full of butterflies.
+
+{elijah}"Like somebody was hoping it was you," he said.
+SHOWS | Everyone sits around the table and all faces are turned to Maya, who sits tall and speaks with open hands. Jordan sits among the others, chin on his fists, truly listening. The mood is calm for the first time all day.
+CAST | jordan, maya, elijah, sofia, cameron, kai
+PLACE | The Blue Room, 2:05 p.m., golden afternoon light
+SKILL | Making room for quiet voices; empathy
+
+== 25 | Fifty-Five Minutes | story
+After that, it went fast.
+
+Elijah drew a dragon holding a door open. Maya painted the word WELCOME, as big as it deserved to be. Sofia asked, {sofia}"May I move your paints?" before she moved them, which used up one whole second and was worth it.
+
+Jordan swept the floor. Nobody had asked him to.
+
+Kai recorded a hello on his talker, and then recorded it again with better timing.
+
+{maya}"We still need lemonade," said Maya. {maya}"And there isn't one lemon left."
+
+Cameron had gone quiet. He turned his spoon over and over.
+
+{cameron}"I know who has lemons," he said. {cameron}"I sort of ran into him."
+SHOWS | A busy, happy workshop. Elijah and Maya kneel over a big banner with a friendly blue dragon holding open a door. Jordan sweeps. Sofia carries paint pots. Kai speaks to his talker's recorder. At the front Cameron looks at his spoon, thinking hard.
+CAST | elijah, maya, sofia, jordan, kai, cameron
+PLACE | The Blue Room, 2:10 p.m.
+SKILL | Teamwork; asking before touching other people's things
+
+== 26 | The Lemon Tree | story
+The lemon tree grew right outside the Blue Room windows. Mr. Bell was under it, filling a basket.
+
+{cameron}"Sir?" said Cameron. Elijah had come along to stand next to him, because some things are easier with someone standing next to you.
+
+{cameron}"I knocked over your cart this morning. I helped him, but I didn't help you. I just left you with all the lemons. That wasn't right, and I'm sorry."
+
+Mr. Bell considered him for a while.
+
+{mr-bell}"That's a good apology," he said. {mr-bell}"I didn't see a 'but' in it anywhere. What do you need?"
+
+{cameron}"Could we please have some lemons?" said Cameron. {cameron}"We'll pick them ourselves. And we'll pick yours, too."
+
+Then he carried the basket all the way back, walking. It was the hardest thing he had ever done.
+SHOWS | Under a lemon tree heavy with fruit, Cameron stands with his cap in his hands, looking up at Mr. Bell. Elijah stands close beside him. Mr. Bell rests a hand on his basket and listens. In the big window behind them Ms. Grace can be seen watching over them.
+CAST | cameron, elijah, mr-bell, ms-grace
+PLACE | Courtyard garden outside the Blue Room windows, 2:20 p.m.
+SKILL | Making it right with everyone you hurt; please
+
+== 27 | Two Fifty-Eight | story
+At two fifty-eight, everything was ready. The lemonade had been tasted by three separate people.
+
+They stood in a row and looked at the blue door.
+
+{elijah}"What if I forget what to say?" whispered Elijah.
+
+{cameron}"Then I'll wave with you," said Cameron, {cameron}"till you remember."
+
+Sofia held her own mouth shut with two fingers, just to be safe. Jordan started to step out in front. Then he looked down the row, and stepped back into line.
+
+{cameron}"I still say duke," breathed Cameron.
+
+Footsteps. Closer. Then a sound they all knew.
+
+Jingle, jingle.
+SHOWS | Seen from behind the six children, standing in a row under the dragon banner, facing the closed blue door. Cameron and Elijah stand shoulder to shoulder. A stripe of light shows under the door. A pitcher of lemonade glows on a small table.
+CAST | elijah, cameron, sofia, jordan, maya, kai
+PLACE | The Blue Room, 2:58 p.m. on the wall clock, deep gold light
+SKILL | Encouraging a nervous friend
+
+== 28 | The Guest | story
+The door opened.
+
+It was Mr. Bell. He had combed his hair. He was wearing a tie with small yellow lemons on it, and he held his cap in front of him in both hands, the way you do when you aren't sure where to stand.
+
+Cameron leaned over to see if the duke was behind him.
+
+There was no duke.
+
+There was only Mr. Bell, looking up at the banner, at the flowers, at the six of them in a row.
+
+{mr-bell}"Goodness," he said. {mr-bell}"Is this for me?"
+SHOWS | The blue door stands open and light pours in around Mr. Bell, neat and a little shy, in a lemon-print tie, his cap held in both hands. His eyes shine as he looks up at the banner. At the edge of the picture Cameron leans sideways to peek behind him.
+CAST | mr-bell, cameron, elijah, jordan
+PLACE | Doorway of the Blue Room, 3:00 p.m.
+SKILL | Nobody is unimportant
+
+== 29 | Louder Than Shoes | story
+{ms-grace}"This is Mr. Bell," said Ms. Grace. {ms-grace}"He opened the gate for each of you this morning. He is the first person every student here ever meets."
+
+She didn't say anything else. She didn't have to. You could see six people remembering.
+
+Jordan had a speech in his pocket. He left it there.
+
+And the one who stepped forward was Elijah.
+
+{elijah}"Good afternoon, Mr. Bell," he said. His knees were shaking, but his voice got there anyway. {elijah}"I'm Elijah. We met at the gate. I said thank you, but I think only my shoes heard me."
+
+He held out his hand.
+
+{elijah}"So, thank you."
+SHOWS | The heart of the book. Elijah has stepped out of the row and reaches up to shake Mr. Bell's hand, chin lifted, eyes bright behind his glasses. Mr. Bell bends to meet him, deeply touched. Behind them the friends watch with proud, soft faces, and Ms. Grace presses a hand to her heart.
+CAST | elijah, mr-bell, ms-grace, jordan, maya, cameron, sofia, kai
+PLACE | The Blue Room, 3:01 p.m., warm light from the open door
+SKILL | Greeting, introducing yourself and thanking someone, all in one brave moment
+
+== 30 | A Proper Welcome | story
+{maya}"Would you like to sit down?" asked Maya, in a voice that reached all the way across the room.
+
+Cameron poured the lemonade. {cameron}"It's sugar this time," he promised. {cameron}"We checked."
+
+{sofia}"Mr. Bell," said Sofia, {sofia}"how did you get lemons to grow on a hill?"
+
+It turned out to be a long story. It had a storm in it, and a goat. Twice Sofia thought of something wonderful to say. Twice she put her hands flat on her knees.
+
+It was a much better story with the ending on.
+
+And when Mr. Bell stood up to stretch, Jordan was already at the door, holding it open.
+SHOWS | Mr. Bell sits in the best chair, telling a story with his hands. Sofia leans forward, hands flat on her knees, completely caught up in it. Cameron carefully pours lemonade. Maya offers a plate of cookies and Kai laughs silently.
+CAST | mr-bell, sofia, cameron, maya, kai, jordan, elijah
+PLACE | The Blue Room, 3:20 p.m.
+SKILL | Being a good host; asking a question and hearing the whole answer
+
+== 31 | The Punchline | story
+{kai}"Knock, knock," said Kai's talker.
+
+Six friends, one teacher and one guest turned to look at him. {sofia}"Who's there?" said Sofia.
+
+Kai tapped. Everybody waited. Nobody guessed. Nobody so much as breathed.
+
+{kai}"Interrupting cow," said the talker.
+
+Sofia gave him all the time in the world. {sofia}"Interrupting cow wh..."
+
+{kai}"MOO," said the talker.
+
+There was a very short silence. Then Mr. Bell laughed so hard that he had to hold on to the table.
+
+{kai}"I have waited," said the talker, {kai}"ALL DAY."
+SHOWS | An explosion of laughter. Kai sits back with his arms spread like a champion, his talker on the table. Mr. Bell slaps the tabletop, Sofia doubles over, Cameron is on the floor, Jordan wipes his eyes, and Maya and Elijah lean on each other.
+CAST | kai, sofia, mr-bell, cameron, jordan, maya, elijah, ms-grace
+PLACE | The Blue Room, 3:40 p.m., rich gold light
+SKILL | Some things are worth waiting for
+
+== 32 | Good Morning | story
+{ms-grace}"So," said Ms. Grace, when the cups were washed. {ms-grace}"Did anyone find out what charm is?"
+
+They looked at the spoon, and the bracelet, and the trophies, still in their box.
+
+{elijah}"I don't think it's a thing you have," said Elijah slowly. {elijah}"I think it's a thing you do."
+
+Ms. Grace took the small card out of her pocket and gave it to him. She had written it at ten past nine that morning. It said: Elijah tells the truth, even when it's hard. That's charm.
+
+He put it in his sketchbook, on the last page.
+
+And on Tuesday, at eight forty-one, the golden gate groaned open.
+
+{elijah}"GOOD MORNING, MR. BELL!" yelled Elijah.
+
+They heard him all the way up the hill.
+SHOWS | A bright new morning at the golden gate. Elijah, out in front, waves with his whole arm and shouts his hello, while Jordan, Maya, Cameron, Sofia and Kai come up the path behind him, waving too. Mr. Bell holds the gate wide, beaming, his cart of lemons beside him.
+CAST | elijah, jordan, maya, cameron, sofia, kai, mr-bell
+PLACE | Academy gate, Tuesday, 8:41 a.m., the same view as page 3
+SKILL | Charm is how you treat people
+
+== 33 | Which One Shows True Charm? | activity | choose_illustration
+Mr. Bell is holding the door. His arms are full. Which picture shows true charm?
+A | Sofia walks through while looking at a tablet. | no | Sofia got inside, but Mr. Bell might feel invisible. Look at the pictures again: who notices him?
+B | Cameron races through to be first. | no | Being quick isn't unkind, but someone could get bumped, and Mr. Bell still has his hands full. Try one more time!
+C | Jordan looks at him, says "Thank you, Mr. Bell," and takes hold of the door. | yes | Yes! Jordan noticed, said thank you, and helped. It took three seconds.
+SHOWS | Three separate pictures, side by side, one for each choice, all at the same blue front door.
+CAST | sofia, cameron, jordan, mr-bell
+PLACE | Academy front door
+SKILL | Noticing and thanking
+
+== 34 | Spot the Mix-Ups | activity | spot_the_mistake
+It's free time in the Blue Room, and five things have gone a bit wrong. Can you find all five?
+1 | Sofia is talking while Maya is still in the middle of her sentence.
+2 | Jordan is reaching across Kai to grab a marker.
+3 | Cameron is leaning on Elijah, who is leaning away.
+4 | Maya's backpack is open, and someone's hand is inside it without asking.
+5 | Nobody has noticed the new student standing at the door.
+SHOWS | One big, busy, funny picture of the Blue Room with five small manners mix-ups to find.
+CAST | sofia, maya, jordan, kai, cameron, elijah
+PLACE | The Blue Room, free time
+SKILL | Seeing manners from the other person's side
+
+== 35 | Build a Real Apology | activity | order_steps
+Cameron's first sorry was wearing a disguise. Put his real one in order.
+1 | Stop, and look at what happened.
+2 | Say what you did. "I was running and I didn't look."
+3 | Say you're sorry, with no "but."
+4 | Ask how you can help make it right.
+SHOWS | Four small pictures of Cameron and Elijah at the gate: stopping, explaining, apologizing with his cap off, and drying the sketchbook together.
+CAST | cameron, elijah
+PLACE | Academy gate
+SKILL | A sincere apology
+
+== 36 | Which One Shows True Charm? | activity | choose_illustration
+Maya is excited to see Elijah on Monday morning. Elijah likes to wave. Which picture shows true charm?
+A | Maya gives a big wave and a big smile from a step away. | yes | Yes! Maya remembered what Elijah likes. That's a hello made just for him.
+B | Maya hugs him from behind as a surprise. | no | Maya means well, but surprises like that can make a person jump. What did Elijah say he likes?
+C | Maya says nothing, in case she gets it wrong. | no | Elijah might think she didn't see him. There's a hello that suits them both. Try again!
+SHOWS | Three separate pictures, side by side, one for each choice, on the garden path.
+CAST | maya, elijah
+PLACE | Garden path
+SKILL | Personal space
+
+== 37 | What Would You Do? | activity | scenario
+A new student sits alone at lunch. You can see they're nervous. There is more than one good answer!
+A | Sit nearby and say, "Hi, I'm ___. What's your name?" | good | Great. A name and a question is all it takes to start.
+B | Smile, wave, and let them come over when they're ready. | good | Good thinking. Some people need a minute, just like the gate.
+C | Whisper about them to a friend. | no | They would probably notice, and feel more alone. Pick a choice that would make you feel welcome.
+D | Ask if they'd like to join your game, and be okay with "no, thank you." | good | Lovely. Asking is kind, and so is accepting their answer.
+Think about it: When was the last time you were new somewhere? What did somebody do that helped?
+SHOWS | A sunny lunch terrace. A child we have not met sits alone at the end of a long table, looking at a closed lunchbox. The Charm Crew, two tables away, have just noticed.
+CAST | elijah, sofia, kai
+PLACE | Lunch terrace
+SKILL | Welcoming someone new
+
+== 38 | The Good Morning Mission | challenge
+Somebody in your world opens gates for you. Maybe they drive the bus, cook the lunch, or sweep the hall.
+1. With your grown-up, choose someone you both know who helps you.
+2. Look toward them, or wave, sign, or use your talker. Say hello in the way that suits you.
+3. Tell them your name, and ask for theirs.
+4. Thank them for one real thing they do.
+Your grown-up can come along, and can help you practice first. When you've done it, tell them how it went.
+This mission matches a challenge in your Achievement Handbook: Manners, number 2, "Greet someone politely and introduce yourself."
+SHOWS | Elijah, with his mother beside him, says hello to a smiling bus driver through the open door of a yellow school bus.
+CAST | elijah
+PLACE | A leafy street in the morning
+SKILL | Real-world practice, with a grown-up
+ACHIEVEMENT | manners 2
+
+== 39 | Answers and What We Learned | recap
+Page 33: C. Jordan noticed Mr. Bell, thanked him, and helped.
+Page 34: talking over Maya, reaching across Kai, leaning on Elijah, a hand in Maya's bag, and nobody welcoming the new student.
+Page 35: Stop and look. Say what you did. Say sorry with no "but." Ask how to make it right.
+Page 36: A. Elijah likes to wave, and Maya remembered.
+Page 37: A, B and D are all kind. They suit different people on different days.
+
+What the Crew found out:
+Cameron: A real sorry doesn't have a "but" in it.
+Sofia: Listening means letting people get to the end.
+Maya: Ask first, even when you're being nice. And your idea is worth saying out loud.
+Jordan: Learn somebody's name before you tell them all about yours.
+Elijah: You can say what you like and don't like, kindly.
+Kai: The punchline is worth it.
+
+"True charm isn't about how you look, what you wear, or how much you have. It's about how you carry yourself and how you treat others." Ms. Grace
+SHOWS | Ms. Grace stands beside a corkboard with six small snapshots from the story pinned to it.
+CAST | ms-grace
+PLACE | The Blue Room
+SKILL | Recap
+
+== 40 | Certificate of Achievement | certificate
+This certificate is presented to
+[ Student name ]
+for reading The First Class from the first page to the last, and trying all five activities.
+Date: [ Completion date ]
+Growing Up Academy. Ready for Life.
+SHOWS | A sky-blue and gold certificate border with sunflowers and lemons. The Charm Crew, Ms. Grace and Mr. Bell wave along the bottom edge. The middle is left clear for the name.
+CAST | jordan, maya, cameron, sofia, elijah, kai, ms-grace, mr-bell
+PLACE | Certificate
+SKILL | Awarded only when the last page is reached and all five activities have been tried. It does not claim the child has mastered manners. The Good Morning Mission has its own grown-up approval in the Achievement Handbook.
