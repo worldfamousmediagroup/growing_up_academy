@@ -1,0 +1,88 @@
+{
+  "batch": "first-class-book",
+  "note": "Book One, approved by Jay on 26 December 2026 (up to $15). Built by scripts/books/build_art_batch.py.",
+  "model": "gpt-image-2.6-sunburst",
+  "size": "2640x1760",
+  "quality": "medium",
+  "format": "jpeg",
+  "style": "Premium 3D animated children's feature film still, soft rounded character shapes, expressive faces, natural body language, richly detailed warm environment, cinematic lighting with gentle depth of field, baby blue and sunshine yellow accents, clean professional composition, no text, no letters, no numbers on signs, no logos, no watermark.",
+  "items": [
+    {
+      "slug": "set-blue-room",
+      "size": "2640x1760",
+      "references": [
+        "design/art/drafts/first-class-samples/page-15.png",
+        "design/art/drafts/first-class-samples/page-29.png"
+      ],
+      "prompt": "Empty room, no people at all. Reference images 1 and 2 show the Blue Room, a classroom: paint exactly this room again, empty and tidy, from a wide eye-level view. Pale blue walls with white wainscot, tall white windows with yellow curtains on the left, a round honey-wood table with yellow and wooden chairs in the middle, a low wooden bookshelf with a round fishbowl and one orange goldfish, a round wooden wall clock above it, a side counter with a sink and a big bowl of lemons, a round cream rug, a bright blue classroom door on the right with a round window. Morning light. No banner on the wall."
+    },
+    {
+      "slug": "set-gate",
+      "size": "2640x1760",
+      "references": [
+        "design/art/drafts/first-class-samples/page-04.png",
+        "design/art/drafts/dashboard-v1/sky-academy.png"
+      ],
+      "prompt": "Empty place, no people at all. Reference image 1 shows the academy gate: paint exactly this place again with nobody in it, from a wide eye-level view. Tall golden gates, closed, between two cream stone pillars topped with gold balls, a curved cobblestone path, yellow daisies and blue hydrangeas, grass, a leafy tree at the left; behind the gates the path winds up a green hill to the academy. Early morning, low golden sun, dew. Reference image 2 is the academy building far away on its hill: golden dome with smiling sun emblem, blue roofs, cream walls. No cross, no lettering."
+    },
+    {
+      "slug": "set-hallway",
+      "size": "2640x1760",
+      "references": [
+        "design/art/drafts/first-class-samples/page-29.png"
+      ],
+      "prompt": "Empty place, no people at all. A long sunny school hallway in the same building as the room in the reference image: pale blue walls with white wainscot, honey-wood floor, tall windows with yellow curtains along the left side throwing long bars of light, a few framed paintings of flowers, a wooden bench, and near the right a bright blue classroom door with a round window, standing half open. Ceiling lamps, warm and welcoming."
+    },
+    {
+      "slug": "page-01",
+      "size": "2640x1760",
+      "references": [
+        "design/art/drafts/dashboard-v1/sky-academy.png"
+      ],
+      "prompt": "No people. A cozy kitchen table in clear gold morning light, seen from a child's height. On the table a pale blue envelope with a pressed golden sunflower tucked in its flap, and beside it an open cream letter whose writing is only soft, unreadable pencil-gray squiggle lines; a bowl of cereal, a spoon, a glass of orange juice, a small vase of daisies. Through the window behind, far up a green hill, stands the academy in the reference image, small in the distance, with its golden dome, blue roofs and cream walls. Letter and envelope in sharp focus. No cross, no readable writing."
+    },
+    {
+      "slug": "page-02",
+      "size": "2640x1760",
+      "references": [
+        "design/art/drafts/crew-sheets-v1/jordan.png",
+        "design/art/drafts/crew-sheets-v1/maya.png",
+        "design/art/drafts/crew-sheets-v1/cameron.png",
+        "design/art/drafts/crew-sheets-v1/sofia.png",
+        "design/art/drafts/first-class-samples/sheet-kai.png",
+        "design/art/drafts/crew-sheets-v1/elijah.png"
+      ],
+      "prompt": "Six friendly waist-up character portraits in one picture, arranged in two neat rows of three, each inside its own softly glowing round frame with a gold rim, on a sky-blue background scattered with small gold stars. Top row, left to right: Jordan proudly hugging a cardboard box of gold trophies; Maya shyly holding up her wrist to show a thin silver bracelet with one tiny silver moon; Cameron saluting with a big wooden spoon. Bottom row, left to right: Sofia with both arms spread wide, beaming; Kai grinning slyly over his talker, which he holds in front of him with the picture buttons facing us; Elijah turning out one empty trouser pocket with a worried little frown. Reference image 1 is Jordan (12-year-old, warm brown skin; hair: short, tight dark brown curls, higher on top, neat sides; royal blue hoodie with white drawstrings and one small yellow star on the chest, yellow T-shirt showing at the neck and hem, blue jeans, white sneakers). Reference image 2 is Maya (11-year-old, light brown skin; hair: very big, long, dark brown curls with a yellow bow headband; coral red T-shirt with ruffled sleeves and one sunflower on the front, purple leggings, white socks with yellow stripes, yellow high-top sneakers). Reference image 3 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 4 is Sofia (12-year-old, tan skin; hair: long, wavy, dark brown high ponytail with a yellow scrunchie, loose strands at the face; sunny yellow blouse with ruffled sleeves and small blue flower embroidery at the neckline, navy pleated skirt, white socks, light blue high-top sneakers). Reference image 5 is Kai (9-year-old, light golden skin; hair: short, spiky and black; bright green T-shirt with white trim at neck and sleeves, dark blue trousers, yellow sneakers; his talker: a tablet in a chunky dark blue case with a grid of colorful picture buttons, on a shoulder strap). Reference image 6 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
+    },
+    {
+      "slug": "page-03",
+      "size": "2640x1760",
+      "references": [
+        "design/art/drafts/crew-sheets-v1/elijah.png",
+        "design/art/drafts/first-class-samples/sheet-mr-bell.png",
+        "design/art/drafts/first-class-book/set-gate.jpg"
+      ],
+      "prompt": "Elijah, wearing his yellow backpack, stands small on the path in front of the tall golden gates at the left, hugging a plain blue sketchbook and two books, shoulders up, nervous. On the other side Mr. Bell, bareheaded, in his apron with keys on his belt, leans his shoulder into one heavy gate to push it open toward him, with a kind crinkly smile. Beside Mr. Bell stands his wooden cart piled high with lemons. Wide shot that shows how tall the gates are and how small Elijah feels. Reference image 1 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 2 is Mr. Bell (adult in their sixties, warm light brown skin; hair: short, wavy silver hair and a neat silver mustache; green and white checked shirt with rolled sleeves, denim blue work apron, brown trousers, brown boots). Reference image 3 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
+    },
+    {
+      "slug": "page-08",
+      "size": "2640x1760",
+      "references": [
+        "design/art/drafts/crew-sheets-v1/ms-grace.png",
+        "design/art/drafts/crew-sheets-v1/jordan.png",
+        "design/art/drafts/crew-sheets-v1/maya.png",
+        "design/art/drafts/first-class-book/set-hallway.jpg"
+      ],
+      "prompt": "Outside the bright blue classroom door, Ms. Grace bends slightly and warmly shakes Jordan's hand. Jordan stands very straight and proud, a cardboard box of gold trophies under his other arm. A step behind him, half hidden by the box, stands Maya, wearing her light blue backpack, holding one strap with both hands and looking down at the floor. Soft morning window light. Reference image 1 is Ms. Grace (adult in their thirties, medium-deep brown skin; hair: dark brown, braided into a high bun; navy blazer with rolled striped cuffs, gold flower brooch on the lapel, golden yellow blouse, light blue wide-leg trousers with a belt, yellow heels). Reference image 2 is Jordan (12-year-old, warm brown skin; hair: short, tight dark brown curls, higher on top, neat sides; royal blue hoodie with white drawstrings and one small yellow star on the chest, yellow T-shirt showing at the neck and hem, blue jeans, white sneakers). Reference image 3 is Maya (11-year-old, light brown skin; hair: very big, long, dark brown curls with a yellow bow headband; coral red T-shirt with ruffled sleeves and one sunflower on the front, purple leggings, white socks with yellow stripes, yellow high-top sneakers). Reference image 4 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
+    },
+    {
+      "slug": "p33-a",
+      "size": "1024x1024",
+      "references": [
+        "design/art/drafts/crew-sheets-v1/sofia.png",
+        "design/art/drafts/first-class-samples/sheet-mr-bell.png"
+      ],
+      "prompt": "At a tall blue front door of a school, Mr. Bell, bareheaded, in his apron, holds the door open with his back while his arms are full with a big box. Sofia walks through right past him, looking down at a plain tablet in her hands, not noticing him. He looks a little left out. Reference image 1 is Sofia (12-year-old, tan skin; hair: long, wavy, dark brown high ponytail with a yellow scrunchie, loose strands at the face; sunny yellow blouse with ruffled sleeves and small blue flower embroidery at the neckline, navy pleated skirt, white socks, light blue high-top sneakers). Reference image 2 is Mr. Bell (adult in their sixties, warm light brown skin; hair: short, wavy silver hair and a neat silver mustache; green and white checked shirt with rolled sleeves, denim blue work apron, brown trousers, brown boots). Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
+    }
+  ]
+}
