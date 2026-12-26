@@ -19,6 +19,8 @@ const book = BOOKS[slug];
 if (!book || wanted.length === 0) throw new Error("usage: layout.mjs <book-slug> <art-dir> <out-dir> cover|<page>...");
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+/** Straight quotes to printed (curly) quotes. */
+const curl = (s) => s.replace(/(^|[\s(])"/g, "$1\u201c").replace(/"/g, "\u201d").replace(/(^|[\s(\u201c])'/g, "$1\u2018").replace(/'/g, "\u2019");
 /** Page number -> { title, paragraphs, shows } with the speaker marks removed. */
 export function readManuscript(file) {
   const pages = {};
@@ -49,6 +51,7 @@ body{width:816px;height:816px;font-family:Nunito;color:#102D80;background:#FFFDF
 .art svg{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:34px}
 .text{padding:4px 80px 34px;font-size:18px;font-weight:600;line-height:1.38;position:relative}
 .text p+p{margin-top:7px}
+.text .boom{font:700 34px/1 Fredoka;color:#E0453A;letter-spacing:2px;margin:9px 0 10px}
 .num{position:absolute;right:30px;bottom:22px;width:38px;height:38px;border-radius:50%;background:#FFD629;font:600 17px/38px Fredoka;text-align:center}
 .cover{position:relative;height:816px}
 .cover>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -68,12 +71,12 @@ function render(name) {
     return html(`<div class="cover"><img class="bg" src="${url(art)}"><div class="series">Charm School Kids: The Art of Growing Up</div><h1>${esc(book.title)}</h1><div class="sub"><span>${book.number}</span></div><img class="logo" src="${url("public/brand/growing-up-academy-logo-sticker.png")}"></div>`);
   }
   const p = pages[Number(name)];
-  return html(`<div class="page"><div class="art"><img src="${url(art)}"><svg viewBox="0 0 816 34" preserveAspectRatio="none"><path d="M0 34V20Q204 -6 408 16T816 12V34Z" fill="#FFFDF6"/></svg></div><div class="text">${p.paragraphs.map((t) => `<p>${esc(t)}</p>`).join("")}<div class="num">${name}</div></div></div>`);
+  return html(`<div class="page"><div class="art"><img src="${url(art)}"><svg viewBox="0 0 816 34" preserveAspectRatio="none"><path d="M0 34V20Q204 -6 408 16T816 12V34Z" fill="#FFFDF6"/></svg></div><div class="text">${p.paragraphs.map((t) => `<p${/^[A-Z]{3,}\.$/.test(t) ? ' class="boom"' : ""}>${esc(curl(t))}</p>`).join("")}<div class="num">${name}</div></div></div>`);
 }
 
 mkdirSync(outDir, { recursive: true });
 const { writeFileSync, rmSync } = await import("node:fs");
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH } : {});
 const tab = await browser.newPage({ viewport: { width: 816, height: 816 }, deviceScaleFactor: 2 });
 for (const name of wanted) {
   const tmp = join(outDir, `.${name}.html`);
