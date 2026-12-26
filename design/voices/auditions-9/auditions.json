@@ -1,0 +1,148 @@
+{
+  "elijah": {
+    "line": "Um... can I help too? I'm really good at sharing.",
+    "takes": [
+      {
+        "option": 1,
+        "file": "design/voices/auditions-9/elijah/1-fergy-frog-sweet-companion.mp3",
+        "voice_id": "n3tkGOcEribaYI5zg4pu",
+        "name": "Fergy Frog - Sweet Companion ",
+        "description": "Fergy was different from the other frogs. He didn\u2019t like jumping too high or getting too wet. In fact, Fergy had a secret that made him very sad:\n\u2013 he COULDN\u2019T swim!",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 2,
+        "file": "design/voices/auditions-9/elijah/2-matthew-schmitz-creepy-liminal.mp3",
+        "voice_id": "chQx45TGebwefgePtdqT",
+        "name": "Matthew Schmitz - Creepy Liminal Entity",
+        "description": "Unsettling disembodied tone, liminal horror, eerie falsetto, mock innocence, false friendliness, childlike uncanny sweetness, breathy high register, whispery menace, playful cruel, unsettling politeness, predatory calm, unnatural, intimate whisper, detached amusement, deceptive warmth, psychological",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 3,
+        "file": "design/voices/auditions-9/elijah/3-timmy-anxious-nerd.mp3",
+        "voice_id": "mrQhZWGbb2k9qWJb5qeA",
+        "name": "Timmy - Anxious Nerd",
+        "description": "A lovable nerdy voice with nasal tone, shy energy, stutters, and funny rambling delivery. Perfect for Social media skits, animations, gaming content, meme voices, YouTube comedy, and quirky character dialogue. Adorkable, awkward, and instantly recognizable.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 4,
+        "file": "design/voices/auditions-9/elijah/4-quinn-soft-nerdy.mp3",
+        "voice_id": "2t3wubVNRseKNVjtlWx1",
+        "name": "Quinn - Soft, Nerdy",
+        "description": "A male anime character, intelligent and slightly nasally.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 5,
+        "file": "design/voices/auditions-9/elijah/1-fergy-frog-sweet-companion-younger.mp3",
+        "voice_id": "n3tkGOcEribaYI5zg4pu",
+        "name": "Fergy Frog - Sweet Companion ",
+        "description": "Fergy was different from the other frogs. He didn\u2019t like jumping too high or getting too wet. In fact, Fergy had a secret that made him very sad:\n\u2013 he COULDN\u2019T swim!",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      },
+      {
+        "option": 6,
+        "file": "design/voices/auditions-9/elijah/2-matthew-schmitz-creepy-liminal-younger.mp3",
+        "voice_id": "chQx45TGebwefgePtdqT",
+        "name": "Matthew Schmitz - Creepy Liminal Entity",
+        "description": "Unsettling disembodied tone, liminal horror, eerie falsetto, mock innocence, false friendliness, childlike uncanny sweetness, breathy high register, whispery menace, playful cruel, unsettling politeness, predatory calm, unnatural, intimate whisper, detached amusement, deceptive warmth, psychological",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      },
+      {
+        "option": 7,
+        "file": "design/voices/auditions-9/elijah/3-timmy-anxious-nerd-younger.mp3",
+        "voice_id": "mrQhZWGbb2k9qWJb5qeA",
+        "name": "Timmy - Anxious Nerd",
+        "description": "A lovable nerdy voice with nasal tone, shy energy, stutters, and funny rambling delivery. Perfect for Social media skits, animations, gaming content, meme voices, YouTube comedy, and quirky character dialogue. Adorkable, awkward, and instantly recognizable.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      },
+      {
+        "option": 8,
+        "file": "design/voices/auditions-9/elijah/4-quinn-soft-nerdy-younger.mp3",
+        "voice_id": "2t3wubVNRseKNVjtlWx1",
+        "name": "Quinn - Soft, Nerdy",
+        "description": "A male anime character, intelligent and slightly nasally.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      }
+    ]
+  },
+  "elijah-woman": {
+    "line": "Um... can I help too? I'm really good at sharing.",
+    "takes": [
+      {
+        "option": 1,
+        "file": "design/voices/auditions-9/elijah-woman/1-faith-gentle-tender-and-sweet.mp3",
+        "voice_id": "bIQlQ61Q7WgbyZAL7IWj",
+        "name": "Faith - Gentle, Tender and Sweet",
+        "description": "Perfect for animation, calming meditation, or ASMR, this voice wraps you in soft, lovely whispers reminiscent of a tender breeze that carries the sweet scent of blooming flowers. A lullaby sung by the stars themselves. A voice that glimmers like unicorns in a field of wildflowers, reminding you ther",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 2,
+        "file": "design/voices/auditions-9/elijah-woman/2-jen-frankie-entitled-spoiled.mp3",
+        "voice_id": "a5zfmqTslZJBP0jutmVY",
+        "name": "Jen Frankie - Entitled & Spoiled",
+        "description": "Reality TV wife. Gossip and drama. Small town glamorous. She'd be a real sweetheart if she wasn't so demanding and annoyed. A funny American female character voice by Miss Frankie. Western United States, Utah accent.",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 3,
+        "file": "design/voices/auditions-9/elijah-woman/3-tilly-bright-spirited-naive-sc.mp3",
+        "voice_id": "MkTSSXNgnBULS6ek4pon",
+        "name": "Tilly - Bright, Spirited, Naive, Scrappy",
+        "description": "Young, high-pitched voice with sweet, naive charm and an underdog spirit. Perfect for video games, animated series, anime dubbing, children's characters, YA audiobooks, and fantasy storytelling \u2014 a little spunky and full of heart. Ideal for storybook apps, mobile games, Social media, and kids' educa",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 4,
+        "file": "design/voices/auditions-9/elijah-woman/4-illya-soft-neutral-and-timid.mp3",
+        "voice_id": "CnV6BQOHeZCIv4McSXDH",
+        "name": "Illya - Soft, Neutral and Timid",
+        "description": "A young American raspy and light female voice. Soft and weak in some cases. Works well for characters & Animations.",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "characters_animation"
+      }
+    ]
+  }
+}
