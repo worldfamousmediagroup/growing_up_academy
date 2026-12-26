@@ -91,9 +91,10 @@ test("a free family's child sees the Money Lab closed and no money challenges", 
   await page.goto("/student/place/money-lab");
   await expect(page.getByText("This building opens with the Premium plan. Ask your grown-up about it.")).toBeVisible();
   await expect(page.getByText(/price|upgrade|\$/i)).toHaveCount(0);
-  // The page streams, so the not-found shows as content rather than a 404 status.
+  // The simulator stays closed too: its address leads to the building, which explains why.
   await page.goto("/student/money-lab");
-  await expect(page.getByText("This page could not be found.")).toBeVisible();
+  await expect(page).toHaveURL(/\/student\/place\/money-lab$/);
+  await expect(page.getByText("This building opens with the Premium plan. Ask your grown-up about it.").filter({ visible: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Coin Jar Challenge" })).toHaveCount(0);
   await page.goto("/student/achievements");
   await expect(page.getByRole("heading", { name: "The Manners Badge" })).toBeVisible();

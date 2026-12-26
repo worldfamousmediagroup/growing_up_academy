@@ -105,5 +105,5 @@ export function useNarration(rate: number) {
     [rate, stop, clips],
   );
 
-  return { available, speaking, partIndex, wordAt, speak, stop };
+  return { available, hasDeviceVoice, speaking, partIndex, wordAt, speak, stop };
 }

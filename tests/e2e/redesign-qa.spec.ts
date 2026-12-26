@@ -43,5 +43,5 @@ test("parent and student pages: accessible and no sideways scrolling", async ({ 
   await page.goto("/parent");
   await page.getByRole("button", { name: `Open the academy for ${nickname}` }).click();
   await expect(page).toHaveURL(/\/student$/);
-  for (const url of ["/student", "/student/learning", "/student/achievements", "/student/trophies", "/student/goals", "/student/family", "/student/games", "/student/routines", "/student/stories", "/student/talk", "/student/settings", "/student/calm?from=%2Fstudent"]) await check(page, url);
+  for (const url of ["/student", "/student/learning", "/student/achievements", "/student/trophies", "/student/goals", "/student/family", "/student/games", "/student/games/manners-match", "/student/routines", "/student/stories", "/student/talk", "/student/settings", "/student/calm?from=%2Fstudent"]) await check(page, url);
 });
