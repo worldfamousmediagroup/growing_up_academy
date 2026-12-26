@@ -13,9 +13,11 @@ file that scripts/asset-export/optimize.mjs finishes:
     node scripts/asset-export/optimize.mjs
 
 Arguments: the asset id, the character's height in metres (feet to top of
-hair), then one clip=file[:MeshyAnimationName] per clip. The first file gives
-the character; each clip is renamed to the name the world plays (idle, wave,
-nod, walk), and every other animation is dropped.
+hair), then one clip=file[:MeshyAnimationName[@first-last]] per clip. The
+first file gives the character; each clip is renamed to the name the world
+plays (idle, wave, nod, talk), and every other animation is dropped. @first-last
+keeps only those frames, so one long Meshy clip can give a short nod and a
+longer talking loop.
 
 What it does:
 1. Joins the body into one mesh and one material (one draw call).
@@ -23,7 +25,8 @@ What it does:
    which keeps the skin weights so the rig still bends it.
 3. Shrinks every texture to 1024 px and drops the ones the world does not use
    (metal/roughness), keeping colour and the normal map.
-4. Scales the character to the given height, standing on the ground (Y = 0)
+4. Scales the character to the given height, with the feet on the ground (Y = 0)
+   and never below it in any clip
    and facing the same way as the other Crew (-Y in Blender, +Z in the browser).
 5. Names every node GUA_* (the asset naming rule) and keeps the animation
    paths working.
@@ -42,7 +45,7 @@ import re
 import sys
 
 import bpy
-from mathutils import Vector
+from mathutils import Quaternion, Vector
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 TARGET_TRIANGLES = 14000
@@ -68,6 +71,24 @@ def triangles(obj: bpy.types.Object) -> int:
     return len(obj.data.loop_triangles)
 
 
+def lowest_point(body: bpy.types.Object, arm: bpy.types.Object, action: bpy.types.Action) -> float:
+    """The lowest point of the skinned body across one clip (world Z)."""
+    ad = arm.animation_data or arm.animation_data_create()
+    before = ad.action
+    ad.action = action
+    f0, f1 = (int(f) for f in action.frame_range)
+    low = math.inf
+    for f in range(f0, f1 + 1, max(1, (f1 - f0) // 12)):
+        bpy.context.scene.frame_set(f)
+        ev = body.evaluated_get(bpy.context.evaluated_depsgraph_get())
+        low = min(low, min((ev.matrix_world @ v.co).z for v in ev.data.vertices))
+    ad.action = before
+    for pb in arm.pose.bones:
+        pb.matrix_basis.identity()
+    bpy.context.scene.frame_set(0)
+    return low
+
+
 def main(asset_id: str, height: float, clips: list[tuple[str, str, str]]) -> None:
     reset()
     first_file = clips[0][1]
@@ -81,24 +102,45 @@ def main(asset_id: str, height: float, clips: list[tuple[str, str, str]]) -> Non
     # --- Animations, renamed to the world's clip names (idle, wave, nod, walk). ---
     # Meshy can put every animation in one file ("All added, single file") or one per file.
     actions: dict[str, bpy.types.Action] = {}
+    sources: dict[tuple[str, str], bpy.types.Action] = {}  # a Meshy clip can feed two world clips
     for clip, path, source in clips:
-        if path != first_file:
-            extra = import_glb(path)
-        found = [a for a in bpy.data.actions if a.name not in [x.name for x in actions.values()]]
-        pick = None
-        if source:
-            pick = next((a for a in found if a.name == source), None) or next((a for a in found if source.lower() in a.name.lower()), None)
-        elif found:
-            pick = found[-1]
-        if path != first_file:
-            for o in extra:
-                bpy.data.objects.remove(o, do_unlink=True)
+        source, _, span = source.partition("@")
+        pick = sources.get((path, source))
         if pick is None:
-            print(f"  {clip}: no animation {source or ''} found, skipped")
-            continue
+            if path != first_file:
+                extra = import_glb(path)
+            found = [a for a in bpy.data.actions if a not in actions.values()]
+            if source:
+                pick = next((a for a in found if a.name == source), None) or next((a for a in found if source.lower() in a.name.lower()), None)
+            elif found:
+                pick = found[-1]
+            if path != first_file:
+                for o in extra:
+                    bpy.data.objects.remove(o, do_unlink=True)
+            if pick is None:
+                print(f"  {clip}: no animation {source or ''} found, skipped")
+                continue
+            sources[(path, source)] = pick
+        if pick in actions.values() or span:
+            pick = pick.copy()
+        if span:
+            # clip=file.glb:Name@first-last keeps only those frames (e.g. the first nod of a long gesture).
+            lo, hi = (float(v) for v in span.split("-"))
+            for fc in all_fcurves(pick):
+                for kp in reversed(list(fc.keyframe_points)):
+                    if kp.co[0] < lo or kp.co[0] > hi:
+                        fc.keyframe_points.remove(kp)
+                for kp in fc.keyframe_points:
+                    kp.co[0] -= lo
+                    kp.handle_left[0] -= lo
+                    kp.handle_right[0] -= lo
+                fc.update()
+            pick.frame_range = (0, hi - lo)
         pick.name = clip
         pick.use_fake_user = True
         actions[clip] = pick
+    if "idle" in actions:
+        print(f"  idle: calmed the turning of {calm_clip(actions['idle'])} bones")
     # Drop the clips the world does not use (Meshy adds running and walking by itself).
     for a in list(bpy.data.actions):
         if a not in actions.values():
@@ -163,6 +205,13 @@ def main(asset_id: str, height: float, clips: list[tuple[str, str, str]]) -> Non
     pts = [body.matrix_world @ Vector(c) for c in body.bound_box]
     root.location.z -= min(p.z for p in pts)
     print(f"  height {tall:.3f} -> {height:.3f} (x{k:.4f})")
+    # The skinned body sits lower than its bare mesh (Meshy's bind pose differs a
+    # little), and waving or nodding bends the knees a bit more. Lift the feet so
+    # they never go below the ground in any clip (at most a couple of cm above it).
+    if arm and actions:
+        drop = min(lowest_point(body, arm, a) for a in actions.values())
+        root.location.z -= drop
+        print(f"  lowest foot {drop:+.3f} across the clips, lifted to 0")
 
     # --- Names: GUA_* for every node (bones become nodes in glTF). ---
     body.name = f"GUA_char_{asset_id}_body"
@@ -217,6 +266,52 @@ def main(asset_id: str, height: float, clips: list[tuple[str, str, str]]) -> Non
         json.dump(stats, f, indent=2)
     # No .blend is kept: the source is the character in Meshy, and the Meshy file rebuilds this.
     print(f"wrote {out}: {after} triangles, clips {', '.join(actions)}")
+
+
+# Meshy's "Idle" looks all around: the body turns up to 90 degrees and the head
+# even further, so a character talking to the child keeps showing their back.
+# Keep a tenth of that turning (still alive, never looking away).
+CALM_BONES = re.compile(r"(Hips|Spine\d?|Neck|Head)$")
+CALM_SHARE = 0.1
+
+
+def calm_clip(act: bpy.types.Action, share: float = CALM_SHARE) -> int:
+    """Shrinks a clip's body and head turning toward its first frame (slerp)."""
+    groups: dict[str, dict[int, bpy.types.FCurve]] = {}
+    moves: list[bpy.types.FCurve] = []
+    for fc in all_fcurves(act):
+        m = re.match(r'pose\.bones\["(.+?)"\]\.(rotation_quaternion|location)', fc.data_path)
+        if not m or not CALM_BONES.search(m.group(1)):
+            continue
+        if m.group(2) == "rotation_quaternion":
+            groups.setdefault(m.group(1), {})[fc.array_index] = fc
+        elif m.group(1).endswith("Hips"):
+            moves.append(fc)
+    for chans in groups.values():
+        if len(chans) != 4:
+            continue
+        keys = [chans[i].keyframe_points for i in range(4)]
+        count = min(len(k) for k in keys)
+        if not count:
+            continue
+        first = Quaternion([keys[i][0].co[1] for i in range(4)])
+        for j in range(count):
+            q = Quaternion([keys[i][j].co[1] for i in range(4)])
+            if first.dot(q) < 0:
+                q.negate()
+            calm = first.slerp(q, share)
+            for i in range(4):
+                keys[i][j].co[1] = calm[i]
+                keys[i][j].handle_left_type = keys[i][j].handle_right_type = "AUTO_CLAMPED"
+        for c in chans.values():
+            c.update()
+    for fc in moves:
+        start = fc.keyframe_points[0].co[1] if fc.keyframe_points else 0
+        for kp in fc.keyframe_points:
+            kp.co[1] = start + (kp.co[1] - start) * share
+            kp.handle_left_type = kp.handle_right_type = "AUTO_CLAMPED"
+        fc.update()
+    return len(groups)
 
 
 def all_fcurves(act: bpy.types.Action):

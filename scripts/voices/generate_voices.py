@@ -3,7 +3,8 @@
 
 Build side only. Collects every line a Crew character speaks (storybook
 dialogue in supabase/content/*.json, and each Academy World mission guide's
-lines and prompts in src/world/missions/*.json), then:
+lines and prompts in src/world/missions/*.json, and what the Crew and Ms. Grace
+say when a child talks to them in the world, src/world/talk-lines.json), then:
 
   --list                 writes the per-character scripts (scripts/voices/lines/<character>.md)
                          that voice actors record from, with each line's file name
@@ -71,6 +72,12 @@ def collect(cast):
                 add(guide, text, "adventure " + m["slug"])
             if "prompt" in step:
                 add(guide, step["prompt"], "adventure " + m["slug"])
+    talk = os.path.join(ROOT, "src", "world", "talk-lines.json")
+    if os.path.exists(talk):
+        for spot, entry in json.load(open(talk, encoding="utf-8")).items():
+            if isinstance(entry, dict):
+                for text in entry.get("lines", []):
+                    add(entry.get("speaker"), text, "world " + spot)
     return lines
 
 
@@ -118,7 +125,7 @@ def kokoro(lines, cast, model, voices):
 ELEVEN_MODEL = "eleven_multilingual_v2"  # $0.08 per 1,000 characters (docs/studio/GUA_PRODUCTION_COSTS.md)
 
 
-def elevenlabs(lines, cast, only=None):
+def elevenlabs(lines, cast, only=None, missing=False):
     key = os.environ.get("ELEVENLABS_API_KEY")
     if not key:
         sys.exit("Set ELEVENLABS_API_KEY first.")
@@ -129,6 +136,8 @@ def elevenlabs(lines, cast, only=None):
             voice = c.get("elevenlabs_voice")
             if not voice or (only and ch not in only):
                 continue
+            if missing and os.path.exists(os.path.join(OUT, ch, f"{cid}.mp3")):
+                continue  # keep the take we already have
             body = json.dumps({
                 "text": text,
                 "model_id": c.get("elevenlabs_model", ELEVEN_MODEL),
@@ -187,6 +196,7 @@ def main():
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--elevenlabs", action="store_true")
     ap.add_argument("--only", nargs="*", metavar="CHARACTER", help="with --elevenlabs: just these characters")
+    ap.add_argument("--missing", action="store_true", help="with --elevenlabs: only lines that have no recording yet")
     ap.add_argument("--kokoro", nargs=2, metavar=("MODEL", "VOICES"))
     ap.add_argument("--import", dest="import_dir", metavar="DIR")
     a = ap.parse_args()
@@ -197,7 +207,7 @@ def main():
     if a.import_dir:
         import_dir(lines, a.import_dir)
     if a.elevenlabs:
-        elevenlabs(lines, cast, a.only)
+        elevenlabs(lines, cast, a.only, a.missing)
     if a.kokoro:
         kokoro(lines, cast, *a.kokoro)
     write_manifest(lines, cast)

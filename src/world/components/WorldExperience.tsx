@@ -18,9 +18,12 @@ import { MissionPlayer, type SaveResult } from "../missions/MissionPlayer";
 import { CHARACTER_NAMES, type MissionStep, type StepAnswer } from "../missions/schema";
 import { CAMPUS_SPOTS, type CampusPlace } from "../campus";
 import { approachPoint, CREW_COLLIDERS, CREW_LINES, CREW_SPOTS } from "../crew";
-import { frontOf, SCENES, signs, spots, type SceneData, type SceneId, type Spot } from "../scenes";
+import { frontOf, onFloor, SCENES, signs, spots, type SceneData, type SceneId, type Spot } from "../scenes";
 import { COURTYARD_LINES, GROCERY_LINES, MAP_PLACES, RESTAURANT_LINES } from "../scenes/courtyard-lines";
+import { sayLine, stopSpeaking } from "../speech";
+import TALK_LINES from "../talk-lines.json";
 import { Joystick } from "./Joystick";
+import { SpokenLine } from "./SpokenLine";
 import { ArchLogo, BuildingSigns, CameraRig, Character, CrewMembers, GuidedPath, Lights, MsGrace, PlaceSetting, Player, SceneColliders, SceneModel, SpotMarkers, TapFloor, type CameraView } from "./Scene";
 
 export type WorldMission = { slug: string; nextStep: number; timesCompleted: number; locked?: boolean };
@@ -297,6 +300,15 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
   const big = comfort.largeTargets;
   const btn = `kid-btn pointer-events-auto flex items-center gap-2 rounded-full font-semibold ${big ? "min-h-16 px-6 text-xl" : "min-h-12 px-4 text-base"}`;
 
+  // Who says this line out loud (a Crew kid, Ms. Grace or Cameron); places have no voice.
+  const talker = panel?.kind === "talk" ? ((TALK_LINES as Record<string, { speaker?: string } | string>)[panel.spot.id] as { speaker?: string } | undefined)?.speaker ?? null : null;
+  const talkText = panel?.kind === "talk" ? (lines[panel.spot.id]?.lines[panel.line] ?? null) : null;
+  // The character says each line as it appears, mouth moving in time; closing the panel stops them.
+  useEffect(() => {
+    if (!talker || !talkText) return;
+    void sayLine(talker, talkText, comfort.soundOn);
+    return () => stopSpeaking();
+  }, [talker, talkText, comfort.soundOn]);
   if (quality === undefined) return <div className="fixed inset-0 z-50 bg-sky/30" aria-busy="true" />;
 
   if (quality === null) {
@@ -386,8 +398,8 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
               <CameraRig comfort={comfort} input={input} target={position} view={missionOpen ? MISSION_VIEWS[scene] ?? null : null} closeUp={studioOpen} firstPerson={firstPerson} />
             </Physics>
             {scene === "courtyard" && <CrewMembers player={position} reducedMotion={comfort.reducedMotion} />}
-            {scene === "restaurant" && graceAt && <MsGrace position={graceAt} player={position} gesture={gesture} reducedMotion={comfort.reducedMotion} />}
-            {scene === "grocery" && cameronAt && <Character asset="crew_cameron_meshy" position={cameronAt} player={position} gesture={gesture} reducedMotion={comfort.reducedMotion} />}
+            {scene === "restaurant" && graceAt && <MsGrace position={onFloor("restaurant", graceAt)} player={position} gesture={gesture} reducedMotion={comfort.reducedMotion} />}
+            {scene === "grocery" && cameronAt && <Character asset="crew_cameron_meshy" position={onFloor("grocery", cameronAt)} player={position} gesture={gesture} reducedMotion={comfort.reducedMotion} />}
             {scene === "restaurant" && <PlaceSetting scene={SCENES.restaurant.data} placements={placements} />}
             {!missionOpen && <SpotMarkers spots={sceneSpots} comfort={comfort} next={nextSpot?.id ?? null} />}
             {comfort.guidedPath && !panel && <GuidedPath from={position} to={nextSpot} />}
@@ -469,6 +481,7 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
               big={big}
               reducedMotion={comfort.reducedMotion}
               soundOn={comfort.soundOn}
+              talking
               save={save}
               restart={restart}
               onClose={closeMission}
@@ -510,18 +523,26 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
       )}
 
       {panel && !missionOpen && !studioOpen && (
-        <div className="absolute inset-0 z-20 grid place-items-end justify-center bg-navy/20 p-4 sm:place-items-center" onClick={() => setPanel(null)}>
+        // A character talking sits low, like subtitles, so you can see their face move above it.
+        <div className={talker ? "absolute inset-0 z-20 flex items-end justify-center p-3 sm:p-4" : "absolute inset-0 z-20 grid place-items-end justify-center bg-navy/20 p-4 sm:place-items-center"} onClick={() => setPanel(null)}>
           <section
             role="dialog"
             aria-modal="true"
             aria-labelledby="world-panel-title"
-            className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-[2rem] border-4 border-white bg-white p-6 shadow-card"
+            className={`w-full max-w-xl overflow-y-auto rounded-[2rem] border-4 border-white bg-white shadow-card ${talker ? "max-h-[42vh] p-5" : "max-h-[90vh] p-6"}`}
             onClick={(e) => e.stopPropagation()}
           >
             {panel.kind === "talk" && talk && (
               <>
                 <h2 id="world-panel-title" className="kid-font text-2xl font-semibold text-navy">{talk.title}</h2>
-                <p className="mt-3 text-xl leading-relaxed text-ink" aria-live="polite">{talk.lines[panel.line]}</p>
+                <div className="mt-3 flex items-start gap-3">
+                  <SpokenLine character={talker} text={talk.lines[panel.line]} speaker={talker ? talk.title : undefined} className="flex-1" />
+                  {talker && (
+                    <button type="button" aria-label={`Hear ${talk.title} say it again`} className="grid size-12 shrink-0 place-items-center rounded-full border-2 border-sky/40 bg-white text-2xl" onClick={() => void sayLine(talker, talk.lines[panel.line], comfort.soundOn)}>
+                      <span aria-hidden="true">{comfort.soundOn ? "🔊" : "💬"}</span>
+                    </button>
+                  )}
+                </div>
                 <div className="mt-5 flex flex-wrap gap-3">
                   {panel.line > 0 && <button type="button" className={`${btn} kid-btn-sky`} onClick={() => setPanel({ ...panel, line: panel.line - 1 })}>Back</button>}
                   {panel.line < talk.lines.length - 1 ? (

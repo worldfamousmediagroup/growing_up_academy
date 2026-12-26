@@ -2,6 +2,8 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { clipUrl, loadVoiceClips, playVoiceClip, stopVoiceClip } from "@/lib/voices";
+import { SpokenLine } from "../components/SpokenLine";
+import { sayLine, sayLines, stopSpeaking } from "../speech";
 import { basketTotal, CHARACTER_NAMES, checkStep, money, shuffled, type Mission, type MissionStep, type StepAnswer } from "./schema";
 
 /**
@@ -28,7 +30,12 @@ type Props = {
   /** 3D hooks: the current step (for the guide's animations and the camera) and the table setting. */
   onStep?: (step: MissionStep | null) => void;
   onPlaced?: (placements: Record<string, string>) => void;
+  /** In the 3D world the guide says each line out loud as it appears, mouth moving in time. */
+  talking?: boolean;
 };
+
+/** In the 3D world, lines are spoken by the guide character as they appear. */
+const Talking = createContext(false);
 
 /** The mission guide's character id, so each line plays in the guide's own recorded voice. */
 const GuideVoice = createContext<string | null>(null);
@@ -51,7 +58,7 @@ async function speak(text: string, on: boolean, guide: string | null) {
   else deviceSpeak(text);
 }
 
-export function MissionPlayer({ mission, startStep, finishedBefore, big, reducedMotion, soundOn, save, restart, onClose, onStep, onPlaced }: Props) {
+export function MissionPlayer({ mission, startStep, finishedBefore, big, reducedMotion, soundOn, save, restart, onClose, onStep, onPlaced, talking = false }: Props) {
   const total = mission.steps.length;
   const speaker = CHARACTER_NAMES[mission.characters[0]] ?? "Your guide";
   const [index, setIndex] = useState(Math.min(Math.max(startStep, 0), total - 1));
@@ -162,9 +169,11 @@ export function MissionPlayer({ mission, startStep, finishedBefore, big, reduced
           <li key={s.id} className={`h-2 flex-1 rounded-full ${i < index ? "bg-sun" : i === index ? "bg-royal" : "bg-sky/25"}`} />
         ))}
       </ol>
+      <Talking.Provider value={talking}>
       <GuideVoice.Provider value={mission.characters[0] ?? null}>
         <StepView key={step.id} step={step} btn={btn} soundOn={soundOn} reducedMotion={reducedMotion} speaker={speaker} onDone={complete} onPlaced={onPlaced} />
       </GuideVoice.Provider>
+      </Talking.Provider>
       {offline && <p role="status" className="text-base text-ink-soft">No internet right now. Keep going, and we&apos;ll save when you&apos;re back online.</p>}
       <div className="flex flex-wrap justify-between gap-2 border-t border-sky/20 pt-3">
         <button
@@ -197,17 +206,26 @@ type StepProps = {
   onPlaced?: (placements: Record<string, string>) => void;
 };
 
-function Say({ text, soundOn, speaker }: { text: string; soundOn: boolean; speaker: string }) {
+function Say({ text, soundOn, speaker, auto = true }: { text: string; soundOn: boolean; speaker: string; auto?: boolean }) {
   const guide = useContext(GuideVoice);
+  const talking = useContext(Talking) && !!guide;
+  // In the 3D world the guide says the line as it appears (their mouth moves, the words light up).
+  useEffect(() => {
+    if (!auto || !talking || !guide) return;
+    void sayLine(guide, text, soundOn);
+    return () => stopSpeaking();
+  }, [auto, talking, guide, text, soundOn]);
   return (
     <div className="flex items-start gap-3">
-      <p className="flex-1 text-xl leading-relaxed text-ink" aria-live="polite">
-        <span className="sr-only">{speaker} says: </span>
-        {text}
-      </p>
-      {soundOn && (
-        <button type="button" aria-label="Read it to me" className="grid size-12 shrink-0 place-items-center rounded-full border-2 border-sky/40 bg-white text-2xl" onClick={() => void speak(text, true, guide)}>
-          <span aria-hidden="true">🔊</span>
+      <SpokenLine character={talking ? guide : null} text={text} speaker={speaker} className="flex-1" />
+      {(soundOn || talking) && (
+        <button
+          type="button"
+          aria-label={talking ? `Hear ${speaker} say it again` : "Read it to me"}
+          className="grid size-12 shrink-0 place-items-center rounded-full border-2 border-sky/40 bg-white text-2xl"
+          onClick={() => void (talking && guide ? sayLine(guide, text, soundOn) : speak(text, true, guide))}
+        >
+          <span aria-hidden="true">{soundOn ? "🔊" : "💬"}</span>
         </button>
       )}
     </div>
@@ -262,9 +280,17 @@ function TalkView({ step, btn, soundOn, speaker, onDone }: StepProps & { step: E
 }
 
 function PauseView({ step, btn, soundOn, speaker, reducedMotion, onDone }: StepProps & { step: Extract<MissionStep, { type: "pause" }> }) {
+  const guide = useContext(GuideVoice);
+  const talking = useContext(Talking) && !!guide;
+  // Several lines: the guide says them one after another.
+  useEffect(() => {
+    if (!talking || !guide) return;
+    void sayLines(guide, step.lines, soundOn);
+    return () => stopSpeaking();
+  }, [talking, guide, step.lines, soundOn]);
   return (
     <>
-      {step.lines.map((l) => <Say key={l} text={l} soundOn={soundOn} speaker={speaker} />)}
+      {step.lines.map((l) => <Say key={l} text={l} soundOn={soundOn} speaker={speaker} auto={false} />)}
       <div className="grid place-items-center py-2" aria-hidden="true">
         <span className={`block size-20 rounded-full bg-sky/40 ${reducedMotion ? "" : "animate-[pulse_4s_ease-in-out_infinite]"}`} />
       </div>
