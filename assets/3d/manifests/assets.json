@@ -55,18 +55,19 @@
       "source": "Meshy (meshy.ai), Jay's account: \"Backpack Buddy\", made 2026-12-20, remeshed to 10K, rigged, Idle + Wave One Hand + Agree Gesture",
       "file": "/world/models/crew_cameron_meshy.glb",
       "thumbnail": null,
-      "version": "ad72c3fd8bc8",
-      "bytes": 1061020,
+      "version": "6f98bf24f949",
+      "bytes": 1129440,
       "triangles": 10000,
       "drawCalls": 1,
       "maxTextureSize": 1024,
       "animations": [
         "idle",
         "wave",
-        "nod"
+        "nod",
+        "talk"
       ],
       "blender": "5.3.0",
-      "builtAt": "2026-12-20"
+      "builtAt": "2026-12-26"
     },
     {
       "id": "crew_elijah",
@@ -103,18 +104,19 @@
       "source": "Meshy (meshy.ai), Jay's account: \"Bright Young Scholar\", made 2026-12-20, remeshed to 10K, rigged, Idle + Wave One Hand + Agree Gesture",
       "file": "/world/models/crew_elijah_meshy.glb",
       "thumbnail": null,
-      "version": "6993bc50cea6",
-      "bytes": 1173340,
+      "version": "5cefd2be641e",
+      "bytes": 1240924,
       "triangles": 10395,
       "drawCalls": 1,
       "maxTextureSize": 1024,
       "animations": [
         "idle",
         "wave",
-        "nod"
+        "nod",
+        "talk"
       ],
       "blender": "5.3.0",
-      "builtAt": "2026-12-20"
+      "builtAt": "2026-12-26"
     },
     {
       "id": "crew_jordan",
@@ -151,18 +153,19 @@
       "source": "Meshy (meshy.ai), Jay's account: \"Star Hoodie Smile\", made 2026-12-20, remeshed to 10K, rigged, Idle + Wave One Hand (nod = Agree Gesture from Sofia's file, same Meshy rig)",
       "file": "/world/models/crew_jordan_meshy.glb",
       "thumbnail": null,
-      "version": "a44a6371946f",
-      "bytes": 905136,
+      "version": "b4a50e299742",
+      "bytes": 951152,
       "triangles": 10000,
       "drawCalls": 1,
       "maxTextureSize": 1024,
       "animations": [
         "idle",
         "wave",
-        "nod"
+        "nod",
+        "talk"
       ],
       "blender": "5.3.0",
-      "builtAt": "2026-12-20"
+      "builtAt": "2026-12-26"
     },
     {
       "id": "crew_maya",
@@ -199,18 +202,19 @@
       "source": "Meshy (meshy.ai), Jay's account: \"Sunny Backpack Smile\", made 2026-12-20, remeshed to 10K, rigged, Idle + Wave One Hand + Agree Gesture",
       "file": "/world/models/crew_maya_meshy.glb",
       "thumbnail": null,
-      "version": "4f6f3fc6a740",
-      "bytes": 1249052,
+      "version": "20fd4c5dbec3",
+      "bytes": 1316808,
       "triangles": 10000,
       "drawCalls": 1,
       "maxTextureSize": 1024,
       "animations": [
         "idle",
         "wave",
-        "nod"
+        "nod",
+        "talk"
       ],
       "blender": "5.3.0",
-      "builtAt": "2026-12-20"
+      "builtAt": "2026-12-26"
     },
     {
       "id": "crew_sofia",
@@ -247,18 +251,19 @@
       "source": "Meshy (meshy.ai), Jay's account: \"Sunny Day Smile\", made 2026-12-20, remeshed to 10K, rigged, Idle + Wave One Hand + Agree Gesture",
       "file": "/world/models/crew_sofia_meshy.glb",
       "thumbnail": null,
-      "version": "d31460fb59db",
-      "bytes": 849132,
+      "version": "61014351220a",
+      "bytes": 875380,
       "triangles": 10000,
       "drawCalls": 1,
       "maxTextureSize": 1024,
       "animations": [
         "idle",
         "wave",
-        "nod"
+        "nod",
+        "talk"
       ],
       "blender": "5.3.0",
-      "builtAt": "2026-12-20"
+      "builtAt": "2026-12-26"
     },
     {
       "id": "grocery",
@@ -315,18 +320,19 @@
       "source": "Meshy (meshy.ai), Jay's account: \"Golden Confidence\", made 2026-12-20, remeshed to 10K, rigged, Idle + Wave One Hand + Agree Gesture",
       "file": "/world/models/ms_grace_meshy.glb",
       "thumbnail": null,
-      "version": "e1a1d354917e",
-      "bytes": 925956,
+      "version": "ce9e1f57d411",
+      "bytes": 994600,
       "triangles": 10000,
       "drawCalls": 1,
       "maxTextureSize": 1024,
       "animations": [
         "idle",
         "wave",
-        "nod"
+        "nod",
+        "talk"
       ],
       "blender": "5.3.0",
-      "builtAt": "2026-12-20"
+      "builtAt": "2026-12-26"
     },
     {
       "id": "restaurant",

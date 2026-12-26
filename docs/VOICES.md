@@ -24,3 +24,9 @@ The ElevenLabs key is the `ELEVENLABS_API_KEY` repository secret (Jay's existing
 Then listen, and merge the branch into a PR. Locally the same scripts run with `ELEVENLABS_API_KEY=... python3 scripts/voices/generate_voices.py --list --elevenlabs`.
 
 `--list` also writes `scripts/voices/lines/<character>.md`, the full script for each character with each line's file name; `--import DIR` brings in recordings made elsewhere (for example a voice actor) named `<character>/<id>.wav`. The API key has no Voice Design permission, so designed voices are not used.
+
+## Talking in the 3D world
+
+- The world's greeting lines live in `src/world/talk-lines.json` (scripted DRAFT wording, never AI-generated). `generate_voices.py` reads them with the lesson lines; `"missing": true` in `request.json` records only lines that have no mp3 yet.
+- `scripts/voices/mouth_shapes.py` (run by the voices workflow) works out mouth shapes for every recording from its loudness, 30 per second, into `public/voices/mouths.json`. Free, no AI, cached by file size.
+- `src/world/speech.ts` plays a line (recording, else the device voice, else a reading-time timer) and tells the 3D character which mouth to show; with sound off the mouth follows the letters. `SpokenLine` lights each word as it is said, so every line is also readable.

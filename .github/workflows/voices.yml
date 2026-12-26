@@ -28,10 +28,13 @@ jobs:
           if [ "$action" = "audition" ]; then
             AUDITION_ROUND=$(jq -r '.round // 1' scripts/voices/request.json) AUDITION_DESIGN_ONLY=$(jq -r 'if .design_only then 1 else 0 end' scripts/voices/request.json) AUDITION_PER_CHARACTER=$(jq -r '.per_character // 3' scripts/voices/request.json) AUDITION_SEARCH=$(jq -r '.search // [] | join(",")' scripts/voices/request.json) python3 scripts/voices/audition.py $only
           elif [ "$action" = "record" ]; then
-            python3 scripts/voices/generate_voices.py --list --elevenlabs ${only:+--only $only}
+            missing=$(jq -r 'if .missing then "--missing" else "" end' scripts/voices/request.json)
+            python3 scripts/voices/generate_voices.py --list --elevenlabs ${only:+--only $only} $missing
           else
             echo "Unknown action: $action" && exit 1
           fi
+      - name: Work out mouth shapes for the recordings
+        run: python3 scripts/voices/mouth_shapes.py
       - name: Commit the audio to this branch
         run: |
           git config user.name "github-actions[bot]"

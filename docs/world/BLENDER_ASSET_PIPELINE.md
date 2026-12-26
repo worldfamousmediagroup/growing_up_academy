@@ -73,6 +73,12 @@ Heights (feet to top of hair): Jordan 1.35, Sofia 1.34, Maya 1.30, Cameron 1.26,
 
 The Meshy files are not kept in the repository; the characters live in the Meshy account.
 
+## Talking characters (2026-12-26)
+
+- Meshy characters have no mouth shapes or jaw bone, so the world draws a cartoon mouth (`src/world/characters/TalkingMouth.ts`) on a small plane fixed to the Head bone, shown only while the character speaks.
+- `scripts/blender/mouth_anchors.py` finds each mouth (picked points in `mouth_points.json`, `--render` makes front views) and writes `src/world/mouths.json` in bind-pose coordinates. Meshy's rest pose is about 9 cm off its bind pose at the face; three.js places things by the bind pose, so always convert. Re-run it after any re-import.
+- `import_meshy.py` calms Meshy's Idle (the body and head turned up to 90 degrees, showing their backs) to a tenth of its turning, lifts every clip so feet never sink, and `Clip@first-last` cuts frames: `nod` is the first 2.5 s of Agree_Gesture, `talk` is the whole gesture, played while a character speaks (not with "Less movement").
+
 ## Not yet
 
 Textures and KTX2 compression (everything uses colors only), baked lighting and bone rigs arrive with the first textured assets and the artist's Ms. Grace.

@@ -1,4 +1,5 @@
 import { COURTYARD, type SceneData, type Spot } from "./scenes";
+import TALK_LINES from "./talk-lines.json";
 
 /**
  * The Charm Crew kids in the Welcome Plaza (draft 3D characters from
@@ -35,11 +36,7 @@ export const CREW_MEMBERS: CrewMember[] = [
     angle: 305,
     radius: 6.8,
     place: "leadership-hall",
-    lines: [
-      "Hey, I'm Jordan! Welcome to the academy.",
-      "I like to lead the way, but I'm learning that the best leaders listen to their team first.",
-      "Want to see Leadership Hall? That's where we practice working together.",
-    ],
+    lines: TALK_LINES.crew_jordan.lines,
   },
   {
     slug: "maya",
@@ -49,11 +46,7 @@ export const CREW_MEMBERS: CrewMember[] = [
     angle: 235,
     radius: 6.8,
     place: "confidence-center",
-    lines: [
-      "Hi, I'm Maya. I love to draw and make up stories.",
-      "Sometimes I worry my ideas aren't good enough. Then I remember: trying is how we get better.",
-      "The Confidence Center helps me be brave. Want to go?",
-    ],
+    lines: TALK_LINES.crew_maya.lines,
   },
   {
     slug: "cameron",
@@ -63,11 +56,7 @@ export const CREW_MEMBERS: CrewMember[] = [
     angle: 25,
     radius: 6.8,
     place: "friendship-lounge",
-    lines: [
-      "Whoa, a new friend! I'm Cameron!",
-      "I get super excited and sometimes jump in too fast. I'm practicing waiting my turn.",
-      "Come to the Friendship Lounge! It's where we hang out and take turns.",
-    ],
+    lines: TALK_LINES.crew_cameron.lines,
   },
   {
     slug: "sofia",
@@ -77,11 +66,7 @@ export const CREW_MEMBERS: CrewMember[] = [
     angle: 155,
     radius: 6.8,
     place: "emotional-intelligence-center",
-    lines: [
-      "Hello! I'm Sofia. I always have something to say!",
-      "I'm learning that listening is just as important as talking. What do you like to do for fun?",
-      "The Feelings Center is where we learn how other people feel. Shall we go?",
-    ],
+    lines: TALK_LINES.crew_sofia.lines,
   },
   {
     slug: "elijah",
@@ -91,11 +76,7 @@ export const CREW_MEMBERS: CrewMember[] = [
     angle: 120,
     radius: 6.8,
     place: "storybook-library",
-    lines: [
-      "Oh, hi. I'm Elijah. I'm a little shy, but I'm glad you're here.",
-      "When I need to be brave, I read about heroes who stand up for what's right.",
-      "Do you want to come to the Storybook Library with me?",
-    ],
+    lines: TALK_LINES.crew_elijah.lines,
   },
 ];
 
