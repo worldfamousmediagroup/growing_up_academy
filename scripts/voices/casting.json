@@ -1,0 +1,63 @@
+{
+  "_note": "Who voices each Crew character. Jay chose ElevenLabs (2026-12-20). Until each character's ElevenLabs voice is picked and approved (elevenlabs_voice = its voice id), free Kokoro stand-ins (Apache-2.0) are used. semitones raises a stand-in adult voice so it sounds younger. See docs/VOICES.md.",
+  "ms-grace": {
+    "source": "ElevenLabs voice Victoria (picked by Jay 2026-12-20/25)",
+    "status": "approved",
+    "license": "ElevenLabs paid plan (Creator) commercial license",
+    "voice": "af_heart",
+    "speed": 0.92,
+    "semitones": 0,
+    "elevenlabs_voice": "qSeXEcewz7tA0Q0qk9fH",
+    "elevenlabs_semitones": 0
+  },
+  "jordan": {
+    "source": "ElevenLabs voice Lukas (picked by Jay 2026-12-20/25)",
+    "status": "approved",
+    "license": "ElevenLabs paid plan (Creator) commercial license",
+    "voice": "am_puck",
+    "speed": 1.0,
+    "semitones": 2,
+    "elevenlabs_voice": "wSqOdjeNqDrHcoK0zorF",
+    "elevenlabs_semitones": 0
+  },
+  "maya": {
+    "source": "ElevenLabs voice Lily (picked by Jay 2026-12-20/25)",
+    "status": "approved",
+    "license": "ElevenLabs paid plan (Creator) commercial license",
+    "voice": "af_nicole",
+    "speed": 0.95,
+    "semitones": 2,
+    "elevenlabs_voice": "Pt5YrLNyu6d2s3s4CVMg",
+    "elevenlabs_semitones": 0
+  },
+  "cameron": {
+    "source": "ElevenLabs voice Valf (picked by Jay 2026-12-25)",
+    "status": "approved",
+    "license": "ElevenLabs paid plan (Creator) commercial license",
+    "voice": "am_echo",
+    "speed": 1.12,
+    "semitones": 3,
+    "elevenlabs_voice": "unWb9iRIK7Xxf4A5Hfis",
+    "elevenlabs_semitones": 0
+  },
+  "sofia": {
+    "source": "ElevenLabs voice Candy (picked by Jay 2026-12-26, replaces Yuria)",
+    "status": "approved",
+    "license": "ElevenLabs paid plan (Creator) commercial license",
+    "voice": "af_bella",
+    "speed": 1.05,
+    "semitones": 2,
+    "elevenlabs_voice": "Nggzl2QAXh3OijoXD116",
+    "elevenlabs_semitones": 0
+  },
+  "elijah": {
+    "source": "ElevenLabs voice Austin (picked by Jay 2026-12-25)",
+    "status": "approved",
+    "license": "ElevenLabs paid plan (Creator) commercial license",
+    "voice": "am_michael",
+    "speed": 0.95,
+    "semitones": 4,
+    "elevenlabs_voice": "Xb3zeLrTi6F4ziIcXdwk",
+    "elevenlabs_semitones": 0
+  }
+}

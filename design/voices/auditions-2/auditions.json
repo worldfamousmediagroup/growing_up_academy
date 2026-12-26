@@ -1,0 +1,372 @@
+{
+  "jordan": {
+    "line": "Alright, Crew, let's go! I've got a plan. But first... what do you all think?",
+    "takes": [
+      {
+        "option": 1,
+        "file": "design/voices/auditions-2/jordan/1-steven-casteel-epic-and-confid.mp3",
+        "voice_id": "QEj0heL4nQHjaGrihlr0",
+        "name": "Steven Casteel - Epic and Confident",
+        "description": "Trained on clean non-fiction audiobook narration about anime. A neutral Pacific Northwestern accent with confident performance great for YouTubers, Podcasts, and when using Speech to Speech, powerfully courageous protagonist and antagonist characters in video games or cartoons. Tested on Japanese, K",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 2,
+        "file": "design/voices/auditions-2/jordan/2-little-dude-ii-cartoon-charact.mp3",
+        "voice_id": "fBD19tfE58bkETeiwUoC",
+        "name": "Little Dude II - Cartoon Character",
+        "description": "A high-pitched, energetic cartoon-style voice with a playful, mischievous edge.\nThe delivery has a light Southern drawl, giving the voice a quirky regional flavor and a hint of friendly rural warmth.\nExpressive emphasis, comedic timing, and exaggerated intonation patterns make the voice perfect for ",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 3,
+        "file": "design/voices/auditions-2/jordan/3-lukas-excited-youthful-young-m.mp3",
+        "voice_id": "wSqOdjeNqDrHcoK0zorF",
+        "name": "Lukas - Excited youthful young man",
+        "description": "Young man with a lot of passion and excitement in tone, happy, hopeful and confident. Good for characters and catchy Socil Media narration. ",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 4,
+        "file": "design/voices/auditions-2/jordan/1-steven-casteel-epic-and-confid-younger.mp3",
+        "voice_id": "QEj0heL4nQHjaGrihlr0",
+        "name": "Steven Casteel - Epic and Confident",
+        "description": "Trained on clean non-fiction audiobook narration about anime. A neutral Pacific Northwestern accent with confident performance great for YouTubers, Podcasts, and when using Speech to Speech, powerfully courageous protagonist and antagonist characters in video games or cartoons. Tested on Japanese, K",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      },
+      {
+        "option": 5,
+        "file": "design/voices/auditions-2/jordan/2-little-dude-ii-cartoon-charact-younger.mp3",
+        "voice_id": "fBD19tfE58bkETeiwUoC",
+        "name": "Little Dude II - Cartoon Character",
+        "description": "A high-pitched, energetic cartoon-style voice with a playful, mischievous edge.\nThe delivery has a light Southern drawl, giving the voice a quirky regional flavor and a hint of friendly rural warmth.\nExpressive emphasis, comedic timing, and exaggerated intonation patterns make the voice perfect for ",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      },
+      {
+        "option": 6,
+        "file": "design/voices/auditions-2/jordan/3-lukas-excited-youthful-young-m-younger.mp3",
+        "voice_id": "wSqOdjeNqDrHcoK0zorF",
+        "name": "Lukas - Excited youthful young man",
+        "description": "Young man with a lot of passion and excitement in tone, happy, hopeful and confident. Good for characters and catchy Socil Media narration. ",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      }
+    ]
+  },
+  "maya": {
+    "line": "I drew something for the fair. It's not perfect... but you know what? I'm proud of it.",
+    "takes": [
+      {
+        "option": 1,
+        "file": "design/voices/auditions-2/maya/1-lily-soft-cute-and-sweet.mp3",
+        "voice_id": "Pt5YrLNyu6d2s3s4CVMg",
+        "name": "Lily - Soft, Cute and Sweet",
+        "description": "A young female voice with a soft and cute tone. Perfect for animated characters and storytelling. Ideal for bringing warmth and sweetness to playful or gentle characters.",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 2,
+        "file": "design/voices/auditions-2/maya/2-lola-soft-innocent.mp3",
+        "voice_id": "mHX7OoPk2G45VMAuinIt",
+        "name": "Lola-Soft, Innocent",
+        "description": "Excited, natural, soft, and cute.",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 3,
+        "file": "design/voices/auditions-2/maya/3-lola-soft-innocent-calming.mp3",
+        "voice_id": "f9imtLc2jfOLXtqe3Ihb",
+        "name": "Lola - Soft, Innocent & Calming",
+        "description": "Friendly, Smooth young Female Voice for Animations and more.",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 4,
+        "file": "design/voices/auditions-2/maya/1-lily-soft-cute-and-sweet-younger.mp3",
+        "voice_id": "Pt5YrLNyu6d2s3s4CVMg",
+        "name": "Lily - Soft, Cute and Sweet",
+        "description": "A young female voice with a soft and cute tone. Perfect for animated characters and storytelling. Ideal for bringing warmth and sweetness to playful or gentle characters.",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      },
+      {
+        "option": 5,
+        "file": "design/voices/auditions-2/maya/2-lola-soft-innocent-younger.mp3",
+        "voice_id": "mHX7OoPk2G45VMAuinIt",
+        "name": "Lola-Soft, Innocent",
+        "description": "Excited, natural, soft, and cute.",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      },
+      {
+        "option": 6,
+        "file": "design/voices/auditions-2/maya/3-lola-soft-innocent-calming-younger.mp3",
+        "voice_id": "f9imtLc2jfOLXtqe3Ihb",
+        "name": "Lola - Soft, Innocent & Calming",
+        "description": "Friendly, Smooth young Female Voice for Animations and more.",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      }
+    ]
+  },
+  "cameron": {
+    "line": "Whoa, this is the best day ever! Okay, okay. I'll wait my turn. Probably!",
+    "takes": [
+      {
+        "option": 1,
+        "file": "design/voices/auditions-2/cameron/1-little-dude-ii-cartoon-charact.mp3",
+        "voice_id": "fBD19tfE58bkETeiwUoC",
+        "name": "Little Dude II - Cartoon Character",
+        "description": "A high-pitched, energetic cartoon-style voice with a playful, mischievous edge.\nThe delivery has a light Southern drawl, giving the voice a quirky regional flavor and a hint of friendly rural warmth.\nExpressive emphasis, comedic timing, and exaggerated intonation patterns make the voice perfect for ",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 2,
+        "file": "design/voices/auditions-2/cameron/2-teddy-twinkle-cute-cartoon.mp3",
+        "voice_id": "XjGYkUkzth8BPs29fmcV",
+        "name": "Teddy Twinkle - Cute Cartoon",
+        "description": "A sweet, playful, and adorable little cartoon boy inspired by popular kids' characters. He is kind, cheerful, and lovable. Ideal for children's animations, kids' audiobooks, storybook apps, educational content, and social media.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 3,
+        "file": "design/voices/auditions-2/cameron/3-valf-anime-protagonist-charism.mp3",
+        "voice_id": "unWb9iRIK7Xxf4A5Hfis",
+        "name": "Valf - Anime Protagonist Charismatic",
+        "description": "Youthful, expressive anime protagonist voice with natural charm, curiosity, determination, and emotion. Versatile from casual, playful dialogue to intense battles, dramatic speeches, heartfelt scenes, and emotional moments. Perfect for anime, animation, games, RPGs, visual novels, storytelling, and ",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 4,
+        "file": "design/voices/auditions-2/cameron/1-little-dude-ii-cartoon-charact-younger.mp3",
+        "voice_id": "fBD19tfE58bkETeiwUoC",
+        "name": "Little Dude II - Cartoon Character",
+        "description": "A high-pitched, energetic cartoon-style voice with a playful, mischievous edge.\nThe delivery has a light Southern drawl, giving the voice a quirky regional flavor and a hint of friendly rural warmth.\nExpressive emphasis, comedic timing, and exaggerated intonation patterns make the voice perfect for ",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      },
+      {
+        "option": 5,
+        "file": "design/voices/auditions-2/cameron/2-teddy-twinkle-cute-cartoon-younger.mp3",
+        "voice_id": "XjGYkUkzth8BPs29fmcV",
+        "name": "Teddy Twinkle - Cute Cartoon",
+        "description": "A sweet, playful, and adorable little cartoon boy inspired by popular kids' characters. He is kind, cheerful, and lovable. Ideal for children's animations, kids' audiobooks, storybook apps, educational content, and social media.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      },
+      {
+        "option": 6,
+        "file": "design/voices/auditions-2/cameron/3-valf-anime-protagonist-charism-younger.mp3",
+        "voice_id": "unWb9iRIK7Xxf4A5Hfis",
+        "name": "Valf - Anime Protagonist Charismatic",
+        "description": "Youthful, expressive anime protagonist voice with natural charm, curiosity, determination, and emotion. Versatile from casual, playful dialogue to intense battles, dramatic speeches, heartfelt scenes, and emotional moments. Perfect for anime, animation, games, RPGs, visual novels, storytelling, and ",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      }
+    ]
+  },
+  "sofia": {
+    "line": "Oh, I have an idea! Wait, sorry, you go first. I'm listening.",
+    "takes": [
+      {
+        "option": 1,
+        "file": "design/voices/auditions-2/sofia/1-emma-wry-gritty-hero.mp3",
+        "voice_id": "dmWfLQZJq7wNPv9WmtiM",
+        "name": "Emma - Wry, Gritty Hero",
+        "description": "A wry, gritty American female character voice with dry humor, understated sarcasm, and grounded confidence. Tough and capable without losing warmth or humanity, with a natural conversational delivery that can shift from deadpan humor and weary frustration to urgency, vulnerability, and restrained in",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 2,
+        "file": "design/voices/auditions-2/sofia/2-kira-video-game-bold-cinematic.mp3",
+        "voice_id": "W3C2vBPukr5b5jvoXhPK",
+        "name": "Kira - Video Game, Bold & Cinematic",
+        "description": "A bold, cinematic voice built for video game characters, animation, and interactive storytelling. Sharp wit, powerful delivery, and dramatic range \u2014 from quippy heroines to complex villains. Ideal for RPGs, action games, indie games, and animated series.",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 3,
+        "file": "design/voices/auditions-2/sofia/3-yuria-expressive-playful-witty.mp3",
+        "voice_id": "vGfq3y2g8QTWjuUhrNYc",
+        "name": "Yuria - Expressive, Playful, Witty",
+        "description": "A warm, dynamic, modern, whimsical, feisty but sweet, conversational voice with a clear mid-range tone, American West Coast articulation. Seamless transitions between witty, confident, character dialogue, punchy social media hooks, and warm, cinematic storytelling. Friendly, authentic, and approacha",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 4,
+        "file": "design/voices/auditions-2/sofia/1-emma-wry-gritty-hero-younger.mp3",
+        "voice_id": "dmWfLQZJq7wNPv9WmtiM",
+        "name": "Emma - Wry, Gritty Hero",
+        "description": "A wry, gritty American female character voice with dry humor, understated sarcasm, and grounded confidence. Tough and capable without losing warmth or humanity, with a natural conversational delivery that can shift from deadpan humor and weary frustration to urgency, vulnerability, and restrained in",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      },
+      {
+        "option": 5,
+        "file": "design/voices/auditions-2/sofia/2-kira-video-game-bold-cinematic-younger.mp3",
+        "voice_id": "W3C2vBPukr5b5jvoXhPK",
+        "name": "Kira - Video Game, Bold & Cinematic",
+        "description": "A bold, cinematic voice built for video game characters, animation, and interactive storytelling. Sharp wit, powerful delivery, and dramatic range \u2014 from quippy heroines to complex villains. Ideal for RPGs, action games, indie games, and animated series.",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      },
+      {
+        "option": 6,
+        "file": "design/voices/auditions-2/sofia/3-yuria-expressive-playful-witty-younger.mp3",
+        "voice_id": "vGfq3y2g8QTWjuUhrNYc",
+        "name": "Yuria - Expressive, Playful, Witty",
+        "description": "A warm, dynamic, modern, whimsical, feisty but sweet, conversational voice with a clear mid-range tone, American West Coast articulation. Seamless transitions between witty, confident, character dialogue, punchy social media hooks, and warm, cinematic storytelling. Friendly, authentic, and approacha",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      }
+    ]
+  },
+  "elijah": {
+    "line": "Um... can I help too? I'm really good at sharing.",
+    "takes": [
+      {
+        "option": 1,
+        "file": "design/voices/auditions-2/elijah/1-lip-sincere-clear-warm.mp3",
+        "voice_id": "DGqQmo441r9TwJq0migX",
+        "name": "Lip - Sincere, Clear & Warm",
+        "description": "A soft, clear, and deeply sincere voice with a naturally comforting warmth. Articulate and approachable, this character sounds like a younger brother, a trustworthy friend, or a gentle narrator guiding listeners through a peaceful story. Perfectly suited for animation dubbing, children's media, audi",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 2,
+        "file": "design/voices/auditions-2/elijah/2-yuan-romantic-artistic-and-poe.mp3",
+        "voice_id": "3d8ThogWjk7HBEY7ZkUA",
+        "name": "Yuan - Romantic, Artistic and Poetic",
+        "description": "A young American male voice, very emotional, caring, passionate. Suitable for characters.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 3,
+        "file": "design/voices/auditions-2/elijah/3-nawlins-sassy-and-careless.mp3",
+        "voice_id": "ERbFfgajma1nPOBNQw6U",
+        "name": "Nawlins - Sassy and Careless",
+        "description": "A sassy, lackadaisical New Orleans gentleman. Voice works well for Characters & Animations.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 4,
+        "file": "design/voices/auditions-2/elijah/1-lip-sincere-clear-warm-younger.mp3",
+        "voice_id": "DGqQmo441r9TwJq0migX",
+        "name": "Lip - Sincere, Clear & Warm",
+        "description": "A soft, clear, and deeply sincere voice with a naturally comforting warmth. Articulate and approachable, this character sounds like a younger brother, a trustworthy friend, or a gentle narrator guiding listeners through a peaceful story. Perfectly suited for animation dubbing, children's media, audi",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      },
+      {
+        "option": 5,
+        "file": "design/voices/auditions-2/elijah/2-yuan-romantic-artistic-and-poe-younger.mp3",
+        "voice_id": "3d8ThogWjk7HBEY7ZkUA",
+        "name": "Yuan - Romantic, Artistic and Poetic",
+        "description": "A young American male voice, very emotional, caring, passionate. Suitable for characters.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      },
+      {
+        "option": 6,
+        "file": "design/voices/auditions-2/elijah/3-nawlins-sassy-and-careless-younger.mp3",
+        "voice_id": "ERbFfgajma1nPOBNQw6U",
+        "name": "Nawlins - Sassy and Careless",
+        "description": "A sassy, lackadaisical New Orleans gentleman. Voice works well for Characters & Animations.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      }
+    ]
+  }
+}

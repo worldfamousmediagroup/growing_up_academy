@@ -1,0 +1,99 @@
+{
+  "sofia": {
+    "line": "Oh, I have an idea! Wait, sorry, you go first. I'm listening.",
+    "takes": [
+      {
+        "option": 1,
+        "file": "design/voices/auditions-5/sofia/1-aerisita-bubbly-feminine-and-o.mp3",
+        "voice_id": "vGQNBgLaiM3EdZtxIiuY",
+        "name": "Aerisita - Bubbly, Feminine and Outgoing",
+        "description": "Young, American female with an adorable and youthful voice. Perfect for anime, video games, or productions geared towards a young audience. This voice embodies cheerfulness, sweetness, and has an unmistakably kawaii charm.",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 2,
+        "file": "design/voices/auditions-5/sofia/2-ayla-bubbly-cute-expressive.mp3",
+        "voice_id": "b8JMPeNuVrqqWExQc8e9",
+        "name": "Ayla - Bubbly, Cute & Expressive",
+        "description": "Ayla is a bright, bubbly young-adult character with energetic pacing, expressive reactions and a playful anime-inspired delivery. Ideal for animation, games, visual novels, social media and upbeat character dialogue.\r\n\r\nKey qualities: Cheerful, lively, cute, animated and emotionally expressive.",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 3,
+        "file": "design/voices/auditions-5/sofia/3-candy-young-and-sweet.mp3",
+        "voice_id": "Nggzl2QAXh3OijoXD116",
+        "name": "Candy - Young and Sweet",
+        "description": "Youthful, cute, sassy, energetic, bubbly, expressive, high pitched, excited, happy, sparkly, giggly, whimsical, bright, cheerful, playful, cartoony, fun, lighthearted, kawaii, magical voice. It is perfect for animation, mascots, little animals, girly vibes, characters, and upbeat storytelling.",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 4,
+        "file": "design/voices/auditions-5/sofia/4-aurelia-sarcastic-playful-and-.mp3",
+        "voice_id": "thfYL0Elyru2qqTtNQsE",
+        "name": "Aurelia - Sarcastic, Playful and Raspy",
+        "description": "A diverse natural princess with a South Asian American accent that also works for brown Sri Lankan or Indian characters. Recorded to be as authentic, genuine, and human as possible.\n\nWarm, raspy, angelic, fun, sweet, soft, playful, airy, dreamy, bubbly, royal, cute, adorable.\n\nPerfect for storytelli",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 5,
+        "file": "design/voices/auditions-5/sofia/1-aerisita-bubbly-feminine-and-o-younger.mp3",
+        "voice_id": "vGQNBgLaiM3EdZtxIiuY",
+        "name": "Aerisita - Bubbly, Feminine and Outgoing",
+        "description": "Young, American female with an adorable and youthful voice. Perfect for anime, video games, or productions geared towards a young audience. This voice embodies cheerfulness, sweetness, and has an unmistakably kawaii charm.",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      },
+      {
+        "option": 6,
+        "file": "design/voices/auditions-5/sofia/2-ayla-bubbly-cute-expressive-younger.mp3",
+        "voice_id": "b8JMPeNuVrqqWExQc8e9",
+        "name": "Ayla - Bubbly, Cute & Expressive",
+        "description": "Ayla is a bright, bubbly young-adult character with energetic pacing, expressive reactions and a playful anime-inspired delivery. Ideal for animation, games, visual novels, social media and upbeat character dialogue.\r\n\r\nKey qualities: Cheerful, lively, cute, animated and emotionally expressive.",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      },
+      {
+        "option": 7,
+        "file": "design/voices/auditions-5/sofia/3-candy-young-and-sweet-younger.mp3",
+        "voice_id": "Nggzl2QAXh3OijoXD116",
+        "name": "Candy - Young and Sweet",
+        "description": "Youthful, cute, sassy, energetic, bubbly, expressive, high pitched, excited, happy, sparkly, giggly, whimsical, bright, cheerful, playful, cartoony, fun, lighthearted, kawaii, magical voice. It is perfect for animation, mascots, little animals, girly vibes, characters, and upbeat storytelling.",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      },
+      {
+        "option": 8,
+        "file": "design/voices/auditions-5/sofia/4-aurelia-sarcastic-playful-and--younger.mp3",
+        "voice_id": "thfYL0Elyru2qqTtNQsE",
+        "name": "Aurelia - Sarcastic, Playful and Raspy",
+        "description": "A diverse natural princess with a South Asian American accent that also works for brown Sri Lankan or Indian characters. Recorded to be as authentic, genuine, and human as possible.\n\nWarm, raspy, angelic, fun, sweet, soft, playful, airy, dreamy, bubbly, royal, cute, adorable.\n\nPerfect for storytelli",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      }
+    ]
+  }
+}

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { stopVoiceClip } from "@/lib/voices";
 
 type Props = {
   /** The profile's own settings, so a child's quick change can be undone back to them. */
@@ -49,6 +50,7 @@ export function ComfortBar({ mutedByProfile, stillByProfile, breakReminderMinute
     else root.removeAttribute("data-sound");
     if (still) root.setAttribute("data-motion", "reduced");
     else root.removeAttribute("data-motion");
+    if (muted) stopVoiceClip();
     if (muted && typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
     try {
       sessionStorage.setItem(KEY, JSON.stringify({ muted, still }));
