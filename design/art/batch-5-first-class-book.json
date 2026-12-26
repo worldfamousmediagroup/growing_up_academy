@@ -8,256 +8,95 @@
   "style": "Premium 3D animated children's feature film still, soft rounded character shapes, expressive faces, natural body language, richly detailed warm environment, cinematic lighting with gentle depth of field, baby blue and sunshine yellow accents, clean professional composition, no text, no letters, no numbers on signs, no logos, no watermark.",
   "items": [
     {
-      "slug": "page-05",
+      "slug": "page-27",
       "size": "2640x1760",
       "references": [
         "design/art/drafts/crew-sheets-v1/elijah.png",
         "design/art/drafts/crew-sheets-v1/cameron.png",
-        "design/art/drafts/first-class-book/set-gate.jpg"
-      ],
-      "prompt": "A quiet, close, low camera angle just after a crash. In the foreground Elijah, wearing his yellow backpack, kneels beside a puddle on the cobblestones, lifting a dripping open sketchbook in both hands and looking at it sadly; on the wet page a friendly drawn blue dragon is dissolving into runny blue ink. Behind him, softer in focus, Cameron sits on the ground among scattered lemons, one lemon in his lap, a wooden spoon beside him, his big grin just fading as he notices. The gates stand open behind them. Nobody is hurt. Reference image 1 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 2 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 3 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
-    },
-    {
-      "slug": "page-06",
-      "size": "2640x1760",
-      "references": [
-        "design/art/drafts/crew-sheets-v1/cameron.png",
-        "design/art/drafts/crew-sheets-v1/elijah.png",
-        "design/art/drafts/first-class-samples/sheet-mr-bell.png",
-        "design/art/drafts/first-class-book/set-gate.jpg"
-      ],
-      "prompt": "Cameron stands holding his blue cap in one hand, his messy ginger hair sticking up, and gently presses a wet sketchbook page against the front of his teal T-shirt with the other hand, sorry and sincere. Elijah, wearing his yellow backpack, stands facing him with a small surprised smile. In the background at the right, alone, Mr. Bell, bareheaded, bends to pick up scattered lemons and put them in his wooden cart. Medium-wide shot, warm morning light. Reference image 1 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 2 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 3 is Mr. Bell (adult in their sixties, warm light brown skin; hair: short, wavy silver hair and a neat silver mustache; green and white checked shirt with rolled sleeves, denim blue work apron, brown trousers, brown boots). Reference image 4 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
-    },
-    {
-      "slug": "page-07",
-      "size": "2640x1760",
-      "references": [
-        "design/art/drafts/crew-sheets-v1/jordan.png",
-        "design/art/drafts/first-class-samples/sheet-mr-bell.png",
-        "design/art/drafts/dashboard-v1/sky-academy.png"
-      ],
-      "prompt": "The front entrance of the school building in the last reference image, seen from inside the bright entrance hall looking out: a tall blue double door with sun streaming through. Jordan strides in through the doorway toward us, chin high, reading a small blank cream card in one hand, a cardboard box of gold trophies under his other arm. Mr. Bell, bareheaded, in his apron, holds the heavy door wide open for him with one arm, his wooden cart of lemons beside him on the step, and looks after him with raised eyebrows and a patient half-smile. Jordan has not noticed him at all. Comic, warm. No lettering. Reference image 1 is Jordan (12-year-old, warm brown skin; hair: short, tight dark brown curls, higher on top, neat sides; royal blue hoodie with white drawstrings and one small yellow star on the chest, yellow T-shirt showing at the neck and hem, blue jeans, white sneakers). Reference image 2 is Mr. Bell (adult in their sixties, warm light brown skin; hair: short, wavy silver hair and a neat silver mustache; green and white checked shirt with rolled sleeves, denim blue work apron, brown trousers, brown boots). Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
-    },
-    {
-      "slug": "page-09",
-      "size": "2640x1760",
-      "references": [
-        "design/art/drafts/crew-sheets-v1/maya.png",
-        "design/art/drafts/crew-sheets-v1/cameron.png",
-        "design/art/drafts/crew-sheets-v1/elijah.png",
-        "design/art/drafts/crew-sheets-v1/jordan.png",
-        "design/art/drafts/crew-sheets-v1/ms-grace.png",
-        "design/art/drafts/first-class-book/set-hallway.jpg"
-      ],
-      "prompt": "A happy moment in front of the blue classroom door. Maya, wearing her light blue backpack, stands in the center with her head up at last, laughing with her eyes squeezed shut and one hand near her mouth. Cameron, skidding to a stop on one heel, and Elijah right behind him with his yellow backpack, laugh along with her. Jordan, at the side with his box of trophies, grins, embarrassed. Ms. Grace watches fondly from the doorway. Reference image 1 is Maya (11-year-old, light brown skin; hair: very big, long, dark brown curls with a yellow bow headband; coral red T-shirt with ruffled sleeves and one sunflower on the front, purple leggings, white socks with yellow stripes, yellow high-top sneakers). Reference image 2 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 3 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 4 is Jordan (12-year-old, warm brown skin; hair: short, tight dark brown curls, higher on top, neat sides; royal blue hoodie with white drawstrings and one small yellow star on the chest, yellow T-shirt showing at the neck and hem, blue jeans, white sneakers). Reference image 5 is Ms. Grace (adult in their thirties, medium-deep brown skin; hair: dark brown, braided into a high bun; navy blazer with rolled striped cuffs, gold flower brooch on the lapel, golden yellow blouse, light blue wide-leg trousers with a belt, yellow heels). Reference image 6 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
-    },
-    {
-      "slug": "page-10",
-      "size": "2640x1760",
-      "references": [
         "design/art/drafts/crew-sheets-v1/sofia.png",
-        "design/art/drafts/crew-sheets-v1/elijah.png",
-        "design/art/drafts/crew-sheets-v1/cameron.png",
+        "design/art/drafts/crew-sheets-v1/jordan.png",
         "design/art/drafts/crew-sheets-v1/maya.png",
-        "design/art/drafts/first-class-book/set-blue-room.jpg"
-      ],
-      "prompt": "Just inside the blue classroom door. On the right Sofia has taken two big steps back and waves both arms high above her head with a huge happy smile, like someone guiding an airplane. On the left Elijah, wearing his yellow backpack, shoulders just starting to relax, lifts one hand in a small shy wave. The wide empty floor between them is clear and comfortable. Behind, Cameron and Maya smile and watch. The goldfish bowl is visible on its shelf. No backpack on the others. Reference image 1 is Sofia (12-year-old, tan skin; hair: long, wavy, dark brown high ponytail with a yellow scrunchie, loose strands at the face; sunny yellow blouse with ruffled sleeves and small blue flower embroidery at the neckline, navy pleated skirt, white socks, light blue high-top sneakers). Reference image 2 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 3 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 4 is Maya (11-year-old, light brown skin; hair: very big, long, dark brown curls with a yellow bow headband; coral red T-shirt with ruffled sleeves and one sunflower on the front, purple leggings, white socks with yellow stripes, yellow high-top sneakers). Reference image 5 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
-    },
-    {
-      "slug": "page-11",
-      "size": "2640x1760",
-      "references": [
         "design/art/drafts/first-class-samples/sheet-kai.png",
-        "design/art/drafts/crew-sheets-v1/sofia.png",
-        "design/art/drafts/crew-sheets-v1/jordan.png",
-        "design/art/drafts/crew-sheets-v1/maya.png",
-        "design/art/drafts/crew-sheets-v1/cameron.png",
-        "design/art/drafts/crew-sheets-v1/elijah.png",
-        "design/art/drafts/first-class-book/set-blue-room.jpg"
-      ],
-      "prompt": "Kai sits at the round table facing us with his talker propped up in front of him at an angle so its colorful picture buttons can be seen, one finger raised in the middle of telling a joke, his eyes sliding sideways with patient, funny resignation. Sofia leans in close beside him, mouth open, excitedly guessing with both hands in the air. Behind them Jordan, Maya, Cameron and Elijah hurry toward chairs. No one wears a backpack. Reference image 1 is Kai (9-year-old, light golden skin; hair: short, spiky and black; bright green T-shirt with white trim at neck and sleeves, dark blue trousers, yellow sneakers; his talker: a tablet in a chunky dark blue case with a grid of colorful picture buttons, on a shoulder strap). Reference image 2 is Sofia (12-year-old, tan skin; hair: long, wavy, dark brown high ponytail with a yellow scrunchie, loose strands at the face; sunny yellow blouse with ruffled sleeves and small blue flower embroidery at the neckline, navy pleated skirt, white socks, light blue high-top sneakers). Reference image 3 is Jordan (12-year-old, warm brown skin; hair: short, tight dark brown curls, higher on top, neat sides; royal blue hoodie with white drawstrings and one small yellow star on the chest, yellow T-shirt showing at the neck and hem, blue jeans, white sneakers). Reference image 4 is Maya (11-year-old, light brown skin; hair: very big, long, dark brown curls with a yellow bow headband; coral red T-shirt with ruffled sleeves and one sunflower on the front, purple leggings, white socks with yellow stripes, yellow high-top sneakers). Reference image 5 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 6 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 7 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
-    },
-    {
-      "slug": "page-12",
-      "size": "2640x1760",
-      "references": [
-        "design/art/drafts/crew-sheets-v1/elijah.png",
-        "design/art/drafts/crew-sheets-v1/ms-grace.png",
-        "design/art/drafts/crew-sheets-v1/jordan.png",
-        "design/art/drafts/crew-sheets-v1/maya.png",
-        "design/art/drafts/crew-sheets-v1/cameron.png",
-        "design/art/drafts/crew-sheets-v1/sofia.png",
-        "design/art/drafts/first-class-samples/sheet-kai.png",
-        "design/art/drafts/first-class-book/set-blue-room.jpg"
-      ],
-      "prompt": "A quiet, tender moment around the round table. On the table lie a big wooden spoon, a thin silver bracelet with a tiny moon, and a row of gold trophies lined up by height. In front of Elijah, who sits in the middle facing us, the table is empty, and he looks down at his two open, empty hands. Jordan, Maya, Cameron, Sofia and Kai, with his talker on its strap, sit around the table and turn toward him, kind and unsure. Ms. Grace sits beside Elijah, leaning in, listening with a gentle face, a small blank card and a pencil in her hands. No one wears a backpack. Reference image 1 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 2 is Ms. Grace (adult in their thirties, medium-deep brown skin; hair: dark brown, braided into a high bun; navy blazer with rolled striped cuffs, gold flower brooch on the lapel, golden yellow blouse, light blue wide-leg trousers with a belt, yellow heels). Reference image 3 is Jordan (12-year-old, warm brown skin; hair: short, tight dark brown curls, higher on top, neat sides; royal blue hoodie with white drawstrings and one small yellow star on the chest, yellow T-shirt showing at the neck and hem, blue jeans, white sneakers). Reference image 4 is Maya (11-year-old, light brown skin; hair: very big, long, dark brown curls with a yellow bow headband; coral red T-shirt with ruffled sleeves and one sunflower on the front, purple leggings, white socks with yellow stripes, yellow high-top sneakers). Reference image 5 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 6 is Sofia (12-year-old, tan skin; hair: long, wavy, dark brown high ponytail with a yellow scrunchie, loose strands at the face; sunny yellow blouse with ruffled sleeves and small blue flower embroidery at the neckline, navy pleated skirt, white socks, light blue high-top sneakers). Reference image 7 is Kai (9-year-old, light golden skin; hair: short, spiky and black; bright green T-shirt with white trim at neck and sleeves, dark blue trousers, yellow sneakers; his talker: a tablet in a chunky dark blue case with a grid of colorful picture buttons, on a shoulder strap). Reference image 8 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
-    },
-    {
-      "slug": "page-13",
-      "size": "2640x1760",
-      "references": [
-        "design/art/drafts/crew-sheets-v1/ms-grace.png",
-        "design/art/drafts/crew-sheets-v1/jordan.png",
-        "design/art/drafts/crew-sheets-v1/maya.png",
-        "design/art/drafts/crew-sheets-v1/cameron.png",
-        "design/art/drafts/crew-sheets-v1/sofia.png",
-        "design/art/drafts/crew-sheets-v1/elijah.png",
-        "design/art/drafts/first-class-samples/sheet-kai.png",
-        "design/art/drafts/first-class-book/set-blue-room.jpg"
-      ],
-      "prompt": "Ms. Grace stands beside the closed blue classroom door and points to it with one hand, one eyebrow raised, enjoying a secret. All six children lean toward the door from the round table at exactly the same tilt, wide-eyed with curiosity: Jordan, Maya, Cameron, Sofia, Elijah and Kai, with his talker on its strap. A big bowl of lemons on the side counter. Playful, comic. No one wears a backpack. Reference image 1 is Ms. Grace (adult in their thirties, medium-deep brown skin; hair: dark brown, braided into a high bun; navy blazer with rolled striped cuffs, gold flower brooch on the lapel, golden yellow blouse, light blue wide-leg trousers with a belt, yellow heels). Reference image 2 is Jordan (12-year-old, warm brown skin; hair: short, tight dark brown curls, higher on top, neat sides; royal blue hoodie with white drawstrings and one small yellow star on the chest, yellow T-shirt showing at the neck and hem, blue jeans, white sneakers). Reference image 3 is Maya (11-year-old, light brown skin; hair: very big, long, dark brown curls with a yellow bow headband; coral red T-shirt with ruffled sleeves and one sunflower on the front, purple leggings, white socks with yellow stripes, yellow high-top sneakers). Reference image 4 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 5 is Sofia (12-year-old, tan skin; hair: long, wavy, dark brown high ponytail with a yellow scrunchie, loose strands at the face; sunny yellow blouse with ruffled sleeves and small blue flower embroidery at the neckline, navy pleated skirt, white socks, light blue high-top sneakers). Reference image 6 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 7 is Kai (9-year-old, light golden skin; hair: short, spiky and black; bright green T-shirt with white trim at neck and sleeves, dark blue trousers, yellow sneakers; his talker: a tablet in a chunky dark blue case with a grid of colorful picture buttons, on a shoulder strap). Reference image 8 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
-    },
-    {
-      "slug": "page-14",
-      "size": "2640x1760",
-      "references": [
-        "design/art/drafts/crew-sheets-v1/maya.png",
-        "design/art/drafts/crew-sheets-v1/jordan.png",
-        "design/art/drafts/crew-sheets-v1/sofia.png",
-        "design/art/drafts/crew-sheets-v1/cameron.png",
-        "design/art/drafts/first-class-samples/sheet-kai.png",
-        "design/art/drafts/crew-sheets-v1/elijah.png",
-        "design/art/drafts/first-class-book/set-blue-room.jpg"
-      ],
-      "prompt": "Noisy chaos around the round table covered with blank paper and markers. Jordan, Sofia and Cameron are all on their feet talking at once, mouths open, arms waving, leaning across the table. In the middle of the noise, in the center of the picture and in the softest light, Maya sits with one finger half raised, lowering it, looking down at the tabletop, small and quiet. Kai, with his talker on its strap, sits beside her and is the only one looking at her. Elijah watches the shouting nervously. No one wears a backpack. Reference image 1 is Maya (11-year-old, light brown skin; hair: very big, long, dark brown curls with a yellow bow headband; coral red T-shirt with ruffled sleeves and one sunflower on the front, purple leggings, white socks with yellow stripes, yellow high-top sneakers). Reference image 2 is Jordan (12-year-old, warm brown skin; hair: short, tight dark brown curls, higher on top, neat sides; royal blue hoodie with white drawstrings and one small yellow star on the chest, yellow T-shirt showing at the neck and hem, blue jeans, white sneakers). Reference image 3 is Sofia (12-year-old, tan skin; hair: long, wavy, dark brown high ponytail with a yellow scrunchie, loose strands at the face; sunny yellow blouse with ruffled sleeves and small blue flower embroidery at the neckline, navy pleated skirt, white socks, light blue high-top sneakers). Reference image 4 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 5 is Kai (9-year-old, light golden skin; hair: short, spiky and black; bright green T-shirt with white trim at neck and sleeves, dark blue trousers, yellow sneakers; his talker: a tablet in a chunky dark blue case with a grid of colorful picture buttons, on a shoulder strap). Reference image 6 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 7 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
-    },
-    {
-      "slug": "page-16",
-      "size": "2640x1760",
-      "references": [
-        "design/art/drafts/crew-sheets-v1/maya.png",
-        "design/art/drafts/crew-sheets-v1/elijah.png",
-        "design/art/drafts/crew-sheets-v1/sofia.png",
-        "design/art/drafts/crew-sheets-v1/cameron.png",
-        "design/art/drafts/first-class-book/set-blue-room.jpg"
-      ],
-      "prompt": "By the tall sunny window, Maya, glowing with excitement, holds an open sketchbook with a plain blue cover high above her head so everyone can see the page: a funny drawing of a small blue dragon in an armchair reading a newspaper whose print is only squiggles. Sofia claps and Cameron leans in to look, delighted. At the right edge, apart from them, Elijah stands frozen, embarrassed and alarmed, one hand reaching out toward his book. No one wears a backpack. Reference image 1 is Maya (11-year-old, light brown skin; hair: very big, long, dark brown curls with a yellow bow headband; coral red T-shirt with ruffled sleeves and one sunflower on the front, purple leggings, white socks with yellow stripes, yellow high-top sneakers). Reference image 2 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 3 is Sofia (12-year-old, tan skin; hair: long, wavy, dark brown high ponytail with a yellow scrunchie, loose strands at the face; sunny yellow blouse with ruffled sleeves and small blue flower embroidery at the neckline, navy pleated skirt, white socks, light blue high-top sneakers). Reference image 4 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 5 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
-    },
-    {
-      "slug": "page-17",
-      "size": "2640x1760",
-      "references": [
-        "design/art/drafts/crew-sheets-v1/maya.png",
-        "design/art/drafts/crew-sheets-v1/elijah.png",
-        "design/art/drafts/first-class-book/set-blue-room.jpg"
-      ],
-      "prompt": "By the tall window, a quiet close two-shot. Maya holds out a closed sketchbook with a plain blue cover in both hands, meeting Elijah's eyes, sincerely sorry. Elijah stands opposite her and takes hold of the other edge of the book, his face softening. A calm shaft of window light falls between them. The rest of the room is soft and empty. No backpacks. Reference image 1 is Maya (11-year-old, light brown skin; hair: very big, long, dark brown curls with a yellow bow headband; coral red T-shirt with ruffled sleeves and one sunflower on the front, purple leggings, white socks with yellow stripes, yellow high-top sneakers). Reference image 2 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 3 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
-    },
-    {
-      "slug": "page-18",
-      "size": "2640x1760",
-      "references": [
-        "design/art/drafts/crew-sheets-v1/cameron.png",
-        "design/art/drafts/crew-sheets-v1/sofia.png",
-        "design/art/drafts/first-class-samples/sheet-kai.png",
-        "design/art/drafts/first-class-book/set-blue-room.jpg"
-      ],
-      "prompt": "At the side counter, squeezed lemon halves everywhere. Cameron cheerfully tips a whole glass jar of white crystals into a large glass pitcher of lemonade. Sofia stirs the pitcher with a big wooden spoon while chattering back over her shoulder, eyes closed, sure of herself. Kai stands beside them, pointing urgently at the jar with one hand and at the picture buttons of his talker, on its strap across his body, with the other, his eyes enormous with alarm. Comic timing. The jar has no label. No backpacks. Reference image 1 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 2 is Sofia (12-year-old, tan skin; hair: long, wavy, dark brown high ponytail with a yellow scrunchie, loose strands at the face; sunny yellow blouse with ruffled sleeves and small blue flower embroidery at the neckline, navy pleated skirt, white socks, light blue high-top sneakers). Reference image 3 is Kai (9-year-old, light golden skin; hair: short, spiky and black; bright green T-shirt with white trim at neck and sleeves, dark blue trousers, yellow sneakers; his talker: a tablet in a chunky dark blue case with a grid of colorful picture buttons, on a shoulder strap). Reference image 4 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
-    },
-    {
-      "slug": "page-19",
-      "size": "2640x1760",
-      "references": [
-        "design/art/drafts/crew-sheets-v1/cameron.png",
-        "design/art/drafts/crew-sheets-v1/sofia.png",
-        "design/art/drafts/first-class-samples/sheet-kai.png",
-        "design/art/drafts/first-class-book/set-blue-room.jpg"
-      ],
-      "prompt": "At the side counter. On the left Cameron's face is scrunched into an impossible sour knot, one eye squeezed shut, lips puckered, shoulders up around his ears, holding a half-drunk glass of cloudy lemonade. In the center Sofia's hands have dropped to her sides and her face shows she has just understood something. On the right Kai looks steadily and calmly back at her, one hand resting on the picture buttons of his talker, which hangs on its strap across his body. The rest of the pitcher of lemonade stands behind them. Afternoon light. No backpacks. Reference image 1 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 2 is Sofia (12-year-old, tan skin; hair: long, wavy, dark brown high ponytail with a yellow scrunchie, loose strands at the face; sunny yellow blouse with ruffled sleeves and small blue flower embroidery at the neckline, navy pleated skirt, white socks, light blue high-top sneakers). Reference image 3 is Kai (9-year-old, light golden skin; hair: short, spiky and black; bright green T-shirt with white trim at neck and sleeves, dark blue trousers, yellow sneakers; his talker: a tablet in a chunky dark blue case with a grid of colorful picture buttons, on a shoulder strap). Reference image 4 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
-    },
-    {
-      "slug": "page-20",
-      "size": "2640x1760",
-      "references": [
-        "design/art/drafts/crew-sheets-v1/sofia.png",
-        "design/art/drafts/first-class-samples/sheet-kai.png",
-        "design/art/drafts/first-class-book/set-blue-room.jpg"
-      ],
-      "prompt": "A calm corner of the room beside the goldfish bowl. Sofia sits on a low wooden stool, both hands flat on her knees, lips pressed together with the effort of waiting, eyes warm. Next to her Kai sits on another stool with his talker on his lap, its colorful picture buttons facing up and toward us, tapping one button without hurry, one corner of his mouth going up in a sly smile. Gentle, close, warm. No backpacks. Reference image 1 is Sofia (12-year-old, tan skin; hair: long, wavy, dark brown high ponytail with a yellow scrunchie, loose strands at the face; sunny yellow blouse with ruffled sleeves and small blue flower embroidery at the neckline, navy pleated skirt, white socks, light blue high-top sneakers). Reference image 2 is Kai (9-year-old, light golden skin; hair: short, spiky and black; bright green T-shirt with white trim at neck and sleeves, dark blue trousers, yellow sneakers; his talker: a tablet in a chunky dark blue case with a grid of colorful picture buttons, on a shoulder strap). Reference image 3 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
-    },
-    {
-      "slug": "page-21",
-      "size": "2640x1760",
-      "references": [
-        "design/art/drafts/crew-sheets-v1/jordan.png",
-        "design/art/drafts/crew-sheets-v1/maya.png",
-        "design/art/drafts/crew-sheets-v1/sofia.png",
-        "design/art/drafts/crew-sheets-v1/cameron.png",
-        "design/art/drafts/crew-sheets-v1/elijah.png",
-        "design/art/drafts/first-class-samples/sheet-kai.png",
-        "design/art/drafts/first-class-book/set-blue-room.jpg"
-      ],
-      "prompt": "In the foreground right Jordan marches out through the open blue classroom door, chin up, eyes shiny with held-back tears, hugging a cardboard box of gold trophies. Behind him, across the left half of the room, one very long completely blank white paper banner is stretched flat along the round table, facing us, wide and empty. Behind the banner Maya, Sofia, Cameron, Elijah and Kai, with his talker on its strap, stand startled and hurt. The banner is plain blank white paper with nothing on it at all. No one wears a backpack. Reference image 1 is Jordan (12-year-old, warm brown skin; hair: short, tight dark brown curls, higher on top, neat sides; royal blue hoodie with white drawstrings and one small yellow star on the chest, yellow T-shirt showing at the neck and hem, blue jeans, white sneakers). Reference image 2 is Maya (11-year-old, light brown skin; hair: very big, long, dark brown curls with a yellow bow headband; coral red T-shirt with ruffled sleeves and one sunflower on the front, purple leggings, white socks with yellow stripes, yellow high-top sneakers). Reference image 3 is Sofia (12-year-old, tan skin; hair: long, wavy, dark brown high ponytail with a yellow scrunchie, loose strands at the face; sunny yellow blouse with ruffled sleeves and small blue flower embroidery at the neckline, navy pleated skirt, white socks, light blue high-top sneakers). Reference image 4 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 5 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 6 is Kai (9-year-old, light golden skin; hair: short, spiky and black; bright green T-shirt with white trim at neck and sleeves, dark blue trousers, yellow sneakers; his talker: a tablet in a chunky dark blue case with a grid of colorful picture buttons, on a shoulder strap). Reference image 7 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
-    },
-    {
-      "slug": "page-22",
-      "size": "2640x1760",
-      "references": [
-        "design/art/drafts/crew-sheets-v1/jordan.png",
-        "design/art/drafts/first-class-samples/sheet-mr-bell.png",
-        "design/art/drafts/crew-sheets-v1/ms-grace.png",
-        "design/art/drafts/first-class-book/set-hallway.jpg"
-      ],
-      "prompt": "Long bars of afternoon light across the hallway floor. Jordan and Mr. Bell kneel facing each other among scattered gold trophies. Mr. Bell, bareheaded, in his apron with keys on his belt, smooths a strip of brown tape along the bottom of a cardboard box. Jordan holds one small trophy, his eyes a little red, with the very beginning of a smile. Far behind them in the half-open blue classroom door, small, Ms. Grace keeps a quiet kind eye on them. Reference image 1 is Jordan (12-year-old, warm brown skin; hair: short, tight dark brown curls, higher on top, neat sides; royal blue hoodie with white drawstrings and one small yellow star on the chest, yellow T-shirt showing at the neck and hem, blue jeans, white sneakers). Reference image 2 is Mr. Bell (adult in their sixties, warm light brown skin; hair: short, wavy silver hair and a neat silver mustache; green and white checked shirt with rolled sleeves, denim blue work apron, brown trousers, brown boots). Reference image 3 is Ms. Grace (adult in their thirties, medium-deep brown skin; hair: dark brown, braided into a high bun; navy blazer with rolled striped cuffs, gold flower brooch on the lapel, golden yellow blouse, light blue wide-leg trousers with a belt, yellow heels). Reference image 4 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
-    },
-    {
-      "slug": "page-23",
-      "size": "2640x1760",
-      "references": [
-        "design/art/drafts/crew-sheets-v1/jordan.png",
-        "design/art/drafts/first-class-samples/sheet-mr-bell.png",
-        "design/art/drafts/first-class-book/set-hallway.jpg"
-      ],
-      "prompt": "A close, funny, warm two-shot on the hallway floor. Jordan sits with both hands over his face, peeking through his fingers with one eye, half horrified and half laughing. Mr. Bell, bareheaded, in his apron, sits back on his heels, chuckling kindly with crinkled eyes. The mended cardboard box, taped with brown tape and full of gold trophies, stands between them. Reference image 1 is Jordan (12-year-old, warm brown skin; hair: short, tight dark brown curls, higher on top, neat sides; royal blue hoodie with white drawstrings and one small yellow star on the chest, yellow T-shirt showing at the neck and hem, blue jeans, white sneakers). Reference image 2 is Mr. Bell (adult in their sixties, warm light brown skin; hair: short, wavy silver hair and a neat silver mustache; green and white checked shirt with rolled sleeves, denim blue work apron, brown trousers, brown boots). Reference image 3 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
-    },
-    {
-      "slug": "page-24",
-      "size": "2640x1760",
-      "references": [
-        "design/art/drafts/crew-sheets-v1/maya.png",
-        "design/art/drafts/crew-sheets-v1/jordan.png",
-        "design/art/drafts/crew-sheets-v1/elijah.png",
-        "design/art/drafts/crew-sheets-v1/sofia.png",
-        "design/art/drafts/crew-sheets-v1/cameron.png",
-        "design/art/drafts/first-class-samples/sheet-kai.png",
-        "design/art/drafts/first-class-book/set-blue-room.jpg"
-      ],
-      "prompt": "Everyone sits around the round table and every face is turned to Maya, who sits tall in the center facing us and speaks with open hands, quietly confident. Jordan sits among the others, chin on his fists, truly listening. Elijah, Sofia, Cameron and Kai, with his talker on the table in front of him, listen too. Golden afternoon light, calm at last. No one wears a backpack. Reference image 1 is Maya (11-year-old, light brown skin; hair: very big, long, dark brown curls with a yellow bow headband; coral red T-shirt with ruffled sleeves and one sunflower on the front, purple leggings, white socks with yellow stripes, yellow high-top sneakers). Reference image 2 is Jordan (12-year-old, warm brown skin; hair: short, tight dark brown curls, higher on top, neat sides; royal blue hoodie with white drawstrings and one small yellow star on the chest, yellow T-shirt showing at the neck and hem, blue jeans, white sneakers). Reference image 3 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 4 is Sofia (12-year-old, tan skin; hair: long, wavy, dark brown high ponytail with a yellow scrunchie, loose strands at the face; sunny yellow blouse with ruffled sleeves and small blue flower embroidery at the neckline, navy pleated skirt, white socks, light blue high-top sneakers). Reference image 5 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 6 is Kai (9-year-old, light golden skin; hair: short, spiky and black; bright green T-shirt with white trim at neck and sleeves, dark blue trousers, yellow sneakers; his talker: a tablet in a chunky dark blue case with a grid of colorful picture buttons, on a shoulder strap). Reference image 7 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
-    },
-    {
-      "slug": "page-25",
-      "size": "2640x1760",
-      "references": [
-        "design/art/drafts/crew-sheets-v1/elijah.png",
-        "design/art/drafts/crew-sheets-v1/maya.png",
-        "design/art/drafts/crew-sheets-v1/sofia.png",
-        "design/art/drafts/crew-sheets-v1/jordan.png",
-        "design/art/drafts/first-class-samples/sheet-kai.png",
-        "design/art/drafts/crew-sheets-v1/cameron.png",
         "design/art/drafts/first-class-book/set-blue-room.jpg",
         "design/art/drafts/first-class-samples/page-29.png"
       ],
-      "prompt": "A busy, happy workshop. On the floor Elijah and Maya kneel over a long paper banner and paint it: a friendly blue dragon holding a blue door open, with yellow sunflowers along the edge, like the banner on the wall in the last reference image, no words. Sofia carries two pots of paint. Jordan sweeps the floor with a broom. Kai sits on a stool and holds his talker up near his face, recording. In the foreground at the right Cameron stands still, looking down at the big wooden spoon in his hands, thinking hard. Use the last reference image only for the banner design. No one wears a backpack. Reference image 1 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 2 is Maya (11-year-old, light brown skin; hair: very big, long, dark brown curls with a yellow bow headband; coral red T-shirt with ruffled sleeves and one sunflower on the front, purple leggings, white socks with yellow stripes, yellow high-top sneakers). Reference image 3 is Sofia (12-year-old, tan skin; hair: long, wavy, dark brown high ponytail with a yellow scrunchie, loose strands at the face; sunny yellow blouse with ruffled sleeves and small blue flower embroidery at the neckline, navy pleated skirt, white socks, light blue high-top sneakers). Reference image 4 is Jordan (12-year-old, warm brown skin; hair: short, tight dark brown curls, higher on top, neat sides; royal blue hoodie with white drawstrings and one small yellow star on the chest, yellow T-shirt showing at the neck and hem, blue jeans, white sneakers). Reference image 5 is Kai (9-year-old, light golden skin; hair: short, spiky and black; bright green T-shirt with white trim at neck and sleeves, dark blue trousers, yellow sneakers; his talker: a tablet in a chunky dark blue case with a grid of colorful picture buttons, on a shoulder strap). Reference image 6 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 7 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
+      "prompt": "Seen from behind: the six children stand in one row with their backs to us, facing the closed bright blue classroom door in the wall ahead of them. From left to right: Jordan, Maya, Sofia, Cameron, Elijah, Kai. Cameron and Elijah stand shoulder to shoulder in the center right. Kai's talker strap crosses his back. The long painted paper banner with the friendly blue dragon holding a door open, as in the last reference image, hangs on the wall above the door, no words. A line of bright golden light shines under the door. A glass pitcher of clear yellow lemonade and glasses glow on a small table beside them. Deep gold afternoon light, suspense and wonder. No one wears a backpack. Use the last reference image only for the banner. Reference image 1 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 2 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 3 is Sofia (12-year-old, tan skin; hair: long, wavy, dark brown high ponytail with a yellow scrunchie, loose strands at the face; sunny yellow blouse with ruffled sleeves and small blue flower embroidery at the neckline, navy pleated skirt, white socks, light blue high-top sneakers). Reference image 4 is Jordan (12-year-old, warm brown skin; hair: short, tight dark brown curls, higher on top, neat sides; royal blue hoodie with white drawstrings and one small yellow star on the chest, yellow T-shirt showing at the neck and hem, blue jeans, white sneakers). Reference image 5 is Maya (11-year-old, light brown skin; hair: very big, long, dark brown curls with a yellow bow headband; coral red T-shirt with ruffled sleeves and one sunflower on the front, purple leggings, white socks with yellow stripes, yellow high-top sneakers). Reference image 6 is Kai (9-year-old, light golden skin; hair: short, spiky and black; bright green T-shirt with white trim at neck and sleeves, dark blue trousers, yellow sneakers; his talker: a tablet in a chunky dark blue case with a grid of colorful picture buttons, on a shoulder strap). Reference image 7 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
     },
     {
-      "slug": "p33-b",
-      "size": "1024x1024",
+      "slug": "page-28",
+      "size": "2640x1760",
       "references": [
+        "design/art/drafts/first-class-samples/sheet-mr-bell.png",
         "design/art/drafts/crew-sheets-v1/cameron.png",
-        "design/art/drafts/first-class-samples/sheet-mr-bell.png",
-        "design/art/drafts/first-class-book/p33-a.jpg"
+        "design/art/drafts/crew-sheets-v1/elijah.png",
+        "design/art/drafts/crew-sheets-v1/jordan.png",
+        "design/art/drafts/first-class-book/set-blue-room.jpg",
+        "design/art/drafts/first-class-samples/page-29.png"
       ],
-      "prompt": "The same blue front door and the same view as the last reference image. Mr. Bell, bareheaded, in his apron, holds the door open with his back while his arms are full with a big box, and wobbles as Cameron races through past him at full speed, trying to be first. No Sofia. Reference image 1 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 2 is Mr. Bell (adult in their sixties, warm light brown skin; hair: short, wavy silver hair and a neat silver mustache; green and white checked shirt with rolled sleeves, denim blue work apron, brown trousers, brown boots). Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
+      "prompt": "The bright blue classroom door stands open and golden light pours in around Mr. Bell, who stands in the doorway in the center, neat hair combed, a little shy, holding his soft brown flat cap in front of him with both hands, his eyes shining as he looks up in wonder. Here he wears no apron but a neat blue tie with small yellow lemons over his checked shirt, exactly as in the last reference image. At the left edge Jordan and Elijah stand watching, surprised and moved, and Cameron leans far sideways to peek behind Mr. Bell, looking for somebody else. Jars of yellow flowers in the foreground. No banner needs to be visible. No backpacks. Reference image 1 is Mr. Bell (adult in their sixties, warm light brown skin; hair: short, wavy silver hair and a neat silver mustache; green and white checked shirt with rolled sleeves, denim blue work apron, brown trousers, brown boots). Reference image 2 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 3 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 4 is Jordan (12-year-old, warm brown skin; hair: short, tight dark brown curls, higher on top, neat sides; royal blue hoodie with white drawstrings and one small yellow star on the chest, yellow T-shirt showing at the neck and hem, blue jeans, white sneakers). Reference image 5 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
     },
     {
-      "slug": "p33-c",
-      "size": "1024x1024",
+      "slug": "page-30",
+      "size": "2640x1760",
       "references": [
-        "design/art/drafts/crew-sheets-v1/jordan.png",
         "design/art/drafts/first-class-samples/sheet-mr-bell.png",
-        "design/art/drafts/first-class-book/p33-a.jpg"
+        "design/art/drafts/crew-sheets-v1/sofia.png",
+        "design/art/drafts/crew-sheets-v1/cameron.png",
+        "design/art/drafts/crew-sheets-v1/maya.png",
+        "design/art/drafts/first-class-samples/sheet-kai.png",
+        "design/art/drafts/crew-sheets-v1/jordan.png",
+        "design/art/drafts/crew-sheets-v1/elijah.png",
+        "design/art/drafts/first-class-book/set-blue-room.jpg",
+        "design/art/drafts/first-class-samples/page-29.png"
       ],
-      "prompt": "The same blue front door and the same view as the last reference image. Mr. Bell, bareheaded, in his apron, stands in the doorway with his arms full with a big box, smiling gratefully. Jordan looks him in the eyes, smiling and speaking, and holds the door open for him with one hand. No Sofia. Reference image 1 is Jordan (12-year-old, warm brown skin; hair: short, tight dark brown curls, higher on top, neat sides; royal blue hoodie with white drawstrings and one small yellow star on the chest, yellow T-shirt showing at the neck and hem, blue jeans, white sneakers). Reference image 2 is Mr. Bell (adult in their sixties, warm light brown skin; hair: short, wavy silver hair and a neat silver mustache; green and white checked shirt with rolled sleeves, denim blue work apron, brown trousers, brown boots). Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
+      "prompt": "A cheerful welcome party at the round table. Mr. Bell sits in the best chair telling a story with big hands, happy and at home; he wears no apron but a neat blue tie with small yellow lemons, as in the last reference image. Sofia sits opposite, leaning forward, both hands flat on her knees, lips closed, completely caught up in the story. Cameron, tongue between his teeth, carefully pours lemonade from a glass pitcher. Maya offers a plate of cookies. Kai, with his talker on its strap, laughs silently. Elijah listens with his chin on his hands. In the back Jordan stands by the blue door, holding it open. Rich afternoon light. No one wears a backpack. Reference image 1 is Mr. Bell (adult in their sixties, warm light brown skin; hair: short, wavy silver hair and a neat silver mustache; green and white checked shirt with rolled sleeves, denim blue work apron, brown trousers, brown boots). Reference image 2 is Sofia (12-year-old, tan skin; hair: long, wavy, dark brown high ponytail with a yellow scrunchie, loose strands at the face; sunny yellow blouse with ruffled sleeves and small blue flower embroidery at the neckline, navy pleated skirt, white socks, light blue high-top sneakers). Reference image 3 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 4 is Maya (11-year-old, light brown skin; hair: very big, long, dark brown curls with a yellow bow headband; coral red T-shirt with ruffled sleeves and one sunflower on the front, purple leggings, white socks with yellow stripes, yellow high-top sneakers). Reference image 5 is Kai (9-year-old, light golden skin; hair: short, spiky and black; bright green T-shirt with white trim at neck and sleeves, dark blue trousers, yellow sneakers; his talker: a tablet in a chunky dark blue case with a grid of colorful picture buttons, on a shoulder strap). Reference image 6 is Jordan (12-year-old, warm brown skin; hair: short, tight dark brown curls, higher on top, neat sides; royal blue hoodie with white drawstrings and one small yellow star on the chest, yellow T-shirt showing at the neck and hem, blue jeans, white sneakers). Reference image 7 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 8 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
+    },
+    {
+      "slug": "page-31",
+      "size": "2640x1760",
+      "references": [
+        "design/art/drafts/first-class-samples/sheet-kai.png",
+        "design/art/drafts/crew-sheets-v1/sofia.png",
+        "design/art/drafts/first-class-samples/sheet-mr-bell.png",
+        "design/art/drafts/crew-sheets-v1/cameron.png",
+        "design/art/drafts/crew-sheets-v1/jordan.png",
+        "design/art/drafts/crew-sheets-v1/maya.png",
+        "design/art/drafts/crew-sheets-v1/elijah.png",
+        "design/art/drafts/crew-sheets-v1/ms-grace.png",
+        "design/art/drafts/first-class-book/set-blue-room.jpg",
+        "design/art/drafts/first-class-samples/page-29.png"
+      ],
+      "prompt": "An explosion of laughter around the round table. In the center Kai leans back in his chair with both arms spread wide like a champion, grinning in triumph, his talker lying on the table in front of him with its colorful picture buttons facing us. Mr. Bell, in his neat blue lemon tie and no apron as in the last reference image, roars with laughter and slaps the tabletop. Sofia doubles over laughing, Cameron has fallen on the rug holding his stomach, Jordan wipes his eyes, Maya and Elijah lean on each other laughing, and Ms. Grace laughs behind her hand. Rich gold light, wide shot, every face clear. No one wears a backpack. Reference image 1 is Kai (9-year-old, light golden skin; hair: short, spiky and black; bright green T-shirt with white trim at neck and sleeves, dark blue trousers, yellow sneakers; his talker: a tablet in a chunky dark blue case with a grid of colorful picture buttons, on a shoulder strap). Reference image 2 is Sofia (12-year-old, tan skin; hair: long, wavy, dark brown high ponytail with a yellow scrunchie, loose strands at the face; sunny yellow blouse with ruffled sleeves and small blue flower embroidery at the neckline, navy pleated skirt, white socks, light blue high-top sneakers). Reference image 3 is Mr. Bell (adult in their sixties, warm light brown skin; hair: short, wavy silver hair and a neat silver mustache; green and white checked shirt with rolled sleeves, denim blue work apron, brown trousers, brown boots). Reference image 4 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 5 is Jordan (12-year-old, warm brown skin; hair: short, tight dark brown curls, higher on top, neat sides; royal blue hoodie with white drawstrings and one small yellow star on the chest, yellow T-shirt showing at the neck and hem, blue jeans, white sneakers). Reference image 6 is Maya (11-year-old, light brown skin; hair: very big, long, dark brown curls with a yellow bow headband; coral red T-shirt with ruffled sleeves and one sunflower on the front, purple leggings, white socks with yellow stripes, yellow high-top sneakers). Reference image 7 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 8 is Ms. Grace (adult in their thirties, medium-deep brown skin; hair: dark brown, braided into a high bun; navy blazer with rolled striped cuffs, gold flower brooch on the lapel, golden yellow blouse, light blue wide-leg trousers with a belt, yellow heels). Reference image 9 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
+    },
+    {
+      "slug": "page-32",
+      "size": "2640x1760",
+      "references": [
+        "design/art/drafts/crew-sheets-v1/elijah.png",
+        "design/art/drafts/crew-sheets-v1/jordan.png",
+        "design/art/drafts/crew-sheets-v1/maya.png",
+        "design/art/drafts/crew-sheets-v1/cameron.png",
+        "design/art/drafts/crew-sheets-v1/sofia.png",
+        "design/art/drafts/first-class-samples/sheet-kai.png",
+        "design/art/drafts/first-class-samples/sheet-mr-bell.png",
+        "design/art/drafts/first-class-book/set-gate.jpg",
+        "design/art/drafts/first-class-book/page-03.jpg"
+      ],
+      "prompt": "A bright new morning, the same place and view as the last reference image. Elijah, wearing his yellow backpack, is out in front, brave and joyful, waving with his whole arm and shouting a big hello. Mr. Bell, bareheaded, in his apron, stands at the right holding one golden gate wide open, beaming, his wooden cart of lemons beside him. Along the path behind Elijah come Jordan, Maya with her light blue backpack, Cameron, Sofia and Kai with his talker on its strap, all waving too. Glorious golden sunrise light, the happy last picture of a story. Reference image 1 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 2 is Jordan (12-year-old, warm brown skin; hair: short, tight dark brown curls, higher on top, neat sides; royal blue hoodie with white drawstrings and one small yellow star on the chest, yellow T-shirt showing at the neck and hem, blue jeans, white sneakers). Reference image 3 is Maya (11-year-old, light brown skin; hair: very big, long, dark brown curls with a yellow bow headband; coral red T-shirt with ruffled sleeves and one sunflower on the front, purple leggings, white socks with yellow stripes, yellow high-top sneakers). Reference image 4 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 5 is Sofia (12-year-old, tan skin; hair: long, wavy, dark brown high ponytail with a yellow scrunchie, loose strands at the face; sunny yellow blouse with ruffled sleeves and small blue flower embroidery at the neckline, navy pleated skirt, white socks, light blue high-top sneakers). Reference image 6 is Kai (9-year-old, light golden skin; hair: short, spiky and black; bright green T-shirt with white trim at neck and sleeves, dark blue trousers, yellow sneakers; his talker: a tablet in a chunky dark blue case with a grid of colorful picture buttons, on a shoulder strap). Reference image 7 is Mr. Bell (adult in their sixties, warm light brown skin; hair: short, wavy silver hair and a neat silver mustache; green and white checked shirt with rolled sleeves, denim blue work apron, brown trousers, brown boots). Reference image 8 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
+    },
+    {
+      "slug": "page-34",
+      "size": "2640x1760",
+      "references": [
+        "design/art/drafts/crew-sheets-v1/sofia.png",
+        "design/art/drafts/crew-sheets-v1/maya.png",
+        "design/art/drafts/crew-sheets-v1/jordan.png",
+        "design/art/drafts/first-class-samples/sheet-kai.png",
+        "design/art/drafts/crew-sheets-v1/cameron.png",
+        "design/art/drafts/crew-sheets-v1/elijah.png",
+        "design/art/drafts/first-class-book/set-blue-room.jpg"
+      ],
+      "prompt": "A busy, bright, funny look-and-find picture of free time in the classroom, seen from slightly above so that each little group is clearly separate. 1: at the left Maya is speaking, and Sofia talks over her with her mouth wide open and a hand up. 2: at the round table Jordan stretches his arm right across in front of Kai to grab a marker, and Kai, with his talker on its strap, leans back, annoyed. 3: on the rug Cameron leans his whole weight on Elijah, who leans away uncomfortably. 4: in the foreground a light blue backpack stands on a chair, open, and the hand and arm of one extra child with short blond hair and a white T-shirt is reaching inside it. 5: at the right in the open blue doorway a new student, a girl with a dark blue headscarf, a lilac dress and a lunchbox, stands alone, unnoticed, waiting shyly. Everyone clearly visible. Reference image 1 is Sofia (12-year-old, tan skin; hair: long, wavy, dark brown high ponytail with a yellow scrunchie, loose strands at the face; sunny yellow blouse with ruffled sleeves and small blue flower embroidery at the neckline, navy pleated skirt, white socks, light blue high-top sneakers). Reference image 2 is Maya (11-year-old, light brown skin; hair: very big, long, dark brown curls with a yellow bow headband; coral red T-shirt with ruffled sleeves and one sunflower on the front, purple leggings, white socks with yellow stripes, yellow high-top sneakers). Reference image 3 is Jordan (12-year-old, warm brown skin; hair: short, tight dark brown curls, higher on top, neat sides; royal blue hoodie with white drawstrings and one small yellow star on the chest, yellow T-shirt showing at the neck and hem, blue jeans, white sneakers). Reference image 4 is Kai (9-year-old, light golden skin; hair: short, spiky and black; bright green T-shirt with white trim at neck and sleeves, dark blue trousers, yellow sneakers; his talker: a tablet in a chunky dark blue case with a grid of colorful picture buttons, on a shoulder strap). Reference image 5 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 6 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 7 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
     },
     {
       "slug": "p35-1",
@@ -265,9 +104,10 @@
       "references": [
         "design/art/drafts/crew-sheets-v1/cameron.png",
         "design/art/drafts/crew-sheets-v1/elijah.png",
-        "design/art/drafts/first-class-book/set-gate.jpg"
+        "design/art/drafts/first-class-book/set-gate.jpg",
+        "design/art/drafts/first-class-book/page-05.jpg"
       ],
-      "prompt": "Close, simple picture. Cameron has stopped and stands still, looking with wide, sorry eyes at a wet open sketchbook lying on the cobblestones between scattered lemons. Elijah kneels beside it. The golden gate behind them. Reference image 1 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 2 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 3 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
+      "prompt": "Close, simple picture. Cameron has stopped and stands still, looking with wide, sorry eyes at a wet open sketchbook lying on the cobblestones between scattered lemons, its smudged page showing the friendly blue dragon drawing from the last reference image. Elijah kneels beside it. The golden gate behind them. Reference image 1 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 2 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 3 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
     },
     {
       "slug": "p35-2",
@@ -278,16 +118,39 @@
         "design/art/drafts/first-class-book/set-gate.jpg",
         "design/art/drafts/first-class-book/p35-1.jpg"
       ],
-      "prompt": "Close, simple picture, same place as the last reference image. Cameron, wearing his cap, explains honestly what he did, pointing at himself with one hand and back along the path with the other. Elijah stands holding the wet sketchbook and listens. Reference image 1 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 2 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 3 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
+      "prompt": "Close, simple picture, same place as the last reference image. Cameron, wearing his cap, explains honestly what he did, pointing at himself with one hand and back along the path with the other. Elijah stands holding the wet open sketchbook with the smudged blue dragon drawing and listens. Reference image 1 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 2 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 3 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
+    },
+    {
+      "slug": "p35-3",
+      "size": "1024x1024",
+      "references": [
+        "design/art/drafts/crew-sheets-v1/cameron.png",
+        "design/art/drafts/crew-sheets-v1/elijah.png",
+        "design/art/drafts/first-class-book/set-gate.jpg",
+        "design/art/drafts/first-class-book/p35-1.jpg"
+      ],
+      "prompt": "Close, simple picture, same place as the last reference image. Cameron has taken off his blue cap and holds it against his chest with both hands, his messy ginger hair sticking up, looking Elijah in the eyes, sincerely sorry. Elijah looks back, softening, the sketchbook under his arm. Reference image 1 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 2 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 3 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
+    },
+    {
+      "slug": "p35-4",
+      "size": "1024x1024",
+      "references": [
+        "design/art/drafts/crew-sheets-v1/cameron.png",
+        "design/art/drafts/crew-sheets-v1/elijah.png",
+        "design/art/drafts/first-class-book/set-gate.jpg",
+        "design/art/drafts/first-class-book/p35-1.jpg"
+      ],
+      "prompt": "Close, simple picture, same place as the last reference image. Cameron and Elijah kneel side by side and gently pat the open sketchbook dry together with a white cloth, both smiling. Reference image 1 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 2 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 3 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
     },
     {
       "slug": "p36-a",
       "size": "1024x1024",
       "references": [
         "design/art/drafts/crew-sheets-v1/maya.png",
-        "design/art/drafts/crew-sheets-v1/elijah.png"
+        "design/art/drafts/crew-sheets-v1/elijah.png",
+        "design/art/drafts/dashboard-v1/sky-academy.png"
       ],
-      "prompt": "A sunny school garden path with sunflowers. Maya stands a comfortable step away from Elijah and gives him a big wave and a big smile. Elijah, wearing his yellow backpack, waves back happily. Reference image 1 is Maya (11-year-old, light brown skin; hair: very big, long, dark brown curls with a yellow bow headband; coral red T-shirt with ruffled sleeves and one sunflower on the front, purple leggings, white socks with yellow stripes, yellow high-top sneakers). Reference image 2 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
+      "prompt": "A sunny garden path with sunflowers in front of the school building in the last reference image: smooth cream walls, blue roofs, a blue door, no bricks. Maya stands a comfortable step away from Elijah and gives him a big wave and a big smile. Elijah, wearing his yellow backpack, waves back happily. Reference image 1 is Maya (11-year-old, light brown skin; hair: very big, long, dark brown curls with a yellow bow headband; coral red T-shirt with ruffled sleeves and one sunflower on the front, purple leggings, white socks with yellow stripes, yellow high-top sneakers). Reference image 2 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
     },
     {
       "slug": "p36-b",
@@ -298,6 +161,128 @@
         "design/art/drafts/first-class-book/p36-a.jpg"
       ],
       "prompt": "The same garden path as the last reference image. Maya, meaning well, hugs Elijah from behind as a surprise. Elijah, wearing his yellow backpack, jumps, startled, shoulders up and eyes wide. Innocent, comic, gentle. Reference image 1 is Maya (11-year-old, light brown skin; hair: very big, long, dark brown curls with a yellow bow headband; coral red T-shirt with ruffled sleeves and one sunflower on the front, purple leggings, white socks with yellow stripes, yellow high-top sneakers). Reference image 2 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
+    },
+    {
+      "slug": "p36-c",
+      "size": "1024x1024",
+      "references": [
+        "design/art/drafts/crew-sheets-v1/maya.png",
+        "design/art/drafts/crew-sheets-v1/elijah.png",
+        "design/art/drafts/first-class-book/p36-a.jpg"
+      ],
+      "prompt": "The same garden path as the last reference image. Maya walks past, looking away at the flowers with an unsure face and her hands behind her back, saying nothing. Elijah, wearing his yellow backpack, stands on the other side of the path and looks after her, a little puzzled. Reference image 1 is Maya (11-year-old, light brown skin; hair: very big, long, dark brown curls with a yellow bow headband; coral red T-shirt with ruffled sleeves and one sunflower on the front, purple leggings, white socks with yellow stripes, yellow high-top sneakers). Reference image 2 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
+    },
+    {
+      "slug": "page-37",
+      "size": "2640x1760",
+      "references": [
+        "design/art/drafts/crew-sheets-v1/elijah.png",
+        "design/art/drafts/crew-sheets-v1/sofia.png",
+        "design/art/drafts/first-class-samples/sheet-kai.png",
+        "design/art/drafts/dashboard-v1/sky-academy.png"
+      ],
+      "prompt": "A sunny school lunch terrace with long wooden tables, yellow parasols and flower pots, the school building of the last reference image behind. In the foreground a new student, a boy with light brown skin, wavy brown hair, a gray hooded sweater and jeans, sits alone at the end of a long table, looking down nervously at a closed red lunchbox. Two tables away Elijah, Sofia and Kai, with his talker on its strap, have just noticed him and look over with warm, friendly faces. Hopeful mood. No lettering. Reference image 1 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 2 is Sofia (12-year-old, tan skin; hair: long, wavy, dark brown high ponytail with a yellow scrunchie, loose strands at the face; sunny yellow blouse with ruffled sleeves and small blue flower embroidery at the neckline, navy pleated skirt, white socks, light blue high-top sneakers). Reference image 3 is Kai (9-year-old, light golden skin; hair: short, spiky and black; bright green T-shirt with white trim at neck and sleeves, dark blue trousers, yellow sneakers; his talker: a tablet in a chunky dark blue case with a grid of colorful picture buttons, on a shoulder strap). Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
+    },
+    {
+      "slug": "page-38",
+      "size": "2640x1760",
+      "references": [
+        "design/art/drafts/crew-sheets-v1/elijah.png"
+      ],
+      "prompt": "A leafy neighborhood street on a bright morning. A yellow school bus with no lettering has stopped, its door open. Elijah, wearing his yellow backpack, stands on the sidewalk, looks up and waves hello to the bus driver, a cheerful woman with gray curly hair and a blue uniform sweater, who smiles and waves back from her seat. Elijah's mother, a woman with deep brown skin, short natural black hair, a mustard cardigan and jeans, stands right beside him with a proud smile. Reference image 1 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
+    },
+    {
+      "slug": "page-39",
+      "size": "2640x1760",
+      "references": [
+        "design/art/drafts/crew-sheets-v1/ms-grace.png",
+        "design/art/drafts/first-class-book/set-blue-room.jpg",
+        "design/art/drafts/first-class-samples/page-04.png",
+        "design/art/drafts/first-class-samples/page-15.png",
+        "design/art/drafts/first-class-samples/page-29.png"
+      ],
+      "prompt": "Ms. Grace stands at the left with an open, proud smile and one hand held out toward a big corkboard on the classroom wall that fills the right two thirds of the picture. On the corkboard six small snapshots are pinned with gold pins in two rows of three: miniature versions of the last three reference images and three simple ones of a blue dragon drawing, a glass of lemonade and a wooden spoon, and a sunflower. No writing. Reference image 1 is Ms. Grace (adult in their thirties, medium-deep brown skin; hair: dark brown, braided into a high bun; navy blazer with rolled striped cuffs, gold flower brooch on the lapel, golden yellow blouse, light blue wide-leg trousers with a belt, yellow heels). Reference image 2 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs. Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
+    },
+    {
+      "slug": "page-40",
+      "size": "2640x2640",
+      "references": [
+        "design/art/drafts/crew-sheets-v1/jordan.png",
+        "design/art/drafts/crew-sheets-v1/maya.png",
+        "design/art/drafts/crew-sheets-v1/cameron.png",
+        "design/art/drafts/crew-sheets-v1/sofia.png",
+        "design/art/drafts/crew-sheets-v1/elijah.png",
+        "design/art/drafts/first-class-samples/sheet-kai.png",
+        "design/art/drafts/crew-sheets-v1/ms-grace.png",
+        "design/art/drafts/first-class-samples/sheet-mr-bell.png"
+      ],
+      "prompt": "A square certificate design. A decorative border frame of sky blue and gold with sunflowers, green leaves and bright lemons runs around all four edges. The whole large middle, at least the upper three quarters inside the border, is plain, empty, smooth warm cream paper with nothing on it. Along the bottom edge, in the lower fifth only and small, the friends stand close together in one row, seen from the waist up, waving and cheering at us: Jordan, Maya, Cameron, Ms. Grace, Elijah, Mr. Bell, Sofia and Kai with his talker on its strap. Reference image 1 is Jordan (12-year-old, warm brown skin; hair: short, tight dark brown curls, higher on top, neat sides; royal blue hoodie with white drawstrings and one small yellow star on the chest, yellow T-shirt showing at the neck and hem, blue jeans, white sneakers). Reference image 2 is Maya (11-year-old, light brown skin; hair: very big, long, dark brown curls with a yellow bow headband; coral red T-shirt with ruffled sleeves and one sunflower on the front, purple leggings, white socks with yellow stripes, yellow high-top sneakers). Reference image 3 is Cameron (10-year-old, fair with freckles skin; hair: messy ginger-orange, sticking out under the cap; royal blue baseball cap, teal green T-shirt, khaki cargo shorts, white socks with two blue stripes, yellow sneakers with blue stripes; his blue cap is completely plain). Reference image 4 is Sofia (12-year-old, tan skin; hair: long, wavy, dark brown high ponytail with a yellow scrunchie, loose strands at the face; sunny yellow blouse with ruffled sleeves and small blue flower embroidery at the neckline, navy pleated skirt, white socks, light blue high-top sneakers). Reference image 5 is Elijah (9-year-old, deep brown skin; hair: short, rounded, dark curls; sky blue knitted sweater over a white collared shirt (collar and hem showing), khaki trousers with rolled cuffs, yellow sneakers with white toes; round thin black-framed glasses). Reference image 6 is Kai (9-year-old, light golden skin; hair: short, spiky and black; bright green T-shirt with white trim at neck and sleeves, dark blue trousers, yellow sneakers; his talker: a tablet in a chunky dark blue case with a grid of colorful picture buttons, on a shoulder strap). Reference image 7 is Ms. Grace (adult in their thirties, medium-deep brown skin; hair: dark brown, braided into a high bun; navy blazer with rolled striped cuffs, gold flower brooch on the lapel, golden yellow blouse, light blue wide-leg trousers with a belt, yellow heels). Reference image 8 is Mr. Bell (adult in their sixties, warm light brown skin; hair: short, wavy silver hair and a neat silver mustache; green and white checked shirt with rolled sleeves, denim blue work apron, brown trousers, brown boots). Keep every face, hairstyle, skin tone, body size and outfit exactly as in that character's reference image. Show each character once only and no people who are not named in the scene. Clean anatomy: every person has exactly two arms, two hands and two legs, with no stray body parts."
+    },
+    {
+      "slug": "back-cover",
+      "size": "2640x2640",
+      "references": [
+        "design/art/drafts/first-class-book/set-gate.jpg",
+        "design/art/drafts/first-class-samples/cover.png",
+        "design/art/drafts/first-class-samples/page-29.png"
+      ],
+      "prompt": "A calm square back cover that matches the front cover in the second reference image. No people. The upper two thirds is open, soft, bright blue morning sky with a few pale clouds, kept empty for text. Along the bottom third: the green hill and the cobblestone path, a wooden cart full of bright lemons at the left with a soft brown flat cap hanging on its handle, sunflowers, and beside it in the grass an open sketchbook showing the friendly blue dragon holding a door open, like the banner in the last reference image. The bottom right corner is simple plain grass and path. No words. Reference image 1 is the place, shown empty: keep its walls, furniture, colors and objects the same, seen from whatever angle the scene needs."
+    },
+    {
+      "slug": "fix-13",
+      "size": "1024x1024",
+      "references": [
+        "design/art/drafts/first-class-book/crops/13.jpg"
+      ],
+      "prompt": "This is a cropped piece of a finished picture. Return exactly the same picture with one change: remove the scrap of purple cloth beside the woman's pointing arm, so her navy sleeve joins the striped cuff cleanly, and remove the yellow paint smear on the wall behind her, leaving clean pale blue wall. Everything else, position, colors, light and framing stays identical."
+    },
+    {
+      "slug": "fix-21",
+      "size": "1024x1024",
+      "references": [
+        "design/art/drafts/first-class-book/crops/21.jpg"
+      ],
+      "prompt": "This is a cropped piece of a finished picture. Return exactly the same picture with one change: the boy's expression. He is hurt and upset but proud: lips pressed together in a tight unhappy line, no smile, brows drawn together, eyes shiny, no tears on his cheeks. Everything else, his identity, hair, head position, clothes, trophies, colors, light and framing stays identical."
+    },
+    {
+      "slug": "fix-19b",
+      "size": "1024x1024",
+      "references": [
+        "design/art/drafts/first-class-book/crops/19b.jpg"
+      ],
+      "prompt": "This is a cropped piece of a finished picture. Return exactly the same picture with one change: the striped bowl on the counter is empty, with no lemons and no leaves in it, only the inside of the bowl showing. Everything else, position, colors, light and framing stays identical."
+    },
+    {
+      "slug": "fix-20b",
+      "size": "1024x1024",
+      "references": [
+        "design/art/drafts/first-class-book/crops/20b.jpg"
+      ],
+      "prompt": "This is a cropped piece of a finished picture. Return exactly the same picture with one change: the striped bowl on the counter is empty, with no lemons and no leaves in it, only the inside of the bowl showing. Everything else, position, colors, light and framing stays identical."
+    },
+    {
+      "slug": "fix-21b",
+      "size": "1024x1024",
+      "references": [
+        "design/art/drafts/first-class-book/crops/21b.jpg"
+      ],
+      "prompt": "This is a cropped piece of a finished picture. Return exactly the same picture with one change: the striped bowl on the counter is empty, with no lemons and no leaves in it, only the inside of the bowl showing. Everything else, position, colors, light and framing stays identical."
+    },
+    {
+      "slug": "fix-24b",
+      "size": "1024x1024",
+      "references": [
+        "design/art/drafts/first-class-book/crops/24b.jpg"
+      ],
+      "prompt": "This is a cropped piece of a finished picture. Return exactly the same picture with one change: the striped bowl on the counter is empty, with no lemons and no leaves in it, only the inside of the bowl showing. Everything else, position, colors, light and framing stays identical."
+    },
+    {
+      "slug": "fix-25b",
+      "size": "1024x1024",
+      "references": [
+        "design/art/drafts/first-class-book/crops/25b.jpg"
+      ],
+      "prompt": "This is a cropped piece of a finished picture. Return exactly the same picture with one change: the striped bowl on the counter is empty, with no lemons and no leaves in it, only the inside of the bowl showing. Everything else, position, colors, light and framing stays identical."
     }
   ]
 }
