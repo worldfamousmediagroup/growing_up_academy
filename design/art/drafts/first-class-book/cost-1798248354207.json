@@ -1,0 +1,10 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "spent_usd": 0.0525,
+  "items": [
+    {
+      "slug": "fix-cover",
+      "cost_usd": 0.0525
+    }
+  ]
+}
