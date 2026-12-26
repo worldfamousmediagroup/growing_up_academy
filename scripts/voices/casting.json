@@ -41,14 +41,14 @@
     "elevenlabs_semitones": 0
   },
   "sofia": {
-    "source": "ElevenLabs voice Yuria, raised 3 semitones (picked by Jay 2026-12-20/25)",
+    "source": "ElevenLabs voice Candy (picked by Jay 2026-12-26, replaces Yuria)",
     "status": "approved",
     "license": "ElevenLabs paid plan (Creator) commercial license",
     "voice": "af_bella",
     "speed": 1.05,
     "semitones": 2,
-    "elevenlabs_voice": "vGfq3y2g8QTWjuUhrNYc",
-    "elevenlabs_semitones": 3
+    "elevenlabs_voice": "Nggzl2QAXh3OijoXD116",
+    "elevenlabs_semitones": 0
   },
   "elijah": {
     "source": "ElevenLabs voice Austin (picked by Jay 2026-12-25)",
