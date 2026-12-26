@@ -12,7 +12,7 @@ Each Crew character speaks in their own recorded voice. Jay chose ElevenLabs for
 
 ## Voices today
 
-Picked by Jay from ElevenLabs auditions (`design/voices/auditions*/`): Ms. Grace = Victoria, Jordan = Lukas, Maya = Lily, Cameron = Valf, Sofia = Yuria raised 3 semitones, Elijah = Austin. All 214 lines are recorded with ElevenLabs. ElevenLabs does not offer child voices, so the kids use young cartoon voices, some raised a few semitones to sound younger. Each character's source, status and license are in `scripts/voices/casting.json` and `public/voices/manifest.json`.
+Picked by Jay from ElevenLabs auditions (`design/voices/auditions*/`): Ms. Grace = Victoria, Jordan = Lukas, Maya = Lily, Cameron = Valf, Sofia = Candy (replaced Yuria 2026-12-26), Elijah = Austin. All 214 lines are recorded with ElevenLabs. ElevenLabs does not offer child voices, so the kids use young cartoon voices, some raised a few semitones to sound younger. Each character's source, status and license are in `scripts/voices/casting.json` and `public/voices/manifest.json`.
 
 ## Making recordings (GitHub Actions)
 
