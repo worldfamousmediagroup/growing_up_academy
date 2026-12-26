@@ -1,0 +1,99 @@
+{
+  "elijah": {
+    "line": "Um... can I help too? I'm really good at sharing.",
+    "takes": [
+      {
+        "option": 1,
+        "file": "design/voices/auditions-8/elijah/1-moxy-hyped-mouse.mp3",
+        "voice_id": "mdzEgLpu0FjTwYs5oot0",
+        "name": "Moxy - Hyped Mouse",
+        "description": "Oh boy you're here! I\u2019m a fun, happy, cartoon mouse. ",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 2,
+        "file": "design/voices/auditions-8/elijah/2-michael-mouse-pitchy-energetic.mp3",
+        "voice_id": "dfZGXKiIzjizWtJ0NgPy",
+        "name": "Michael Mouse - Pitchy, Energetic Comic",
+        "description": "A male American comic and cartoon character. Voice was trained, reading modern and antique comic literature, emulating famous characters. Perfect for funny, hilarious and silly dialogues. ",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 3,
+        "file": "design/voices/auditions-8/elijah/3-jett-gritty-and-spunky-young-h.mp3",
+        "voice_id": "6IwYbsNENZgAB1dtBZDp",
+        "name": "Jett - Gritty and Spunky Young Hero",
+        "description": "A young hero with a bit of an edge to him. He could fight demons or host your podcast!",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 4,
+        "file": "design/voices/auditions-8/elijah/4-jerry-b-california-surfer-dude.mp3",
+        "voice_id": "rHWSYoq8UlV0YIBKMryp",
+        "name": "Jerry B - California Surfer Dude",
+        "description": "Authentic California Surfer Dude voice with a relaxed, laid-back, conversational delivery and natural West Coast charm. Warm, casual, youthful, and effortlessly cool, with an easy beachside vibe that works well for social media, lifestyle brands, surf and skate content, travel, commercials, podcasts",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 5,
+        "file": "design/voices/auditions-8/elijah/1-moxy-hyped-mouse-younger.mp3",
+        "voice_id": "mdzEgLpu0FjTwYs5oot0",
+        "name": "Moxy - Hyped Mouse",
+        "description": "Oh boy you're here! I\u2019m a fun, happy, cartoon mouse. ",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      },
+      {
+        "option": 6,
+        "file": "design/voices/auditions-8/elijah/2-michael-mouse-pitchy-energetic-younger.mp3",
+        "voice_id": "dfZGXKiIzjizWtJ0NgPy",
+        "name": "Michael Mouse - Pitchy, Energetic Comic",
+        "description": "A male American comic and cartoon character. Voice was trained, reading modern and antique comic literature, emulating famous characters. Perfect for funny, hilarious and silly dialogues. ",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      },
+      {
+        "option": 7,
+        "file": "design/voices/auditions-8/elijah/3-jett-gritty-and-spunky-young-h-younger.mp3",
+        "voice_id": "6IwYbsNENZgAB1dtBZDp",
+        "name": "Jett - Gritty and Spunky Young Hero",
+        "description": "A young hero with a bit of an edge to him. He could fight demons or host your podcast!",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      },
+      {
+        "option": 8,
+        "file": "design/voices/auditions-8/elijah/4-jerry-b-california-surfer-dude-younger.mp3",
+        "voice_id": "rHWSYoq8UlV0YIBKMryp",
+        "name": "Jerry B - California Surfer Dude",
+        "description": "Authentic California Surfer Dude voice with a relaxed, laid-back, conversational delivery and natural West Coast charm. Warm, casual, youthful, and effortlessly cool, with an easy beachside vibe that works well for social media, lifestyle brands, surf and skate content, travel, commercials, podcasts",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      }
+    ]
+  }
+}
