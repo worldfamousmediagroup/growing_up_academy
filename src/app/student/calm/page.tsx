@@ -16,7 +16,8 @@ export default async function CalmPage({ searchParams }: { searchParams: Promise
   const back = from && /^\/student(\/[A-Za-z0-9/_-]*)?$/.test(from) && !from.startsWith("/student/calm") ? from : "/student";
   return (
     <div className="mx-auto max-w-4xl space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      {/* On desktop the shell's stars and avatar float top right, so the button goes under the title. */}
+      <div className="flex flex-wrap items-center justify-between gap-3 desk:flex-col desk:items-start desk:gap-6">
         <h1 className="flex items-center gap-3 text-[2.4rem] tab:text-[3rem]"><Icon name="lotus" size={64} />Calm Corner</h1>
         <Link href={back} className="gua-btn gua-btn-blue">I&apos;m ready to go back</Link>
       </div>

@@ -82,6 +82,23 @@ test("the reading options never sit under the stars and avatar", async ({ page }
       expect(overlaps, `a reader button is under the stars at ${width}px wide`).toBe(false);
     }
   }
+
+  // Full screen keeps the light sky, so the dark title stays readable.
+  await page.getByRole("button", { name: "Full screen" }).click();
+  const sky = page.locator(".gua-sky-fullscreen:fullscreen");
+  await expect(sky).toHaveCount(1);
+  expect(await sky.evaluate((e) => getComputedStyle(e).backgroundImage)).toContain("gradient");
+  await page.evaluate(() => document.exitFullscreen());
+
+  // The Calm Corner's way back stays clear of the stars too.
+  await page.goto("/student/calm");
+  const back = page.getByRole("link", { name: "I'm ready to go back" }).filter({ visible: true }).first();
+  await expect(back).toBeVisible();
+  for (const width of [390, 820, 1080, 1100, 1366, 1821]) {
+    await page.setViewportSize({ width, height: 1000 });
+    const header = (await page.locator("[data-student-root] header").filter({ visible: true }).first().boundingBox())!;
+    expect((await back.boundingBox())!.y, `the Calm Corner button is under the stars at ${width}px wide`).toBeGreaterThanOrEqual(header.y + header.height);
+  }
 });
 
 test("the free companion page plays the same quizzes without an account", async ({ page }) => {

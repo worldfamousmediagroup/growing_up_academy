@@ -121,7 +121,7 @@ export function StoryReader({ title, isSample, pages, characters, startPage, qui
   const nextPart = () => partNo++;
 
   return (
-    <div ref={root} className="group flex min-h-[calc(100dvh-6rem)] flex-col gap-4 bg-[var(--stage-bg,#FBF6EA)] p-1 [&:fullscreen]:p-6">
+    <div ref={root} className="gua-sky-fullscreen group flex min-h-[calc(100dvh-6rem)] flex-col gap-4 p-1 [&:fullscreen]:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         {/* On desktop the shell's stars and avatar float over the top right corner, so the title row
             leaves room for them and the reading options go underneath. Full screen hides them. */}
@@ -253,7 +253,7 @@ export function StoryReader({ title, isSample, pages, characters, startPage, qui
           <div className="h-3 overflow-hidden rounded-full bg-white shadow-inner" aria-hidden="true">
             <div className="h-full rounded-full bg-gold transition-all" style={{ width: `${((index + 1) / total) * 100}%` }} />
           </div>
-          <p className="mt-1 text-center text-sm font-bold text-ink-soft">Page {index + 1} of {total}</p>
+          <p className="mx-auto mt-1 w-fit rounded-full bg-white px-3 py-0.5 text-center text-sm font-bold text-ink-soft">Page {index + 1} of {total}</p>
         </div>
         {isLast ? (
           <Link href={quizHref} className="inline-flex min-h-14 min-w-32 items-center justify-center rounded-full bg-gold px-6 text-lg font-bold text-ink shadow-card">Quiz →</Link>
