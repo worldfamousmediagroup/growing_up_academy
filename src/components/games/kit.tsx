@@ -20,7 +20,8 @@ const ReadContext = createContext<ReadSettings>({ readAloud: false, rate: 1 });
 function ListenButton({ text, slug }: { text: string; slug?: CrewSlug }) {
   const { readAloud, rate } = useContext(ReadContext);
   const narration = useNarration(rate);
-  if (!readAloud || !narration.available) return null;
+  // Game lines have no Crew recordings yet, so a device without a voice would stay silent.
+  if (!readAloud || !narration.hasDeviceVoice) return null;
   const toggle = (el: HTMLElement) => {
     if (narration.speaking) return narration.stop();
     if (el.closest('[data-sound="off"]')) return;
