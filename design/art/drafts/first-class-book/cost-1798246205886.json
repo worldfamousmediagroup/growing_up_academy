@@ -1,0 +1,38 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "spent_usd": 0.7049,
+  "items": [
+    {
+      "slug": "set-blue-room",
+      "cost_usd": 0.089
+    },
+    {
+      "slug": "set-gate",
+      "cost_usd": 0.0889
+    },
+    {
+      "slug": "set-hallway",
+      "cost_usd": 0.0764
+    },
+    {
+      "slug": "page-01",
+      "cost_usd": 0.0766
+    },
+    {
+      "slug": "page-02",
+      "cost_usd": 0.116
+    },
+    {
+      "slug": "page-03",
+      "cost_usd": 0.094
+    },
+    {
+      "slug": "page-08",
+      "cost_usd": 0.1024
+    },
+    {
+      "slug": "p33-a",
+      "cost_usd": 0.0615
+    }
+  ]
+}
