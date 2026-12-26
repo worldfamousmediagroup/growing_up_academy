@@ -128,3 +128,23 @@ export async function answerLessonQuiz(page: Page) {
   }
   await expect(quiz.getByText("You answered every question!")).toBeVisible();
 }
+
+/** Back and Next must be fully on screen without scrolling, clear of the phone's bottom bar, at every size. */
+export async function expectPageButtonsInView(page: Page, sizes: [number, number][] = [[390, 844], [820, 1180], [1080, 810], [1366, 768], [1957, 1195]]) {
+  const before = page.viewportSize()!;
+  for (const [width, height] of sizes) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const bar = page.getByRole("navigation", { name: "Pages", exact: true }).filter({ visible: true });
+    for (const button of [bar.getByRole("button", { name: "← Back" }), bar.getByRole("button", { name: "Next →" })]) {
+      await expect(button, `${width}x${height}`).toBeInViewport({ ratio: 1 });
+      // The middle of the button is the button itself, so nothing sits on top of it.
+      const onTop = await button.evaluate((el) => {
+        const b = el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2));
+      });
+      expect(onTop, `a page button is covered at ${width}x${height}`).toBe(true);
+    }
+  }
+  await page.setViewportSize(before);
+}

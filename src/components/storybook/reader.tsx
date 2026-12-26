@@ -75,6 +75,7 @@ export function StoryReader({ title, isSample, pages, characters, startPage, qui
   const [choices, setChoices] = useState<Record<number, number[]>>({});
   const [, startSaving] = useTransition();
   const root = useRef<HTMLDivElement>(null);
+  const pageArea = useRef<HTMLDivElement>(null);
   const touchX = useRef<number | null>(null);
   const narration = useNarration(SPEEDS[speed].rate);
 
@@ -153,6 +154,12 @@ export function StoryReader({ title, isSample, pages, characters, startPage, qui
     if (readToMe && canRead) narration.speak(parts);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, two, readToMe, narration.available, narration.hasDeviceVoice]);
+
+  // Next is always in reach, so a page can be turned halfway down: the new one still opens at its top.
+  useEffect(() => {
+    const area = pageArea.current;
+    if (area && area.getBoundingClientRect().top < 0) area.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [index]);
 
   // The next picture is fetched early, so a page turn never waits. The rest of the book is not.
   useEffect(() => {
@@ -264,7 +271,7 @@ export function StoryReader({ title, isSample, pages, characters, startPage, qui
   };
 
   return (
-    <div ref={root} className="gua-sky-fullscreen group flex min-h-[calc(100dvh-6rem)] flex-col gap-4 p-1 [&:fullscreen]:p-6">
+    <div ref={root} className="gua-sky-fullscreen group flex flex-col gap-4 p-1 desk:min-h-[calc(100dvh-10rem)] [&:fullscreen]:overflow-y-auto [&:fullscreen]:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         {/* On desktop the shell's stars and avatar float over the top right corner, so the title row
             leaves room for them and the reading options go underneath. Full screen hides them. */}
@@ -309,7 +316,8 @@ export function StoryReader({ title, isSample, pages, characters, startPage, qui
       )}
 
       <div
-        className="grid flex-1 gap-4 lg:grid-cols-[1fr_auto]"
+        ref={pageArea}
+        className="grid flex-1 scroll-mt-4 gap-4 lg:grid-cols-[1fr_auto] [&_:is(a,button,select)]:scroll-mb-28 max-tab:[&_:is(a,button,select)]:scroll-mb-48"
         onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
         onTouchEnd={(e) => {
           if (touchX.current === null) return;
@@ -405,22 +413,26 @@ export function StoryReader({ title, isSample, pages, characters, startPage, qui
         )}
       </div>
 
-      <nav aria-label="Pages" className="flex items-center justify-between gap-3">
-        <button type="button" onClick={() => go(backIndex)} disabled={index === 0 || (two && left < 0)} className="min-h-14 min-w-32 rounded-full bg-white px-6 text-lg font-bold text-royal shadow-card disabled:opacity-40">
+      {/* Always in view, however long the page is. On phones it sits above the academy's own bottom bar. */}
+      <nav
+        aria-label="Pages"
+        className="sticky bottom-3 z-10 flex items-center justify-between gap-3 rounded-full border-[3px] border-gua-baby bg-white p-2 shadow-[0_8px_24px_rgb(16_45_128/0.25)] max-tab:group-[:not(:fullscreen)]:bottom-[calc(5.75rem+env(safe-area-inset-bottom))]"
+      >
+        <button type="button" onClick={() => go(backIndex)} disabled={index === 0 || (two && left < 0)} className="min-h-14 min-w-24 tab:min-w-32 rounded-full bg-white px-4 tab:px-6 text-lg font-bold text-royal shadow-card disabled:opacity-40">
           ← Back
         </button>
         <div className="flex-1">
-          <div className="h-3 overflow-hidden rounded-full bg-white shadow-inner" aria-hidden="true">
+          <div className="h-3 overflow-hidden rounded-full bg-gua-soft-blue shadow-inner" aria-hidden="true">
             <div className="h-full rounded-full bg-gold transition-all" style={{ width: `${((lastShown + 1) / total) * 100}%` }} />
           </div>
-          <p className="mx-auto mt-1 w-fit rounded-full bg-white px-3 py-0.5 text-center text-sm font-bold text-ink-soft">{two && left >= 0 && left + 1 < total ? `Pages ${left + 1} and ${left + 2} of ${total}` : `Page ${lastShown + 1} of ${total}`}</p>
+          <p className="mt-1 text-center text-sm font-bold text-ink-soft">{two && left >= 0 && left + 1 < total ? `Pages ${left + 1} and ${left + 2} of ${total}` : `Page ${lastShown + 1} of ${total}`}</p>
         </div>
         {book && (isLast || previewOver) ? (
-          <Link href={exitHref} className="inline-flex min-h-14 min-w-32 items-center justify-center rounded-full bg-gold px-6 text-lg font-bold text-ink shadow-card">Library →</Link>
+          <Link href={exitHref} className="inline-flex min-h-14 min-w-24 tab:min-w-32 items-center justify-center rounded-full bg-gold px-4 tab:px-6 text-lg font-bold text-ink shadow-card">Library →</Link>
         ) : isLast ? (
-          <Link href={quizHref} className="inline-flex min-h-14 min-w-32 items-center justify-center rounded-full bg-gold px-6 text-lg font-bold text-ink shadow-card">Quiz →</Link>
+          <Link href={quizHref} className="inline-flex min-h-14 min-w-24 tab:min-w-32 items-center justify-center rounded-full bg-gold px-4 tab:px-6 text-lg font-bold text-ink shadow-card">Quiz →</Link>
         ) : (
-          <button type="button" onClick={() => go(nextIndex)} disabled={!solvedDecision && picked.length === 0} className="min-h-14 min-w-32 rounded-full bg-royal px-6 text-lg font-bold text-white shadow-card disabled:opacity-40">
+          <button type="button" onClick={() => go(nextIndex)} disabled={!solvedDecision && picked.length === 0} className="min-h-14 min-w-24 tab:min-w-32 rounded-full bg-royal px-4 tab:px-6 text-lg font-bold text-white shadow-card disabled:opacity-40">
             Next →
           </button>
         )}
