@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { familyWithChild, serviceClient, totp } from "./helpers";
+import { expectPageButtonsInView, familyWithChild, serviceClient, totp } from "./helpers";
 
 /**
  * Digital Library, end to end: a member of staff loads a finished book as a
@@ -107,6 +107,7 @@ test("a finished book: load, approve, preview lock, read, certificate, parent re
   await family.goto(`/student/book/${SLUG}`);
   await expect(family.getByText("Page 1 of 40")).toBeVisible();
   await expect(family.getByRole("img", { name: /Morning light on a kitchen table/ })).toBeVisible();
+  await expectPageButtonsInView(family);
   for (let i = 0; i < 3; i++) await family.getByRole("button", { name: "Next →" }).click();
   await expect(family.getByText("Page 4 of 40")).toBeVisible();
   await expect(family.getByRole("link", { name: "Library →" })).toBeVisible();
