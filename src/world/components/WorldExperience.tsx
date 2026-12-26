@@ -18,7 +18,7 @@ import { MissionPlayer, type SaveResult } from "../missions/MissionPlayer";
 import { CHARACTER_NAMES, type MissionStep, type StepAnswer } from "../missions/schema";
 import { CAMPUS_SPOTS, type CampusPlace } from "../campus";
 import { approachPoint, CREW_COLLIDERS, CREW_LINES, CREW_SPOTS } from "../crew";
-import { frontOf, SCENES, signs, spots, type SceneData, type SceneId, type Spot } from "../scenes";
+import { frontOf, onFloor, SCENES, signs, spots, type SceneData, type SceneId, type Spot } from "../scenes";
 import { COURTYARD_LINES, GROCERY_LINES, MAP_PLACES, RESTAURANT_LINES } from "../scenes/courtyard-lines";
 import { Joystick } from "./Joystick";
 import { ArchLogo, BuildingSigns, CameraRig, Character, CrewMembers, GuidedPath, Lights, MsGrace, PlaceSetting, Player, SceneColliders, SceneModel, SpotMarkers, TapFloor, type CameraView } from "./Scene";
@@ -386,8 +386,8 @@ export default function WorldExperience({ nickname, avatar, baseComfort, homeHre
               <CameraRig comfort={comfort} input={input} target={position} view={missionOpen ? MISSION_VIEWS[scene] ?? null : null} closeUp={studioOpen} firstPerson={firstPerson} />
             </Physics>
             {scene === "courtyard" && <CrewMembers player={position} reducedMotion={comfort.reducedMotion} />}
-            {scene === "restaurant" && graceAt && <MsGrace position={graceAt} player={position} gesture={gesture} reducedMotion={comfort.reducedMotion} />}
-            {scene === "grocery" && cameronAt && <Character asset="crew_cameron_meshy" position={cameronAt} player={position} gesture={gesture} reducedMotion={comfort.reducedMotion} />}
+            {scene === "restaurant" && graceAt && <MsGrace position={onFloor("restaurant", graceAt)} player={position} gesture={gesture} reducedMotion={comfort.reducedMotion} />}
+            {scene === "grocery" && cameronAt && <Character asset="crew_cameron_meshy" position={onFloor("grocery", cameronAt)} player={position} gesture={gesture} reducedMotion={comfort.reducedMotion} />}
             {scene === "restaurant" && <PlaceSetting scene={SCENES.restaurant.data} placements={placements} />}
             {!missionOpen && <SpotMarkers spots={sceneSpots} comfort={comfort} next={nextSpot?.id ?? null} />}
             {comfort.guidedPath && !panel && <GuidedPath from={position} to={nextSpot} />}

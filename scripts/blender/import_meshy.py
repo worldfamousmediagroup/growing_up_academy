@@ -23,7 +23,8 @@ What it does:
    which keeps the skin weights so the rig still bends it.
 3. Shrinks every texture to 1024 px and drops the ones the world does not use
    (metal/roughness), keeping colour and the normal map.
-4. Scales the character to the given height, standing on the ground (Y = 0)
+4. Scales the character to the given height, with the feet on the ground (Y = 0)
+   and never below it in any clip
    and facing the same way as the other Crew (-Y in Blender, +Z in the browser).
 5. Names every node GUA_* (the asset naming rule) and keeps the animation
    paths working.
@@ -66,6 +67,24 @@ def clean(name: str) -> str:
 def triangles(obj: bpy.types.Object) -> int:
     obj.data.calc_loop_triangles()
     return len(obj.data.loop_triangles)
+
+
+def lowest_point(body: bpy.types.Object, arm: bpy.types.Object, action: bpy.types.Action) -> float:
+    """The lowest point of the skinned body across one clip (world Z)."""
+    ad = arm.animation_data or arm.animation_data_create()
+    before = ad.action
+    ad.action = action
+    f0, f1 = (int(f) for f in action.frame_range)
+    low = math.inf
+    for f in range(f0, f1 + 1, max(1, (f1 - f0) // 12)):
+        bpy.context.scene.frame_set(f)
+        ev = body.evaluated_get(bpy.context.evaluated_depsgraph_get())
+        low = min(low, min((ev.matrix_world @ v.co).z for v in ev.data.vertices))
+    ad.action = before
+    for pb in arm.pose.bones:
+        pb.matrix_basis.identity()
+    bpy.context.scene.frame_set(0)
+    return low
 
 
 def main(asset_id: str, height: float, clips: list[tuple[str, str, str]]) -> None:
@@ -163,6 +182,13 @@ def main(asset_id: str, height: float, clips: list[tuple[str, str, str]]) -> Non
     pts = [body.matrix_world @ Vector(c) for c in body.bound_box]
     root.location.z -= min(p.z for p in pts)
     print(f"  height {tall:.3f} -> {height:.3f} (x{k:.4f})")
+    # The skinned body sits lower than its bare mesh (Meshy's bind pose differs a
+    # little), and waving or nodding bends the knees a bit more. Lift the feet so
+    # they never go below the ground in any clip (at most a couple of cm above it).
+    if arm and actions:
+        drop = min(lowest_point(body, arm, a) for a in actions.values())
+        root.location.z -= drop
+        print(f"  lowest foot {drop:+.3f} across the clips, lifted to 0")
 
     # --- Names: GUA_* for every node (bones become nodes in glTF). ---
     body.name = f"GUA_char_{asset_id}_body"

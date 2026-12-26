@@ -10,7 +10,7 @@ import type { WorldComfort } from "../accessibility/comfort";
 import { DraftAvatar } from "../characters/DraftAvatar";
 import { createWalk, keyDirection, toWorld, walkStep, type RoundObstacle, type WorldInput } from "../controllers/input";
 import { CREW_COLLIDERS, CREW_MEMBERS, crewPosition } from "../crew";
-import { assetUrl, COURTYARD, SCENES, type SceneData, type SceneId, type SignSpot, type Spot } from "../scenes";
+import { assetUrl, COURTYARD, onFloor, SCENES, type SceneData, type SceneId, type SignSpot, type Spot } from "../scenes";
 
 const WALK_SPEED = 3.2; // meters per second: a calm walking pace
 const TURN_SPEED = 10;
@@ -582,7 +582,7 @@ export function CrewMembers({ player, reducedMotion }: { player: React.RefObject
   return (
     <>
       {CREW_MEMBERS.map((m) => (
-        <Character key={m.slug} asset={m.asset} position={crewPosition(m)} player={player} greet reducedMotion={reducedMotion} />
+        <Character key={m.slug} asset={m.asset} position={onFloor("courtyard", crewPosition(m))} player={player} greet reducedMotion={reducedMotion} />
       ))}
     </>
   );

@@ -46,6 +46,17 @@ export type SceneId = "courtyard" | "restaurant" | "grocery";
 export const SCENE_IDS: SceneId[] = ["courtyard", "restaurant", "grocery"];
 
 /** Each place a child can be in, and how it is drawn. */
+/**
+ * Height of the walkable floor top in each scene (the plaza stone is 8 cm
+ * thick, indoor floors 5 cm), so characters stand on it rather than in it.
+ */
+export const FLOOR_TOP: Record<SceneId, number> = { courtyard: 0.08, restaurant: 0.05, grocery: 0.05 };
+
+/** A character's spot with their feet on the floor top. */
+export function onFloor(scene: SceneId, [x, , z]: [number, number, number]): [number, number, number] {
+  return [x, FLOOR_TOP[scene], z];
+}
+
 export const SCENES: Record<SceneId, { id: SceneId; name: string; data: SceneData; asset: string; floorRadius: number; indoor: boolean }> = {
   courtyard: { id: "courtyard", name: "the Welcome Plaza", data: COURTYARD, asset: "courtyard", floorRadius: 28, indoor: false },
   restaurant: { id: "restaurant", name: "the Charm School Restaurant", data: RESTAURANT, asset: "restaurant", floorRadius: 13, indoor: true },

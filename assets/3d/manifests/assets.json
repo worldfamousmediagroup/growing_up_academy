@@ -55,8 +55,8 @@
       "source": "Meshy (meshy.ai), Jay's account: \"Backpack Buddy\", made 2026-12-20, remeshed to 10K, rigged, Idle + Wave One Hand + Agree Gesture",
       "file": "/world/models/crew_cameron_meshy.glb",
       "thumbnail": null,
-      "version": "ad72c3fd8bc8",
-      "bytes": 1061020,
+      "version": "eb27cbdeaad7",
+      "bytes": 1060848,
       "triangles": 10000,
       "drawCalls": 1,
       "maxTextureSize": 1024,
@@ -66,7 +66,7 @@
         "nod"
       ],
       "blender": "5.3.0",
-      "builtAt": "2026-12-20"
+      "builtAt": "2026-12-26"
     },
     {
       "id": "crew_elijah",
@@ -103,8 +103,8 @@
       "source": "Meshy (meshy.ai), Jay's account: \"Bright Young Scholar\", made 2026-12-20, remeshed to 10K, rigged, Idle + Wave One Hand + Agree Gesture",
       "file": "/world/models/crew_elijah_meshy.glb",
       "thumbnail": null,
-      "version": "6993bc50cea6",
-      "bytes": 1173340,
+      "version": "e85c8cad29bf",
+      "bytes": 1172768,
       "triangles": 10395,
       "drawCalls": 1,
       "maxTextureSize": 1024,
@@ -114,7 +114,7 @@
         "nod"
       ],
       "blender": "5.3.0",
-      "builtAt": "2026-12-20"
+      "builtAt": "2026-12-26"
     },
     {
       "id": "crew_jordan",
@@ -151,8 +151,8 @@
       "source": "Meshy (meshy.ai), Jay's account: \"Star Hoodie Smile\", made 2026-12-20, remeshed to 10K, rigged, Idle + Wave One Hand (nod = Agree Gesture from Sofia's file, same Meshy rig)",
       "file": "/world/models/crew_jordan_meshy.glb",
       "thumbnail": null,
-      "version": "a44a6371946f",
-      "bytes": 905136,
+      "version": "210399ba5877",
+      "bytes": 905000,
       "triangles": 10000,
       "drawCalls": 1,
       "maxTextureSize": 1024,
@@ -162,7 +162,7 @@
         "nod"
       ],
       "blender": "5.3.0",
-      "builtAt": "2026-12-20"
+      "builtAt": "2026-12-26"
     },
     {
       "id": "crew_maya",
@@ -199,8 +199,8 @@
       "source": "Meshy (meshy.ai), Jay's account: \"Sunny Backpack Smile\", made 2026-12-20, remeshed to 10K, rigged, Idle + Wave One Hand + Agree Gesture",
       "file": "/world/models/crew_maya_meshy.glb",
       "thumbnail": null,
-      "version": "4f6f3fc6a740",
-      "bytes": 1249052,
+      "version": "e7ff90dc134e",
+      "bytes": 1248672,
       "triangles": 10000,
       "drawCalls": 1,
       "maxTextureSize": 1024,
@@ -210,7 +210,7 @@
         "nod"
       ],
       "blender": "5.3.0",
-      "builtAt": "2026-12-20"
+      "builtAt": "2026-12-26"
     },
     {
       "id": "crew_sofia",
@@ -247,8 +247,8 @@
       "source": "Meshy (meshy.ai), Jay's account: \"Sunny Day Smile\", made 2026-12-20, remeshed to 10K, rigged, Idle + Wave One Hand + Agree Gesture",
       "file": "/world/models/crew_sofia_meshy.glb",
       "thumbnail": null,
-      "version": "d31460fb59db",
-      "bytes": 849132,
+      "version": "2b450ae7268c",
+      "bytes": 848796,
       "triangles": 10000,
       "drawCalls": 1,
       "maxTextureSize": 1024,
@@ -258,7 +258,7 @@
         "nod"
       ],
       "blender": "5.3.0",
-      "builtAt": "2026-12-20"
+      "builtAt": "2026-12-26"
     },
     {
       "id": "grocery",
@@ -315,8 +315,8 @@
       "source": "Meshy (meshy.ai), Jay's account: \"Golden Confidence\", made 2026-12-20, remeshed to 10K, rigged, Idle + Wave One Hand + Agree Gesture",
       "file": "/world/models/ms_grace_meshy.glb",
       "thumbnail": null,
-      "version": "e1a1d354917e",
-      "bytes": 925956,
+      "version": "823ce5884adc",
+      "bytes": 925684,
       "triangles": 10000,
       "drawCalls": 1,
       "maxTextureSize": 1024,
@@ -326,7 +326,7 @@
         "nod"
       ],
       "blender": "5.3.0",
-      "builtAt": "2026-12-20"
+      "builtAt": "2026-12-26"
     },
     {
       "id": "restaurant",
