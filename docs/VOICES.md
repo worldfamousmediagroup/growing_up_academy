@@ -30,3 +30,9 @@ Then listen, and merge the branch into a PR. Locally the same scripts run with `
 - The world's greeting lines live in `src/world/talk-lines.json` (scripted DRAFT wording, never AI-generated). `generate_voices.py` reads them with the lesson lines; `"missing": true` in `request.json` records only lines that have no mp3 yet.
 - `scripts/voices/mouth_shapes.py` (run by the voices workflow) works out mouth shapes for every recording from its loudness, 30 per second, into `public/voices/mouths.json`. Free, no AI, cached by file size.
 - `src/world/speech.ts` plays a line (recording, else the device voice, else a reading-time timer) and tells the 3D character which mouth to show; with sound off the mouth follows the letters. `SpokenLine` lights each word as it is said, so every line is also readable.
+
+## Narrator
+
+Every word no character says (story text, page titles, activity questions, choices and feedback in the illustrated books) is read by the narrator, voice id `narrator` (Kenneth, picked by Jay 2026-12-26). The reader looks up a recording for `narrator` whenever a line has no speaker, so recorded lessons and games will play the same way once their lines are collected.
+
+Recording only spends credits already in the plan. The API key cannot read the plan, so add `"credits_left": N` to `request.json` with the number shown on the ElevenLabs subscription page; nothing is recorded when the lines need more than that.

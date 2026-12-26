@@ -11,7 +11,25 @@
  * never sends any text to a voice service.
  */
 
-export const VOICED_CHARACTERS = ["ms-grace", "jordan", "maya", "cameron", "sofia", "elijah"] as const;
+export const VOICED_CHARACTERS = ["ms-grace", "jordan", "maya", "cameron", "sofia", "elijah", "narrator"] as const;
+
+/** The storyteller who reads every word that no character says: story text, titles, questions and answers. */
+export const NARRATOR = "narrator";
+
+/**
+ * What the narrator reads for a book activity, in order: the title and question,
+ * then each choice. scripts/voices/generate_voices.py records the same lines,
+ * plus the answers' feedback.
+ */
+export function activityLines(quiz: { title: string; prompt: string; config: unknown }): string[] {
+  const c = (quiz.config ?? {}) as Record<string, unknown>;
+  const lines = [`${quiz.title}. ${quiz.prompt}`];
+  const list = (v: unknown) => (Array.isArray(v) ? v : []);
+  for (const o of list(c.options)) if (o && typeof o === "object" && typeof (o as { label?: unknown }).label === "string") lines.push((o as { label: string }).label);
+  for (const f of list(c.finds)) if (f && typeof f === "object" && typeof (f as { text?: unknown }).text === "string") lines.push((f as { text: string }).text);
+  for (const st of list(c.steps)) if (typeof st === "string") lines.push(st);
+  return lines;
+}
 
 export type VoiceManifest = {
   /** Who voices each character right now, shown on the staff page and in docs. */

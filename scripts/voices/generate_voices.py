@@ -44,6 +44,23 @@ def clip_id(character, text):
     return f"{h:08x}"
 
 
+NARRATOR = "narrator"
+
+
+def activity_lines(act):
+    """What the narrator reads for a book activity: activityLines() in src/lib/voices.ts, plus the answers' feedback."""
+    c = act.get("config") or {}
+    out = [f"{act.get('title', '')}. {act.get('prompt', '')}"]
+    out += [o.get("label") for o in c.get("options", []) if isinstance(o, dict)]
+    out += [f.get("text") for f in c.get("finds", []) if isinstance(f, dict)]
+    out += [s for s in c.get("steps", []) if isinstance(s, str)]
+    out += [o.get("response") for o in c.get("options", []) if isinstance(o, dict) and o.get("response")]
+    if c.get("explanation"):
+        out += [c["explanation"], f"Yes! {c['explanation']}"]
+    out.append("Not quite. Have another try!")
+    return [t for t in out if isinstance(t, str) and t.strip()]
+
+
 def collect(cast):
     """{(character, id): (text, where)} for every line a cast member speaks."""
     lines = {}
@@ -72,6 +89,20 @@ def collect(cast):
                 add(guide, text, "adventure " + m["slug"])
             if "prompt" in step:
                 add(guide, step["prompt"], "adventure " + m["slug"])
+    # Illustrated books: every word, read by the narrator except what a character says.
+    for f in sorted(glob.glob(os.path.join(ROOT, "supabase", "content", "books", "*.json"))):
+        b = json.load(open(f, encoding="utf-8"))
+        where = "book " + b.get("slug", os.path.basename(f)[:-5])
+        for page in b.get("pages", []):
+            if page.get("activity"):
+                continue  # read as the activity below
+            add(NARRATOR, page.get("title"), where)
+            for para in page.get("paras", []):
+                for run in para:
+                    add(run.get("s") or NARRATOR, run.get("t"), where)
+        for act in b.get("activities", []):
+            for text in activity_lines(act):
+                add(NARRATOR, text, where + " activity")
     talk = os.path.join(ROOT, "src", "world", "talk-lines.json")
     if os.path.exists(talk):
         for spot, entry in json.load(open(talk, encoding="utf-8")).items():
@@ -125,19 +156,42 @@ def kokoro(lines, cast, model, voices):
 ELEVEN_MODEL = "eleven_multilingual_v2"  # $0.08 per 1,000 characters (docs/studio/GUA_PRODUCTION_COSTS.md)
 
 
-def elevenlabs(lines, cast, only=None, missing=False):
+def elevenlabs(lines, cast, only=None, missing=False, credits_left=None):
     key = os.environ.get("ELEVENLABS_API_KEY")
     if not key:
         sys.exit("Set ELEVENLABS_API_KEY first.")
+    todo = []
+    for (ch, cid), (text, _) in sorted(lines.items()):
+        if not cast[ch].get("elevenlabs_voice") or (only and ch not in only):
+            continue
+        if missing and os.path.exists(os.path.join(OUT, ch, f"{cid}.mp3")):
+            continue  # keep the take we already have
+        todo.append(((ch, cid), text))
+    need = sum(len(t) for _, t in todo)
+    # Use only credits already in the plan: never run into pay-as-you-go.
+    try:
+        req = urllib.request.Request("https://api.elevenlabs.io/v1/user/subscription", headers={"xi-api-key": key})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            sub = json.loads(r.read())
+        left = sub["character_limit"] - sub["character_count"]
+    except Exception as e:
+        # The key may not be allowed to read the plan; then a person reads it on the
+        # ElevenLabs subscription page and passes it as --credits-left.
+        if credits_left is None:
+            print(f"Could not read the plan's remaining credits ({e}); recording nothing. Pass --credits-left.")
+            return
+        left = credits_left
+    if credits_left is not None:
+        left = min(left, credits_left)
+    print(f"{len(todo)} lines need about {need} credits; the plan has {left} left.")
+    if need > left:
+        print("NOT ENOUGH CREDITS: recording nothing. Wait for the refill.")
+        return
     made = chars = 0
     with tempfile.TemporaryDirectory() as tmp:
-        for (ch, cid), (text, _) in sorted(lines.items()):
+        for (ch, cid), text in todo:
             c = cast[ch]
             voice = c.get("elevenlabs_voice")
-            if not voice or (only and ch not in only):
-                continue
-            if missing and os.path.exists(os.path.join(OUT, ch, f"{cid}.mp3")):
-                continue  # keep the take we already have
             body = json.dumps({
                 "text": text,
                 "model_id": c.get("elevenlabs_model", ELEVEN_MODEL),
@@ -197,6 +251,7 @@ def main():
     ap.add_argument("--elevenlabs", action="store_true")
     ap.add_argument("--only", nargs="*", metavar="CHARACTER", help="with --elevenlabs: just these characters")
     ap.add_argument("--missing", action="store_true", help="with --elevenlabs: only lines that have no recording yet")
+    ap.add_argument("--credits-left", type=int, help="with --elevenlabs: credits left on the plan, as shown on the ElevenLabs subscription page")
     ap.add_argument("--kokoro", nargs=2, metavar=("MODEL", "VOICES"))
     ap.add_argument("--import", dest="import_dir", metavar="DIR")
     a = ap.parse_args()
@@ -207,7 +262,7 @@ def main():
     if a.import_dir:
         import_dir(lines, a.import_dir)
     if a.elevenlabs:
-        elevenlabs(lines, cast, a.only, a.missing)
+        elevenlabs(lines, cast, a.only, a.missing, a.credits_left)
     if a.kokoro:
         kokoro(lines, cast, *a.kokoro)
     write_manifest(lines, cast)
