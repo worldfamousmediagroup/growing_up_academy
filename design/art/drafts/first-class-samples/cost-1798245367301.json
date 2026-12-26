@@ -1,0 +1,30 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "spent_usd": 0.6244,
+  "items": [
+    {
+      "slug": "sheet-kai",
+      "cost_usd": 0.0527
+    },
+    {
+      "slug": "sheet-mr-bell",
+      "cost_usd": 0.0526
+    },
+    {
+      "slug": "page-04",
+      "cost_usd": 0.09
+    },
+    {
+      "slug": "page-15",
+      "cost_usd": 0.1157
+    },
+    {
+      "slug": "page-29",
+      "cost_usd": 0.1329
+    },
+    {
+      "slug": "cover",
+      "cost_usd": 0.1805
+    }
+  ]
+}
