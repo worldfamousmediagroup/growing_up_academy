@@ -58,6 +58,8 @@ The accounts must be the owner's, so these steps are done by the owner (about 20
 
 Netlify then rebuilds the preview automatically whenever a change is merged into `main`.
 
+**A change that comes with a migration:** apply the migration to the preview database first, then merge. The build reads the catalog from that database and stops if a function it needs is missing (error `PGRST202`). Write migrations so the site that is already live keeps working with them.
+
 ## Custom domains (set up 2026-12-06)
 
 - **growingupacademy.com** is the main address on Netlify, with `www.growingupacademy.com` redirecting to it. **growingupacademy.org** (and its `www`) is added to the same Netlify site and sends visitors to the `.com` through the redirect rules in `netlify.toml`.
