@@ -1,0 +1,18 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "spent_usd": 0.216,
+  "items": [
+    {
+      "slug": "page-26",
+      "cost_usd": 0.1111
+    },
+    {
+      "slug": "fix-34a",
+      "cost_usd": 0.0525
+    },
+    {
+      "slug": "fix-34b",
+      "cost_usd": 0.0524
+    }
+  ]
+}
