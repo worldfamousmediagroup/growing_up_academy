@@ -1,0 +1,62 @@
+{
+  "narrator-woman": {
+    "line": "A boy in a blue cap came down the hill like a dropped marble. He was not late. He was nineteen minutes early. His watch had been wrong since Thursday.",
+    "takes": [
+      {
+        "option": 1,
+        "file": "design/voices/auditions-7/narrator-woman/1-jamie-warm-nonfiction-narrator.mp3",
+        "voice_id": "RG7Vdpd6OigfTs8d4MVp",
+        "name": "Jamie - Warm Nonfiction Narrator",
+        "description": "Warm, articulate American female voice with a calm, measured delivery. Well suited to nonfiction audiobooks, business, and educational narration.",
+        "accent": "american",
+        "age": "middle_aged",
+        "gender": "female",
+        "use_case": "narrative_story"
+      },
+      {
+        "option": 2,
+        "file": "design/voices/auditions-7/narrator-woman/2-kimberly-warm-calm-natural-nar.mp3",
+        "voice_id": "w2CTE3MYza6FgBnETYNT",
+        "name": "Kimberly - Warm, Calm & Natural Narrator",
+        "description": "A warm, calm narrative voice with a steady, reassuring cadence. Ideal for long-form storytelling, audiobooks, educational content, and gentle children\u2019s stories. Clear, expressive without being dramatic, and well-suited for projects that require consistency, trust, and an engaging human presence.",
+        "accent": "american",
+        "age": "middle_aged",
+        "gender": "female",
+        "use_case": "narrative_story"
+      },
+      {
+        "option": 3,
+        "file": "design/voices/auditions-7/narrator-woman/3-sha-warm-inviting-narrator.mp3",
+        "voice_id": "9GiYR5zXBWwc0khQNQA8",
+        "name": "Sha - Warm, Inviting Narrator",
+        "description": "A professional, warm, and natural voice with a soft, friendly tone, ideal for podcasts, tutorials, audiobooks, videos, and social media content.",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "narrative_story"
+      },
+      {
+        "option": 4,
+        "file": "design/voices/auditions-7/narrator-woman/4-simone-calm-warm-narrator.mp3",
+        "voice_id": "UrHwYe995WqRWGlA4spv",
+        "name": "Simone - Calm, Warm Narrator",
+        "description": "Simona offers a warm, grounded female contralto with a naturally calm and unhurried pace. Her articulate, American-leaning international English features crisp diction, steady cadence, and low vocal tension designed for fatigue-free long-form listening. \r\n\r\nKey qualities: Rich lower-mid register, an",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "narrative_story"
+      },
+      {
+        "option": 5,
+        "file": "design/voices/auditions-7/narrator-woman/5-amy-warm-mature-audiobook-narr.mp3",
+        "voice_id": "49S3tHf0uTVzQN5pADIu",
+        "name": "Amy - Warm, Mature, Audiobook Narrator",
+        "description": "A warm, mature female audiobook and educational narrator with the polished clarity of an English teacher. This voice is perfect for authors, educators, course creators, wellness brands, and nonfiction publishers who need narration that sounds intelligent, comforting, expressive, and human. Best for ",
+        "accent": "american",
+        "age": "middle_aged",
+        "gender": "female",
+        "use_case": "narrative_story"
+      }
+    ]
+  }
+}
