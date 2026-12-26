@@ -21,6 +21,8 @@ PER_CHARACTER = int(os.environ.get("AUDITION_PER_CHARACTER", "3"))
 AUDITIONS = {
     "ms-grace": {"gender": "female", "age": "middle_aged", "search": ["warm", "friendly", "storyteller"],
                  "line": "True charm isn't about how you look, what you wear, or how much you have. It's about how you carry yourself, and how you treat others."},
+    "narrator": {"gender": None, "age": None, "use_case": "narrative_story", "search": ["storyteller", "children's audiobook", "warm narrator", "bedtime story"],
+                 "line": "A boy in a blue cap came down the hill like a dropped marble. He was not late. He was nineteen minutes early. His watch had been wrong since Thursday."},
     "jordan": {"design": "A confident, upbeat young teenage boy, about 13, with a bright, clear voice. Friendly cartoon hero energy, American accent.", "gender": "male", "age": "young", "search": ["confident", "energetic", "animation"],
                "line": "Alright, Crew, let's go! I've got a plan. But first... what do you all think?"},
     "maya": {"design": "A gentle, thoughtful young teenage girl, about 12, with a soft, bright, clear voice. Warm and a little shy, American accent, cartoon character.", "gender": "female", "age": "young", "search": ["soft", "thoughtful", "animation"],
@@ -53,8 +55,13 @@ def call(method, path, key, body=None, query=None, raw=False):
 def search(key, brief):
     seen, found = set(), []
     for term in brief["search"] + [""]:
-        q = {"page_size": 30, "gender": brief["gender"], "age": brief["age"], "language": "en", "accent": "american", "sort": "usage_character_count_1y"}
-        if ROUND != "1":
+        q = {"page_size": 30, "language": "en", "accent": "american", "sort": "usage_character_count_1y"}
+        for field in ("gender", "age"):
+            if brief.get(field):
+                q[field] = brief[field]
+        if brief.get("use_case"):
+            q["use_cases"] = brief["use_case"]
+        elif ROUND != "1":
             q["use_cases"] = "characters_animation"
         if term:
             q["search"] = term
@@ -141,7 +148,7 @@ def main():
                           "description": (v.get("description") or "")[:300], "accent": v.get("accent"), "age": v.get("age"),
                           "gender": v.get("gender"), "use_case": v.get("use_case")})
             print(f"{ch}: option {n} = {v['name']}")
-        if ROUND != "1" and ch != "ms-grace":
+        if ROUND != "1" and brief.get("design"):
             for t in list(takes):
                 src = os.path.join(ROOT, t["file"])
                 dest = src[:-4] + "-younger.mp3"
