@@ -1,0 +1,122 @@
+{
+  "elijah-natural": {
+    "line": "Um... can I help too? I'm really good at sharing.",
+    "takes": [
+      {
+        "option": 1,
+        "file": "design/voices/auditions-10/elijah-natural/1-mark-natural-conversations.mp3",
+        "voice_id": "UgBBYS2sOqTuMpoF3BR0",
+        "name": "Mark - Natural Conversations",
+        "description": "A casual, young-adult speaking in a natural manner. Perfect for Conversational AI.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "conversational"
+      },
+      {
+        "option": 2,
+        "file": "design/voices/auditions-10/elijah-natural/2-nate-natural-warm-podcast-voic.mp3",
+        "voice_id": "Ifu36BnEjjIY932etsqk",
+        "name": "Nate - Natural, Warm, Podcast Voice",
+        "description": "Authentic & Conversational - A natural, warm American male voice with genuine podcast energy. Captured in real conversation with authentic speech rhythm - natural pauses, easy pacing, and relaxed clarity. Sounds like talking, not reading. Perfect for podcasts, Social media, ad reads, explainers, con",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "conversational"
+      },
+      {
+        "option": 3,
+        "file": "design/voices/auditions-10/elijah-natural/3-mike-natural-and-engaging-podc.mp3",
+        "voice_id": "vDchjyOZZytffNeZXfZK",
+        "name": "Mike - Natural and Engaging Podcast Host",
+        "description": "A warm, conversational tone and a genuine enthusiasm that brings clarity, trust, and energy to any project.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "conversational"
+      },
+      {
+        "option": 4,
+        "file": "design/voices/auditions-10/elijah-natural/4-sean-calm-natural-and-encourag.mp3",
+        "voice_id": "8PfKWdrd6AySXM79vw0D",
+        "name": "Sean - Calm, Natural and Encouraging",
+        "description": "Young adult with a calm voice. Works well for conversations.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "conversational"
+      },
+      {
+        "option": 5,
+        "file": "design/voices/auditions-10/elijah-natural/5-jake-natural-calm-confident.mp3",
+        "voice_id": "CDdUdrzh7qrDE2xpRZyQ",
+        "name": "Jake - Natural, Calm & Confident",
+        "description": "A friendly, confident and calm voice designed specifically for conversational use-cases, podcasts, or anything that requires a natural feel. The perfect voice for AI-powered customer support, coaching, Q&A, and more.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "conversational"
+      }
+    ]
+  },
+  "elijah-natural-woman": {
+    "line": "Um... can I help too? I'm really good at sharing.",
+    "takes": [
+      {
+        "option": 1,
+        "file": "design/voices/auditions-10/elijah-natural-woman/1-hope-natural-clear-and-calm.mp3",
+        "voice_id": "OYTbf65OHHFELVut7v2H",
+        "name": "Hope - Natural, Clear and Calm",
+        "description": "",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "conversational"
+      },
+      {
+        "option": 2,
+        "file": "design/voices/auditions-10/elijah-natural-woman/2-alexandra-conversational-and-n.mp3",
+        "voice_id": "kdmDKE6EkgrWrrykO9Qt",
+        "name": "Alexandra - Conversational and Natural",
+        "description": "Youthful and authentic, with a conversational tone that's relatable and down-to-earth. ",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "conversational"
+      },
+      {
+        "option": 3,
+        "file": "design/voices/auditions-10/elijah-natural-woman/3-elise-warm-natural-and-engagin.mp3",
+        "voice_id": "EST9Ui6982FZPSi7gCHi",
+        "name": "Elise - Warm, Natural and Engaging",
+        "description": "An easy, conversational tone suited to narrations, explainers, podcasts, and editorial content that needs clarity, warmth, and a human touch.",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "conversational"
+      },
+      {
+        "option": 4,
+        "file": "design/voices/auditions-10/elijah-natural-woman/4-veda-sky-natural-mindful-and-c.mp3",
+        "voice_id": "XcXEQzuLXRU9RcfWzEJt",
+        "name": "Veda Sky - Natural, Mindful and Caring",
+        "description": "A smooth, engaging voice designed for natural, human-like conversations.\r\n\r\nVeda Sky\u2019s conversational tone brings a personal touch to every interaction, making her ideal for virtual assistants, chatbots, and interactive platforms. Whether it\u2019s answering questions, offering recommendations, or simply",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "conversational"
+      },
+      {
+        "option": 5,
+        "file": "design/voices/auditions-10/elijah-natural-woman/5-riley-natural-conversational-v.mp3",
+        "voice_id": "kXsOSDWolD7e9l1Z0sbH",
+        "name": "Riley - Natural Conversational Voice",
+        "description": "Conversational podcasts, natural dialogue, audiobooks, storytelling - Riley delivers authentic, effortless conversation that sounds completely human. Perfect for podcasts, conversational AI, audiobooks, YouTube videos, social media, and educational content. Warm, relatable, and engaging with natural",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "conversational"
+      }
+    ]
+  }
+}
