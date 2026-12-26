@@ -156,7 +156,7 @@ def kokoro(lines, cast, model, voices):
 ELEVEN_MODEL = "eleven_multilingual_v2"  # $0.08 per 1,000 characters (docs/studio/GUA_PRODUCTION_COSTS.md)
 
 
-def elevenlabs(lines, cast, only=None, missing=False):
+def elevenlabs(lines, cast, only=None, missing=False, credits_left=None):
     key = os.environ.get("ELEVENLABS_API_KEY")
     if not key:
         sys.exit("Set ELEVENLABS_API_KEY first.")
@@ -175,9 +175,15 @@ def elevenlabs(lines, cast, only=None, missing=False):
             sub = json.loads(r.read())
         left = sub["character_limit"] - sub["character_count"]
     except Exception as e:
-        print(f"Could not read the plan's remaining credits ({e}); recording nothing.")
-        return
-    print(f"{len(todo)} lines need about {need} credits; the plan has {left} left (refills {sub.get('next_character_count_reset_unix')}).")
+        # The key may not be allowed to read the plan; then a person reads it on the
+        # ElevenLabs subscription page and passes it as --credits-left.
+        if credits_left is None:
+            print(f"Could not read the plan's remaining credits ({e}); recording nothing. Pass --credits-left.")
+            return
+        left = credits_left
+    if credits_left is not None:
+        left = min(left, credits_left)
+    print(f"{len(todo)} lines need about {need} credits; the plan has {left} left.")
     if need > left:
         print("NOT ENOUGH CREDITS: recording nothing. Wait for the refill.")
         return
@@ -245,6 +251,7 @@ def main():
     ap.add_argument("--elevenlabs", action="store_true")
     ap.add_argument("--only", nargs="*", metavar="CHARACTER", help="with --elevenlabs: just these characters")
     ap.add_argument("--missing", action="store_true", help="with --elevenlabs: only lines that have no recording yet")
+    ap.add_argument("--credits-left", type=int, help="with --elevenlabs: credits left on the plan, as shown on the ElevenLabs subscription page")
     ap.add_argument("--kokoro", nargs=2, metavar=("MODEL", "VOICES"))
     ap.add_argument("--import", dest="import_dir", metavar="DIR")
     a = ap.parse_args()
@@ -255,7 +262,7 @@ def main():
     if a.import_dir:
         import_dir(lines, a.import_dir)
     if a.elevenlabs:
-        elevenlabs(lines, cast, a.only, a.missing)
+        elevenlabs(lines, cast, a.only, a.missing, a.credits_left)
     if a.kokoro:
         kokoro(lines, cast, *a.kokoro)
     write_manifest(lines, cast)
