@@ -313,14 +313,15 @@ h1, h2, h3, .font-display {
   text-shadow: none;
 }
 /* The sky and meadow behind every student page. Simple backgrounds and high contrast turn it off. */
-.gua-sky {
+/* The storybook reader brings its own sky when it fills the screen; the browser's backdrop is black. */
+.gua-sky, .gua-sky-fullscreen:fullscreen {
   background:
     radial-gradient(120% 60% at 50% 100%, #c9f0a8 0%, rgb(201 240 168 / 0) 60%),
     linear-gradient(180deg, #7fd0fb 0%, #a8e1fd 28%, #d4f0ff 58%, #eaf8ff 100%);
   background-attachment: fixed;
 }
-[data-backgrounds="simple"] .gua-sky, [data-backgrounds="simple"].gua-sky { background: #f2faff !important; }
-[data-contrast="high"] .gua-sky, [data-contrast="high"].gua-sky { background: #ffffff !important; }
+[data-backgrounds="simple"] .gua-sky, [data-backgrounds="simple"].gua-sky, [data-backgrounds="simple"] .gua-sky-fullscreen:fullscreen { background: #f2faff !important; }
+[data-contrast="high"] .gua-sky, [data-contrast="high"].gua-sky, [data-contrast="high"] .gua-sky-fullscreen:fullscreen { background: #ffffff !important; }
 
 /* Glassy white card with a baby blue rim. */
 .gua-card {

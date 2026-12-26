@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { MoneyLab } from "@/components/money-lab";
 import { SampleLabel } from "@/components/ui";
 import { requireChild } from "@/lib/auth";
@@ -14,7 +14,9 @@ export const metadata = { title: "Money Lab simulator" };
 export default async function MoneyLabPage() {
   const { token, child } = await requireChild();
   const place = (await getCampus({ premium: child.premium, token })).places.find((p) => p.program?.slug === "money-masters");
-  if (!place || place.state !== "open") notFound();
+  if (!place) notFound();
+  // Still closed for this child: the building's own page explains how to open it.
+  if (place.state !== "open") redirect(`/student/place/${place.slug}`);
   const { data } = await createPublicClient().rpc("child_money_state", { token });
   return (
     <div className="mx-auto max-w-5xl space-y-6">

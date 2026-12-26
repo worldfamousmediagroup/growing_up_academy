@@ -20,6 +20,7 @@ Nothing launches until every item is checked and the owner approves. Items marke
 - [ ] Every remaining sample clearly labeled or removed
 - [ ] Unreleased programs show "coming later" only (Money Masters is set to available in the local seed for review)
 - [ ] Confidence Academy sample lessons, picture games and challenge wording approved or removed (marked available in the local seed for review)
+- [ ] The six My Games mini games' wording approved, with Safety Explorer reviewed by a child-safety professional
 - [ ] Emotional Intelligence sample lessons, picture games and challenge wording approved or removed (marked available in the local seed for review)
 - [ ] Digital Citizenship sample lessons, picture games and challenge wording approved or removed, with the online-safety advice reviewed by someone qualified
 - [ ] Everyday Independence sample lessons, picture games and challenge wording approved or removed (marked available in the local seed for review)
