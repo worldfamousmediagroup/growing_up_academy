@@ -5,9 +5,10 @@ import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from
 import type { BookCharacter } from "@/lib/catalog";
 import type { Picture, Quiz, StoryPage } from "@/lib/storybook";
 import { BookPicture } from "./picture";
-import { QuizCard } from "./quiz";
+import { QuizCard, ReadAloud } from "./quiz";
 import { Scene } from "./scene";
 import { useNarration, type Part } from "./use-narration";
+import { activityLines } from "@/lib/voices";
 
 type Props = {
   title: string;
@@ -112,9 +113,13 @@ export function StoryReader({ title, isSample, pages, characters, startPage, qui
     if (!p || !book) return [];
     const recording = `page-${String(p.number).padStart(2, "0")}.mp3`;
     const quiz = p.content.activity ? book.quizzes[p.content.activity - 1] : undefined;
+    const told = (text: string): Part => ({ speaker: null, speakerSlug: null, text });
     const runs = quiz
-      ? [{ speaker: null, speakerSlug: null, text: `${quiz.title}. ${quiz.prompt}` }]
-      : (p.content.paras ?? []).flat().map((r) => ({ speaker: r.s ? (names[r.s] ?? r.s) : null, speakerSlug: r.s ?? null, text: r.t }));
+      ? activityLines(quiz).map(told)
+      : [
+          ...(p.content.title ? [told(p.content.title)] : []),
+          ...(p.content.paras ?? []).flat().map((r) => ({ speaker: r.s ? (names[r.s] ?? r.s) : null, speakerSlug: r.s ?? null, text: r.t })),
+        ];
     if (book.audio.includes(recording)) return [{ speaker: null, speakerSlug: null, text: runs.map((r) => r.text).join(" "), clip: `${book.files}${recording}` }];
     return runs;
   };
@@ -130,7 +135,7 @@ export function StoryReader({ title, isSample, pages, characters, startPage, qui
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [content, names, index, two]);
   // The painted books have few recordings so far; without a device voice there is nothing to read them with.
-  const canRead = book ? narration.hasDeviceVoice || book.audio.length > 0 : narration.available;
+  const canRead = book ? narration.available || book.audio.length > 0 : narration.available;
 
   const picked = choices[index] ?? [];
   const solvedDecision = !content.decision || picked.some((i) => content.decision!.choices[i]?.best);
@@ -233,7 +238,9 @@ export function StoryReader({ title, isSample, pages, characters, startPage, qui
       return (
         <section key={p.number} aria-label={label} className={`space-y-3 ${SIZES[size]}`}>
           <p className="w-fit rounded-full bg-sun/40 px-4 py-1 text-base font-bold text-ink">Activity {c.activity} of {book.quizzes.length}</p>
-          <QuizCard quiz={quiz} number={c.activity!} solved={solved.includes(quiz.id)} onResult={(ok) => onActivity(quiz.id, ok)} files={book.files} />
+          <ReadAloud.Provider value={readToMe ? SPEEDS[speed].rate : null}>
+            <QuizCard quiz={quiz} number={c.activity!} solved={solved.includes(quiz.id)} onResult={(ok) => onActivity(quiz.id, ok)} files={book.files} />
+          </ReadAloud.Provider>
         </section>
       );
     }

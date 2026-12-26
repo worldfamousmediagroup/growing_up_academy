@@ -59,5 +59,15 @@
     "semitones": 4,
     "elevenlabs_voice": "Xb3zeLrTi6F4ziIcXdwk",
     "elevenlabs_semitones": 0
+  },
+  "narrator": {
+    "source": "ElevenLabs voice Kenneth (picked by Jay 2026-12-26)",
+    "status": "approved",
+    "license": "ElevenLabs paid plan (Creator) commercial license",
+    "voice": "am_adam",
+    "speed": 0.95,
+    "semitones": 0,
+    "elevenlabs_voice": "8z82LG47qQ2qjeeQB8lk",
+    "elevenlabs_semitones": 0
   }
 }
