@@ -35,6 +35,9 @@ AUDITIONS = {
               "line": "Oh, I have an idea! Wait, sorry, you go first. I'm listening."},
     "elijah": {"design": "A soft-spoken, kind, slightly shy young boy cartoon character voice, light and high-pitched, American accent.", "gender": "male", "age": "young", "search": ["gentle", "soft", "shy"],
                "line": "Um... can I help too? I'm really good at sharing."},
+    # Male only, any use case: the youngest-sounding natural boy voices.
+    "elijah-boy": {"gender": "male", "age": "young", "any_use": True, "search": ["teen boy", "teenage boy", "young boy", "boy", "teen", "youthful", "high pitched", "kid"],
+                   "line": "Um... can I help too? I'm really good at sharing."},
     # Natural, everyday (not cartoon) voices for a realistic 9-year-old boy.
     "elijah-natural": {"gender": "male", "age": "young", "use_case": "conversational", "search": ["natural", "soft", "teen", "calm", "young"],
                        "line": "Um... can I help too? I'm really good at sharing."},
@@ -71,7 +74,7 @@ def search(key, brief):
                 q[field] = brief[field]
         if brief.get("use_case"):
             q["use_cases"] = brief["use_case"]
-        elif ROUND != "1":
+        elif ROUND != "1" and not brief.get("any_use"):
             q["use_cases"] = "characters_animation"
         if term:
             q["search"] = term
