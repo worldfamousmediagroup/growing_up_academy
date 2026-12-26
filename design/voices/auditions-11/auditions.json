@@ -1,0 +1,139 @@
+{
+  "elijah-boy": {
+    "line": "Um... can I help too? I'm really good at sharing.",
+    "takes": [
+      {
+        "option": 1,
+        "file": "design/voices/auditions-11/elijah-boy/1-johnny-boy-action-movie-narrat.mp3",
+        "voice_id": "7tRwuZTD1EWi6nydVerp",
+        "name": "Johnny Boy - Action Movie Narrator",
+        "description": "An young american male action movie narrator.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "narrative_story"
+      },
+      {
+        "option": 2,
+        "file": "design/voices/auditions-11/elijah-boy/2-don-kim-calm-boy.mp3",
+        "voice_id": "UI9arZeSp7bIUhGbx36K",
+        "name": "Don Kim - Calm Boy",
+        "description": "A young male voice with a calm and slightly raspy tone. Good for audiobook. ",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "narrative_story"
+      },
+      {
+        "option": 3,
+        "file": "design/voices/auditions-11/elijah-boy/3-julian-intimate-warm-whispery-.mp3",
+        "voice_id": "Myap7vX7L9ipoJVdyOVZ",
+        "name": "Julian - Intimate, Warm, Whispery ASMR",
+        "description": "Soft & Intimate - A warm, whispery American male voice with gentle rasp and low, soothing undertones. Blends airy, breathy textures with smooth vocal tones for a close, personal feel. Perfect for boyfriend ASMR, pillow talk, sleep stories, guided meditations, affirmations, relaxation content, bedtim",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "conversational"
+      },
+      {
+        "option": 4,
+        "file": "design/voices/auditions-11/elijah-boy/4-ryan-quin.mp3",
+        "voice_id": "tJHJUEHzOkMoPmJJ5jo2",
+        "name": "Ryan Quin",
+        "description": "Kevin\u2019s voice is a gentle, calm American boy\u2019s voice, perfect for storytelling. His soft, soothing tone creates a peaceful and comforting atmosphere that easily draws listeners into a story. With his warm and steady delivery, Kevin\u2019s voice brings a sense of innocence and wonder, making every narrati",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "narrative_story"
+      },
+      {
+        "option": 5,
+        "file": "design/voices/auditions-11/elijah-boy/5-pov-fine-voice.mp3",
+        "voice_id": "jrBtIdwh8PF1VTPKQtgS",
+        "name": "Pov - Fine Voice",
+        "description": "A seducing male voice that feels like your boyfriend speaking softly to you. Deep, calm, and intimate, designed to draw you in and hold your attention.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "social_media"
+      },
+      {
+        "option": 6,
+        "file": "design/voices/auditions-11/elijah-boy/6-geno-ambitious-charming-and-as.mp3",
+        "voice_id": "cIfkIMSXHGM2ae7ndy9C",
+        "name": "Geno - Ambitious, Charming, and Assuring",
+        "description": "A commanding voice of boyish curiosity and charm that jives and leads those who love to wonder.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "narrative_story"
+      },
+      {
+        "option": 7,
+        "file": "design/voices/auditions-11/elijah-boy/7-caio-advertising-podcast-frien.mp3",
+        "voice_id": "6xbnaGi4W2ApvfnWVfvy",
+        "name": "Caio - Advertising, Podcast, Friendly",
+        "description": "A youthful, boyish vocal quality\u2014mid-to-low in range, warm and fairly soft, with no noticeable rough edges or harshness.\n",
+        "accent": "standard",
+        "age": "young",
+        "gender": "male",
+        "use_case": "social_media"
+      },
+      {
+        "option": 8,
+        "file": "design/voices/auditions-11/elijah-boy/8-brayden-cheery-clear-and-chill.mp3",
+        "voice_id": "3XOBzXhnDY98yeWQ3GdM",
+        "name": "Brayden - Cheery, Clear and Chill",
+        "description": "A deep-voiced male teenager. Perfect for conversations.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "conversational"
+      },
+      {
+        "option": 9,
+        "file": "design/voices/auditions-11/elijah-boy/9-titan-young-epic-storyteller.mp3",
+        "voice_id": "f5KRUAmxOzuhrrp8V3zv",
+        "name": "Titan - Young Epic Storyteller ",
+        "description": "Utilize the American, raspy yet youthful voice of Titan, a young-adult narrator whose deep, textured tone delivers gripping, edge-of-your-seat storytelling. Titan\u2019s voice is built for suspenseful monologues, cinematic narration, and immersive audio experiences, with a natural grit that resonates in ",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "narrative_story"
+      },
+      {
+        "option": 10,
+        "file": "design/voices/auditions-11/elijah-boy/10-anatoly.mp3",
+        "voice_id": "UgMQ92GJ3C3bUAtHUKyd",
+        "name": "Anatoly",
+        "description": "Young teenage-like male YouTube voice.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "social_media"
+      },
+      {
+        "option": 11,
+        "file": "design/voices/auditions-11/elijah-boy/11-christopher-inquisitive-and-ca.mp3",
+        "voice_id": "DHeSUVQvhhYeIxNUbtj3",
+        "name": "Christopher - Inquisitive and Careful",
+        "description": "A young adult or teen voice, that can be used for anything entertainment related or news related.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "conversational"
+      },
+      {
+        "option": 12,
+        "file": "design/voices/auditions-11/elijah-boy/12-revenant-young-epic-narrator.mp3",
+        "voice_id": "b3tuFWghbXYRa9Cs9MJf",
+        "name": "Revenant - Young Epic Narrator",
+        "description": "Bring your stories to life with Revenant \u2014 an American voice that\u2019s youthful yet rugged, deep but energetic. With a gritty, cinematic texture, Revenant delivers intense narration that hooks listeners from the start. Whether it's dystopian tales, sci-fi adventures, or dark fantasy epics, his tone add",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "narrative_story"
+      }
+    ]
+  }
+}
