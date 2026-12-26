@@ -3,7 +3,8 @@
  * Runs only in GitHub Actions: the key is the OPENAI_API_KEY repository
  * secret and is never printed, logged or saved. Usage:
  *   node scripts/art/generate.mjs design/art/batch-1-crew.json
- * Writes PNGs to design/art/drafts/<batch>/ plus a cost log. Images that
+ * Writes PNGs (or JPEGs when the batch sets "format": "jpeg", which keeps
+ * large print pictures small) to design/art/drafts/<batch>/ plus a cost log. Images that
  * already exist are skipped, so a re-run only makes what is missing.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -20,10 +21,12 @@ const batch = JSON.parse(readFileSync(process.argv[2], "utf8"));
 const outDir = join("design/art/drafts", batch.batch);
 mkdirSync(outDir, { recursive: true });
 
+const jpeg = batch.format === "jpeg";
+const output = jpeg ? { output_format: "jpeg", output_compression: 95 } : {};
 let spent = 0;
 const log = [];
 for (const item of batch.items) {
-  const file = join(outDir, `${item.slug}.png`);
+  const file = join(outDir, `${item.slug}.${jpeg ? "jpg" : "png"}`);
   if (existsSync(file)) {
     console.log(`skip ${item.slug} (already made)`);
     continue;
@@ -33,26 +36,35 @@ for (const item of batch.items) {
     break;
   }
   // Per-item overrides: size, background ("transparent" for icons) and
-  // reference (an approved character sheet, sent to the edits endpoint so the
-  // character stays on model).
+  // reference, or references for several characters (approved character sheets,
+  // sent to the edits endpoint in order so everyone stays on model). A sheet
+  // made earlier in the same batch can be a reference for a later item.
   const prompt = `${batch.style} ${item.prompt}`;
   const size = item.size ?? batch.size;
   const quality = item.quality ?? batch.quality;
   let res;
-  if (item.reference) {
+  const references = item.references ?? (item.reference ? [item.reference] : []);
+  const missing = references.filter((r) => !existsSync(r));
+  if (missing.length) {
+    console.log(`skip ${item.slug}: missing reference ${missing.join(", ")}`);
+    log.push({ slug: item.slug, error: "missing reference" });
+    continue;
+  }
+  if (references.length) {
     const form = new FormData();
     form.append("model", batch.model);
     form.append("prompt", prompt);
     form.append("size", size);
     form.append("quality", quality);
     if (item.background) form.append("background", item.background);
-    form.append("image[]", new Blob([readFileSync(item.reference)], { type: "image/png" }), "reference.png");
+    for (const [k, v] of Object.entries(output)) form.append(k, String(v));
+    references.forEach((r, i) => form.append("image[]", new Blob([readFileSync(r)], { type: r.endsWith(".jpg") ? "image/jpeg" : "image/png" }), `reference-${i + 1}.${r.endsWith(".jpg") ? "jpg" : "png"}`));
     res = await fetch("https://api.openai.com/v1/images/edits", { method: "POST", headers: { Authorization: `Bearer ${key}` }, body: form });
   } else {
     res = await fetch("https://api.openai.com/v1/images/generations", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ model: batch.model, prompt, size, quality, n: 1, ...(item.background ? { background: item.background } : {}) }),
+      body: JSON.stringify({ model: batch.model, prompt, size, quality, n: 1, ...output, ...(item.background ? { background: item.background } : {}) }),
     });
   }
   const body = await res.json();
@@ -70,4 +82,4 @@ for (const item of batch.items) {
   log.push({ slug: item.slug, cost_usd: Number(cost.toFixed(4)) });
   console.log(`made ${item.slug}: about $${cost.toFixed(3)} (run total $${spent.toFixed(3)})`);
 }
-writeFileSync(join(outDir, `cost-${Date.now()}.json`), `${JSON.stringify({ model: batch.model, spent_usd: Number(spent.toFixed(4)), items: log }, null, 2)}\n`);
+if (log.length) writeFileSync(join(outDir, `cost-${Date.now()}.json`), `${JSON.stringify({ model: batch.model, spent_usd: Number(spent.toFixed(4)), items: log }, null, 2)}\n`);

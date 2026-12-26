@@ -66,6 +66,15 @@ Postgres on Supabase. Every table in `public` has row-level security enabled. Mi
 - `storybook_progress` (page, total, finished) and `activity_results` (attempts, solved, first try): parents read them; written only through `child_save_reading` and `child_record_activity`, read by the child through `child_reading` and `child_activity_results`.
 - Story pages live in `storybook_pages.content` (scene, cast, narration, dialogue lines, tip, decision, challenge link), validated by `src/lib/storybook.ts`. The source for Book One is `supabase/content/the-first-class.json`, loaded by `scripts/build_seed.py`.
 
+## Digital Library (`20261226000100`)
+
+- A storybook keeps one row, address and QR code. `storybook_pages.edition` and `activities.edition` hold its versions, and `storybook_editions` says who may read each one (`free`, `premium`, `family`), how many pages others can preview, who approved it and when it opens. The live edition is the highest one whose `publish_at` has passed, otherwise edition 1, so a scheduled book needs no timer.
+- Pages are no longer readable straight from the table. `read_storybook(slug, token)` returns only the pages the reader's plan allows; `library_books` and `child_library` list books without their words.
+- Pictures, narration, PDF and EPUB are in the private storage bucket `books` at `<slug>/<edition>/<name>`. `/book-files/...` asks `storybook_file_allowed` before it sends one.
+- Staff functions (role plus two-step sign-in): `storybook_import`, `storybook_missing_files`, `storybook_publish`, `storybook_unpublish`, `storybook_set_access`, `storybook_stats`.
+- Reading an illustrated edition to its last page and trying all its activities issues a certificate of kind `book`.
+- Source: `design/books/<slug>/` built by `scripts/books/build_book_package.py` into `supabase/content/books/<slug>.json`, which the local seed loads as a private draft.
+
 ## Certificates and graduation (`…001000`)
 
 - `issue_certificate` trigger on `badge_awards` and `level_awards`: one certificate per badge and level, with a serial number; reaching Gold also issues the `academy` diploma.

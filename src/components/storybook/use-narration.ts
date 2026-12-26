@@ -10,7 +10,13 @@ import { clipUrl, loadVoiceClips, playVoiceClip, stopVoiceClip } from "@/lib/voi
  * used (no text leaves it), with a slightly different pitch per character.
  * On a device with neither, narration is unavailable.
  */
-export type Part = { speaker: string | null; speakerSlug: string | null; text: string };
+export type Part = {
+  speaker: string | null;
+  speakerSlug: string | null;
+  text: string;
+  /** This page's own finished recording, when the book has one. */
+  clip?: string;
+};
 
 const PITCH: Record<string, number> = { "ms-grace": 1.0, jordan: 0.9, maya: 1.15, cameron: 1.25, sofia: 1.1, elijah: 1.3 };
 
@@ -60,7 +66,7 @@ export function useNarration(rate: number) {
 
   const speak = useCallback(
     (parts: Part[], onDone?: () => void) => {
-      if (!voiceRef.current && clips.size === 0) return;
+      if (!voiceRef.current && clips.size === 0 && !parts.some((p) => p.clip)) return;
       stop();
       const run = runRef.current;
       setSpeaking(true);
@@ -93,7 +99,7 @@ export function useNarration(rate: number) {
         };
         // The character's own recorded voice, when this exact line has one.
         // A recording has no word timings, so the whole line is highlighted.
-        const url = clipUrl(clips, part.speakerSlug, part.text);
+        const url = part.clip ?? clipUrl(clips, part.speakerSlug, part.text);
         if (url) {
           setPartIndex(i);
           setWordAt(null);

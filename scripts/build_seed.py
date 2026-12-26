@@ -326,6 +326,11 @@ for book in books:
             f"from public.storybooks where slug = {q(book['slug'])};"
         )
 
+# Finished illustrated books (scripts/books/build_book_package.py). They load as
+# private drafts: a reviewer publishes them in Manage Books, never the seed.
+for package in sorted((content_dir / "books").glob("*.json")):
+    out.append(f"select public.storybook_load_edition({q(json.dumps(json.loads(package.read_text())))}::jsonb);")
+
 # Sample challenge wording for all ten badges (the first 20 came in Phase Two).
 # Titles are the handbook's approved copy; the instructions and questions are SAMPLE text.
 first_twenty = {

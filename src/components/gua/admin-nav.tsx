@@ -8,6 +8,7 @@ import { Icon, type IconName } from "@/components/gua/icons";
 export const ADMIN_NAV: { href: string; label: string; icon: IconName }[] = [
   { href: "/admin", label: "Overview", icon: "home" },
   { href: "/admin/programs", label: "Curriculum", icon: "learning" },
+  { href: "/admin/books", label: "Manage Books", icon: "storybook" },
   { href: "/admin/onboarding", label: "Onboarding builder", icon: "target" },
   { href: "/admin/campus", label: "Campus", icon: "mountain" },
   { href: "/admin/characters", label: "Characters", icon: "family" },

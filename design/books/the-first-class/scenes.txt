@@ -1,0 +1,146 @@
+# One picture per block: == slug | size | cast | set | extra references (paths, optional)
+# The build script adds each character's sheet and description, and the set picture.
+
+== set-blue-room | 2640x1760 | - | - | design/art/drafts/first-class-samples/page-15.png, design/art/drafts/first-class-samples/page-29.png
+Empty room, no people at all. Reference images 1 and 2 show the Blue Room, a classroom: paint exactly this room again, empty and tidy, from a wide eye-level view. Pale blue walls with white wainscot, tall white windows with yellow curtains on the left, a round honey-wood table with yellow and wooden chairs in the middle, a low wooden bookshelf with a round fishbowl and one orange goldfish, a round wooden wall clock above it, a side counter with a sink and a big bowl of lemons, a round cream rug, a bright blue classroom door on the right with a round window. Morning light. No banner on the wall.
+
+== set-gate | 2640x1760 | - | - | design/art/drafts/first-class-samples/page-04.png, design/art/drafts/dashboard-v1/sky-academy.png
+Empty place, no people at all. Reference image 1 shows the academy gate: paint exactly this place again with nobody in it, from a wide eye-level view. Tall golden gates, closed, between two cream stone pillars topped with gold balls, a curved cobblestone path, yellow daisies and blue hydrangeas, grass, a leafy tree at the left; behind the gates the path winds up a green hill to the academy. Early morning, low golden sun, dew. Reference image 2 is the academy building far away on its hill: golden dome with smiling sun emblem, blue roofs, cream walls. No cross, no lettering.
+
+== set-hallway | 2640x1760 | - | - | design/art/drafts/first-class-samples/page-29.png
+Empty place, no people at all. A long sunny school hallway in the same building as the room in the reference image: pale blue walls with white wainscot, honey-wood floor, tall windows with yellow curtains along the left side throwing long bars of light, a few framed paintings of flowers, a wooden bench, and near the right a bright blue classroom door with a round window, standing half open. Ceiling lamps, warm and welcoming.
+
+== page-01 | 2640x1760 | - | - | design/art/drafts/dashboard-v1/sky-academy.png
+No people. A cozy kitchen table in clear gold morning light, seen from a child's height. On the table a pale blue envelope with a pressed golden sunflower tucked in its flap, and beside it an open cream letter whose writing is only soft, unreadable pencil-gray squiggle lines; a bowl of cereal, a spoon, a glass of orange juice, a small vase of daisies. Through the window behind, far up a green hill, stands the academy in the reference image, small in the distance, with its golden dome, blue roofs and cream walls. Letter and envelope in sharp focus. No cross, no readable writing.
+
+== page-02 | 2640x1760 | jordan, maya, cameron, sofia, kai, elijah | - |
+Six friendly waist-up character portraits in one picture, arranged in two neat rows of three, each inside its own softly glowing round frame with a gold rim, on a sky-blue background scattered with small gold stars. Top row, left to right: Jordan proudly hugging a cardboard box of gold trophies; Maya shyly holding up her wrist to show a thin silver bracelet with one tiny silver moon; Cameron saluting with a big wooden spoon. Bottom row, left to right: Sofia with both arms spread wide, beaming; Kai grinning slyly over his talker, which he holds in front of him with the picture buttons facing us; Elijah turning out one empty trouser pocket with a worried little frown.
+
+== page-03 | 2640x1760 | elijah, mr-bell | set-gate |
+Elijah, wearing his yellow backpack, stands small on the path in front of the tall golden gates at the left, hugging a plain blue sketchbook and two books, shoulders up, nervous. On the other side Mr. Bell, bareheaded, in his apron with keys on his belt, leans his shoulder into one heavy gate to push it open toward him, with a kind crinkly smile. Beside Mr. Bell stands his wooden cart piled high with lemons. Wide shot that shows how tall the gates are and how small Elijah feels.
+
+== page-05 | 2640x1760 | elijah, cameron | set-gate |
+A quiet, close, low camera angle just after a crash. In the foreground Elijah, wearing his yellow backpack, kneels beside a puddle on the cobblestones, lifting a dripping open sketchbook in both hands and looking at it sadly; on the wet page a friendly drawn blue dragon is dissolving into runny blue ink. Behind him, softer in focus, Cameron sits on the ground among scattered lemons, one lemon in his lap, a wooden spoon beside him, his big grin just fading as he notices. The gates stand open behind them. Nobody is hurt.
+
+== page-06 | 2640x1760 | cameron, elijah, mr-bell | set-gate |
+Cameron stands holding his blue cap in one hand, his messy ginger hair sticking up, and gently presses a wet sketchbook page against the front of his teal T-shirt with the other hand, sorry and sincere. Elijah, wearing his yellow backpack, stands facing him with a small surprised smile. In the background at the right, alone, Mr. Bell, bareheaded, bends to pick up scattered lemons and put them in his wooden cart. Medium-wide shot, warm morning light.
+
+== page-07 | 2640x1760 | jordan, mr-bell | - | design/art/drafts/dashboard-v1/sky-academy.png
+The front entrance of the school building in the last reference image, seen from inside the bright entrance hall looking out: a tall blue double door with sun streaming through. Jordan strides in through the doorway toward us, chin high, reading a small blank cream card in one hand, a cardboard box of gold trophies under his other arm. Mr. Bell, bareheaded, in his apron, holds the heavy door wide open for him with one arm, his wooden cart of lemons beside him on the step, and looks after him with raised eyebrows and a patient half-smile. Jordan has not noticed him at all. Comic, warm. No lettering.
+
+== page-08 | 2640x1760 | ms-grace, jordan, maya | set-hallway |
+Outside the bright blue classroom door, Ms. Grace bends slightly and warmly shakes Jordan's hand. Jordan stands very straight and proud, a cardboard box of gold trophies under his other arm. A step behind him, half hidden by the box, stands Maya, wearing her light blue backpack, holding one strap with both hands and looking down at the floor. Soft morning window light.
+
+== page-09 | 2640x1760 | maya, cameron, elijah, jordan, ms-grace | set-hallway |
+A happy moment in front of the blue classroom door. Maya, wearing her light blue backpack, stands in the center with her head up at last, laughing with her eyes squeezed shut and one hand near her mouth. Cameron, skidding to a stop on one heel, and Elijah right behind him with his yellow backpack, laugh along with her. Jordan, at the side with his box of trophies, grins, embarrassed. Ms. Grace watches fondly from the doorway.
+
+== page-10 | 2640x1760 | sofia, elijah, cameron, maya | set-blue-room |
+Just inside the blue classroom door. On the right Sofia has taken two big steps back and waves both arms high above her head with a huge happy smile, like someone guiding an airplane. On the left Elijah, wearing his yellow backpack, shoulders just starting to relax, lifts one hand in a small shy wave. The wide empty floor between them is clear and comfortable. Behind, Cameron and Maya smile and watch. The goldfish bowl is visible on its shelf. No backpack on the others.
+
+== page-11 | 2640x1760 | kai, sofia, jordan, maya, cameron, elijah | set-blue-room |
+Kai sits at the round table facing us with his talker propped up in front of him at an angle so its colorful picture buttons can be seen, one finger raised in the middle of telling a joke, his eyes sliding sideways with patient, funny resignation. Sofia leans in close beside him, mouth open, excitedly guessing with both hands in the air. Behind them Jordan, Maya, Cameron and Elijah hurry toward chairs. No one wears a backpack.
+
+== page-12 | 2640x1760 | elijah, ms-grace, jordan, maya, cameron, sofia, kai | set-blue-room |
+A quiet, tender moment around the round table. On the table lie a big wooden spoon, a thin silver bracelet with a tiny moon, and a row of gold trophies lined up by height. In front of Elijah, who sits in the middle facing us, the table is empty, and he looks down at his two open, empty hands. Jordan, Maya, Cameron, Sofia and Kai, with his talker on its strap, sit around the table and turn toward him, kind and unsure. Ms. Grace sits beside Elijah, leaning in, listening with a gentle face, a small blank card and a pencil in her hands. No one wears a backpack.
+
+== page-13 | 2640x1760 | ms-grace, jordan, maya, cameron, sofia, elijah, kai | set-blue-room |
+Ms. Grace stands beside the closed blue classroom door and points to it with one hand, one eyebrow raised, enjoying a secret. All six children lean toward the door from the round table at exactly the same tilt, wide-eyed with curiosity: Jordan, Maya, Cameron, Sofia, Elijah and Kai, with his talker on its strap. A big bowl of lemons on the side counter. Playful, comic. No one wears a backpack.
+
+== page-14 | 2640x1760 | maya, jordan, sofia, cameron, kai, elijah | set-blue-room |
+Noisy chaos around the round table covered with blank paper and markers. Jordan, Sofia and Cameron are all on their feet talking at once, mouths open, arms waving, leaning across the table. In the middle of the noise, in the center of the picture and in the softest light, Maya sits with one finger half raised, lowering it, looking down at the tabletop, small and quiet. Kai, with his talker on its strap, sits beside her and is the only one looking at her. Elijah watches the shouting nervously. No one wears a backpack.
+
+== page-16 | 2640x1760 | maya, elijah, sofia, cameron | set-blue-room |
+By the tall sunny window, Maya, glowing with excitement, holds an open sketchbook with a plain blue cover high above her head so everyone can see the page: a funny drawing of a small blue dragon in an armchair reading a newspaper whose print is only squiggles. Sofia claps and Cameron leans in to look, delighted. At the right edge, apart from them, Elijah stands frozen, embarrassed and alarmed, one hand reaching out toward his book. No one wears a backpack.
+
+== page-17 | 2640x1760 | maya, elijah | set-blue-room |
+By the tall window, a quiet close two-shot. Maya holds out a closed sketchbook with a plain blue cover in both hands, meeting Elijah's eyes, sincerely sorry. Elijah stands opposite her and takes hold of the other edge of the book, his face softening. A calm shaft of window light falls between them. The rest of the room is soft and empty. No backpacks.
+
+== page-18 | 2640x1760 | cameron, sofia, kai | set-blue-room |
+At the side counter, squeezed lemon halves everywhere. Cameron cheerfully tips a whole glass jar of white crystals into a large glass pitcher of lemonade. Sofia stirs the pitcher with a big wooden spoon while chattering back over her shoulder, eyes closed, sure of herself. Kai stands beside them, pointing urgently at the jar with one hand and at the picture buttons of his talker, on its strap across his body, with the other, his eyes enormous with alarm. Comic timing. The jar has no label. No backpacks.
+
+== page-19 | 2640x1760 | cameron, sofia, kai | set-blue-room |
+At the side counter. On the left Cameron's face is scrunched into an impossible sour knot, one eye squeezed shut, lips puckered, shoulders up around his ears, holding a half-drunk glass of cloudy lemonade. In the center Sofia's hands have dropped to her sides and her face shows she has just understood something. On the right Kai looks steadily and calmly back at her, one hand resting on the picture buttons of his talker, which hangs on its strap across his body. The rest of the pitcher of lemonade stands behind them. Afternoon light. No backpacks.
+
+== page-20 | 2640x1760 | sofia, kai | set-blue-room |
+A calm corner of the room beside the goldfish bowl. Sofia sits on a low wooden stool, both hands flat on her knees, lips pressed together with the effort of waiting, eyes warm. Next to her Kai sits on another stool with his talker on his lap, its colorful picture buttons facing up and toward us, tapping one button without hurry, one corner of his mouth going up in a sly smile. Gentle, close, warm. No backpacks.
+
+== page-21 | 2640x1760 | jordan, maya, sofia, cameron, elijah, kai | set-blue-room |
+In the foreground right Jordan marches out through the open blue classroom door, chin up, eyes shiny with held-back tears, hugging a cardboard box of gold trophies. Behind him, across the left half of the room, one very long completely blank white paper banner is stretched flat along the round table, facing us, wide and empty. Behind the banner Maya, Sofia, Cameron, Elijah and Kai, with his talker on its strap, stand startled and hurt. The banner is plain blank white paper with nothing on it at all. No one wears a backpack.
+
+== page-22 | 2640x1760 | jordan, mr-bell, ms-grace | set-hallway |
+Long bars of afternoon light across the hallway floor. Jordan and Mr. Bell kneel facing each other among scattered gold trophies. Mr. Bell, bareheaded, in his apron with keys on his belt, smooths a strip of brown tape along the bottom of a cardboard box. Jordan holds one small trophy, his eyes a little red, with the very beginning of a smile. Far behind them in the half-open blue classroom door, small, Ms. Grace keeps a quiet kind eye on them.
+
+== page-23 | 2640x1760 | jordan, mr-bell | set-hallway |
+A close, funny, warm two-shot on the hallway floor. Jordan sits with both hands over his face, peeking through his fingers with one eye, half horrified and half laughing. Mr. Bell, bareheaded, in his apron, sits back on his heels, chuckling kindly with crinkled eyes. The mended cardboard box, taped with brown tape and full of gold trophies, stands between them.
+
+== page-24 | 2640x1760 | maya, jordan, elijah, sofia, cameron, kai | set-blue-room |
+Everyone sits around the round table and every face is turned to Maya, who sits tall in the center facing us and speaks with open hands, quietly confident. Jordan sits among the others, chin on his fists, truly listening. Elijah, Sofia, Cameron and Kai, with his talker on the table in front of him, listen too. Golden afternoon light, calm at last. No one wears a backpack.
+
+== page-25 | 2640x1760 | elijah, maya, sofia, jordan, kai, cameron | set-blue-room | design/art/drafts/first-class-samples/page-29.png
+A busy, happy workshop. On the floor Elijah and Maya kneel over a long paper banner and paint it: a friendly blue dragon holding a blue door open, with yellow sunflowers along the edge, like the banner on the wall in the last reference image, no words. Sofia carries two pots of paint. Jordan sweeps the floor with a broom. Kai sits on a stool and holds his talker up near his face, recording. In the foreground at the right Cameron stands still, looking down at the big wooden spoon in his hands, thinking hard. Use the last reference image only for the banner design. No one wears a backpack.
+
+== page-26 | 2640x1760 | cameron, elijah, mr-bell, ms-grace | - | design/art/drafts/first-class-samples/page-29.png
+A sunny courtyard garden beside the school. Under a small leafy lemon tree heavy with bright lemons, Cameron stands bareheaded with his blue cap held in both hands, looking up honestly at Mr. Bell. Elijah stands close beside Cameron, shoulder to shoulder, supporting him. Mr. Bell, bareheaded, in his apron, one hand resting on a big basket of lemons, listens seriously and kindly. Behind them is the cream wall of the school with blue trim and a tall classroom window with yellow curtains, and through the glass, small, Ms. Grace watches over them. Early afternoon light through leaves. The last reference image only shows the style of the building's rooms. No backpacks.
+
+== page-27 | 2640x1760 | elijah, cameron, sofia, jordan, maya, kai | set-blue-room | design/art/drafts/first-class-samples/page-29.png
+Seen from behind: the six children stand in one row with their backs to us, facing the closed bright blue classroom door in the wall ahead of them. From left to right: Jordan, Maya, Sofia, Cameron, Elijah, Kai. Cameron and Elijah stand shoulder to shoulder in the center right. Kai's talker strap crosses his back. The long painted paper banner with the friendly blue dragon holding a door open, as in the last reference image, hangs on the wall above the door, no words. A line of bright golden light shines under the door. A glass pitcher of clear yellow lemonade and glasses glow on a small table beside them. Deep gold afternoon light, suspense and wonder. No one wears a backpack. Use the last reference image only for the banner.
+
+== page-28 | 2640x1760 | mr-bell, cameron, elijah, jordan | set-blue-room | design/art/drafts/first-class-samples/page-29.png
+The bright blue classroom door stands open and golden light pours in around Mr. Bell, who stands in the doorway in the center, neat hair combed, a little shy, holding his soft brown flat cap in front of him with both hands, his eyes shining as he looks up in wonder. Here he wears no apron but a neat blue tie with small yellow lemons over his checked shirt, exactly as in the last reference image. At the left edge Jordan and Elijah stand watching, surprised and moved, and Cameron leans far sideways to peek behind Mr. Bell, looking for somebody else. Jars of yellow flowers in the foreground. No banner needs to be visible. No backpacks.
+
+== page-30 | 2640x1760 | mr-bell, sofia, cameron, maya, kai, jordan, elijah | set-blue-room | design/art/drafts/first-class-samples/page-29.png
+A cheerful welcome party at the round table. Mr. Bell sits in the best chair telling a story with big hands, happy and at home; he wears no apron but a neat blue tie with small yellow lemons, as in the last reference image. Sofia sits opposite, leaning forward, both hands flat on her knees, lips closed, completely caught up in the story. Cameron, tongue between his teeth, carefully pours lemonade from a glass pitcher. Maya offers a plate of cookies. Kai, with his talker on its strap, laughs silently. Elijah listens with his chin on his hands. In the back Jordan stands by the blue door, holding it open. Rich afternoon light. No one wears a backpack.
+
+== page-31 | 2640x1760 | kai, sofia, mr-bell, cameron, jordan, maya, elijah, ms-grace | set-blue-room | design/art/drafts/first-class-samples/page-29.png
+An explosion of laughter around the round table. In the center Kai leans back in his chair with both arms spread wide like a champion, grinning in triumph, his talker lying on the table in front of him with its colorful picture buttons facing us. Mr. Bell, in his neat blue lemon tie and no apron as in the last reference image, roars with laughter and slaps the tabletop. Sofia doubles over laughing, Cameron has fallen on the rug holding his stomach, Jordan wipes his eyes, Maya and Elijah lean on each other laughing, and Ms. Grace laughs behind her hand. Rich gold light, wide shot, every face clear. No one wears a backpack.
+
+== page-32 | 2640x1760 | elijah, jordan, maya, cameron, sofia, kai, mr-bell | set-gate | design/art/drafts/first-class-book/page-03.jpg
+A bright new morning, the same place and view as the last reference image. Elijah, wearing his yellow backpack, is out in front, brave and joyful, waving with his whole arm and shouting a big hello. Mr. Bell, bareheaded, in his apron, stands at the right holding one golden gate wide open, beaming, his wooden cart of lemons beside him. Along the path behind Elijah come Jordan, Maya with her light blue backpack, Cameron, Sofia and Kai with his talker on its strap, all waving too. Glorious golden sunrise light, the happy last picture of a story.
+
+== p33-a | 1024x1024 | sofia, mr-bell | - |
+At a tall blue front door of a school, Mr. Bell, bareheaded, in his apron, holds the door open with his back while his arms are full with a big box. Sofia walks through right past him, looking down at a plain tablet in her hands, not noticing him. He looks a little left out.
+
+== p33-b | 1024x1024 | cameron, mr-bell | - | design/art/drafts/first-class-book/p33-a.jpg
+The same blue front door and the same view as the last reference image. Mr. Bell, bareheaded, in his apron, holds the door open with his back while his arms are full with a big box, and wobbles as Cameron races through past him at full speed, trying to be first. No Sofia.
+
+== p33-c | 1024x1024 | jordan, mr-bell | - | design/art/drafts/first-class-book/p33-a.jpg
+The same blue front door and the same view as the last reference image. Mr. Bell, bareheaded, in his apron, stands in the doorway with his arms full with a big box, smiling gratefully. Jordan looks him in the eyes, smiling and speaking, and holds the door open for him with one hand. No Sofia.
+
+== page-34 | 2640x1760 | sofia, maya, jordan, kai, cameron, elijah | set-blue-room |
+A busy, bright, funny look-and-find picture of free time in the classroom, seen from slightly above so that each little group is clearly separate. 1: at the left Maya is speaking, and Sofia talks over her with her mouth wide open and a hand up. 2: at the round table Jordan stretches his arm right across in front of Kai to grab a marker, and Kai, with his talker on its strap, leans back, annoyed. 3: on the rug Cameron leans his whole weight on Elijah, who leans away uncomfortably. 4: in the foreground a light blue backpack stands on a chair, open, and the hand and arm of one extra child with short blond hair and a white T-shirt is reaching inside it. 5: at the right in the open blue doorway a new student, a girl with a dark blue headscarf, a lilac dress and a lunchbox, stands alone, unnoticed, waiting shyly. Everyone clearly visible.
+
+== p35-1 | 1024x1024 | cameron, elijah | set-gate | design/art/drafts/first-class-book/page-05.jpg
+Close, simple picture. Cameron has stopped and stands still, looking with wide, sorry eyes at a wet open sketchbook lying on the cobblestones between scattered lemons, its smudged page showing the friendly blue dragon drawing from the last reference image. Elijah kneels beside it. The golden gate behind them.
+
+== p35-2 | 1024x1024 | cameron, elijah | set-gate | design/art/drafts/first-class-book/p35-1.jpg
+Close, simple picture, same place as the last reference image. Cameron, wearing his cap, explains honestly what he did, pointing at himself with one hand and back along the path with the other. Elijah stands holding the wet open sketchbook with the smudged blue dragon drawing and listens.
+
+== p35-3 | 1024x1024 | cameron, elijah | set-gate | design/art/drafts/first-class-book/p35-1.jpg
+Close, simple picture, same place as the last reference image. Cameron has taken off his blue cap and holds it against his chest with both hands, his messy ginger hair sticking up, looking Elijah in the eyes, sincerely sorry. Elijah looks back, softening, the sketchbook under his arm.
+
+== p35-4 | 1024x1024 | cameron, elijah | set-gate | design/art/drafts/first-class-book/p35-1.jpg
+Close, simple picture, same place as the last reference image. Cameron and Elijah kneel side by side and gently pat the open sketchbook dry together with a white cloth, both smiling.
+
+== p36-a | 1024x1024 | maya, elijah | - | design/art/drafts/dashboard-v1/sky-academy.png
+A sunny garden path with sunflowers in front of the school building in the last reference image: smooth cream walls, blue roofs, a blue door, no bricks. Maya stands a comfortable step away from Elijah and gives him a big wave and a big smile. Elijah, wearing his yellow backpack, waves back happily.
+
+== p36-b | 1024x1024 | maya, elijah | - | design/art/drafts/first-class-book/p36-a.jpg
+The same garden path as the last reference image. Maya, meaning well, hugs Elijah from behind as a surprise. Elijah, wearing his yellow backpack, jumps, startled, shoulders up and eyes wide. Innocent, comic, gentle.
+
+== p36-c | 1024x1024 | maya, elijah | - | design/art/drafts/first-class-book/p36-a.jpg
+The same garden path as the last reference image. Maya walks past, looking away at the flowers with an unsure face and her hands behind her back, saying nothing. Elijah, wearing his yellow backpack, stands on the other side of the path and looks after her, a little puzzled.
+
+== page-37 | 2640x1760 | elijah, sofia, kai | - | design/art/drafts/dashboard-v1/sky-academy.png
+A sunny school lunch terrace with long wooden tables, yellow parasols and flower pots, the school building of the last reference image behind. In the foreground a new student, a boy with light brown skin, wavy brown hair, a gray hooded sweater and jeans, sits alone at the end of a long table, looking down nervously at a closed red lunchbox. Two tables away Elijah, Sofia and Kai, with his talker on its strap, have just noticed him and look over with warm, friendly faces. Hopeful mood. No lettering.
+
+== page-38 | 2640x1760 | elijah | - |
+A leafy neighborhood street on a bright morning. A yellow school bus with no lettering has stopped, its door open. Elijah, wearing his yellow backpack, stands on the sidewalk, looks up and waves hello to the bus driver, a cheerful woman with gray curly hair and a blue uniform sweater, who smiles and waves back from her seat. Elijah's mother, a woman with deep brown skin, short natural black hair, a mustard cardigan and jeans, stands right beside him with a proud smile.
+
+== page-39 | 2640x1760 | ms-grace | set-blue-room | design/art/drafts/first-class-samples/page-04.png, design/art/drafts/first-class-samples/page-15.png, design/art/drafts/first-class-samples/page-29.png
+Ms. Grace stands at the left with an open, proud smile and one hand held out toward a big corkboard on the classroom wall that fills the right two thirds of the picture. On the corkboard six small snapshots are pinned with gold pins in two rows of three: miniature versions of the last three reference images and three simple ones of a blue dragon drawing, a glass of lemonade and a wooden spoon, and a sunflower. No writing.
+
+== page-40 | 2640x2640 | jordan, maya, cameron, sofia, elijah, kai, ms-grace, mr-bell | - |
+A square certificate design. A decorative border frame of sky blue and gold with sunflowers, green leaves and bright lemons runs around all four edges. The whole large middle, at least the upper three quarters inside the border, is plain, empty, smooth warm cream paper with nothing on it. Along the bottom edge, in the lower fifth only and small, the friends stand close together in one row, seen from the waist up, waving and cheering at us: Jordan, Maya, Cameron, Ms. Grace, Elijah, Mr. Bell, Sofia and Kai with his talker on its strap.
+
+== back-cover | 2640x2640 | - | set-gate | design/art/drafts/first-class-samples/cover.png, design/art/drafts/first-class-samples/page-29.png
+A calm square back cover that matches the front cover in the second reference image. No people. The upper two thirds is open, soft, bright blue morning sky with a few pale clouds, kept empty for text. Along the bottom third: the green hill and the cobblestone path, a wooden cart full of bright lemons at the left with a soft brown flat cap hanging on its handle, sunflowers, and beside it in the grass an open sketchbook showing the friendly blue dragon holding a door open, like the banner in the last reference image. The bottom right corner is simple plain grass and path. No words.

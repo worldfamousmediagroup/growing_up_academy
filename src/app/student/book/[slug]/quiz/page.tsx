@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { QuizList } from "@/components/storybook/quiz";
 import { requireChild } from "@/lib/auth";
 import { getBook, isFlagOn } from "@/lib/catalog";
+import { bookFiles } from "@/lib/library";
 import { createPublicClient } from "@/lib/supabase/server";
 import { recordActivity } from "../../../actions";
 import { PageTitle } from "@/components/gua/ui";
@@ -21,7 +22,7 @@ export default async function BookQuizPage({ params }: { params: Promise<{ slug:
     <div className="mx-auto max-w-4xl space-y-6">
       <Link href={`/student/book/${book.slug}`} className="gua-btn gua-btn-white gua-btn-sm">← Back to the book</Link>
       <PageTitle icon="controller" title={`${book.title}: quiz games`} />
-      <QuizList quizzes={book.quizzes} record={recordActivity} solvedIds={solved} />
+      <QuizList quizzes={book.quizzes} record={recordActivity} solvedIds={solved} files={bookFiles(book.slug, book.edition)} />
       {book.challenge && (
         <div className="rounded-3xl bg-midnight p-6 text-white shadow-card">
           <p className="text-sm font-bold uppercase tracking-widest text-gold-light">Real-world challenge</p>

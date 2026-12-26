@@ -12,7 +12,7 @@ select (select id from public.households where created_by = '77777777-7777-7777-
        (select id from public.divisions where slug = 'junior') as junior,
        (select id from public.storybooks where slug = 'the-first-class') as book,
        (select id from public.storybooks where slug = 'a-seat-at-the-table') as other_book,
-       (select id from public.activities where storybook_id is not null order by sort_order limit 1) as quiz;
+       (select id from public.activities where storybook_id is not null and status = 'published' order by sort_order limit 1) as quiz;
 grant select on t to anon, authenticated;
 insert into public.consent_records (household_id, given_by, notice_version, method, signer_name)
 select house_f, '77777777-7777-7777-7777-777777777777', 'test', 'email_plus', 'Parent F' from t;

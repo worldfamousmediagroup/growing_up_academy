@@ -1,0 +1,35 @@
+{
+  "slug": "the-first-class",
+  "number": 1,
+  "title": "The First Class",
+  "subtitle": "Book One",
+  "summary": "Six new friends are asked to bring their charm to the first day of school. Nobody is quite sure what it is, or who has been showing it to them all day long.",
+  "ages": [7, 13],
+  "program": "charm-school",
+  "related_programs": ["friendships-and-relationships"],
+  "objectives": [
+    "Greeting people and introducing yourself",
+    "Saying please and thank you so it can be heard",
+    "Listening without interrupting",
+    "Making a sincere apology",
+    "Respecting personal space",
+    "Noticing the people who help you"
+  ],
+  "discussion_questions": [
+    "Cameron says sorry twice on page 6. What is different about the second one?",
+    "Why did Kai's friends keep finishing his sentence, and how do you think it felt?",
+    "Elijah likes to wave. How do you like people to say hello to you?",
+    "Who opened the gate, the door and the day for everyone, and when did you guess?"
+  ],
+  "home_practice": "Pick one person who helps your family this week, such as a bus driver or a cashier. Practice at home first, then let your child choose how to say hello and thank them for one real thing.",
+  "cover": {
+    "file": "cover.webp",
+    "alt": "Elijah, Cameron, Jordan, Sofia, Maya and Kai run laughing through the golden gates of Growing Up Academy while Ms. Grace welcomes them with open arms."
+  },
+  "signs": {
+    "21": { "at": [0.074, 0.512, 0.402, 0.122], "lines": ["Welcome", "Prepared by the Team of", "JORDAN"] }
+  },
+  "decoys": {
+    "34": ["The fishbowl has been knocked over.", "Sofia is standing on a chair.", "Kai is drawing on the wall."]
+  }
+}

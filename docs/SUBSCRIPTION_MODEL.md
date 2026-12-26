@@ -24,6 +24,10 @@ The child-profile limit is enforced by the database (`check_child_limit`). Premi
 5. `household_plan()` picks the newest active, trialing or past-due subscription, otherwise the free plan.
 6. Parents manage or cancel in the Stripe customer portal.
 
+## Books
+
+Each illustrated edition is open to everyone, to Premium and Family plans, or to the Family plan, chosen in Manage Books. The database enforces it for the words, the pictures and the downloads. Text size, transcript, narration and keyboard reading come with every book a reader can open, on every plan.
+
 ## Safeguards
 
 - **Test mode only.** The code refuses live keys unless `ALLOW_LIVE_BILLING=yes` is set, which needs the owner's authorization. The `live_billing` feature flag alone cannot enable charges.

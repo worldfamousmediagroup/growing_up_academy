@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { stableShuffle, type Quiz } from "@/lib/storybook";
+import { stableShuffle, type Picture, type Quiz } from "@/lib/storybook";
+import { BookPicture } from "./picture";
 
 type RecordFn = (activityId: string, solved: boolean) => Promise<unknown> | void;
 
@@ -9,7 +10,7 @@ type RecordFn = (activityId: string, solved: boolean) => Promise<unknown> | void
  * Visual etiquette quizzes. Every answer gets a kind explanation, and a child
  * can always try again. When `record` is given (child mode), each check is saved.
  */
-export function QuizList({ quizzes, record, solvedIds = [] }: { quizzes: Quiz[]; record?: RecordFn; solvedIds?: string[] }) {
+export function QuizList({ quizzes, record, solvedIds = [], files }: { quizzes: Quiz[]; record?: RecordFn; solvedIds?: string[]; files?: string }) {
   const [solved, setSolved] = useState<Set<string>>(new Set(solvedIds));
   const onResult = (id: string, ok: boolean) => {
     void record?.(id, ok);
@@ -21,14 +22,15 @@ export function QuizList({ quizzes, record, solvedIds = [] }: { quizzes: Quiz[];
         {solved.size} of {quizzes.length} games finished {solved.size === quizzes.length && quizzes.length > 0 ? "🎉 Amazing work!" : ""}
       </p>
       {quizzes.map((q, i) => (
-        <QuizCard key={q.id} quiz={q} number={i + 1} solved={solved.has(q.id)} onResult={(ok) => onResult(q.id, ok)} />
+        <QuizCard key={q.id} quiz={q} number={i + 1} solved={solved.has(q.id)} onResult={(ok) => onResult(q.id, ok)} files={files} />
       ))}
     </div>
   );
 }
 
-/** One quiz question in its card. Used by the quiz games page and the end-of-lesson quiz. */
-export function QuizCard({ quiz: q, number, solved, onResult }: { quiz: Quiz; number: number; solved: boolean; onResult: (ok: boolean) => void }) {
+/** One quiz question in its card. Used by the quiz games page, the end-of-lesson quiz and a book's activity pages. `files` is where a book's pictures live. */
+export function QuizCard({ quiz: q, number, solved, onResult, files = "" }: { quiz: Quiz; number: number; solved: boolean; onResult: (ok: boolean) => void; files?: string }) {
+  const { picture, think } = q.config as { picture?: Picture; think?: string };
   return (
     <section aria-labelledby={`quiz-${q.id}`} className="space-y-4 rounded-3xl bg-white p-5 shadow-card sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -38,29 +40,33 @@ export function QuizCard({ quiz: q, number, solved, onResult }: { quiz: Quiz; nu
         {q.isSample && <span className="rounded-full bg-sun/30 px-3 py-1 text-xs font-bold">Sample activity</span>}
       </div>
       <p className="text-lg">{q.prompt}</p>
-      <QuizBody quiz={q} onResult={onResult} />
+      {picture && <BookPicture files={files} picture={picture} />}
+      <QuizBody quiz={q} onResult={onResult} files={files} />
+      {think && <p className="rounded-2xl bg-royal/10 p-4 text-lg text-navy"><b>Think about it:</b> {think.replace(/^Think about it:\s*/, "")}</p>}
     </section>
   );
 }
 
-function Feedback({ ok, text }: { ok: boolean; text: string }) {
+/** `text` explains the right answer; `response` is written for the exact choice, right or not. */
+function Feedback({ ok, text, response }: { ok: boolean; text: string; response?: string }) {
   return (
     <p role="status" className={`rounded-2xl p-4 text-lg font-bold ${ok ? "bg-leaf/20 text-green-900" : "bg-sun/20 text-ink"}`}>
-      {ok ? "Yes! " : "Not quite. Have another try! "}
-      {ok && text}
+      {response ?? (ok ? `Yes! ${text}` : "Not quite. Have another try! ")}
     </p>
   );
 }
 
-function QuizBody({ quiz, onResult }: { quiz: Quiz; onResult: (ok: boolean) => void }) {
+function QuizBody({ quiz, onResult, files }: { quiz: Quiz; onResult: (ok: boolean) => void; files: string }) {
   switch (quiz.type) {
-    case "choose_illustration":
     case "spot_the_mistake":
-      return <PickOne options={quiz.config.options} explanation={quiz.config.explanation} onResult={onResult} />;
+      if ("finds" in quiz.config) return <FindAll id={quiz.id} finds={quiz.config.finds} explanation={quiz.config.explanation} onResult={onResult} />;
+      return <PickOne options={quiz.config.options} explanation={quiz.config.explanation} onResult={onResult} files={files} />;
+    case "choose_illustration":
+      return <PickOne options={quiz.config.options} explanation={quiz.config.explanation} onResult={onResult} files={files} />;
     case "true_false":
       return <TrueFalse statements={quiz.config.statements} onResult={onResult} />;
     case "order_steps":
-      return <OrderSteps id={quiz.id} steps={quiz.config.steps} explanation={quiz.config.explanation} onResult={onResult} />;
+      return <OrderSteps id={quiz.id} steps={quiz.config.steps} pictures={quiz.config.pictures} files={files} explanation={quiz.config.explanation} onResult={onResult} />;
     case "scenario":
       return <PickAny options={quiz.config.options} explanation={quiz.config.explanation} onResult={onResult} />;
     case "match":
@@ -70,36 +76,75 @@ function QuizBody({ quiz, onResult }: { quiz: Quiz; onResult: (ok: boolean) => v
   }
 }
 
-function PickOne({ options, explanation, onResult }: { options: { icon: string; label: string; correct: boolean }[]; explanation: string; onResult: (ok: boolean) => void }) {
+type Choice = { icon?: string; label: string; correct: boolean; picture?: Picture; response?: string };
+
+function PickOne({ options, explanation, onResult, files }: { options: Choice[]; explanation: string; onResult: (ok: boolean) => void; files: string }) {
   const [picked, setPicked] = useState<number | null>(null);
+  const pictures = options.some((o) => o.picture);
   return (
     <div className="space-y-3">
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className={`grid gap-3 sm:grid-cols-2 ${pictures ? "sm:grid-cols-3" : "lg:grid-cols-4"}`}>
         {options.map((o, i) => (
           <button
             key={i}
             type="button"
             aria-pressed={picked === i}
             onClick={() => { setPicked(i); onResult(o.correct); }}
-            className={`flex min-h-32 flex-col items-center justify-center gap-2 rounded-3xl p-4 text-center font-bold ring-4 ${picked === i ? (o.correct ? "bg-leaf/20 ring-leaf" : "bg-sun/20 ring-sun") : "bg-ivory ring-transparent hover:ring-royal/30"}`}
+            className={`flex min-h-32 flex-col items-center gap-2 rounded-3xl p-3 text-center font-bold ring-4 ${o.picture ? "" : "justify-center"} ${picked === i ? (o.correct ? "bg-leaf/20 ring-leaf" : "bg-sun/20 ring-sun") : "bg-ivory ring-transparent hover:ring-royal/30"}`}
           >
-            <span aria-hidden="true" className="text-5xl">{o.icon}</span>
-            {o.label}
+            {/* The words on the button already say what the picture shows. */}
+            {o.picture ? <BookPicture files={files} picture={{ ...o.picture, alt: "" }} square className="w-full" /> : <span aria-hidden="true" className="text-5xl">{o.icon}</span>}
+            <span>{o.picture && <span aria-hidden="true">{String.fromCharCode(65 + i)}. </span>}{o.label}</span>
           </button>
         ))}
       </div>
-      {picked !== null && <Feedback ok={options[picked].correct} text={explanation} />}
+      {picked !== null && <Feedback ok={options[picked].correct} text={explanation} response={options[picked].response} />}
+    </div>
+  );
+}
+
+/** One busy picture, several things to find. The list is in words, so it works by eye, by ear or with a helper. */
+function FindAll({ id, finds, explanation, onResult }: { id: string; finds: { text: string; real: boolean }[]; explanation: string; onResult: (ok: boolean) => void }) {
+  const list = useMemo(() => stableShuffle(finds, id), [finds, id]);
+  const [picked, setPicked] = useState<string[]>([]);
+  const goal = finds.filter((f) => f.real).length;
+  const found = list.filter((f) => f.real && picked.includes(f.text)).length;
+  const last = list.find((f) => f.text === picked[picked.length - 1]);
+  const choose = (f: { text: string; real: boolean }) => {
+    const next = [...picked.filter((t) => t !== f.text), f.text];
+    setPicked(next);
+    onResult(list.every((x) => !x.real || next.includes(x.text)));
+  };
+  return (
+    <div className="space-y-3">
+      <p className="text-lg font-bold text-royal">Tap everything you can see in the picture. Found: {found} of {goal}</p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {list.map((f) => {
+          const on = picked.includes(f.text);
+          return (
+            <button key={f.text} type="button" aria-pressed={on} onClick={() => choose(f)} className={`flex min-h-16 items-center gap-3 rounded-2xl p-4 text-left text-lg font-bold ring-4 ${on ? (f.real ? "bg-leaf/20 ring-leaf" : "bg-sun/20 ring-sun") : "bg-ivory ring-transparent hover:ring-royal/30"}`}>
+              <span className="flex-1">{f.text}</span>
+              {on && <span className="text-base">{f.real ? "✔ Found it" : "Not in the picture"}</span>}
+            </button>
+          );
+        })}
+      </div>
+      {last && (
+        <p role="status" className={`rounded-2xl p-4 text-lg font-bold ${last.real ? "bg-leaf/20 text-green-900" : "bg-sun/20 text-ink"}`}>
+          {found === goal ? explanation : last.real ? `Good eyes! ${goal - found} more to find.` : "Look again. That one isn't happening. Try another!"}
+        </p>
+      )}
     </div>
   );
 }
 
 /** Several answers are good. Any good one counts; the child can try them all. */
-function PickAny({ options, explanation, onResult }: { options: { icon: string; label: string; good: boolean }[]; explanation: string; onResult: (ok: boolean) => void }) {
+function PickAny({ options, explanation, onResult }: { options: { icon?: string; label: string; good: boolean; response?: string }[]; explanation: string; onResult: (ok: boolean) => void }) {
   const [picked, setPicked] = useState<Set<number>>(new Set());
   const last = [...picked].at(-1);
   return (
     <div className="space-y-3">
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className={`grid gap-3 sm:grid-cols-2 ${options.some((o) => o.icon) ? "lg:grid-cols-3" : ""}`}>
         {options.map((o, i) => (
           <button
             key={i}
@@ -108,7 +153,7 @@ function PickAny({ options, explanation, onResult }: { options: { icon: string; 
             onClick={() => { setPicked((s) => new Set([...[...s].filter((x) => x !== i), i])); onResult(o.good); }}
             className={`flex min-h-28 flex-col items-center justify-center gap-2 rounded-3xl p-4 text-center font-bold ring-4 ${picked.has(i) ? (o.good ? "bg-leaf/20 ring-leaf" : "bg-sun/20 ring-sun") : "bg-ivory ring-transparent hover:ring-royal/30"}`}
           >
-            <span aria-hidden="true" className="text-5xl">{o.icon}</span>
+            {o.icon && <span aria-hidden="true" className="text-5xl">{o.icon}</span>}
             {o.label}
             {picked.has(i) && <span className="text-sm">{o.good ? "A good choice" : "Not this one"}</span>}
           </button>
@@ -116,7 +161,7 @@ function PickAny({ options, explanation, onResult }: { options: { icon: string; 
       </div>
       {last !== undefined && (
         <p role="status" className={`rounded-2xl p-4 text-lg font-bold ${options[last].good ? "bg-leaf/20 text-green-900" : "bg-sun/20 text-ink"}`}>
-          {options[last].good ? `Yes! ${explanation} You can try the others too.` : "That one might not help. Try another!"}
+          {options[last].response ?? (options[last].good ? `Yes! ${explanation} You can try the others too.` : "That one might not help. Try another!")}
         </p>
       )}
     </div>
@@ -154,7 +199,7 @@ function TrueFalse({ statements, onResult }: { statements: { text: string; answe
   );
 }
 
-function OrderSteps({ id, steps, explanation, onResult }: { id: string; steps: string[]; explanation: string; onResult: (ok: boolean) => void }) {
+function OrderSteps({ id, steps, pictures, files, explanation, onResult }: { id: string; steps: string[]; pictures?: Picture[]; files: string; explanation: string; onResult: (ok: boolean) => void }) {
   const start = useMemo(() => stableShuffle(steps, id), [steps, id]);
   const [order, setOrder] = useState(start);
   const [checked, setChecked] = useState<boolean | null>(null);
@@ -172,6 +217,7 @@ function OrderSteps({ id, steps, explanation, onResult }: { id: string; steps: s
         {order.map((step, i) => (
           <li key={step} className="flex items-center gap-3 rounded-2xl bg-ivory p-3">
             <span className="grid size-10 shrink-0 place-items-center rounded-full bg-royal font-bold text-white">{i + 1}</span>
+            {pictures && <BookPicture files={files} picture={{ ...pictures[steps.indexOf(step)], alt: "" }} square className="w-20 shrink-0 sm:w-32" />}
             <span className="flex-1 text-lg font-bold">{step}</span>
             <button type="button" aria-label={`Move "${step}" up`} disabled={i === 0} onClick={() => move(i, -1)} className="min-h-11 min-w-11 rounded-full bg-white text-xl shadow-card disabled:opacity-30">↑</button>
             <button type="button" aria-label={`Move "${step}" down`} disabled={i === order.length - 1} onClick={() => move(i, 1)} className="min-h-11 min-w-11 rounded-full bg-white text-xl shadow-card disabled:opacity-30">↓</button>

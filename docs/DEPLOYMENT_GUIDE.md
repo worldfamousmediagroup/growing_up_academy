@@ -18,7 +18,7 @@ Every setting is listed in `.env.example`. Never commit real values.
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Netlify | The site's URL, used in email links and Stripe redirects |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Netlify | Safe for the browser; row-level security protects data |
-| `SUPABASE_SECRET_KEY` | Netlify (server only) | Bypasses row-level security; used only by the webhook, account deletion and admin counts |
+| `SUPABASE_SECRET_KEY` | Netlify (server only) | Bypasses row-level security; used only by the webhook, account deletion, admin counts and book files (after the access check) |
 | `CHILD_MODE_SECRET` | Netlify (server only) | 32+ random characters; signs the child-mode cookie. Rotating it ends child mode on every device |
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Netlify (server only) | Test keys (`sk_test_`) until live billing is authorized |
 | `ALLOW_LIVE_BILLING` | Netlify | Leave unset. Set to `yes` only with the owner's written authorization |
@@ -57,6 +57,8 @@ The accounts must be the owner's, so these steps are done by the owner (about 20
 8. **Make yourself the owner.** In Supabase, open the SQL editor and run `insert into public.staff_roles (user_id, role) select id, 'owner' from auth.users where email = '<your email>';`, then set up two-step sign-in at `/admin`.
 
 Netlify then rebuilds the preview automatically whenever a change is merged into `main`.
+
+**A change that comes with a migration:** apply the migration to the preview database first, then merge. The build reads the catalog from that database and stops if a function it needs is missing (error `PGRST202`). Write migrations so the site that is already live keeps working with them.
 
 ## Custom domains (set up 2026-12-06)
 

@@ -7,6 +7,8 @@ import { Icon, type IconName } from "@/components/gua/icons";
 import { requireChild } from "@/lib/auth";
 import { BRAND } from "@/lib/brand";
 import { ClosedBuilding } from "@/components/closed-building";
+import { DigitalLibrary } from "@/components/library/digital-library";
+import { CourseBooks } from "@/components/library/course-books";
 import { getCampus, getEveryAbility } from "@/lib/student";
 import { isFlagOn } from "@/lib/catalog";
 import { createPublicClient } from "@/lib/supabase/server";
@@ -77,32 +79,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
   }
 
   if (place.feature === "library") {
-    const [{ data: books }, readerOn] = await Promise.all([
-      supabase.from("storybooks").select("slug, title, book_number, summary, is_sample, storybook_pages(count)").order("book_number"),
-      isFlagOn("storybook_engine"),
-    ]);
-    return (
-      <div className="space-y-6">
-        {header}
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {(books ?? []).map((b) => (
-            <li key={b.slug} className="rounded-3xl bg-white p-5 shadow-card">
-              <p className="text-sm font-bold text-gold-deep">Book {b.book_number}</p>
-              <h2 className="font-display text-2xl">{b.title}</h2>
-              <p className="mt-1 text-ink-soft">{b.summary}</p>
-              {readerOn && ((b.storybook_pages as unknown as { count: number }[])?.[0]?.count ?? 0) > 0 ? (
-                <div className="mt-3 flex flex-wrap items-center gap-3">
-                  <ButtonLink href={`/student/book/${b.slug}`} variant="gold">Read this book</ButtonLink>
-                  {b.is_sample && <SampleLabel>Sample story</SampleLabel>}
-                </div>
-              ) : (
-                <div className="mt-2"><SampleLabel>Interactive reader coming soon</SampleLabel></div>
-              )}
-            </li>
-          ))}
-        </ul>
-      </div>
-    );
+    return <div className="space-y-6">{header}<DigitalLibrary token={token} /></div>;
   }
 
   if (place.feature === "graduation") {
@@ -247,6 +224,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
           </ol>
         </section>
       ))}
+      {place.program && <CourseBooks token={token} course={place.program.slug} />}
       {badge && (
         <div className="flex flex-wrap items-center gap-4 rounded-3xl bg-midnight p-6 text-white shadow-card">
           <span aria-hidden="true" className="text-5xl">🏅</span>
