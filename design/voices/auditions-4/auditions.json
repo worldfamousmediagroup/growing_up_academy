@@ -1,0 +1,99 @@
+{
+  "elijah": {
+    "line": "Um... can I help too? I'm really good at sharing.",
+    "takes": [
+      {
+        "option": 1,
+        "file": "design/voices/auditions-4/elijah/1-berty-pitchy-dynamic-and-bounc.mp3",
+        "voice_id": "VE5rsMNTeE1frCCSXNIC",
+        "name": "Berty - Pitchy, Dynamic and Bouncy",
+        "description": "Giggles McGee is a fun, bouncy and high-energy voice designed for children's cartoons and educational entertainment. With a playful tone and a sprinkle of silliness, Giggles keeps young audiences engaged while making learning exciting! Perfect for animated shows, Youtube children's content, storytel",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 2,
+        "file": "design/voices/auditions-4/elijah/2-austin-timid-and-casual.mp3",
+        "voice_id": "Xb3zeLrTi6F4ziIcXdwk",
+        "name": "Austin - Timid and Casual",
+        "description": "A young American timid orphan boy. Tone is soft. Voice works well for characters & Animation.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 3,
+        "file": "design/voices/auditions-4/elijah/3-kryuu-male-protagonist.mp3",
+        "voice_id": "T7TOOaZZ6tdlmJhBoEjH",
+        "name": "Kryuu - Male Protagonist",
+        "description": "Calm and soft anime male protagonist voice speaking in a melancholic tone. Perfect for sweet and loving anime boyfriend character or tragic hero archetype.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 4,
+        "file": "design/voices/auditions-4/elijah/4-quang-anh-bright-brilliant.mp3",
+        "voice_id": "atemG3csutMIyK7AbS5c",
+        "name": "Quang Anh - Bright, Brilliant",
+        "description": "A young non-native boy telling some of his stories to his friend in English. ",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 5,
+        "file": "design/voices/auditions-4/elijah/1-berty-pitchy-dynamic-and-bounc-younger.mp3",
+        "voice_id": "VE5rsMNTeE1frCCSXNIC",
+        "name": "Berty - Pitchy, Dynamic and Bouncy",
+        "description": "Giggles McGee is a fun, bouncy and high-energy voice designed for children's cartoons and educational entertainment. With a playful tone and a sprinkle of silliness, Giggles keeps young audiences engaged while making learning exciting! Perfect for animated shows, Youtube children's content, storytel",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      },
+      {
+        "option": 6,
+        "file": "design/voices/auditions-4/elijah/2-austin-timid-and-casual-younger.mp3",
+        "voice_id": "Xb3zeLrTi6F4ziIcXdwk",
+        "name": "Austin - Timid and Casual",
+        "description": "A young American timid orphan boy. Tone is soft. Voice works well for characters & Animation.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      },
+      {
+        "option": 7,
+        "file": "design/voices/auditions-4/elijah/3-kryuu-male-protagonist-younger.mp3",
+        "voice_id": "T7TOOaZZ6tdlmJhBoEjH",
+        "name": "Kryuu - Male Protagonist",
+        "description": "Calm and soft anime male protagonist voice speaking in a melancholic tone. Perfect for sweet and loving anime boyfriend character or tragic hero archetype.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      },
+      {
+        "option": 8,
+        "file": "design/voices/auditions-4/elijah/4-quang-anh-bright-brilliant-younger.mp3",
+        "voice_id": "atemG3csutMIyK7AbS5c",
+        "name": "Quang Anh - Bright, Brilliant",
+        "description": "A young non-native boy telling some of his stories to his friend in English. ",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation",
+        "pitch": "+3 semitones"
+      }
+    ]
+  }
+}

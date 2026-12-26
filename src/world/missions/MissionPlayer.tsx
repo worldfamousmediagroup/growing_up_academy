@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { clipUrl, loadVoiceClips, playVoiceClip, stopVoiceClip } from "@/lib/voices";
 import { basketTotal, CHARACTER_NAMES, checkStep, money, shuffled, type Mission, type MissionStep, type StepAnswer } from "./schema";
 
 /**
@@ -29,12 +30,25 @@ type Props = {
   onPlaced?: (placements: Record<string, string>) => void;
 };
 
-function speak(text: string, on: boolean) {
-  if (!on || typeof window === "undefined" || !("speechSynthesis" in window)) return;
+/** The mission guide's character id, so each line plays in the guide's own recorded voice. */
+const GuideVoice = createContext<string | null>(null);
+
+function deviceSpeak(text: string) {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text.replace(/["“”]/g, ""));
   u.rate = 0.9;
   window.speechSynthesis.speak(u);
+}
+
+/** The guide's recorded voice when this line has one, otherwise the device's own voice. */
+async function speak(text: string, on: boolean, guide: string | null) {
+  if (!on || typeof window === "undefined") return;
+  stopVoiceClip();
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  const url = clipUrl(await loadVoiceClips(), guide, text);
+  if (url) playVoiceClip(url, 1, () => {}, () => deviceSpeak(text));
+  else deviceSpeak(text);
 }
 
 export function MissionPlayer({ mission, startStep, finishedBefore, big, reducedMotion, soundOn, save, restart, onClose, onStep, onPlaced }: Props) {
@@ -47,6 +61,9 @@ export function MissionPlayer({ mission, startStep, finishedBefore, big, reduced
   const flushing = useRef(false);
   const finishing = useRef(false);
   const step = finished ? null : mission.steps[index];
+
+  // A recorded line stops when the adventure closes.
+  useEffect(() => stopVoiceClip, []);
 
   useEffect(() => {
     onStep?.(step);
@@ -145,7 +162,9 @@ export function MissionPlayer({ mission, startStep, finishedBefore, big, reduced
           <li key={s.id} className={`h-2 flex-1 rounded-full ${i < index ? "bg-sun" : i === index ? "bg-royal" : "bg-sky/25"}`} />
         ))}
       </ol>
-      <StepView key={step.id} step={step} btn={btn} soundOn={soundOn} reducedMotion={reducedMotion} speaker={speaker} onDone={complete} onPlaced={onPlaced} />
+      <GuideVoice.Provider value={mission.characters[0] ?? null}>
+        <StepView key={step.id} step={step} btn={btn} soundOn={soundOn} reducedMotion={reducedMotion} speaker={speaker} onDone={complete} onPlaced={onPlaced} />
+      </GuideVoice.Provider>
       {offline && <p role="status" className="text-base text-ink-soft">No internet right now. Keep going, and we&apos;ll save when you&apos;re back online.</p>}
       <div className="flex flex-wrap justify-between gap-2 border-t border-sky/20 pt-3">
         <button
@@ -179,6 +198,7 @@ type StepProps = {
 };
 
 function Say({ text, soundOn, speaker }: { text: string; soundOn: boolean; speaker: string }) {
+  const guide = useContext(GuideVoice);
   return (
     <div className="flex items-start gap-3">
       <p className="flex-1 text-xl leading-relaxed text-ink" aria-live="polite">
@@ -186,7 +206,7 @@ function Say({ text, soundOn, speaker }: { text: string; soundOn: boolean; speak
         {text}
       </p>
       {soundOn && (
-        <button type="button" aria-label="Read it to me" className="grid size-12 shrink-0 place-items-center rounded-full border-2 border-sky/40 bg-white text-2xl" onClick={() => speak(text, true)}>
+        <button type="button" aria-label="Read it to me" className="grid size-12 shrink-0 place-items-center rounded-full border-2 border-sky/40 bg-white text-2xl" onClick={() => void speak(text, true, guide)}>
           <span aria-hidden="true">🔊</span>
         </button>
       )}

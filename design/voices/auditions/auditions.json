@@ -1,0 +1,230 @@
+{
+  "ms-grace": {
+    "line": "True charm isn't about how you look, what you wear, or how much you have. It's about how you carry yourself, and how you treat others.",
+    "takes": [
+      {
+        "option": 1,
+        "file": "design/voices/auditions/ms-grace/1-victoria-warm-trustworthy-and-.mp3",
+        "voice_id": "qSeXEcewz7tA0Q0qk9fH",
+        "name": "Victoria - Warm, Trustworthy, and Relatable",
+        "description": "Conversational and friendly VO for explainer videos, viral social media and modern brand ads. Warm, upbeat, and relatable.",
+        "accent": "american",
+        "age": "middle_aged",
+        "gender": "female",
+        "use_case": "narrative_story"
+      },
+      {
+        "option": 2,
+        "file": "design/voices/auditions/ms-grace/2-autumn-veil-warm-and-reflectiv.mp3",
+        "voice_id": "KoVIHoyLDrQyd4pGalbs",
+        "name": "Autumn Veil - Warm and Reflective",
+        "description": "Think vulnerability meets grounded confidence, and emotion becomes atmosphere. Her tone is rich, velvety, and deeply human, like a whispered truth wrapped in warmth. With conversational pacing and cinematic depth, she doesn\u2019t just tell a story, she lives it. Perfect for connection and storytelling. ",
+        "accent": "american",
+        "age": "middle_aged",
+        "gender": "female",
+        "use_case": "narrative_story"
+      },
+      {
+        "option": 3,
+        "file": "design/voices/auditions/ms-grace/3-clara-warm-professional-and-he.mp3",
+        "voice_id": "ZIlrSGI4jZqobxRKprJz",
+        "name": "Clara - Warm, Professional and Helpful",
+        "description": "Clara\u2019s warm, professional voice ensures clear, courteous, and engaging customer interactions. As a native American English speaker, she delivers exceptional clarity, empathy, and professionalism\u2014ideal for AI-driven voice applications.",
+        "accent": "american",
+        "age": "middle_aged",
+        "gender": "female",
+        "use_case": "conversational"
+      }
+    ]
+  },
+  "jordan": {
+    "line": "Alright, Crew, let's go! I've got a plan. But first... what do you all think?",
+    "takes": [
+      {
+        "option": 1,
+        "file": "design/voices/auditions/jordan/1-murph-confident-bold-and-polis.mp3",
+        "voice_id": "248nvfaZe8BXhKntjmpp",
+        "name": "Murph - Confident, Bold and Polished",
+        "description": "\"Savvy Vibes, Commercial Ads, GenZ, Millennial, Attitude. In-The-Know and Ready-To-Go! From big brand manifestos to energetic shout-outs! Recorded in HQ studio quality with a 2-year notice period, Murph Commercials has you covered.\"",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "conversational"
+      },
+      {
+        "option": 2,
+        "file": "design/voices/auditions/jordan/2-jason-warm-confident-and-natur.mp3",
+        "voice_id": "3sfGn775ryaDXhFWHwBg",
+        "name": "Jason - Warm, Confident and Natural",
+        "description": "Warm, confident voice that converts. Perfect for cold calls, demos, and customer interactions. Natural pacing with professional polish.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "conversational"
+      },
+      {
+        "option": 3,
+        "file": "design/voices/auditions/jordan/3-edward-youthful-confident-and-.mp3",
+        "voice_id": "2BJW5coyhAzSr8STdHbE",
+        "name": "Edward - Youthful, Confident and Bright",
+        "description": "Young American Confident, Assertive Male Voice with Midwest Accent. Great for casual conversations.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "conversational"
+      }
+    ]
+  },
+  "maya": {
+    "line": "I drew something for the fair. It's not perfect... but you know what? I'm proud of it.",
+    "takes": [
+      {
+        "option": 1,
+        "file": "design/voices/auditions/maya/1-jessi-friendly-smooth-and-soft.mp3",
+        "voice_id": "09AoN6tYyW3VSTQqCo7C",
+        "name": "Jessi - Friendly, Smooth, and Soft",
+        "description": "A pleasant mid-20s American female voice. Confident and casual. Perfect for news, corporate videos, faceless videos, audio narration, and more.",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "narrative_story"
+      },
+      {
+        "option": 2,
+        "file": "design/voices/auditions/maya/2-samantha-emotional-soft-and-in.mp3",
+        "voice_id": "uIZsnBL0YK1S5j69bAih",
+        "name": "Samantha - Emotional, Soft and Intimate",
+        "description": "A calm, thoughtful, voice with soft intimacy and emotional depth",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "narrative_story"
+      },
+      {
+        "option": 3,
+        "file": "design/voices/auditions/maya/3-jenna-warm-soft-and-sultry.mp3",
+        "voice_id": "qFjcP4hHD9WIdODvuJOJ",
+        "name": "Jenna - Warm, Soft, and Sultry",
+        "description": "Sultry all-American emo female. Quintessential skater-scene-female voice.  Feminine, youthful voice suitable for podcasts, audiobooks, and voice acting.",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "narrative_story"
+      }
+    ]
+  },
+  "cameron": {
+    "line": "Whoa, this is the best day ever! Okay, okay. I'll wait my turn. Probably!",
+    "takes": [
+      {
+        "option": 1,
+        "file": "design/voices/auditions/cameron/1-oliver-playful-vibrant-and-opt.mp3",
+        "voice_id": "RKtetyndWXI10Vd2VTCx",
+        "name": "Oliver - Playful, Vibrant and Optimistic",
+        "description": "Young conversational male voice.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "conversational"
+      },
+      {
+        "option": 2,
+        "file": "design/voices/auditions/cameron/2-valf-young-playful-sarcastic.mp3",
+        "voice_id": "loY1uopAz31XyhAEhNSa",
+        "name": "Valf - Young, Playful & Sarcastic",
+        "description": "A very Young voice with an energetic, playful. Perfect for cartoons, animation, anime dubbing, video games, children's content,  videos, narration, and character acting. Ideal for kid characters, young heroes, mischievous boys, and expressive character performances.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 3,
+        "file": "design/voices/auditions/cameron/3-hurker-confident-playful-warm.mp3",
+        "voice_id": "AgWmGPmoY5bWqnxOVd0j",
+        "name": "Hurker - Confident, Playful & Warm",
+        "description": "Warm, outgoing, and full of personality. Hurker brings confident, conversational energy with playful humor, expressive pacing, and a little dramatic flair. An engaging, friendly delivery that shifts from excited storytelling to softer, sincere moments. Ideal for lifestyle videos, gaming commentary, ",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "conversational"
+      }
+    ]
+  },
+  "sofia": {
+    "line": "Oh, I have an idea! Wait, sorry, you go first. I'm listening.",
+    "takes": [
+      {
+        "option": 1,
+        "file": "design/voices/auditions/sofia/1-sami-real-confident-and-conver.mp3",
+        "voice_id": "O4cGUVdAocn0z4EpQ9yF",
+        "name": "Sami Real - Confident and Conversational",
+        "description": "Young professional American female.",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "conversational"
+      },
+      {
+        "option": 2,
+        "file": "design/voices/auditions/sofia/2-ember-energetic-confident-prot.mp3",
+        "voice_id": "WtA85syCrJwasGeHGH2p",
+        "name": "Ember - Energetic, Confident Protagonist",
+        "description": "A confident, upbeat, and energetic American female voice bursting with charisma and charm. Perfect for bold, adventurous protagonists in animations and video games, this voice captures a fearless spirit with a playful edge, delivering dynamic performances that inspire and engage.",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "characters_animation"
+      },
+      {
+        "option": 3,
+        "file": "design/voices/auditions/sofia/3-harper-confident-clear-and-coo.mp3",
+        "voice_id": "c1uwEpPUcC16tq1udqxk",
+        "name": "Harper - Confident, Clear and Cool",
+        "description": "Harper is grounded and conversational, built for clarity and connection. Perfect for eLearning narration, audiobooks, training videos, explainers, and corporate communication, she makes complex ideas simple and engaging. With a professional yet approachable tone, Harper keeps listeners focused and i",
+        "accent": "american",
+        "age": "young",
+        "gender": "female",
+        "use_case": "informative_educational"
+      }
+    ]
+  },
+  "elijah": {
+    "line": "Um... can I help too? I'm really good at sharing.",
+    "takes": [
+      {
+        "option": 1,
+        "file": "design/voices/auditions/elijah/1-remi-calm-gentle-and-neutral.mp3",
+        "voice_id": "4quIIyCzGDA8dBVvcXKl",
+        "name": "Remi - Calm, Gentle and Neutral",
+        "description": "Young, male, maybe a little dorky sounding.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "informative_educational"
+      },
+      {
+        "option": 2,
+        "file": "design/voices/auditions/elijah/2-locke-calm-meditative-and-gent.mp3",
+        "voice_id": "oaLGpwm7fYWDEFmlRuQk",
+        "name": "Locke - Calm, Meditative and Gentle",
+        "description": "A great voice for intimate conversations and quiet reflections. Raspy and slow, ideal for ASMR, meditation, and soft affirmations.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "conversational"
+      },
+      {
+        "option": 3,
+        "file": "design/voices/auditions/elijah/3-sam-gentle-bedtime-story-narra.mp3",
+        "voice_id": "qQfU5YYBVdiZOXa4SQhO",
+        "name": "Sam \u2013 Gentle Bedtime Story Narrator",
+        "description": "Warm, comforting voice with a soft, steady bedtime rhythm. Medium pitch, low energy and slow, gentle pacing make each line feel safe and reassuring\u2014like a quiet story read in a dim room before sleep.",
+        "accent": "american",
+        "age": "young",
+        "gender": "male",
+        "use_case": "narrative_story"
+      }
+    ]
+  }
+}
