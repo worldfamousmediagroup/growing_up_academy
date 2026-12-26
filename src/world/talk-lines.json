@@ -1,0 +1,55 @@
+{
+  "_note": "What the Crew and Ms. Grace say when a child talks to them in Academy World (outside the adventures). DRAFT WORDING for Jay's review, scripted, never AI-generated. Each line is recorded in the speaker's voice by scripts/voices/generate_voices.py; key = the spot id in the world.",
+  "crew_jordan": {
+    "speaker": "jordan",
+    "lines": [
+      "Hey, I'm Jordan! Welcome to the academy.",
+      "I like to lead the way, but I'm learning that the best leaders listen to their team first.",
+      "Want to see Leadership Hall? That's where we practice working together."
+    ]
+  },
+  "crew_maya": {
+    "speaker": "maya",
+    "lines": [
+      "Hi, I'm Maya. I love to draw and make up stories.",
+      "Sometimes I worry my ideas aren't good enough. Then I remember: trying is how we get better.",
+      "The Confidence Center helps me be brave. Want to go?"
+    ]
+  },
+  "crew_cameron": {
+    "speaker": "cameron",
+    "lines": [
+      "Whoa, a new friend! I'm Cameron!",
+      "I get super excited and sometimes jump in too fast. I'm practicing waiting my turn.",
+      "Come to the Friendship Lounge! It's where we hang out and take turns."
+    ]
+  },
+  "crew_sofia": {
+    "speaker": "sofia",
+    "lines": [
+      "Hello! I'm Sofia. I always have something to say!",
+      "I'm learning that listening is just as important as talking. What do you like to do for fun?",
+      "The Feelings Center is where we learn how other people feel. Shall we go?"
+    ]
+  },
+  "crew_elijah": {
+    "speaker": "elijah",
+    "lines": [
+      "Oh, hi. I'm Elijah. I'm a little shy, but I'm glad you're here.",
+      "When I need to be brave, I read about heroes who stand up for what's right.",
+      "Do you want to come to the Storybook Library with me?"
+    ]
+  },
+  "ms_grace": {
+    "speaker": "ms-grace",
+    "lines": [
+      "Good evening! Your table is ready."
+    ]
+  },
+  "cameron": {
+    "speaker": "cameron",
+    "lines": [
+      "Hi! Ready to shop?"
+    ]
+  }
+}
