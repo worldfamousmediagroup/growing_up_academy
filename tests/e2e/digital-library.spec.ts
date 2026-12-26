@@ -22,7 +22,14 @@ const names: string[] = [...new Set([...JSON.stringify(source).matchAll(/"file":
 const dot = Buffer.from("UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA==", "base64");
 const picture = (name: string) => (process.env.BOOK_ART ? readFileSync(`${process.env.BOOK_ART}/${name}`) : dot);
 const shot = async (page: Page, name: string) => {
-  if (process.env.BOOK_ART) await page.screenshot({ path: `test-results/library/${name}.jpg`, type: "jpeg", quality: 85, fullPage: name === "library" });
+  if (!process.env.BOOK_ART) return;
+  // Pictures further down only load when they are near, so visit each one first.
+  for (const img of await page.locator('img[src^="/book-files/"]').all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+  }
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.screenshot({ path: `test-results/library/${name}.jpg`, type: "jpeg", quality: 85, fullPage: name === "library" });
 };
 
 async function reviewerSignIn(page: Page) {
@@ -114,6 +121,17 @@ test("a finished book: load, approve, preview lock, read, certificate, parent re
   await family.reload();
   await expect(family.getByText("Page 4 of 40")).toBeVisible();
   await shot(family, "reader-one-page");
+
+  // A phone shows one page and never scrolls sideways.
+  await family.setViewportSize({ width: 390, height: 844 });
+  const sideways = () => family.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(await sideways()).toBeLessThanOrEqual(0);
+  await shot(family, "reader-phone");
+  await family.goto("/student/place/storybook-library");
+  await expect(family.getByRole("heading", { name: "Continue Reading" })).toBeVisible();
+  expect(await sideways()).toBeLessThanOrEqual(0);
+  await shot(family, "library-phone");
+  await family.goto(`/student/book/${SLUG}`);
 
   // Two pages side by side on a wide screen, the cover beside page 1.
   await family.setViewportSize({ width: 1440, height: 900 });
