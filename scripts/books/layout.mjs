@@ -83,6 +83,14 @@ for (const name of wanted) {
   writeFileSync(tmp, render(name));
   await tab.goto(url(tmp));
   await tab.evaluate(() => document.fonts.ready);
+  // Long pages step the type down (never below 12 pt) until the whole picture shows.
+  await tab.evaluate(() => {
+    const text = document.querySelector(".text");
+    for (let size = 18; text && size >= 16; size -= 0.5) {
+      Object.assign(text.style, { fontSize: `${size}px`, paddingLeft: `${size * 4.4}px`, paddingRight: `${size * 4.4}px`, paddingBottom: size < 18 ? "24px" : "" });
+      if (document.querySelector(".art").offsetHeight >= 540) break;
+    }
+  });
   const over = await tab.evaluate(() => { const t = document.querySelector(".text"); return t ? t.getBoundingClientRect().bottom > 817 || document.querySelector(".art").offsetHeight < 380 : false; });
   if (over) console.log(`page ${name}: text is long, art area is small`);
   await tab.screenshot({ path: join(outDir, `${name === "cover" ? "cover" : `page-${String(name).padStart(2, "0")}`}.png`) });
